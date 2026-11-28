@@ -26,7 +26,7 @@ int free_lives = starting_lives; // the lives a practice death gives back (modif
 int free_level = -1; // modify difficulty: an index into difficulty_names, or -1 for no difficulty (scaling_level(), difficulty.nvgt)
 int free_spacing = 2; // modify spacing: an index into free_spacing_names and the tuning arrays, normal to start
 const string[] free_spacing_names = {"very close", "close", "normal", "far", "very far"};
-int free_console_focus = -1;
+string free_console_focus = ""; // the console line you last chose, by its id, since which lines show changes as you start running or draw a gun
 
 // The mode opens with insane in endless: once hard has its difficulty_unlock_runs counted runs.
 bool free_mode_unlocked()
@@ -89,7 +89,7 @@ for (uint i = 0; i < free_reserve_unlimited.length(); i++)
 free_reserve_unlimited[i] = false; // a normal run's reserve, not practice's unlimited
 free_reserve_set[i] = gun_start_reserve;
 }
-free_console_focus = -1;
+free_console_focus = "";
 free_clear_queue(); // a new setup starts with nothing coming (freebelt.nvgt)
 free_kind_focus.delete_all(); // and the add lists start at their tops
 free_give_focus = -1; // and give items' list
@@ -101,7 +101,7 @@ environment, death mode, hints and continuous rules, and every batch back at its
 void free_prepare_replay()
 {
 free_moving = false;
-free_console_focus = -1;
+free_console_focus = "";
 free_refill_queue(); // freebelt.nvgt
 }
 // The step time a free run starts at: the fixed speed, or 2 steps a second for rising and normal.
@@ -486,10 +486,10 @@ m.add_item("modify spacing", "spacing"); // standing or running
 if (!free_moving) m.add_item("start running", "start");
 m.add_item("view current setup", "view");
 m.add_item("back", "back");
-int focus = free_console_focus; // where you last were, or the first item
+int focus = free_console_focus == "" ? -1 : m.get_item_index(free_console_focus); // where you last were, or the first item if that line isn't there now
 int mres = m.run(focus, false, focus >= 0);
 if (mres < 0 or m.selected_item_id == "back") break;
-free_console_focus = mres;
+free_console_focus = m.selected_item_id;
 string id = m.selected_item_id;
 // Every change closes the console and says what it did in the misc buffer; only view current setup and backing out of a menu stay in it.
 bool done = false;
@@ -541,11 +541,7 @@ done = choose_free_speed(true);
 if (done) free_apply_speed();
 }
 else show_stat_lines("Free run setup. Here's how your run is set up right now.", free_setup_lines());
-if (done)
-{
-free_console_focus = -1; // the next time, the first item
-break;
-}
+if (done) break; // the next time it opens on the same line
 }
 resume_game();
 }

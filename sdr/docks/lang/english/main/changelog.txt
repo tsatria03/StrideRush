@@ -1,4 +1,5 @@
 New in 3.0.
+Made it so the free run console now opens on the line you last chose, even after a change closes it, such as modify player gold, instead of going back to the first item.
 Made it so the power crystal, now in the player shop's powerups tab, starts every good powerup that can work right then, all at once, instead of one at random.
 Added a powerups tab to the player shop, between items and specials, which sells a token for each good powerup, from 75 to 325 gold coins, that starts that powerup for 15 seconds when you use it.
 Added a new pair of powerups, Golden Touch and Leaky Purse, which make the gold packs you open pay double or half while they run, and only come up in runs that bring gold packs.

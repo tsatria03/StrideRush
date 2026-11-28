@@ -11,6 +11,7 @@ The console.
 
 Press backslash or F7 to open the free run console, which freezes the run while it's open and lists its choices in alphabetical order. Standing still, it has modify death mode, modify difficulty, modify environment, modify footsteps, modify heartbeat, modify practice hints, modify running speed, modify spacing, start running and view current setup.
 Once you choose start running, your footsteps and heartbeat begin and the rest of the console appears: add items, add obstacles, add specials, clear belt, clear items, clear obstacles, clear specials, modify ammo limits and modify ammo reserves while a gun is drawn, modify player gold, modify player health, modify player inventory, modify player lives, modify player specials, modify player stats, and modify shield strength while your shield is on or after you've taken it off.
+The console opens on the choice you last made, even after a change closed it, or on its first choice if that one isn't there right now, such as start running once you're running. A new free run or a replay starts at the top.
 Every change closes the console and tells you what it did in the misc buffer, while view current setup lists your speed, difficulty, spacing, death mode, footsteps, heartbeat, hints, environment, a slide you're riding and any powerups running, with how long they have left, and everything coming, one line for each kind.
 
 Adding to the belt.
