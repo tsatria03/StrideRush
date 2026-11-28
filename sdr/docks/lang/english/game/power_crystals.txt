@@ -1,16 +1,16 @@
 Power crystals.
 
-A power crystal starts a random good powerup when you use it, so you can save a boost for when you need one. It's a special you buy in the player shop for 750 gold coins, and it never turns up on the belt.
+A power crystal starts every good powerup that can work right then, all at once, so you can save one big boost for when you need it. You buy it in the player shop's powerups tab for 750 gold coins, less than half of what the same powerups cost as tokens, and it never turns up on the belt.
 
 How a power crystal works.
 
-Choose it in your inventory and use it. You'll hear the powerup sound and the powerup's name, and it runs for its usual 15 seconds, then the crystal is used up.
-It can be any of the eight good powerups: Slow Motion, Moon Jump, Long Crouch, Quick Swings, Rapid Fire, Sturdy Shield, Tough Hide or Golden Touch. Sturdy Shield only comes up while your shield is on, so a crystal is never wasted on it.
-Like any powerup, it replaces one of the same kind that's already running, so a crystal that gives you Slow Motion ends a Rush Hour.
+Choose it in your inventory and use it, and the crystal is used up. You'll hear the powerup sound and how many powerups it started, such as "Your power crystal started 7 powerups.", and they all run for their usual 15 seconds. When they end together, you hear "Your power crystal wore off."
+It starts each of the eight good powerups that can do something at that moment: Slow Motion, Moon Jump, Long Crouch, Quick Swings, Rapid Fire, Sturdy Shield, Tough Hide and Golden Touch. It leaves out Sturdy Shield while you aren't wearing a shield, and Slow Motion while the belt is at its slowest, 2 steps a second.
+Like any powerup, each one replaces one of the same kind that's already running, so a crystal ends a Rush Hour, a Soft Hide or any other bad powerup whose good partner it starts. A powerup from the belt that replaces one of the crystal's says its own name when it wears off.
 
 Using another one.
 
-While a crystal's powerup is running, using another tells you "Your power crystal is still active." and you keep it, so holding the use key can't spend them all. You can use the next one as soon as that powerup wears off, or if a powerup from the belt replaces it.
+While a crystal's powerups are running, using another tells you "Your power crystal is still active." and you keep it, so holding the use key can't spend them all. You can use the next one as soon as they wear off, or once powerups from the belt have replaced every one of them.
 Powerups you collect from the belt never stop you from using a crystal.
 
 Power crystals in a run.

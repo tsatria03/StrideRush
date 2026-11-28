@@ -23,7 +23,7 @@ Golden Touch and Leaky Purse, which make the gold packs you open pay double or h
 
 The shield pair only turns up while your shield is on, and ends early if your shield breaks. If you take your shield off, a running one keeps counting down but does nothing until it's back on.
 The gold pair only turns up in runs that bring gold packs, so never in timed runs. Leaky Purse still pays at least 1 gold coin for each pack.
-A power crystal from the player shop starts a random good powerup when you use it, as its document explains.
+You can also start good powerups yourself from the player shop's powerups tab: a powerup token starts the one it's named after, and a power crystal starts every good one that can work, as their documents explain.
 
 Powerups in a run.
 

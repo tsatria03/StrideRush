@@ -1,0 +1,34 @@
+Powerup tokens.
+
+A powerup token starts the good powerup it's named after when you use it, so you can have the boost you want when you want it. There's a token for each of the eight good powerups, bought in the player shop's powerups tab, and they never turn up on the belt.
+
+How a powerup token works.
+
+Choose one in your inventory and use it. You'll hear the powerup sound and the powerup's name, and it runs for its usual 15 seconds, then the token is used up. What each powerup does is explained in the powerups document.
+Like any powerup, it replaces one of the same kind that's already running, so a Slow Motion token ends a Rush Hour. If the same powerup is already running, its 15 seconds start again.
+
+The tokens.
+
+Golden Touch token: 325 gold coins. The gold packs you open pay double.
+Long Crouch token: 75 gold coins. Your crouches last twice as long.
+Moon Jump token: 125 gold coins. Your jumps last longer.
+Quick Swings token: 175 gold coins. Your melee weapons swing twice as fast.
+Rapid Fire token: 225 gold coins. Your guns fire twice as fast.
+Slow Motion token: 300 gold coins. The belt runs slower.
+Sturdy Shield token: 250 gold coins. Hits do half damage to your shield.
+Tough Hide token: 275 gold coins. Hits do half damage to your health.
+
+When a token is kept.
+
+A token that couldn't do anything stays in your inventory. A Sturdy Shield token while you aren't wearing a shield tells you "You need to wear a shield to use a Sturdy Shield token.", and a Slow Motion token while the belt is at its slowest, 2 steps a second, tells you "The belt can't go any slower." Every other token always starts.
+
+Powerup tokens in a run.
+
+You can carry as many as you can afford. Like everything in your inventory, they're gone when the run ends, and you can't use one while a door, a ladder, a floor breaker or a slide is holding you.
+Using one doesn't count toward your powerup statistics.
+
+Powerup tokens in practice and free runs.
+
+Powerup tokens aren't available in practice or timed runs.
+
+In a free run, you can buy them in the player shop with that run's own gold coins, or give, set or take them from modify player inventory.

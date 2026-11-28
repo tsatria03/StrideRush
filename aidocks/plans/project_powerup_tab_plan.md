@@ -1,6 +1,6 @@
 ---
 name: project_powerup_tab_plan
-description: SETTLED (2026-11-28, for 3.0, 3 sections): a powerups tab in the player shop with a token for each of the 8 good powerups (75 to 325) and the power crystal moved in as a bundle of every good powerup at 750; Q&A log
+description: COMPLETE (2026-11-28, 3.0's 17th and 18th entries, 3 sections): a powerups tab in the player shop with a token for each of the 8 good powerups (75 to 325) and the power crystal moved in as a bundle of every good powerup at 750; Q&A log
 metadata:
   type: project
 ---
@@ -68,4 +68,4 @@ A9 (dev): "that sounds good. 2 entries."
    BUILT and tested 2026-11-28 (both passed, in a free run with the temporary unlock, since removed: the tab with every token bought and used; the Slow Motion refusal at 500 ms and the Sturdy Shield refusal with no shield, then Sturdy Shield starting with one). Token ids come from powerup_names (powerup_token_index()).
 2. The power crystal: the bundle in use_power_crystal() and crystal_active(), moved from shop_special_ids into the powerups tab, its new description, template.lng.
    BUILT and tested 2026-11-28 (all 3 passed, temporary unlock since removed). Changed during testing, at the dev's word: the crystal first spoke every name ("Slow Motion, Moon Jump, ..."); dev: "I like the bundle, but I do not like it announceing every powerup. It should be replaced with a short centince instead." Now "Your power crystal started N powerups.", and its powerups ending together say one "Your power crystal wore off." instead of a line each (dev: "I do not want seprat buffer lines."). crystal_kinds[] with one shared crystal_end; apply_powerup(index, say).
-3. Docks: a new powerup tokens game document; power_crystals.txt rewritten for the bundle; player_shop.txt (five tabs, a Powerups section), powerups.txt, free_runs.txt; the two changelog entries (3.0's 17th and 18th of 20); move the two todo list entries (powerups tab, crystal), added as Unfinished on 2026-11-28, to its finished section, restoring the empty section's placeholder line.
+3. WRITTEN 2026-11-28 (no tests for docks); PLAN COMPLETE. Also touched inventory.txt's pointer line; the free run console's tokens are in modify player inventory (the give, set and take items lists), not modify player specials as the defaults first said. Docks: a new powerup tokens game document; power_crystals.txt rewritten for the bundle; player_shop.txt (five tabs, a Powerups section), powerups.txt, free_runs.txt; the two changelog entries (3.0's 17th and 18th of 20); move the two todo list entries (powerups tab, crystal), added as Unfinished on 2026-11-28, to its finished section, restoring the empty section's placeholder line.

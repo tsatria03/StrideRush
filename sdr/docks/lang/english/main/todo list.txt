@@ -1,10 +1,11 @@
 ####These are the things that need to be finished for future versions of the game.
 
-**Unfinished. Add a powerups tab to the player shop, with a token for each good powerup that starts it for 15 seconds when you use it.
-**Unfinished. Make the power crystal start every good powerup that can work, all at once, instead of one at random, and move it to the player shop's powerups tab.
+Nothing is waiting here right now. New bugs, planned changes and anything still to be decided will be listed here as they come up.
 
 ##These are the things that are already finished from earlier versions of the game.
 
+**Finished. Make the power crystal start every good powerup that can work, all at once, instead of one at random, and move it to the player shop's powerups tab.
+**Finished. Add a powerups tab to the player shop, with a token for each good powerup that starts it for 15 seconds when you use it.
 **Finished. Add a description to everything in the player shop, so you can hear what each thing does before you buy it.
 **Finished. Add a difficulty option to a free run's console, so a free run can be scaled like an endless run of any difficulty, chosen before or during the run.
 **Finished. Make it so using an ammo or gold pack while you carry more than one opens them all at once, such as "You got 482 gold coins." for 2 gold packs.
