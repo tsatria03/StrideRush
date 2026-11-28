@@ -410,8 +410,8 @@ if (free_give_powerup()) return true;
 }
 return false;
 }
-/* Give powerup: "Choose a powerup to start." with the 14 in their pairs, good first (the shield pair only
-with a shield worn, as on the belt), then back. The chosen one starts as a collected one does, powerget and its name in
+/* Give powerup: "Choose a powerup to start." with the 16 in their pairs, good first (the shield pair only
+with a shield worn, as on the belt; a free run always brings gold packs, so the gold pair is always there), then back. The chosen one starts as a collected one does, powerget and its name in
 the powerups buffer, for powerup_time, replacing its kind (apply_powerup(), powerup.nvgt), but counts no statistic. */
 bool free_give_powerup()
 {

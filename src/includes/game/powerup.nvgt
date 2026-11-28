@@ -3,7 +3,7 @@ at its tile, replayed on a timer) or a flight one (powerflight), half and half. 
 ground collects it, and arriving on a flight one's tile in the air; the wrong way on its tile (a jump over a ground one,
 running under a flight one) breaks it, with powerbreak. Weapons and bullets pass through them. On contact powerget plays
 centered and the event is picked then, at random from what's possible right then (the shield pair only with a shield
-worn), and its name is spoken. Every event lasts powerup_time on runtimer (so pausing freezes it), one per kind: a new
+worn, the gold pair only where gold packs come), and its name is spoken. Every event lasts powerup_time on runtimer (so pausing freezes it), one per kind: a new
 one of the same kind, or its opposite, replaces it and restarts the time, so a kind never stacks. Different kinds run
 together. Their effects come through the current_ helpers and powerup_damage() below.
 Same entity pattern as the items: null-slot removal, reused slots, and only destroy_all_powerups() shrinks the array. */
@@ -30,10 +30,11 @@ const int powerup_kind_melee = 3;
 const int powerup_kind_guns = 4;
 const int powerup_kind_shield = 5;
 const int powerup_kind_health = 6;
-const int powerup_kinds = 7;
-// The 14, in 7 pairs with the good one first, by their friendly names, which are spoken as they are. All of them last powerup_time.
-string[] powerup_names = {"Slow Motion", "Rush Hour", "Moon Jump", "Short Hop", "Long Crouch", "Stiff Knees", "Quick Swings", "Clumsy Swings", "Rapid Fire", "Sticky Trigger", "Sturdy Shield", "Brittle Shield", "Tough Hide", "Soft Hide"};
-int[] powerup_name_kinds = {powerup_kind_speed, powerup_kind_speed, powerup_kind_jumps, powerup_kind_jumps, powerup_kind_crouches, powerup_kind_crouches, powerup_kind_melee, powerup_kind_melee, powerup_kind_guns, powerup_kind_guns, powerup_kind_shield, powerup_kind_shield, powerup_kind_health, powerup_kind_health};
+const int powerup_kind_gold = 7;
+const int powerup_kinds = 8;
+// The 16, in 8 pairs with the good one first, by their friendly names, which are spoken as they are. All of them last powerup_time.
+string[] powerup_names = {"Slow Motion", "Rush Hour", "Moon Jump", "Short Hop", "Long Crouch", "Stiff Knees", "Quick Swings", "Clumsy Swings", "Rapid Fire", "Sticky Trigger", "Sturdy Shield", "Brittle Shield", "Tough Hide", "Soft Hide", "Golden Touch", "Leaky Purse"};
+int[] powerup_name_kinds = {powerup_kind_speed, powerup_kind_speed, powerup_kind_jumps, powerup_kind_jumps, powerup_kind_crouches, powerup_kind_crouches, powerup_kind_melee, powerup_kind_melee, powerup_kind_guns, powerup_kind_guns, powerup_kind_shield, powerup_kind_shield, powerup_kind_health, powerup_kind_health, powerup_kind_gold, powerup_kind_gold};
 // The running timed powerup of each kind ("" for none), and when it ends on runtimer.
 string[] active_powerups(powerup_kinds);
 double[] powerup_ends(powerup_kinds);
@@ -108,6 +109,13 @@ double d = damage;
 if (powerup_active(tougher)) d *= powerup_damage_less;
 else if (powerup_active(weaker)) d *= powerup_damage_more;
 return int(max(1, round(d, 0)));
+}
+// What a gold pack pays while Golden Touch (double) or Leaky Purse (half, rounded down) runs, at least 1.
+int powerup_gold(int amount)
+{
+if (powerup_active("Golden Touch")) return int(amount * powerup_gold_more);
+if (powerup_active("Leaky Purse")) return int(max(1, int(amount * powerup_gold_less)));
+return amount;
 }
 // A shield that breaks takes its shield powerup with it, quietly (you've just heard it break).
 void end_shield_powerup()
@@ -184,13 +192,14 @@ stop_powerup(pu);
 p.play_stationary(get_pack_sound(powerup_folder + "*powerget*"), false);
 apply_powerup(pick_powerup_event());
 }
-// One of the 14 at random, leaving out the shield pair with no shield worn.
+// One of the 16 at random, leaving out the shield pair with no shield worn and the gold pair where gold packs never come.
 int pick_powerup_event()
 {
 int[] choices;
 for (uint i = 0; i < powerup_names.length(); i++)
 {
 if (!shield_worn and powerup_name_kinds[i] == powerup_kind_shield) continue;
+if (!gold_packs_allowed() and powerup_name_kinds[i] == powerup_kind_gold) continue;
 choices.insert_last(i);
 }
 return choices[random(0, choices.length() - 1)];
@@ -210,7 +219,7 @@ bool crystal_active()
 return crystal_kind >= 0 and active_powerups[crystal_kind] != "" and powerup_ends[crystal_kind] == crystal_end;
 }
 /* The use key on a power crystal: starts one of the good powerups at random, the first of each pair, leaving out Sturdy
-Shield unless your shield is on. Refused, keeping it, while the last crystal's powerup is running. True if it was used. */
+Shield unless your shield is on, and Golden Touch where gold packs never come. Refused, keeping it, while the last crystal's powerup is running. True if it was used. */
 bool use_power_crystal()
 {
 if (crystal_active())
@@ -222,6 +231,7 @@ int[] choices;
 for (uint i = 0; i < powerup_names.length(); i += 2)
 {
 if (!shield_worn and powerup_name_kinds[i] == powerup_kind_shield) continue;
+if (!gold_packs_allowed() and powerup_name_kinds[i] == powerup_kind_gold) continue;
 choices.insert_last(i);
 }
 int index = choices[random(0, choices.length() - 1)];

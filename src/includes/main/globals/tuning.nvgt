@@ -285,7 +285,8 @@ const int shield_hp = 400; // twice your own health
 Rush Hour shift the step by powerup_speed_ms; Moon Jump and Short Hop scale each jump height's time; Long Crouch and
 Stiff Knees scale duck_time; Quick Swings and Rapid Fire scale a fire gap by powerup_fire_faster, Clumsy Swings and
 Sticky Trigger by powerup_fire_slower; Sturdy Shield and Tough Hide scale damage to your shield or health by
-powerup_damage_less, Brittle Shield and Soft Hide by powerup_damage_more. */
+powerup_damage_less, Brittle Shield and Soft Hide by powerup_damage_more; Golden Touch and Leaky Purse scale
+what an opened gold pack pays by powerup_gold_more and powerup_gold_less. */
 const int powerup_chance = 10;
 const int powerup_time = 15000;
 const int powerup_speed_ms = 50;
@@ -297,6 +298,8 @@ const double powerup_fire_faster = 0.5;
 const double powerup_fire_slower = 2.0;
 const double powerup_damage_less = 0.5;
 const double powerup_damage_more = 2.0;
+const double powerup_gold_more = 2.0;
+const double powerup_gold_less = 0.5;
 // A powerup on the belt replays its sound this often, not looped: ground ones every 300 ms, flight ones every 400.
 const int powerup_ground_sound_time = 300;
 const int powerup_flight_sound_time = 400;
