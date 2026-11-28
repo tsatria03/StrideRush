@@ -35,6 +35,8 @@ You're already at maximum health.=You're already at maximum health.
 Healed to * health.=Healed to $1 health.
 
 // Powerups
+You need to wear a shield to use a Sturdy Shield token.=You need to wear a shield to use a Sturdy Shield token.
+The belt can't go any slower.=The belt can't go any slower.
 Your power crystal is still active.=Your power crystal is still active.
 * wore off.=$1 wore off.
 
@@ -754,6 +756,14 @@ Heals 5 to 10 percent of your full health.=Heals 5 to 10 percent of your full he
 Gives you 1 or 2 more lives.=Gives you 1 or 2 more lives.
 Throws you 2 to 5 seconds along the belt, forward or back.=Throws you 2 to 5 seconds along the belt, forward or back.
 Takes the blows in place of your health until it breaks, and switches on and off from your inventory.=Takes the blows in place of your health until it breaks, and switches on and off from your inventory.
+Starts Golden Touch for 15 seconds, so the gold packs you open pay double.=Starts Golden Touch for 15 seconds, so the gold packs you open pay double.
+Starts Long Crouch for 15 seconds, so your crouches last twice as long.=Starts Long Crouch for 15 seconds, so your crouches last twice as long.
+Starts Moon Jump for 15 seconds, so your jumps last longer.=Starts Moon Jump for 15 seconds, so your jumps last longer.
+Starts Quick Swings for 15 seconds, so your melee weapons swing twice as fast.=Starts Quick Swings for 15 seconds, so your melee weapons swing twice as fast.
+Starts Rapid Fire for 15 seconds, so your guns fire twice as fast.=Starts Rapid Fire for 15 seconds, so your guns fire twice as fast.
+Starts Slow Motion for 15 seconds, so the belt runs slower.=Starts Slow Motion for 15 seconds, so the belt runs slower.
+Starts Sturdy Shield for 15 seconds, so hits do half damage to your shield.=Starts Sturdy Shield for 15 seconds, so hits do half damage to your shield.
+Starts Tough Hide for 15 seconds, so hits do half damage to your health.=Starts Tough Hide for 15 seconds, so hits do half damage to your health.
 Starts a random good powerup for 15 seconds.=Starts a random good powerup for 15 seconds.
 Saves you once from falling into a hazard or a floor breaker, by itself.=Saves you once from falling into a hazard or a floor breaker, by itself.
 Puts you on a slide straight away, carrying you at double speed for 2 to 4 seconds.=Puts you on a slide straight away, carrying you at double speed for 2 to 4 seconds.

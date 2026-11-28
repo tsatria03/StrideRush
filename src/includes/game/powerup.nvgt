@@ -213,6 +213,43 @@ int kind = powerup_name_kinds[index];
 active_powerups[kind] = name;
 powerup_ends[kind] = runtimer.elapsed + powerup_time;
 }
+/* Powerup tokens: bought in the player shop's powerups tab, one for each good powerup, kept in the inventory. Its id is
+the powerup's name in lowercase with underscores and _token (slow_motion_token); used, it starts that powerup as a
+collected one does and is used up. Refused, keeping it, only when it can't do anything: Sturdy Shield with no shield
+worn, or Slow Motion while the belt is at its slowest. */
+bool is_powerup_token(const string&in item)
+{
+return powerup_token_index(item) >= 0;
+}
+// The token's place in powerup_names, or -1 if it isn't a token; only the good ones (the first of each pair) have one.
+int powerup_token_index(const string&in item)
+{
+for (uint i = 0; i < powerup_names.length(); i += 2)
+{
+if (powerup_names[i].lower().replace(" ", "_", true) + "_token" == item) return i;
+}
+return -1;
+}
+// The use key on a powerup token. True if it was used.
+bool use_powerup_token(const string&in item)
+{
+int index = powerup_token_index(item);
+if (index < 0) return false;
+int kind = powerup_name_kinds[index];
+if (kind == powerup_kind_shield and !shield_worn)
+{
+speak_buffer("You need to wear a shield to use a Sturdy Shield token.", "items");
+return false;
+}
+if (kind == powerup_kind_speed and step_time >= start_step_time)
+{
+speak_buffer("The belt can't go any slower.", "items");
+return false;
+}
+p.play_stationary(get_pack_sound(powerup_folder + "*powerget*"), false);
+apply_powerup(index);
+return true;
+}
 // True while the powerup a power crystal started is still the one running in its slot.
 bool crystal_active()
 {
