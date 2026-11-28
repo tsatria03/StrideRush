@@ -67,7 +67,7 @@ The [[name]] links across these memories resolve to aidocks/general/<name>.md or
 - [Stage commits before big changes](general/feedback_stage_commits_before_big_changes.md) — flag a commit break point before a risky stage; before a big commit, say how many changes git shows and what they are
 - [CLAUDE.md length](general/feedback_claudemd_length.md) — lean dispatcher under 10,000 chars (40,000 until 2026-11-10); detail goes in aidocks
 - [Commit messages from the changelog](general/feedback_commit_messages_from_changelog.md) — the dev uses a feature's changelog entry as its commit message; suggest it when flagging a commit point; don't rewrite old commits unless asked
-- [Shop prices](general/feedback_shop_prices.md) — every shop price unique; new shop things in 250 gold steps (dev, 2026-11-27)
+- [Shop prices](general/feedback_shop_prices.md) — every shop price unique (dev, 2026-11-27); new prices any multiple of 25 from 25 up (relaxed from 250 steps, 2026-11-28)
 - [Changelog rules](general/feedback_changelog_rules.md) — player-facing prose, entries open "Added", "Made it so ... now", "Fixed a bug where" or "Removed", newest on top (inside a block too), max 20 entries for a major version (x.0) and 10 for a minor one (1.1, 1.2), no intro line, bump build/version.txt per block; 1.0 to 1.4 closed and tagged (V1.40 at cb11eb8), 1.5 CLOSED and tagged V1.50 (adcd14d, 10 of 10; 1.6 OPENED 2026-11-06 by music and ambience, 6 of 10 with I/O inventory keys, Z in steps, C in steps a second, and game statistics with their clear, copy and export, version 1.6; the GitHub release comes at the end of 1.6); new things start "Added", changes start "Made it so"
 - [Changelog wording in plans](general/feedback_changelog_wording_in_plan.md) — propose a plan's changelog entry wording while planning, before the dev commits the settled plan
 - [Co-author lines](general/feedback_no_coauthor_lines.md) — commits Claude makes may end with a Co-Authored-By line (dev, 2026-11-27, reversing the 2026-11-06 ban); the message stays the dev's style
@@ -90,6 +90,7 @@ The [[name]] links across these memories resolve to aidocks/general/<name>.md or
 - [Presets need a driving need](general/feedback_presets_need_driving_need.md) — no presets or type abstractions without a real pain point
 
 ## Plans
+- [Powerup tab plan](plans/project_powerup_tab_plan.md) — SETTLED (2026-11-28, for 3.0, 3 sections): a powerups tab with a token for each of the 8 good powerups (75 to 325), the power crystal moved in as a bundle of every good powerup at 750; Q&A log
 - [Gold powerups plan](plans/project_gold_powerups_plan.md) — COMPLETE (2026-11-28, 3.0's 16th entry, 2 sections): Golden Touch and Leaky Purse, an eighth powerup pair, opened gold packs pay double or half, not in timed or practice runs, Golden Touch from crystals too; Q&A log
 - [Shop descriptions plan](plans/project_shop_descriptions_plan.md) — COMPLETE (2026-11-28, 3.0's 14th entry, 2 sections, docks last): a "Description:" after "You can buy N." on every player shop line, after CookieCraze; all 25 descriptions approved; Q&A log
 - [Powerup helper plan](plans/project_powerup_helper_plan.md) — COMPLETE (2026-11-27, 3.0's seventh entry, 2 sections, 3,250): a helper collecting every powerup, ground or air, the master helpers doing it too; Q&A log
