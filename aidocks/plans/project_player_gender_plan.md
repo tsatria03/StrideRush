@@ -1,6 +1,6 @@
 ---
 name: project_player_gender_plan
-description: SETTLED (2026-11-28, for 3.1, 2 sections): choosing the player's gender, which picks main/misc/player/gender/male or female for the voice sounds (death, hit, land, rise); Q&A log
+description: COMPLETE (2026-11-28, 3.1's 2nd entry, 2 sections): choosing the player's gender, which picks main/misc/player/gender/male or female for the voice sounds (death, hit, land, rise); Q&A log
 metadata:
   type: project
 ---
@@ -38,4 +38,4 @@ A3 (dev): "oh yes. that works."
 
 1. Code: the setting (dec.nvgt), saving and loading (savefuncts.nvgt), the list with save and reset (settings_menu.nvgt), the voice helper and the repointed voice paths, template.lng.
    BUILT and tested 2026-11-28 (all 3 passed: the list before the health format; the female voice with the shared sounds unchanged; a mid-run change through F2, and the choice kept across restarts). voice_folder() in player.nvgt; 22 voice paths in 16 files.
-2. Docks: the readme's Game tab paragraph, then the changelog entry (3.1's 2nd of 10).
+2. WRITTEN 2026-11-28 (no tests for docks); PLAN COMPLETE. Docks: the readme's Game tab paragraph, then the changelog entry (3.1's 2nd of 10).
