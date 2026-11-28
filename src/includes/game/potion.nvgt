@@ -56,7 +56,7 @@ if (@target == null) return false;
 target.spent = true;
 stop_potion(target);
 play_pickup_sound(potionpool, get_pack_sound(potion_folder + "*get*"), target.lane, target.x); // in its lane if it was taken from another (lane.nvgt)
-if (item_give_sounds) p.play_stationary(get_pack_sound("main/misc/player/*give*"), false);
+if (item_give_sounds) p.play_stationary(get_pack_sound("main/misc/player/global/*give*"), false);
 give_item("health_potion", 1);
 focus_item("health_potion"); // the inventory moves onto what you just picked up (inventory.nvgt)
 stat_add("health_potions_picked_up");
@@ -156,7 +156,7 @@ return false;
 int heal = max_health() * random(health_potion_min_percent, health_potion_max_percent) / 100; // of a free run's set health too
 player_health = int(min(max_health(), player_health + heal)); // the game's min() works in doubles
 p.play_stationary(get_pack_sound(potion_folder + "*use*"), false);
-p.play_stationary(get_pack_sound("main/misc/player/*heal*"), false);
+p.play_stationary(get_pack_sound("main/misc/player/global/*heal*"), false);
 speak_buffer("Healed to " + format_readout(health_format, player_health, max_health()) + " health.", "items"); // the health format (lives.nvgt)
 return true;
 }

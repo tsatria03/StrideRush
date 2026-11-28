@@ -249,7 +249,7 @@ end_run_hit();
 return;
 }
 if (impact_clip != "") aircraftpool.play_stationary(impact_clip, false);
-if (blow != blow_shielded) p.play_stationary(get_pack_sound("main/misc/player/*hit*"), false);
+if (blow != blow_shielded) p.play_stationary(get_pack_sound("main/misc/player/gender/male/*hit*"), false);
 }
 /* Touchdown: in your lane, the crash, its hit as a barrier's (through p when fatal, since end_run_hit() silences the run);
 in another lane, a clean dodge. Either way it's gone; a shot it fired just before landing still lands. */
@@ -274,7 +274,7 @@ end_run_hit();
 return;
 }
 aircraftpool.play_stationary(hit_clip, false);
-if (blow != blow_shielded) p.play_stationary(get_pack_sound("main/misc/player/*hit*"), false);
+if (blow != blow_shielded) p.play_stationary(get_pack_sound("main/misc/player/gender/male/*hit*"), false);
 }
 /* Runs once per step, right after the move: one still flying in that has reached meet_x starts hovering, or, while a
 slide or a trampoline flight carries you, flies on harmlessly and is gone. */

@@ -54,7 +54,7 @@ cancel_movement(); // off the ground, crouched or at a floor breaker's edge, you
 me.x = x + 1;
 update_listeners();
 steptimer.restart();
-p.play_stationary(get_pack_sound("main/misc/player/*move*"), false); // move1 or move2
+p.play_stationary(get_pack_sound("main/misc/player/global/*move*"), false); // move1 or move2
 speak_buffer("Your safety net caught you.", "items");
 return true;
 }
@@ -136,7 +136,7 @@ if (helper_working("force_field_helper"))
 forcefield@ field = forcefield_in_reach();
 if (@field != null) press_forcefield_switch(field);
 }
-if (helper_working("animal_helper") and scare_animal()) p.play_stationary(get_pack_sound("main/misc/player/*clap*"), false);
+if (helper_working("animal_helper") and scare_animal()) p.play_stationary(get_pack_sound("main/misc/player/global/*clap*"), false);
 if (helper_working("ladder_helper")) grab_ladder(true, false);
 if (helper_working("floor_helper")) open_floor_breaker(true, false);
 }
