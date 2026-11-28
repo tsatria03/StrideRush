@@ -105,6 +105,10 @@ if(st.d.exists("language"))
 {
 language=st.read_string("language");
 }
+if(st.d.exists("character_gender"))
+{
+character_gender=st.read_int("character_gender");
+}
 if(st.d.exists("health_format"))
 {
 health_format=st.read_int("health_format");
@@ -281,6 +285,7 @@ st.add("show_death_results",show_death_results);
 st.add("show_death_copy_export",show_death_copy_export);
 st.add("show_practice_retry",show_practice_retry);
 st.add("joystick_vibration",joystick_vibration);
+st.add("character_gender",character_gender);
 st.add("health_format",health_format);
 st.add("shield_format",shield_format);
 st.add("language",language);

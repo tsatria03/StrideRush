@@ -170,7 +170,7 @@ last_caught_kind = mistake ? "repair" : "";
 string fall_clip = get_pack_sound(floor_folder(f) + "*fall*");
 if (set_down_deaths()) // a practice run, or a free run on practice or no deaths (freerun.nvgt)
 {
-p.play_stationary(get_pack_sound("main/misc/player/gender/male/*death*"), false); // with the fall, at the same time; practice_death() keeps p playing
+p.play_stationary(get_pack_sound(voice_folder() + "*death*"), false); // with the fall, at the same time; practice_death() keeps p playing
 practice_death(f.x + 1, fall_clip);
 return;
 }

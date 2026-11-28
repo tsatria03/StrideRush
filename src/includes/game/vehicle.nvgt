@@ -229,7 +229,7 @@ end_run_hit();
 return;
 }
 vehiclepool.play_stationary(impact_clip, false);
-if (blow != blow_shielded) p.play_stationary(get_pack_sound("main/misc/player/gender/male/*hit*"), false);
+if (blow != blow_shielded) p.play_stationary(get_pack_sound(voice_folder() + "*hit*"), false);
 }
 // Runs once per step, right after the move: on meet_x, a ram in your lane or a dodge in another.
 void vehicle_check()
@@ -255,7 +255,7 @@ end_run_hit();
 return;
 }
 vehiclepool.play_stationary(hit_clip, false);
-if (blow != blow_shielded) p.play_stationary(get_pack_sound("main/misc/player/gender/male/*hit*"), false);
+if (blow != blow_shielded) p.play_stationary(get_pack_sound(voice_folder() + "*hit*"), false);
 }
 else if (!carried()) stat_add("vehicles_dodged"); // it reached you in another lane: a clean dodge
 }

@@ -9,7 +9,7 @@ void settingsmenu(bool ingame = false)
 bool new_ask = ask_quit_on_escape, new_wrap = menuwrap, new_letter = first_letter, new_position = speak_menu_position, new_scroll = side_scrolling, new_fade = fademode == 1, new_behind = behind_pitch, new_hrtf = hrtf, new_loop = loop_previews, new_variants = variant_descriptions, new_updates = auto_check_updates, new_death_results = show_death_results, new_death_copy = show_death_copy_export, new_practice_retry = show_practice_retry, new_vibration = joystick_vibration, new_mute_audio = mute_audio_unfocused, new_mute_speech = mute_speech_unfocused, new_gives = item_give_sounds;
 // The volume sliders, in dB from min_volume to 0, shown as 0 to 100 percent.
 int new_amb_vol = ambience_volume, new_step_vol = footstep_volume, new_mus_vol = music_volume, new_heart_vol = heartbeat_volume, new_menu_vol = menumusvolume, new_master_vol = master_volume;
-int new_health_fmt = health_format, new_shield_fmt = shield_format; // the readout formats (lives.nvgt's format_readout())
+int new_gender = character_gender, new_health_fmt = health_format, new_shield_fmt = shield_format; // the readout formats (lives.nvgt's format_readout())
 string new_language = language; // the General tab's Language list (translation.nvgt)
 int tab_shown = 0; // opens on the first tab: General from the main menu, Game from F2
 while (true)
@@ -59,7 +59,12 @@ int heart_vol_slider = setform.create_slider("Game heartbeat volume,", new_heart
 setform.assign_to_tab(heart_vol_slider, tabs, tab_game);
 int mus_vol_slider = setform.create_slider("Game music volume,", new_mus_vol + 100, 0, 100, "percent", 1);
 setform.assign_to_tab(mus_vol_slider, tabs, tab_game);
-// After the sliders, the two readout format lists, each choice with an example; then the checkboxes.
+// After the sliders, the character gender list, then the two readout format lists, each choice with an example; then the checkboxes.
+int gender_list = setform.create_list("Character gender", 2);
+setform.add_list_item(gender_list, "Male");
+setform.add_list_item(gender_list, "Female");
+setform.set_list_position(gender_list, new_gender);
+setform.assign_to_tab(gender_list, tabs, tab_game);
 int health_fmt_list = setform.create_list("Health format", 3);
 setform.add_list_item(health_fmt_list, "Percentage. Example, 80 percent.");
 setform.add_list_item(health_fmt_list, "Amount. Example, 160 of 200 health.");
@@ -163,6 +168,8 @@ new_death_results = setform.is_checked(death_results_box);
 new_death_copy = setform.is_checked(death_copy_box);
 new_practice_retry = setform.is_checked(practice_retry_box);
 if (vibration_box != -1) new_vibration = setform.is_checked(vibration_box);
+int gender_now = setform.get_list_position(gender_list);
+if (gender_now >= 0) new_gender = gender_now;
 int health_fmt_now = setform.get_list_position(health_fmt_list);
 if (health_fmt_now >= 0) new_health_fmt = health_fmt_now;
 int shield_fmt_now = setform.get_list_position(shield_fmt_list);
@@ -202,6 +209,7 @@ show_death_results = new_death_results;
 show_death_copy_export = new_death_copy;
 show_practice_retry = new_practice_retry;
 if (!ingame) joystick_vibration = new_vibration;
+character_gender = new_gender;
 health_format = new_health_fmt;
 shield_format = new_shield_fmt;
 apply_volume_settings(new_amb_vol, new_mus_vol, new_heart_vol, new_menu_vol, new_master_vol, new_step_vol); // volumes change only on save
@@ -245,6 +253,7 @@ new_death_results = show_death_results;
 new_death_copy = show_death_copy_export;
 new_practice_retry = show_practice_retry;
 new_vibration = joystick_vibration;
+new_gender = character_gender;
 new_health_fmt = health_format;
 new_shield_fmt = shield_format;
 new_language = language;
@@ -331,6 +340,7 @@ show_death_results = true;
 show_death_copy_export = true;
 show_practice_retry = true;
 joystick_vibration = true;
+character_gender = 0;
 health_format = 0;
 shield_format = 0;
 language = "fallback";

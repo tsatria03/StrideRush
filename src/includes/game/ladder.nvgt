@@ -257,7 +257,7 @@ return;
 }
 if (fall) ladderpool.play_stationary(clip, false);
 else ladderpool.play_2d(clip, 0, me.x, 0, l.x, false);
-if (blow != blow_shielded) p.play_stationary(get_pack_sound("main/misc/player/gender/male/*hit*"), false);
+if (blow != blow_shielded) p.play_stationary(get_pack_sound(voice_folder() + "*hit*"), false);
 steptimer.restart(); // off the ladder: the belt carries you on from here
 }
 // Reaching a real wall after a failed climb: its hit and wall_damage, as a fake wall crash, and you run on past it.
@@ -273,7 +273,7 @@ end_run_hit();
 return;
 }
 ladderpool.play_2d(hit_clip, 0, me.x, 0, l.wall_x, false);
-if (blow != blow_shielded) p.play_stationary(get_pack_sound("main/misc/player/gender/male/*hit*"), false);
+if (blow != blow_shielded) p.play_stationary(get_pack_sound(voice_folder() + "*hit*"), false);
 }
 // After a climb: set down on the real wall's tile, past it, with the step timer starting fresh.
 void past_ladder(ladder@ l)

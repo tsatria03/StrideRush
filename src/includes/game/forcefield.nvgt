@@ -75,7 +75,7 @@ return false;
 }
 // Shielded or not, the field still throws you past it.
 p.play_stationary(hit_clip, false);
-if (blow != blow_shielded) p.play_stationary(get_pack_sound("main/misc/player/gender/male/*hit*"), false);
+if (blow != blow_shielded) p.play_stationary(get_pack_sound(voice_folder() + "*hit*"), false);
 cancel_movement();
 me.x += forcefield_knockback_tiles;
 update_listeners();

@@ -101,7 +101,7 @@ end_run_hit();
 return;
 }
 animalpool.play_2d(hit_clip, 0, me.x, 0, bd.x, false);
-if (blow != blow_shielded) p.play_stationary(get_pack_sound("main/misc/player/gender/male/*hit*"), false);
+if (blow != blow_shielded) p.play_stationary(get_pack_sound(voice_folder() + "*hit*"), false);
 }
 if (me.x > bd.x + spawn_distance()) remove_animal(i);
 }
