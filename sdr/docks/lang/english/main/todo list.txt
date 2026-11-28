@@ -4,6 +4,7 @@ Nothing is waiting here right now. New bugs, planned changes and anything still 
 
 ##These are the things that are already finished from earlier versions of the game.
 
+**Finished. Add a description to everything in the player shop, so you can hear what each thing does before you buy it.
 **Finished. Add a difficulty option to a free run's console, so a free run can be scaled like an endless run of any difficulty, chosen before or during the run.
 **Finished. Make it so using an ammo or gold pack while you carry more than one opens them all at once, such as "You got 482 gold coins." for 2 gold packs.
 **Finished. Make it so picking up an item from a lane moves your inventory's focus onto that item.
