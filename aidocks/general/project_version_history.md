@@ -9,7 +9,7 @@ Moved out of CLAUDE.md on 2026-11-10 (dev: "claude.md seems pritty long ... I hi
 
 Version numbering: minor versions hold 10 changelog entries, majors (x.0) 20; after x.9 comes (x+1).0, never x.10 ([[feedback_changelog_rules]]). Tags are V<major>.<minor>0 (V1.90, V2.00).
 
-## 3.0: tagged V3.00 at a76c9fc (the last entry's commit; 20 of 20; 2026-11-28, tagged by the dev). The next player-facing change opens "New in 3.1." and bumps build/version.txt to 3.1.
+## 3.0: tagged V3.00 at 8bc0f03 (moved there from a76c9fc, the last entry's commit, so this section is included; 20 of 20; 2026-11-28, first tagged by the dev). The next player-facing change opens "New in 3.1." and bumps build/version.txt to 3.1.
 - Health format examples (the dev, 20 of 20): the Game tab's health examples now match the shield's: 80 percent, "160 of 200 health" (your real full health), where they said 70 percent and "350 of 500"; the same example fixed in health_and_lives.txt, keyboard_and_joystick.txt and lives.nvgt's comments.
 - Console focus (the dev, 19 of 20): free_console_focus keeps the last line's id, not its index, found again with form_menu's get_item_index(), and no longer resets after a change; a line that's gone (start running once running) opens on the first; a new setup or replay starts at the top. Tests: 2 PASSED.
 - Power crystal bundle ([[project_powerup_tab_plan]], 18 of 20): every good powerup that can work (no Sturdy Shield without a shield, no Slow Motion at start_step_time, no Golden Touch without gold packs), crystal_kinds[] with one shared crystal_end, one line to start ("Your power crystal started N powerups.") and one to end ("Your power crystal wore off."), moved into the powerups tab at 750. Tests: 3 PASSED.

@@ -5,7 +5,7 @@ The [[name]] links across these memories resolve to aidocks/general/<name>.md or
 ## Project
 - [Runner overview](general/project_runner_overview.md) — audio runner in legacy NVGT, first build COMPLETE and v1.0 playable (game 69dedf8, docks 0f0ccff), git repo tsatria03/StrideRush on main, assets in sdr/, CLAUDE.md written 2026-11-01 as a dispatcher
 - [Game design](general/project_game_design.md) — a lane runner (the dev's term) with three lanes, heard from behind, since 1.4 (2d side-scroller through 1.3), jump, duck or turn on cue or die, weapons/hands later, speed-up step timer with oneshot footsteps, ToyMania sound layout
-- [Version history](general/project_version_history.md) — every version newest first (3.0, tagged V3.00 at a76c9fc, down to 1.0, with tags; GitHub releases aren't recorded after 2.7), its entries in engine terms and plans; moved out of CLAUDE.md 2026-11-10; add each closed version here, not to CLAUDE.md
+- [Version history](general/project_version_history.md) — every version newest first (3.0, tagged V3.00 at 8bc0f03, down to 1.0, with tags; GitHub releases aren't recorded after 2.7), its entries in engine terms and plans; moved out of CLAUDE.md 2026-11-10; add each closed version here, not to CLAUDE.md
 - [DualSense controller](general/user_dualsense_controller.md) — the dev owns and tests with a PS5 DualSense; cross is the game's A button; Bluetooth rumble needs SDL's PS5 rumble hint
 - [Tuning history](general/project_tuning_history.md) — how tuning.nvgt's values came to be (earlier values, the dev's reasons, dates), moved out of its comments 2026-11-15; read before changing a tuning value
 - [Core code history](general/project_core_code_history.md) — decision history moved out of the 12 core files' comments (game, spawner, decpool, environments, player, surface, lane, lives, endrun, difficulty, practice, practice_hints) 2026-11-15
@@ -64,6 +64,8 @@ The [[name]] links across these memories resolve to aidocks/general/<name>.md or
 - [Verify code while fixing](general/feedback_verify_code_while_fixing.md) — locate by symbol, confirm the finding, flag adjacent bugs
 - [No release records](general/feedback_no_release_records.md) — record version tags and their commits (2026-11-27), never GitHub releases; read git tags and build/version.txt for the current version
 - [Check git log](general/feedback_check_git_log_for_commits.md) — always check the latest commit before each section and at the start of every coding message (2026-11-28); the dev commits between turns; never commit unless asked
+- [Tag full versions](general/feedback_tag_full_versions.md) — when a changelog block reaches its last entry, ask "Shall I tag it?"; on yes, record the version, commit, tag and push (dev, 2026-11-28)
+- [Push tagged commits](general/feedback_push_tagged_commits.md) — Claude may push, or force push a moved tag, but only for tagged commits; never force push a branch (dev, 2026-11-28)
 - [Stage commits before big changes](general/feedback_stage_commits_before_big_changes.md) — flag a commit break point before a risky stage; before a big commit, say how many changes git shows and what they are
 - [CLAUDE.md length](general/feedback_claudemd_length.md) — lean dispatcher under 10,000 chars (40,000 until 2026-11-10); detail goes in aidocks
 - [Commit messages from the changelog](general/feedback_commit_messages_from_changelog.md) — the dev uses a feature's changelog entry as its commit message; suggest it when flagging a commit point; don't rewrite old commits unless asked
