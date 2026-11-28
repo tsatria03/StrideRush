@@ -1,3 +1,5 @@
+New in 3.1.
+Made it so the game's sounds are better organized, with new sounds for window walls and large spikes, and added mirrors as a new kind of fake wall.
 New in 3.0.
 Made it so the health format examples in the game tab of the settings menu now match the shield format ones, using your real full health, such as "80 percent, 160 of 200 health."
 Made it so the free run console now opens on the line you last chose, even after a change closes it, such as modify player gold, instead of going back to the first item.

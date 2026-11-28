@@ -1,6 +1,6 @@
 Fake walls.
 
-Fake walls are glass windows standing in your way. Each one sounds a little higher or lower in pitch than normal, like a fake door, which is how you tell it from a real wall. Jumping or crouching won't get you past one, so the way past a fake wall is to break it with your weapons.
+Fake walls are glass windows or mirrors standing in your way. Each one sounds a little higher or lower in pitch than normal, like a fake door, which is how you tell it from a real wall. Jumping or crouching won't get you past one, so the way past a fake wall is to break it with your weapons.
 
 How a fake wall works.
 
