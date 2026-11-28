@@ -9,6 +9,29 @@ Moved out of CLAUDE.md on 2026-11-10 (dev: "claude.md seems pritty long ... I hi
 
 Version numbering: minor versions hold 10 changelog entries, majors (x.0) 20; after x.9 comes (x+1).0, never x.10 ([[feedback_changelog_rules]]). Tags are V<major>.<minor>0 (V1.90, V2.00).
 
+## 3.0: tagged V3.00 at a76c9fc (the last entry's commit; 20 of 20; 2026-11-28, tagged by the dev). The next player-facing change opens "New in 3.1." and bumps build/version.txt to 3.1.
+- Health format examples (the dev, 20 of 20): the Game tab's health examples now match the shield's: 80 percent, "160 of 200 health" (your real full health), where they said 70 percent and "350 of 500"; the same example fixed in health_and_lives.txt, keyboard_and_joystick.txt and lives.nvgt's comments.
+- Console focus (the dev, 19 of 20): free_console_focus keeps the last line's id, not its index, found again with form_menu's get_item_index(), and no longer resets after a change; a line that's gone (start running once running) opens on the first; a new setup or replay starts at the top. Tests: 2 PASSED.
+- Power crystal bundle ([[project_powerup_tab_plan]], 18 of 20): every good powerup that can work (no Sturdy Shield without a shield, no Slow Motion at start_step_time, no Golden Touch without gold packs), crystal_kinds[] with one shared crystal_end, one line to start ("Your power crystal started N powerups.") and one to end ("Your power crystal wore off."), moved into the powerups tab at 750. Tests: 3 PASSED.
+- Powerups tab ([[project_powerup_tab_plan]], 17 of 20): a token for each good powerup (75 to 325), alphabetical, ids from powerup_names (powerup_token_index()), refused only for Sturdy Shield with no shield or Slow Motion at the slowest; powerup_tokens.txt. Tests: 2 PASSED.
+- Gold powerups ([[project_gold_powerups_plan]], 16 of 20): Golden Touch and Leaky Purse, powerup_kind_gold, powerup_gold() doubling or halving each opened pack (at least 1), left out where gold_packs_allowed() is false; the crystal could start Golden Touch. Tests: 3 PASSED.
+- Shop descriptions ([[project_shop_descriptions_plan]], 15 of 20): shop_description() after "You can buy N.", each through translate(), after CookieCraze. Tests: 3 PASSED.
+- Item giving sounds (the dev, 14 of 20): the Game tab's "Enable item giving sounds", on by default (item_give_sounds), gating the give sound in the seven pickups. Tested by the dev.
+- Bigger packs (the dev, 13 of 20): shop_pack_sizes gained 250, 500 and 1000 (asked as 500, then up to 1000, then 250), pack lines through thousands_text().
+- Helpers tab (the dev, 12 of 20): the helpers out of specials into their own tab, after character.
+- Default keys (the dev, 11 of 20): Alt off crouch and Shift off the lane keys, so shift combinations no longer move you.
+- H, L and session statuses (the dev, 10 of 20): H health only, L lives, the lane readout moved to view session statuses.
+- Key repeats (the dev, 9 of 20): :repeat on jump, lanes, hands, ammo, reload, readouts and buffer copy and export.
+- Powerup helper ([[project_powerup_helper_plan]], 8 of 20).
+- Master helper deluxe ([[project_master_helper_deluxe_plan]], 7 of 20).
+- Life capsule cap removed (the dev, 6 of 20): lives_cap() gone.
+- Pack helpers ([[project_pack_helpers_plan]], 5 of 20).
+- Ricochets ([[project_real_wall_rico_plan]], 4 of 20).
+- Fake doors and walls practice ([[project_weapon_practice_plan]], 3 of 20).
+- Unlock wording (the dev, 2 of 20): "after you get through a real door in N runs" and "after you play N timed runs to the end".
+- Todo list (the dev's own entry, 1 of 20, added at the bottom of the block). build/version.txt 3.0.
+Rules settled during 3.0: shop prices any unique multiple of 25 ([[feedback_shop_prices]]); docks always the last section; one summary line for grouped events ([[feedback_one_line_for_grouped_events]]); refresh the commit check on every coding message.
+
 ## 2.9: tagged V2.90 at ce36810 (moved there from c470a33, the last entry's commit, so the memory updates after it are included; 10 of 10; 2026-11-27).
 - Focus muting (the dev, 10 of 10): settings "Mute audio when the game is not in focus" (Sound tab, after looping) and "Mute speech when the game is not in focus" (Speech tab, mid-run too), off by default, saved in settings.srf. focus_mute_check() (soundfuncts.nvgt) silences sound_master_volume while is_window_active() is false, from the run loop and joystick_menu_frame(); speak() returns early through speech_away(), buffers still keeping the lines. Tests: 2 PASSED.
 - Pistol (the dev, 9 of 10): pistol_fire_gap 100 to 200 ms, CaveDefender's pistol spam time (see [[project_tuning_history]]). Test: 1 PASSED.
