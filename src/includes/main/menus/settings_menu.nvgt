@@ -61,9 +61,9 @@ int mus_vol_slider = setform.create_slider("Game music volume,", new_mus_vol + 1
 setform.assign_to_tab(mus_vol_slider, tabs, tab_game);
 // After the sliders, the two readout format lists, each choice with an example; then the checkboxes.
 int health_fmt_list = setform.create_list("Health format", 3);
-setform.add_list_item(health_fmt_list, "Percentage. Example, 70 percent.");
-setform.add_list_item(health_fmt_list, "Amount. Example, 350 of 500.");
-setform.add_list_item(health_fmt_list, "Percentage and amount. Example, 70 percent, 350 of 500.");
+setform.add_list_item(health_fmt_list, "Percentage. Example, 80 percent.");
+setform.add_list_item(health_fmt_list, "Amount. Example, 160 of 200 health.");
+setform.add_list_item(health_fmt_list, "Percentage and amount. Example, 80 percent, 160 of 200 health.");
 setform.set_list_position(health_fmt_list, new_health_fmt);
 setform.assign_to_tab(health_fmt_list, tabs, tab_game);
 int shield_fmt_list = setform.create_list("Shield format", 3);

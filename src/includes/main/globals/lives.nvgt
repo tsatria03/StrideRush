@@ -58,7 +58,7 @@ joystick_rumble(rumble_life);
 return blow_life_lost;
 }
 /* Health or shield as the Game tab's format says (health_format, shield_format in dec.nvgt), in every kind of run: 0
-"70 percent", 1 "350 of 500", 2 "70 percent, 350 of 500". H, M, the session statuses and the potion build on it. */
+"80 percent", 1 "160 of 200", 2 "80 percent, 160 of 200". H, M, the session statuses and the potion build on it. */
 string format_readout(int format, int now, int full)
 {
 int percent = int(round(100.0 * now / full, 0));
@@ -66,7 +66,7 @@ if (format == 1) return now + " of " + full;
 if (format == 2) return percent + " percent, " + now + " of " + full;
 return percent + " percent";
 }
-// H: "70 percent health remaining.", or with the amount, "350 of 500 health remaining."
+// H: "80 percent health remaining.", or with the amount, "160 of 200 health remaining."
 void speak_health()
 {
 speak_buffer(format_readout(health_format, player_health, max_health()) + " health remaining.", "status");
