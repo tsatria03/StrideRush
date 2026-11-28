@@ -23,7 +23,7 @@ Insane: 400 to 1,200 gold coins.
 Chaos: 500 to 1,500 gold coins.
 
 A pack pays only 10 percent of that at the start of a run, rising steadily to the full amount when the belt reaches your level's top speed, which takes about 4 to 5 minutes. On easy, a pack opened right at the start pays 10 to 30, and one opened at top speed pays 100 to 300.
-What a pack pays is decided when you open it, by the belt's speed at that moment, and powerups that change your speed don't affect it. Holding on to a pack can pay off, but you'll lose it if the run ends first.
+What a pack pays is decided when you open it, by the belt's speed at that moment, and powerups that change your speed don't affect it. Golden Touch and Leaky Purse do: a pack you open while one is running pays double or half, as the powerups document explains. Holding on to a pack can pay off, but you'll lose it if the run ends first.
 
 Your gold coins are saved as soon as you open a pack, and carry over from one run to the next. Your inventory doesn't, so any pack you haven't opened when the run ends is lost. Press Y during a run to hear how many gold coins you have available to spend.
 

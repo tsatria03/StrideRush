@@ -1,6 +1,6 @@
 ---
 name: project_gold_powerups_plan
-description: SETTLED (2026-11-28, for 3.0, 2 sections): Golden Touch and Leaky Purse, an eighth powerup pair making opened gold packs pay double or half, left out of timed and practice runs, Golden Touch in the crystal's pool; the dev's first idea for more powerup pairs; Q&A log
+description: COMPLETE (2026-11-28, 3.0's 16th entry, 2 sections): Golden Touch and Leaky Purse, an eighth powerup pair making opened gold packs pay double or half, left out of timed and practice runs, Golden Touch in the crystal's pool; the dev's first idea for more powerup pairs; Q&A log
 metadata:
   type: project
 ---
@@ -51,5 +51,5 @@ A6 (dev): "You can record the full thing."
 
 1. Code: the kind and two names in powerup.nvgt (powerup_names, powerup_name_kinds, powerup_kinds), the pick and crystal checks, the payout change in use_goldpacks(), and template.lng.
    BUILT and tested 2026-11-28 (all 3 passed, in a free run with the temporary unlock, since removed: the pair in give powerup; Golden Touch paid 200 to 600 on none; Leaky Purse 50 to 150 and wore off). powerup_gold() with powerup_gold_more and powerup_gold_less in tuning.nvgt; template.lng unchanged (powerup names never had lines).
-2. Docks: powerups.txt (the eighth pair), power_crystals.txt (eight good powerups), gold_packs.txt (double or half), then the changelog entry (3.0's 16th of 20): "Added a new pair of powerups, Golden Touch and Leaky Purse, which make the gold packs you open pay double or half while they run, and only come up in runs that bring gold packs."
+2. WRITTEN 2026-11-28 (no tests for docks); PLAN COMPLETE. Docks: powerups.txt (the eighth pair), power_crystals.txt (eight good powerups), gold_packs.txt (double or half), then the changelog entry (3.0's 16th of 20): "Added a new pair of powerups, Golden Touch and Leaky Purse, which make the gold packs you open pay double or half while they run, and only come up in runs that bring gold packs."
 

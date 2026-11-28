@@ -1,4 +1,5 @@
 New in 3.0.
+Added a new pair of powerups, Golden Touch and Leaky Purse, which make the gold packs you open pay double or half while they run, and only come up in runs that bring gold packs.
 Added a description to everything in the player shop, which you hear after how many you can buy, such as "Description: Heals 5 to 10 percent of your full health."
 Added a setting in the game tab to turn off the sound you hear as an item goes into your inventory when you pick it up, which is on by default.
 Added buy 250, buy 500 and buy 1,000 options to everything in the player shop, after buy 100.
