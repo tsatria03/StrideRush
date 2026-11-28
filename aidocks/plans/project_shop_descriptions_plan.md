@@ -1,6 +1,6 @@
 ---
 name: project_shop_descriptions_plan
-description: SETTLED (2026-11-28, for 3.0, 2 sections, docks last): a description on every player shop line, after CookieCraze's "Description:" shop lines (ToyMania has none); draft descriptions under review
+description: COMPLETE (2026-11-28, 3.0's 14th entry, 2 sections, docks last): a description on every player shop line, after CookieCraze's "Description:" shop lines (ToyMania has none); draft descriptions under review
 metadata:
   type: project
 ---
@@ -67,4 +67,5 @@ A3 (dev): "That works. it will be 2 sections right? docks is always the last sec
 1. Code: shop_description() in shop_menu.nvgt with the 25 sentences, added to each tab line after "You can buy N."; refresh template.lng.
    BUILT and tested 2026-11-28 (all 3 passed: every tab line ends with its description; the line after an error; the line after a purchase, with the count updated).
 2. Docks: player_shop.txt's example line and a sentence on descriptions, then the changelog entry (3.0's 14th of 20).
+   WRITTEN 2026-11-28 (no tests for docks). PLAN COMPLETE. The dev on why: "people do not have to rely on the game docks, and or guess what something does."
 
