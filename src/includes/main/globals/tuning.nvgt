@@ -269,11 +269,11 @@ const string[] shop_item_ids = {"ammo_pack", "health_potion", "life_capsule", "p
 const int[] shop_item_prices = {500, 1000, 5000, 1500, 2000};
 const string[] shop_helper_ids = {"ammo_pack_helper", "animal_helper", "door_helper", "floor_helper", "force_field_helper", "gold_pack_helper", "item_helper", "ladder_helper", "master_helper", "master_helper_deluxe", "powerup_helper"};
 const int[] shop_helper_prices = {2250, 3000, 3500, 5500, 2500, 2750, 4000, 4500, 15000, 20000, 3250};
-// The powerups tab: a token for each good powerup, alphabetical.
-const string[] shop_powerup_ids = {"golden_touch_token", "long_crouch_token", "moon_jump_token", "quick_swings_token", "rapid_fire_token", "slow_motion_token", "sturdy_shield_token", "tough_hide_token"};
-const int[] shop_powerup_prices = {325, 75, 125, 175, 225, 300, 250, 275};
-const string[] shop_special_ids = {"power_crystal", "safety_net", "slide", "trampoline"};
-const int[] shop_special_prices = {750, 10000, 1250, 1750};
+// The powerups tab: a token for each good powerup and the power crystal, alphabetical.
+const string[] shop_powerup_ids = {"golden_touch_token", "long_crouch_token", "moon_jump_token", "power_crystal", "quick_swings_token", "rapid_fire_token", "slow_motion_token", "sturdy_shield_token", "tough_hide_token"};
+const int[] shop_powerup_prices = {325, 75, 125, 750, 175, 225, 300, 250, 275};
+const string[] shop_special_ids = {"safety_net", "slide", "trampoline"};
+const int[] shop_special_prices = {10000, 1250, 1750};
 const int[] shop_pack_sizes = {1, 5, 10, 25, 50, 100, 250, 500, 1000};
 const int[] shop_coin_steps = {1000, 2500, 5000, 10000, 20000};
 const string[] shop_coin_sounds = {"coin1", "coin50", "coin1000", "coin10000", "coin50000", "coin100000"};

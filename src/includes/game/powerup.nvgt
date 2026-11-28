@@ -38,8 +38,8 @@ int[] powerup_name_kinds = {powerup_kind_speed, powerup_kind_speed, powerup_kind
 // The running timed powerup of each kind ("" for none), and when it ends on runtimer.
 string[] active_powerups(powerup_kinds);
 double[] powerup_ends(powerup_kinds);
-// The powerup a power crystal started: its kind (-1 for none) and when it ends, so one from the belt replacing it frees the crystal.
-int crystal_kind = -1;
+// The powerups a power crystal started: their kinds (none for no crystal) and when they end, so ones from the belt replacing them all free the crystal.
+int[] crystal_kinds(0);
 double crystal_end = 0;
 
 // True when the powerup sounds exist, so the spawner can offer powerups.
@@ -50,7 +50,7 @@ return get_pack_sound(powerup_folder + "*powerground*") != "" and get_pack_sound
 // Called from reset_run(): every run starts with no powerup running.
 void reset_powerups()
 {
-crystal_kind = -1;
+crystal_kinds.resize(0);
 for (int k = 0; k < powerup_kinds; k++)
 {
 active_powerups[k] = "";
@@ -205,10 +205,10 @@ choices.insert_last(i);
 return choices[random(0, choices.length() - 1)];
 }
 // Speaks the name and starts it in its kind's slot, replacing whatever was there, for powerup_time.
-void apply_powerup(int index)
+void apply_powerup(int index, bool say = true)
 {
 string name = powerup_names[index];
-speak_buffer(name + ".", "powerups");
+if (say) speak_buffer(name + ".", "powerups"); // a power crystal says how many instead
 int kind = powerup_name_kinds[index];
 active_powerups[kind] = name;
 powerup_ends[kind] = runtimer.elapsed + powerup_time;
@@ -250,13 +250,20 @@ p.play_stationary(get_pack_sound(powerup_folder + "*powerget*"), false);
 apply_powerup(index);
 return true;
 }
-// True while the powerup a power crystal started is still the one running in its slot.
+// True while any powerup a power crystal started is still the one running in its slot.
 bool crystal_active()
 {
-return crystal_kind >= 0 and active_powerups[crystal_kind] != "" and powerup_ends[crystal_kind] == crystal_end;
+for (uint i = 0; i < crystal_kinds.length(); i++)
+{
+int k = crystal_kinds[i];
+if (active_powerups[k] != "" and powerup_ends[k] == crystal_end) return true;
 }
-/* The use key on a power crystal: starts one of the good powerups at random, the first of each pair, leaving out Sturdy
-Shield unless your shield is on, and Golden Touch where gold packs never come. Refused, keeping it, while the last crystal's powerup is running. True if it was used. */
+return false;
+}
+/* The use key on a power crystal: starts every good powerup that can work right then, all at once, the first of each
+pair, leaving out Sturdy Shield unless your shield is on, Slow Motion while the belt is at its slowest, and Golden Touch
+where gold packs never come. One short line says how many it started. Refused, keeping it, while the last crystal's powerups are
+running, or if none can work. True if it was used. */
 bool use_power_crystal()
 {
 if (crystal_active())
@@ -267,26 +274,43 @@ return false;
 int[] choices;
 for (uint i = 0; i < powerup_names.length(); i += 2)
 {
-if (!shield_worn and powerup_name_kinds[i] == powerup_kind_shield) continue;
-if (!gold_packs_allowed() and powerup_name_kinds[i] == powerup_kind_gold) continue;
+int kind = powerup_name_kinds[i];
+if (!shield_worn and kind == powerup_kind_shield) continue;
+if (step_time >= start_step_time and kind == powerup_kind_speed) continue;
+if (!gold_packs_allowed() and kind == powerup_kind_gold) continue;
 choices.insert_last(i);
 }
-int index = choices[random(0, choices.length() - 1)];
+if (choices.length() == 0)
+{
+speak_buffer("Your power crystal has nothing it can start right now.", "items");
+return false;
+}
 p.play_stationary(get_pack_sound(powerup_folder + "*powerget*"), false);
-apply_powerup(index);
-crystal_kind = powerup_name_kinds[index];
-crystal_end = powerup_ends[crystal_kind];
+crystal_kinds.resize(0);
+for (uint c = 0; c < choices.length(); c++)
+{
+apply_powerup(choices[c], false);
+crystal_kinds.insert_last(powerup_name_kinds[choices[c]]);
+}
+crystal_end = powerup_ends[crystal_kinds[0]];
+for (uint c = 1; c < crystal_kinds.length(); c++) powerup_ends[crystal_kinds[c]] = crystal_end; // one end for all, read once from the timer
+speak_buffer("Your power crystal started " + choices.length() + " powerups.", "powerups"); // one short line, not every name
 return true;
 }
-// Runs every frame from run_loop(): a timed powerup whose time is up ends, and says so.
+// Runs every frame from run_loop(): a timed powerup whose time is up ends, and says so; a power crystal's say one line for all.
 void powerup_timers()
 {
+bool crystal_ended = false; // a power crystal's powerups end together and say one line
 for (int k = 0; k < powerup_kinds; k++)
 {
 if (active_powerups[k] == "" or runtimer.elapsed < powerup_ends[k]) continue;
-speak_buffer(active_powerups[k] + " wore off.", "powerups");
+if (crystal_kinds.find(k) >= 0 and powerup_ends[k] == crystal_end) crystal_ended = true;
+else speak_buffer(active_powerups[k] + " wore off.", "powerups");
 active_powerups[k] = "";
 }
+if (!crystal_ended) return;
+speak_buffer("Your power crystal wore off.", "powerups");
+crystal_kinds.resize(0);
 }
 void stop_powerup(powerup@ pu)
 {

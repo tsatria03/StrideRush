@@ -121,7 +121,7 @@ if (id == "rapid_fire_token") return translate("Starts Rapid Fire for 15 seconds
 if (id == "slow_motion_token") return translate("Starts Slow Motion for 15 seconds, so the belt runs slower.");
 if (id == "sturdy_shield_token") return translate("Starts Sturdy Shield for 15 seconds, so hits do half damage to your shield.");
 if (id == "tough_hide_token") return translate("Starts Tough Hide for 15 seconds, so hits do half damage to your health.");
-if (id == "power_crystal") return translate("Starts a random good powerup for 15 seconds.");
+if (id == "power_crystal") return translate("Starts every good powerup that can work right then, all at once, for 15 seconds.");
 if (id == "safety_net") return translate("Saves you once from falling into a hazard or a floor breaker, by itself.");
 if (id == "slide") return translate("Puts you on a slide straight away, carrying you at double speed for 2 to 4 seconds.");
 if (id == "trampoline") return translate("Launches you on a good trampoline's flight over everything, from where you are.");

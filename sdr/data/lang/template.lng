@@ -38,7 +38,10 @@ Healed to * health.=Healed to $1 health.
 You need to wear a shield to use a Sturdy Shield token.=You need to wear a shield to use a Sturdy Shield token.
 The belt can't go any slower.=The belt can't go any slower.
 Your power crystal is still active.=Your power crystal is still active.
+Your power crystal has nothing it can start right now.=Your power crystal has nothing it can start right now.
+Your power crystal started * powerups.=Your power crystal started $1 powerups.
 * wore off.=$1 wore off.
+Your power crystal wore off.=Your power crystal wore off.
 
 // Steel shields
 Shield off.=Shield off.
@@ -764,7 +767,7 @@ Starts Rapid Fire for 15 seconds, so your guns fire twice as fast.=Starts Rapid 
 Starts Slow Motion for 15 seconds, so the belt runs slower.=Starts Slow Motion for 15 seconds, so the belt runs slower.
 Starts Sturdy Shield for 15 seconds, so hits do half damage to your shield.=Starts Sturdy Shield for 15 seconds, so hits do half damage to your shield.
 Starts Tough Hide for 15 seconds, so hits do half damage to your health.=Starts Tough Hide for 15 seconds, so hits do half damage to your health.
-Starts a random good powerup for 15 seconds.=Starts a random good powerup for 15 seconds.
+Starts every good powerup that can work right then, all at once, for 15 seconds.=Starts every good powerup that can work right then, all at once, for 15 seconds.
 Saves you once from falling into a hazard or a floor breaker, by itself.=Saves you once from falling into a hazard or a floor breaker, by itself.
 Puts you on a slide straight away, carrying you at double speed for 2 to 4 seconds.=Puts you on a slide straight away, carrying you at double speed for 2 to 4 seconds.
 Launches you on a good trampoline's flight over everything, from where you are.=Launches you on a good trampoline's flight over everything, from where you are.
