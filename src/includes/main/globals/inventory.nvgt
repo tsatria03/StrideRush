@@ -139,7 +139,7 @@ else if (item == "health_potion")
 {
 if (use_potion()) item_used(item); // refused at full health, so the potion is kept
 }
-else if (item == "player_teleporter")
+else if (item == "hand_teleporter")
 {
 if (use_teleporter()) item_used(item);
 }

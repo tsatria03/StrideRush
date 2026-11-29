@@ -32,4 +32,5 @@ A2 (dev): "that works for me."
 ## Sections (PLAN SETTLED 2026-11-28)
 
 1. Code: the renames in the 8 code files and achievements.ini, the carry-over in savefuncts.nvgt, template.lng.
+   BUILT and tested 2026-11-28 (all 3 passed: on the belt, picked up and used; the items tab order and line; the statistics lines and Beam Me Up's description and earned state). old_save_key() in savefuncts.nvgt falls back to the old key only when the new one is missing; alphabetical lists re-sorted (shop items, free run item and lane lists). english.lng still holds the old lines for section 2.
 2. Docks: player_teleporters.txt renamed hand_teleporters.txt and reworded, difficulty.txt and inventory.txt, then the changelog entry (3.1's 3rd of 10).

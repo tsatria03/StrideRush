@@ -178,7 +178,7 @@ add_item_and_weapon_lines(lines, stats, lifetime);
 powerups, then swings, shots and reloads. */
 void add_item_and_weapon_lines(string[]@ lines, dictionary@ stats, bool lifetime)
 {
-string[] kinds = {"ammo_packs", "gold_packs", "keys", "steel_shields", "life_capsules", "health_potions", "player_teleporters"};
+string[] kinds = {"ammo_packs", "gold_packs", "keys", "steel_shields", "life_capsules", "health_potions", "hand_teleporters"};
 for (uint i = 0; i < kinds.length(); i++)
 {
 string name = kinds[i].replace("_", " ", true);

@@ -1,11 +1,11 @@
-/* Player teleporters: a risky item that moves you a random way along the belt. On the belt it works like an ammo pack:
+/* Hand teleporters: a risky item that moves you a random way along the belt. On the belt it works like an ammo pack:
 its spawn clip, then its loop at its tile, in its lane; either hand picks it up within hand_window_start() (get and the
-player's give, centered) and it goes into the inventory as "player_teleporter". Arriving on its tile on the ground,
+player's give, centered) and it goes into the inventory as "hand_teleporter". Arriving on its tile on the ground,
 landing on it, or a weapon hit breaks it (break) and it's lost; a clean jump over it misses it. The use key uses it
 (use_teleporter()).
 Same entity pattern as ammo packs: null-slot removal, reused slots, and only destroy_all_teleporters() shrinks the array. */
 sound_pool teleporterpool;
-const string teleporter_folder = "game/equipments/items/common/player_teleporter/";
+const string teleporter_folder = "game/equipments/items/common/hand_teleporter/";
 class teleporter
 {
 double x;
@@ -57,10 +57,10 @@ target.spent = true;
 stop_teleporter(target);
 play_pickup_sound(teleporterpool, get_pack_sound(teleporter_folder + "*get*"), target.lane, target.x); // in its lane if it was taken from another (lane.nvgt)
 if (item_give_sounds) p.play_stationary(get_pack_sound("main/misc/player/global/*give*"), false);
-give_item("player_teleporter", 1);
-focus_item("player_teleporter"); // the inventory moves onto what you just picked up (inventory.nvgt)
-stat_add("player_teleporters_picked_up");
-speak_buffer(item_display_name("player_teleporter"), "items");
+give_item("hand_teleporter", 1);
+focus_item("hand_teleporter"); // the inventory moves onto what you just picked up (inventory.nvgt)
+stat_add("hand_teleporters_picked_up");
+speak_buffer(item_display_name("hand_teleporter"), "items");
 return true;
 }
 /* Runs once per step, right after the move. Arriving on a teleporter's tile on the ground breaks it; once you're past
@@ -117,7 +117,7 @@ return t.x;
 }
 void break_teleporter(teleporter@ t)
 {
-stat_add("player_teleporters_broken");
+stat_add("hand_teleporters_broken");
 t.spent = true;
 stop_teleporter(t);
 teleporterpool.play_stationary(get_pack_sound(teleporter_folder + "*break*"), false); // stationary, so the pitch never drops behind you

@@ -111,7 +111,7 @@ if (id == "powerup_helper") return translate("Collects every powerup while it's 
 if (id == "ammo_pack") return translate("Adds 5 to 10 bullets to the gun you're holding when you open it.");
 if (id == "health_potion") return translate("Heals 5 to 10 percent of your full health.");
 if (id == "life_capsule") return translate("Gives you 1 or 2 more lives.");
-if (id == "player_teleporter") return translate("Throws you 2 to 5 seconds along the belt, forward or back.");
+if (id == "hand_teleporter") return translate("Throws you 2 to 5 seconds along the belt, forward or back.");
 if (id == "steel_shield") return translate("Takes the blows in place of your health until it breaks, and switches on and off from your inventory.");
 if (id == "golden_touch_token") return translate("Starts Golden Touch for 15 seconds, so the gold packs you open pay double.");
 if (id == "long_crouch_token") return translate("Starts Long Crouch for 15 seconds, so your crouches last twice as long.");

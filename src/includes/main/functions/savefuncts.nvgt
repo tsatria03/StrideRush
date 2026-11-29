@@ -163,10 +163,12 @@ string[] keys = lifetime_stat_keys();
 for (uint i = 0; i < keys.length(); i++)
 {
 if (gs.d.exists("stat_" + keys[i])) lifetime_stats.set(keys[i], gs.read_int64("stat_" + keys[i]));
+else if (gs.d.exists("stat_" + old_save_key(keys[i]))) lifetime_stats.set(keys[i], gs.read_int64("stat_" + old_save_key(keys[i]))); // carried over from before the rename
 }
 for (uint i = 0; i < stat_keys.length(); i++)
 {
 if (gs.d.exists("session_" + stat_keys[i])) session_stats.set(stat_keys[i], gs.read_int64("session_" + stat_keys[i]));
+else if (gs.d.exists("session_" + old_save_key(stat_keys[i]))) session_stats.set(stat_keys[i], gs.read_int64("session_" + old_save_key(stat_keys[i])));
 }
 if (gs.d.exists("has_session")) has_session = gs.read_bool("has_session");
 if (gs.d.exists("player_coins")) player_coins = gs.read_int64("player_coins");
@@ -178,6 +180,7 @@ if (gs.d.exists("session_end_cause")) session_end_cause = gs.read_string("sessio
 for (uint i = 0; i < achievements.length(); i++)
 {
 if (gs.d.exists("ach_" + achievements[i].id) and gs.read_bool("ach_" + achievements[i].id)) earned_achievements.set(achievements[i].id, true);
+else if (gs.d.exists("ach_" + old_save_key(achievements[i].id)) and gs.read_bool("ach_" + old_save_key(achievements[i].id))) earned_achievements.set(achievements[i].id, true);
 }
 string[] best_stats = best_run_stats();
 for (uint i = 0; i < best_stats.length(); i++)
@@ -308,4 +311,10 @@ if (buffers[i].name == "all" or buffers[i].name == "alerts") continue;
 string key = "buffer_muted_" + buffers[i].name;
 if (st.d.exists(key)) buffers[i].muted = st.read_bool(key);
 }
+}
+/* A save key as it was before the hand teleporter was renamed from the player teleporter, so an older save's
+statistics and earned achievements carry over once; the next save writes only the new keys. */
+string old_save_key(const string&in key)
+{
+return key.replace("hand_teleporter", "player_teleporter", true);
 }
