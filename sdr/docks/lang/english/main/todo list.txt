@@ -1,9 +1,10 @@
 ####These are the things that need to be finished for future versions of the game.
 
-**Unfinished. Add hand gliders, a portable slide you find on the belt or buy in the player shop's items tab, and take slides out of the player shop's specials.
+Nothing is waiting here right now. New bugs, planned changes and anything still to be decided will be listed here as they come up.
 
 ##These are the things that are already finished from earlier versions of the game.
 
+**Finished. Add hand gliders, a portable slide you find on the belt or buy in the player shop's items tab, and take slides out of the player shop's specials.
 **Finished. Make the power crystal start every good powerup that can work, all at once, instead of one at random, and move it to the player shop's powerups tab.
 **Finished. Add a powerups tab to the player shop, with a token for each good powerup that starts it for 15 seconds when you use it.
 **Finished. Add a description to everything in the player shop, so you can hear what each thing does before you buy it.

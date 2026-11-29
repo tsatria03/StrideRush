@@ -1,4 +1,6 @@
 New in 3.1.
+Removed slides from the player shop's specials, since hand gliders now do the same from the items tab.
+Added hand gliders, a portable slide you find in a lane on the belt or buy in the player shop's items tab for 1,250 gold coins, which carries you like a slide when you use it, with statistics and achievements of their own.
 Fixed a bug where a spike with several swing sounds played a different one on every swing, so each spike now keeps the same one.
 Added a voice to every melee swing, which you hear along with the weapon's own swing and which follows your character gender.
 Made it so the player teleporter is now called the hand teleporter everywhere, while your statistics and achievements for it carry over.

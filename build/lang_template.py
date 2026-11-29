@@ -49,7 +49,7 @@ MAX_VARIANTS = 8
 SECTION_TITLES = {
     "ammo": "Ammo packs", "capsule": "Life capsules", "door": "Doors and keys", "goldpack": "Gold packs",
     "playerstats": "Player stats", "potion": "Health potions", "powerup": "Powerups", "shield": "Steel shields",
-    "specials": "Player shop specials", "teleporter": "Hand teleporters", "buffer": "Speech buffers",
+    "specials": "Player shop specials", "teleporter": "Hand teleporters", "glider": "Hand gliders", "buffer": "Speech buffers",
     "dlg": "Dialogs", "downloader": "Downloads", "form": "Form controls", "form_menu": "Menu controls",
     "ini": "Configuration files", "key_config": "Key bindings", "rotation": "Directions", "speech": "Speech",
     "virtual_dialogs": "Input boxes", "achievements": "Achievement announcements", "difficulty": "Difficulty",

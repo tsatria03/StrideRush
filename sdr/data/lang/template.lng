@@ -18,7 +18,7 @@ The door is unlocked.=The door is unlocked.
 This door is already unlocked.=This door is already unlocked.
 There is no door nearby.=There is no door nearby.
 
-// Glider
+// Hand gliders
 You're already in the air.=You're already in the air.
 
 // Gold packs
@@ -1541,6 +1541,7 @@ force fields=force fields
 free runs=free runs
 gold pack helpers=gold pack helpers
 gold packs=gold packs
+hand gliders=hand gliders
 hand teleporters=hand teleporters
 hazards=hazards
 health and lives=health and lives

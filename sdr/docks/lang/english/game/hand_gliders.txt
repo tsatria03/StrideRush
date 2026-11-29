@@ -1,0 +1,28 @@
+Hand gliders.
+
+Hand gliders are a slide you carry with you. Use one and it carries you along just like a slide, at twice your speed, with everything you meet passing harmlessly through you. You pick one up with a hand to keep it in your inventory until you need it, or buy one in the player shop.
+
+How a hand glider works.
+
+You'll hear a hand glider waiting in its lane as you come toward it, and one in another lane just passes you by.
+
+Picking one up.
+
+Get into its lane, then press either hand in the last few steps before you reach it to pick it up, and it goes into your inventory. If you run onto one in its lane, or land on it from a jump, it breaks and is lost, and so does shooting or swinging at it. A jump that carries you right over it just misses it.
+
+Using one.
+
+Choose it in your inventory and use it while you're on the ground. You'll hear the glider take off, and for 2 to 4 seconds it carries you along at twice your speed, until you hear it land. It works in every environment, even one with no slides.
+A glide rides exactly like a slide, as the slides document explains: your footsteps and heartbeat go quiet, you can switch lanes but not jump, crouch, use your hands, your inventory or your weapons, obstacles pass straight through you, any item that reaches you in your lane is caught, and nothing waits right after you land.
+You can't start one while you're in the air from a jump or a trampoline flight, which tells you "You're already in the air.", or while a slide or another glide is carrying you. Either way, the glider stays in your inventory for later.
+
+Hand gliders in a run.
+
+Hand gliders start turning up once the belt reaches about 3.3 steps a second, and they come less often on each harder difficulty. The player shop sells them in its items tab for 1,250 gold coins.
+Each one counts toward hand gliders picked up, hand gliders broken or hand gliders used in your statistics. A glide doesn't count as a slide you've ridden, and items it catches don't count as caught on a slide.
+
+Hand gliders in practice and free runs.
+
+Hand gliders never come in practice runs.
+
+In a free run, add hand gliders from add items in the console, and choose their lane: random lanes, as usual, your own lane, or the left, middle or right lane. Modify player inventory can give, set or take them too.

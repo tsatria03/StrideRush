@@ -1,6 +1,6 @@
 ---
 name: project_hand_glider_plan
-description: SETTLED (2026-11-28, for 3.1, 4 sections): hand gliders, "the portable version of slides", found in a lane on the belt and sold in the items tab, while the slide special leaves the shop; Q&A log
+description: COMPLETE (2026-11-28, 3.1's 6th and 7th entries, 4 sections): hand gliders, "the portable version of slides", found in a lane on the belt and sold in the items tab, while the slide special leaves the shop; Q&A log
 metadata:
   type: project
 ---
@@ -58,4 +58,4 @@ A7 (dev): "yes"
    BUILT and tested 2026-11-28 (all 3 passed, temporary unlock since removed: the items and specials tabs, buying and gliding; add items, own lane and clear items; give, set and take without slides, and give slide still a belt slide). The slide item's use code (use_slide_item()) removed with it.
 3. Statistics and achievements: the three statistics and the six achievements.
    BUILT and tested 2026-11-28 (all 3 passed: the six in the achievements menu; the statistics lines; Lift Off earned in an easy endless run with 3 bought gliders). achievements.ini now holds 189.
-4. Docks: a new hand_gliders.txt; slides.txt, player_shop.txt, inventory.txt, statistics.txt, free_runs.txt and any other mention of the slide special; the two changelog entries (3.1's 6th and 7th of 10); the todo item moved to finished.
+4. WRITTEN 2026-11-28 (no tests for docks); PLAN COMPLETE. Also touched difficulty.txt and lang_template.py's heading for glider.nvgt. Docks: a new hand_gliders.txt; slides.txt, player_shop.txt, inventory.txt, statistics.txt, free_runs.txt and any other mention of the slide special; the two changelog entries (3.1's 6th and 7th of 10); the todo item moved to finished.
