@@ -63,7 +63,7 @@ The dev asked whether free run is basically complete and what might be missing. 
 ## The dev's next ideas, sounds already in (2026-11-28, for 3.1)
 
 - Hand gliders: "basicly the portable version of slides." Sounds in game/equipments/items/common/hand_glider (break1-6, get, loop, spawn, start, move, stop), committed in 64bfd2c. Needs a plan. Settled so far (dev, same day): "I think slides should be taken off the special shop, and yes, hand gliders will appear on the belt, and in the item shop." So the slide special leaves the specials tab (leaving the safety net and trampoline), and the hand glider is an item found in a lane on the belt and sold in the items tab. Open for the plan: what using one does next to a belt slide (length, speed, lanes), its price, its spawn rate, what happens to slides already in an inventory, and the free run console's slide entries.
-- Melee swing voices: "the swing sounds are for melee weapons." swing1-3 in main/misc/player/gender/male and female, so they follow the character gender setting (voice_folder()). Needs a plan: when they play (every melee swing or some), alongside the weapon's own swing sound.
+- DONE (3.1's 4th entry, [[project_swing_voices_plan]]). Melee swing voices: "the swing sounds are for melee weapons." swing1-3 in main/misc/player/gender/male and female, so they follow the character gender setting (voice_folder()). Needs a plan: when they play (every melee swing or some), alongside the weapon's own swing sound.
 - Both wait until the hand teleporter rename ([[project_hand_teleporter_plan]]) is built.
 
 ## Lane-changing barriers in detail (as explained to the dev, 2026-11-10)

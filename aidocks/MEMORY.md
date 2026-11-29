@@ -93,6 +93,7 @@ The [[name]] links across these memories resolve to aidocks/general/<name>.md or
 - [Presets need a driving need](general/feedback_presets_need_driving_need.md) — no presets or type abstractions without a real pain point
 
 ## Plans
+- [Swing voices plan](plans/project_swing_voices_plan.md) — COMPLETE (2026-11-28, 3.1's 4th entry, tested by the dev): the character's voice on every melee swing, following the character gender; Q&A log
 - [Hand teleporter plan](plans/project_hand_teleporter_plan.md) — COMPLETE (2026-11-28, 3.1's 3rd entry, 2 sections): the player teleporter renamed the hand teleporter everywhere, old saves carried over; Q&A log
 - [Player gender plan](plans/project_player_gender_plan.md) — COMPLETE (2026-11-28, 3.1's 2nd entry, 2 sections): a Character gender list in the Game tab, before the health format, picking the male or female voice folder; Q&A log
 - [Powerup tab plan](plans/project_powerup_tab_plan.md) — COMPLETE (2026-11-28, 3.0's 17th and 18th entries, 3 sections): a powerups tab with a token for each of the 8 good powerups (75 to 325), the power crystal moved in as a bundle of every good powerup at 750; Q&A log

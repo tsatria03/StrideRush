@@ -11,6 +11,7 @@ Attack points from the player shop add to every hit from any weapon, as the play
 Melee weapons.
 
 The bat, boot, club, dagger, fist, hammer, knife and sword are melee weapons. A melee weapon's hit lands a moment after you swing it, on whatever is nearest within reach by then, and the stronger the weapon, the slower its swing: the bat lands almost at once, while the sword takes nearly half a second, so swing a heavy weapon early, before what you're aiming at reaches you.
+Every swing also plays your character's voice along with the weapon's own swing, male or female as your character gender in the settings menu's game tab says.
 After each hit, a melee weapon needs a moment to recover before it can swing again, longer for the stronger ones, so pressing the fire key faster won't help. Switching weapons during a swing cancels it.
 
 Guns.

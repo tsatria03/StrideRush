@@ -143,7 +143,7 @@ return;
 }
 spawn_bullet(w, weapon_hit_damage(w));
 }
-// A melee press: the swing plays at once, and its hit waits for the windup (swing_check()).
+// A melee press: the swing and your character's voice play at once, and its hit waits for the windup (swing_check()).
 void start_swing()
 {
 int w = current_weapon;
@@ -152,6 +152,7 @@ swing_weapon = w;
 swing_windup = int(current_fire_gap(melee_swing_times[w]));
 firetimer.restart();
 p.play_stationary(get_pack_sound(weapon_folder(w) + "*fire*"), false);
+p.play_stationary(get_pack_sound(voice_folder() + "*swing*"), false); // the character gender's swing1-3 (player.nvgt)
 stat_add("melee_swings");
 }
 /* Every frame: once a swing's windup has passed, its hit lands on the nearest target in reach at that moment, so
