@@ -80,6 +80,7 @@ shield_landing();
 capsule_landing();
 potion_landing();
 teleporter_landing();
+glider_landing();
 if (controls.action_down("duck") and can_duck()) start_duck(); // still holding it from the air
 }
 /* The player's own land sound together with the land clip of the tile under them. A force field's throw and a teleport

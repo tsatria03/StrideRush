@@ -18,6 +18,9 @@ The door is unlocked.=The door is unlocked.
 This door is already unlocked.=This door is already unlocked.
 There is no door nearby.=There is no door nearby.
 
+// Glider
+You're already in the air.=You're already in the air.
+
 // Gold packs
 * gold coin=$1 gold coin
 * gold coins=$1 gold coins
@@ -55,9 +58,9 @@ Shield strength, * endurance remaining.=Shield strength, $1 endurance remaining.
 * on.=$1 on.
 * off.=$1 off.
 Your safety net caught you.=Your safety net caught you.
-You're already in the air.=You're already in the air.
 This environment has no slides.=This environment has no slides.
 This environment has no trampolines.=This environment has no trampolines.
+You're already gliding.=You're already gliding.
 You're already sliding.=You're already sliding.
 
 // Hand teleporters

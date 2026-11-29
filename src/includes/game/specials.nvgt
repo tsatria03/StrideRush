@@ -94,14 +94,14 @@ pad.env = current_env;
 launch(pad);
 return true;
 }
-// The inventory's use key while on a slide, where nothing else can be used: a slide or trampoline says why.
+// The inventory's use key while on a slide or glide, where nothing else can be used: a slide, trampoline or hand glider says why.
 void sliding_item_note()
 {
 if (!controls.action_pressed("item_use")) return;
 string[] keys = inventory_keys();
 if (keys.length() == 0) return;
 string item = keys[invpos];
-if (item == "slide" or item == "trampoline") speak_buffer("You're already sliding.", "items");
+if (item == "slide" or item == "trampoline" or item == "hand_glider") speak_buffer(gliding ? "You're already gliding." : "You're already sliding.", "items");
 }
 // Every frame from run_loop(): what the helpers do, while your hands are free.
 void helpers_update()
@@ -127,6 +127,7 @@ pick_up_shield(every_lane);
 pick_up_capsule(every_lane);
 pick_up_potion(every_lane);
 pick_up_teleporter(every_lane);
+pick_up_glider(every_lane);
 }
 pack_helpers_update(); // after the item helper, so a pack it just picked up opens at once
 if (flying) return; // a flight carries you past doors, force fields and animals

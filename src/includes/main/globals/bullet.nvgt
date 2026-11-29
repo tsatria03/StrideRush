@@ -88,6 +88,8 @@ healthpotion@ pot = potion_at(x);
 if (@pot != null) return strike_potion(pot);
 teleporter@ t = teleporter_at(x);
 if (@t != null) return strike_teleporter(t);
+glider@ hg = glider_at(x);
+if (@hg != null) return strike_glider(hg);
 return -1;
 }
 // The first standing wall, fake door, vehicle or item on the bullet's tile takes the hit. Returns true if it hit something.

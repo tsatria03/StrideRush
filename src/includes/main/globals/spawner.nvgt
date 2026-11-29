@@ -18,7 +18,7 @@ int next_key_mark = 0;
 // The "real doors" choice and practice's mixed doors: true while the next door still needs its key placed first.
 bool key_before_door = true;
 // Items the spawner places too: ammo packs, shields, capsules, potions, teleporters and powerups at their _chance rates, keys before each real door; listed after the obstacles in the spawn debug option.
-string[] item_types = {"ammo_packs", "gold_packs", "keys", "steel_shields", "life_capsules", "health_potions", "hand_teleporters", "powerups"};
+string[] item_types = {"ammo_packs", "gold_packs", "keys", "steel_shields", "life_capsules", "health_potions", "hand_gliders", "hand_teleporters", "powerups"};
 // "all" for the real game, or a debug, practice or free run choice; set by start_run() through set_spawn_only().
 string spawn_only = "all";
 
@@ -108,7 +108,7 @@ if (practice_trampoline_turn and get_pack_sound_folders(type_folder("trampolines
 return available.length() > 0 ? available[random(0, available.length() - 1)] : "";
 }
 // The debug spawn choices that make every spawn one item kind (keys have their own choice).
-string[] debug_item_choices = {"ammo_packs", "gold_packs", "steel_shields", "life_capsules", "health_potions", "hand_teleporters", "powerups"};
+string[] debug_item_choices = {"ammo_packs", "gold_packs", "steel_shields", "life_capsules", "health_potions", "hand_gliders", "hand_teleporters", "powerups"};
 /* The debug spawn choices: sets next_type and next_countdown and returns true when spawn_only is one of them, false
 otherwise. Practice reuses three: its real doors ("real_doors"), barriers ("barriers_multiple") and combinations
 ("combinations_mixed"). */
@@ -236,6 +236,7 @@ bool shields_ok = shields_available() and has_joined("steel_shields") and spawn_
 bool capsules_ok = capsules_available() and has_joined("life_capsules") and spawn_only == "all";
 bool potions_ok = potions_available() and has_joined("health_potions") and spawn_only == "all";
 bool teleporters_ok = teleporters_available() and has_joined("hand_teleporters") and spawn_only == "all";
+bool gliders_ok = gliders_available() and has_joined("hand_gliders") and spawn_only == "all";
 bool powerups_ok = powerups_available() and has_joined("powerups") and spawn_only == "all";
 // Slides: normal runs only, never in practice, one at a time (slide.nvgt).
 bool slides_ok = slides_available() and has_joined("slides") and spawn_only == "all" and !practice_run and !slide_holds();
@@ -247,6 +248,7 @@ else if (trampolines_ok and random(1, trampolines_debug ? 2 : trampoline_chance)
 else if (capsules_ok and random(1, life_capsule_chance) == 1 and survival_roll()) type = "life_capsules";
 else if (potions_ok and random(1, health_potion_chance) == 1 and survival_roll()) type = "health_potions";
 else if (teleporters_ok and random(1, teleporter_chance) == 1) type = "hand_teleporters";
+else if (gliders_ok and random(1, glider_chance) == 1 and survival_roll()) type = "hand_gliders"; // scaled by level, like slides
 else if (powerups_ok and random(1, powerup_chance) == 1) type = "powerups";
 else if (shields_ok and random(1, shield_chance) == 1 and survival_roll()) type = "steel_shields";
 else if (packs_ok and random(1, ammo_pack_chance) == 1) type = "ammo_packs";
@@ -346,7 +348,7 @@ any real door) appears beside it in a different lane. Each item has three debug 
 puts each one in your lane, "ammo packs, random lanes" one at a time in any lane, and "ammo packs, multiple lanes" the
 real game's pairs, of that kind only. set_spawn_only() turns the choice into spawn_only (the item's own type) and
 item_lane_mode. */
-string[] item_lane_types = {"ammo_packs", "gold_packs", "keys", "steel_shields", "life_capsules", "health_potions", "hand_teleporters"};
+string[] item_lane_types = {"ammo_packs", "gold_packs", "keys", "steel_shields", "life_capsules", "health_potions", "hand_gliders", "hand_teleporters"};
 string item_lane_mode = ""; // "" all and the real game, "own" your lane, "random" one in any lane, "multiple" same-kind pairs
 void set_spawn_only(string only_type)
 {
@@ -411,11 +413,11 @@ string kind = kinds[random(0, kinds.length() - 1)];
 if (is_survival_item(kind) and !survival_roll()) return; // a survival item that misses the level's percent: no second item
 spawn_item(kind, x, countdown, second);
 }
-/* Life capsules, steel shields and health potions are the survival items, and
+/* Life capsules, steel shields, health potions and hand gliders are the survival items, and
 each one that comes up must also pass the level's item_percent(), so they get rarer on harder levels. */
 bool is_survival_item(const string&in type)
 {
-return type == "life_capsules" or type == "steel_shields" or type == "health_potions";
+return type == "life_capsules" or type == "steel_shields" or type == "health_potions" or type == "hand_gliders";
 }
 bool survival_roll()
 {
@@ -430,6 +432,7 @@ else if (type == "keys") spawn_key(x, countdown, lane);
 else if (type == "steel_shields") spawn_shield(x, countdown, lane);
 else if (type == "life_capsules") spawn_capsule(x, countdown, lane);
 else if (type == "health_potions") spawn_potion(x, countdown, lane);
+else if (type == "hand_gliders") spawn_glider(x, countdown, lane);
 else if (type == "hand_teleporters") spawn_teleporter(x, countdown, lane);
 }
 bool item_kind_available(string type)
@@ -440,6 +443,7 @@ if (type == "keys") return keys_available();
 if (type == "steel_shields") return shields_available();
 if (type == "life_capsules") return capsules_available();
 if (type == "health_potions") return potions_available();
+if (type == "hand_gliders") return gliders_available();
 if (type == "hand_teleporters") return teleporters_available();
 return false;
 }

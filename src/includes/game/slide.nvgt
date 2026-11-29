@@ -16,12 +16,14 @@ string env;
 int ride_ms;
 double land_from, land_to; // the clear landing: where the ride should end, and where the next thing may go
 bool reached;
+bool glide = false; // a hand glider's glide, not a belt slide: the glider's sounds, and none of the slide statistics
 int loopslot;
 }
 slide_obj@[] slides;
 bool sliding = false;
 double slide_end_at = 0; // on runtimer
 int slide_moveslot = -1;
+bool gliding = false; // the ride now is a glide (give_glide())
 string slide_folder_now = ""; // the ridden slide's theme folder, for its move and stop
 bool slides_debug = false; // the debug spawn choice "slides": the full game, with a slide about every other spawn
 
@@ -31,6 +33,7 @@ void reset_slides()
 slidepool.destroy_all();
 slides.resize(0);
 sliding = false;
+gliding = false;
 slide_moveslot = -1;
 }
 bool slides_available()
@@ -39,6 +42,7 @@ return get_pack_sound_folders(trap_folder(current_env, "slides") + "*").length()
 }
 string slide_folder(slide_obj@ s)
 {
+if (s.glide) return glider_folder; // glider.nvgt, the same in every environment
 return trap_folder(s.env, "slides") + s.theme + "/";
 }
 /* Places a slide at x: its ride length is picked now, so the spawner knows where it'll end and can keep the landing
@@ -74,6 +78,16 @@ s.reached = true;
 slides.insert_last(s);
 start_slide(s);
 }
+/* A hand glider's glide (use_glider(), glider.nvgt): a ride like give_slide()'s, with the glider's start, move and stop,
+counting toward no slide statistic. */
+void give_glide()
+{
+slide_obj@ s = new_slide(me.x);
+s.reached = true;
+s.glide = true;
+slides.insert_last(s);
+start_slide(s);
+}
 // Runs once per step, right after the move: reaching a slide's tile puts you on it, in the air or on the ground.
 void slide_check()
 {
@@ -98,7 +112,8 @@ the old ride's move loop stops here, or it would play for good once slide_movesl
 if (slide_moveslot > -1) slidepool.destroy_sound(slide_moveslot);
 slide_moveslot = -1;
 sliding = true;
-stat_add("slides_ridden");
+gliding = s.glide;
+if (!gliding) stat_add("slides_ridden");
 slide_end_at = runtimer.elapsed + s.ride_ms;
 slide_folder_now = slide_folder(s);
 slidepool.play_stationary(get_pack_sound(slide_folder_now + "*start*"), false);
@@ -112,18 +127,25 @@ if (!sliding) return;
 /* Each item caught counts in its own pick-up statistic and, here, as an item caught on a slide; with the master helper
 deluxe on, the slide catches them in every lane (specials.nvgt). */
 bool every_lane = helper_active("master_helper_deluxe");
-if (pick_up_ammopack(every_lane)) stat_add("slide_items_caught");
-if (pick_up_goldpack(every_lane)) stat_add("slide_items_caught");
-if (pick_up_key(every_lane)) stat_add("slide_items_caught");
-if (pick_up_shield(every_lane)) stat_add("slide_items_caught");
-if (pick_up_capsule(every_lane)) stat_add("slide_items_caught");
-if (pick_up_potion(every_lane)) stat_add("slide_items_caught");
-if (pick_up_teleporter(every_lane)) stat_add("slide_items_caught");
+slide_caught(pick_up_ammopack(every_lane));
+slide_caught(pick_up_goldpack(every_lane));
+slide_caught(pick_up_key(every_lane));
+slide_caught(pick_up_shield(every_lane));
+slide_caught(pick_up_capsule(every_lane));
+slide_caught(pick_up_potion(every_lane));
+slide_caught(pick_up_teleporter(every_lane));
+slide_caught(pick_up_glider(every_lane));
 if (runtimer.elapsed < slide_end_at) return;
 sliding = false;
+gliding = false;
 if (slide_moveslot > -1) slidepool.destroy_sound(slide_moveslot);
 slide_moveslot = -1;
 slidepool.play_stationary(get_pack_sound(slide_folder_now + "*stop*"), false);
+}
+// An item caught on a ride counts as caught on a slide, but not on a glide, which keeps to its own statistics.
+void slide_caught(bool got)
+{
+if (got and !gliding) stat_add("slide_items_caught");
 }
 // True while a slide is on its way, being ridden, or its landing is still ahead: no new slide, real door or key then.
 bool slide_holds()

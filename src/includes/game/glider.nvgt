@@ -1,0 +1,166 @@
+/* Hand gliders: a portable slide. On the belt it works like an ammo pack: its spawn clip, then its loop at its tile, in its
+lane; either hand picks it up within hand_window_start() (get and the player's give, centered) and it goes into the
+inventory as "hand_glider". Arriving on its tile on the ground, landing on it, or a weapon hit breaks it (break) and
+it's lost; a clean jump over it misses it. The use key starts a glide (use_glider()), which rides like a belt slide
+(give_glide(), slide.nvgt) with the glider's own start, move and stop, in any environment.
+Same entity pattern as ammo packs: null-slot removal, reused slots, and only destroy_all_gliders() shrinks the array. */
+sound_pool gliderpool;
+const string glider_folder = "game/equipments/items/common/hand_glider/";
+class glider
+{
+double x;
+int lane = 1; // lane_middle until spawned, then the lane the spawner gives it
+double countdown_start;
+bool spent = false; // picked up, broken or jumped past: nothing more can happen to it
+int loopslot = -1;
+}
+glider@[] gliders(0);
+
+// True when glider sounds exist, so the spawner can offer them.
+bool gliders_available()
+{
+return get_pack_sound(glider_folder + "*loop*") != "";
+}
+// countdown comes from the spawner like a pack's; it sets the pickup window and the spacing.
+void spawn_glider(double tx, int countdown, int lane = -1)
+{
+glider t;
+t.x = tx;
+t.countdown_start = tx - countdown;
+t.lane = lane < 0 ? random(lane_left, lane_right) : lane;
+gliderpool.play_2d(get_pack_sound(glider_folder + "*spawn*"), 0, me.x, lane_across(t.lane, tx), tx, false);
+t.loopslot = gliderpool.play_2d(get_pack_sound(glider_folder + "*loop*"), 0, me.x, lane_across(t.lane, tx), tx, true);
+place_lane_sound(gliderpool, t.loopslot, t.lane, t.x);
+for (uint i = 0; i < gliders.length(); i++)
+{
+if (@gliders[i] == null)
+{
+@gliders[i] = t;
+return;
+}
+}
+gliders.insert_last(t);
+}
+// Called from hand_check() when nothing else took the press. Picks up the nearest glider in its window. True if one was.
+bool pick_up_glider(bool any_lane = false)
+{
+glider@ target = null;
+for (uint i = 0; i < gliders.length(); i++)
+{
+if (@gliders[i] == null) continue;
+glider@ t = gliders[i];
+if (t.spent or (!any_lane and t.lane != current_lane) or me.x < hand_window_start(t.x, t.countdown_start) or t.x - me.x < 1) continue;
+if (@target == null or t.x < target.x) @target = t;
+}
+if (@target == null) return false;
+target.spent = true;
+stop_glider(target);
+play_pickup_sound(gliderpool, get_pack_sound(glider_folder + "*get*"), target.lane, target.x); // in its lane if it was taken from another (lane.nvgt)
+if (item_give_sounds) p.play_stationary(get_pack_sound("main/misc/player/global/*give*"), false);
+give_item("hand_glider", 1);
+focus_item("hand_glider"); // the inventory moves onto what you just picked up (inventory.nvgt)
+stat_add("hand_gliders_picked_up");
+speak_buffer(item_display_name("hand_glider"), "items");
+return true;
+}
+/* Runs once per step, right after the move. Arriving on a glider's tile on the ground breaks it; once you're past
+its tile still unspent, it was jumped cleanly. */
+void glider_check()
+{
+for (uint i = 0; i < gliders.length(); i++)
+{
+if (@gliders[i] == null) continue;
+glider@ t = gliders[i];
+if (!t.spent)
+{
+if (me.x == t.x and is_grounded() and t.lane == current_lane and !sliding) break_glider(t); // not on a slide: there it's caught or passes (slide.nvgt)
+else if (me.x > t.x) t.spent = true; // jumped clean over: its loop carries on and fades behind you
+}
+if (me.x > t.x + spawn_distance()) remove_glider(i);
+}
+}
+// Called from player_land(): landing on a glider's tile by mistake breaks it.
+void glider_landing()
+{
+for (uint i = 0; i < gliders.length(); i++)
+{
+if (@gliders[i] == null) continue;
+if (!gliders[i].spent and me.x == gliders[i].x and gliders[i].lane == current_lane) break_glider(gliders[i]);
+}
+}
+// Weapons break gliders like packs: a bullet on its tile, or a swing when it's the nearest target.
+glider@ glider_at(double x)
+{
+for (uint i = 0; i < gliders.length(); i++)
+{
+if (@gliders[i] != null and !gliders[i].spent and gliders[i].x == x and gliders[i].lane == current_lane) return gliders[i];
+}
+return null;
+}
+glider@ glider_in_reach(int reach)
+{
+glider@ target = null;
+for (uint i = 0; i < gliders.length(); i++)
+{
+if (@gliders[i] == null or gliders[i].spent or gliders[i].lane != current_lane) continue;
+double ahead = gliders[i].x - me.x;
+if (ahead < 1 or ahead > reach) continue;
+if (@target == null or gliders[i].x < target.x) @target = gliders[i];
+}
+return target;
+}
+// A weapon hit on a glider: it breaks and is lost. Returns its x, so the weapon's hit plays there.
+double strike_glider(glider@ t)
+{
+break_glider(t);
+return t.x;
+}
+void break_glider(glider@ t)
+{
+stat_add("hand_gliders_broken");
+t.spent = true;
+stop_glider(t);
+gliderpool.play_stationary(get_pack_sound(glider_folder + "*break*"), false); // stationary, so the pitch never drops behind you
+}
+void stop_glider(glider@ t)
+{
+if (t.loopslot > -1) gliderpool.destroy_sound(t.loopslot);
+t.loopslot = -1;
+}
+void remove_glider(uint i)
+{
+if (i >= gliders.length() or @gliders[i] == null) return;
+stop_glider(gliders[i]);
+@gliders[i] = null;
+}
+// The only place allowed to shrink the array.
+void destroy_all_gliders()
+{
+for (uint i = 0; i < gliders.length(); i++)
+{
+if (@gliders[i] == null) continue;
+stop_glider(gliders[i]);
+}
+gliders.resize(0);
+}
+// Runs every frame from item_lane_sounds() (lane.nvgt): keeps each one in its lane as you move and as it nears.
+void glider_lane_sounds()
+{
+for (uint i = 0; i < gliders.length(); i++)
+{
+if (@gliders[i] == null or gliders[i].loopslot < 0) continue;
+place_lane_sound(gliderpool, gliders[i].loopslot, gliders[i].lane, gliders[i].x);
+}
+}
+/* Using a glider: refused, keeping it, while you're in the air from a jump or a trampoline flight; otherwise a glide
+starts at once, riding like a slide (slide.nvgt). The inventory is already closed while a slide or glide carries you. */
+bool use_glider()
+{
+if (flying or !is_grounded())
+{
+speak_buffer("You're already in the air.", "items");
+return false;
+}
+give_glide();
+return true;
+}

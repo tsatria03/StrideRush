@@ -148,8 +148,8 @@ const int[] difficulty_top_step_times = {200, 150, 100, 75, 50};
 the same order as schedule_types. Anything not listed is in from the start: hazards, spikes and mines, health potions,
 life capsules and steel shields, and keys, which come before every real door outside the schedule. Chaos has everything
 from the first spawn. */
-const string[] schedule_types = {"projectiles", "force_fields", "animals", "walls", "ammo_packs", "fake_doors", "hand_teleporters", "barriers", "powerups", "slides", "winds", "trampolines", "ladders", "floor_breakers", "vehicles", "insects", "aircrafts"};
-const int[] schedule_join_times = {450, 400, 350, 300, 300, 250, 250, 200, 200, 300, 200, 300, 250, 250, 200, 250, 200};
+const string[] schedule_types = {"projectiles", "force_fields", "animals", "walls", "ammo_packs", "fake_doors", "hand_teleporters", "barriers", "powerups", "slides", "winds", "trampolines", "ladders", "floor_breakers", "vehicles", "insects", "aircrafts", "hand_gliders"};
+const int[] schedule_join_times = {450, 400, 350, 300, 300, 250, 250, 200, 200, 300, 200, 300, 250, 250, 200, 250, 200, 300};
 const int chaos_level = 4; // difficulty_names' index of chaos, which ignores the schedule
 // The locks: easy is always open, and each other level opens after this many counted runs on the level below.
 const int difficulty_unlock_runs = 5;
@@ -309,6 +309,8 @@ const int powerup_flight_sound_time = 400;
 // Life capsules and hand teleporters: about one spawn in life_capsule_chance is a capsule and one in teleporter_chance a teleporter.
 const int life_capsule_chance = 20;
 const int teleporter_chance = 16;
+// Hand gliders: about one spawn in glider_chance, then the level's item_percent() like the survival items, so they get rarer on harder levels.
+const int glider_chance = 16;
 /* Health potions. About one spawn in health_potion_chance is a health potion, which heals a random
 health_potion_min_percent to health_potion_max_percent of player_hp (10 to 20 of 200), never past full. */
 const int health_potion_chance = 10;

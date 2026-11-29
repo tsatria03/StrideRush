@@ -152,4 +152,5 @@ shield_lane_sounds();
 capsule_lane_sounds();
 potion_lane_sounds();
 teleporter_lane_sounds();
+glider_lane_sounds();
 }

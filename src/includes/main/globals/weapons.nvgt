@@ -221,6 +221,7 @@ shield@ s = shield_in_reach(reach);
 lifecapsule@ lc = capsule_in_reach(reach);
 healthpotion@ pot = potion_in_reach(reach);
 teleporter@ t = teleporter_in_reach(reach);
+glider@ hg = glider_in_reach(reach);
 // Whichever target is nearest takes the hit: a wall, a fake door (real doors can't be hit), a vehicle or an item, which breaks.
 double best = -1;
 if (@w != null) best = w.x;
@@ -233,6 +234,7 @@ if (@s != null and (best < 0 or s.x < best)) best = s.x;
 if (@lc != null and (best < 0 or lc.x < best)) best = lc.x;
 if (@pot != null and (best < 0 or pot.x < best)) best = pot.x;
 if (@t != null and (best < 0 or t.x < best)) best = t.x;
+if (@hg != null and (best < 0 or hg.x < best)) best = hg.x;
 if (@ins != null and (best < 0 or insx <= best)) best = insx; // a tie goes to the insect, at your head height
 if (@hc != null and (best < 0 or hcx <= best)) best = hcx; // a tie goes to the aircraft, overhead
 if (real_wall >= 0 and (best < 0 or real_wall <= best))
@@ -252,7 +254,8 @@ if (@k != null and k.x == best) return strike_key(k);
 if (@s != null and s.x == best) return strike_shield(s);
 if (@lc != null and lc.x == best) return strike_capsule(lc);
 if (@pot != null and pot.x == best) return strike_potion(pot);
-return strike_teleporter(t);
+if (@t != null and t.x == best) return strike_teleporter(t);
+return strike_glider(hg);
 }
 // R: tops a gun up from its reserve any time it isn't full. The reload lasts as long as its reload sound.
 void start_reload()

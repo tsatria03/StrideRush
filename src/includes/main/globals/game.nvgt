@@ -297,6 +297,7 @@ shield_check();
 capsule_check();
 potion_check();
 teleporter_check();
+glider_check();
 powerup_check();
 surface_check(); // before the footstep, so a new surface is heard on its first step
 // A throw lands with the tile's landing sound instead of a footstep, without the player's own land sound.

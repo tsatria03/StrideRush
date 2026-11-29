@@ -139,6 +139,10 @@ else if (item == "health_potion")
 {
 if (use_potion()) item_used(item); // refused at full health, so the potion is kept
 }
+else if (item == "hand_glider")
+{
+if (use_glider()) item_used(item); // refused in the air, so the glider is kept (glider.nvgt)
+}
 else if (item == "hand_teleporter")
 {
 if (use_teleporter()) item_used(item);
