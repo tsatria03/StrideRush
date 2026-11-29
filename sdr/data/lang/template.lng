@@ -60,7 +60,7 @@ This environment has no slides.=This environment has no slides.
 This environment has no trampolines.=This environment has no trampolines.
 You're already sliding.=You're already sliding.
 
-// Player teleporters
+// Hand teleporters
 You were moved * 1 step.=You were moved $1 1 step.
 You were moved * * steps.=You were moved $1 $2 steps.
 
@@ -1518,6 +1518,7 @@ force fields=force fields
 free runs=free runs
 gold pack helpers=gold pack helpers
 gold packs=gold packs
+hand teleporters=hand teleporters
 hazards=hazards
 health and lives=health and lives
 health potions=health potions
@@ -1535,7 +1536,6 @@ mines=mines
 movement=movement
 player shop=player shop
 player stats=player stats
-player teleporters=player teleporters
 power crystals=power crystals
 powerup helpers=powerup helpers
 powerup tokens=powerup tokens

@@ -93,7 +93,7 @@ The [[name]] links across these memories resolve to aidocks/general/<name>.md or
 - [Presets need a driving need](general/feedback_presets_need_driving_need.md) — no presets or type abstractions without a real pain point
 
 ## Plans
-- [Hand teleporter plan](plans/project_hand_teleporter_plan.md) — SETTLED (2026-11-28, for 3.1, 2 sections): the player teleporter renamed the hand teleporter everywhere, old saves carried over; Q&A log
+- [Hand teleporter plan](plans/project_hand_teleporter_plan.md) — COMPLETE (2026-11-28, 3.1's 3rd entry, 2 sections): the player teleporter renamed the hand teleporter everywhere, old saves carried over; Q&A log
 - [Player gender plan](plans/project_player_gender_plan.md) — COMPLETE (2026-11-28, 3.1's 2nd entry, 2 sections): a Character gender list in the Game tab, before the health format, picking the male or female voice folder; Q&A log
 - [Powerup tab plan](plans/project_powerup_tab_plan.md) — COMPLETE (2026-11-28, 3.0's 17th and 18th entries, 3 sections): a powerups tab with a token for each of the 8 good powerups (75 to 325), the power crystal moved in as a bundle of every good powerup at 750; Q&A log
 - [Gold powerups plan](plans/project_gold_powerups_plan.md) — COMPLETE (2026-11-28, 3.0's 16th entry, 2 sections): Golden Touch and Leaky Purse, an eighth powerup pair, opened gold packs pay double or half, not in timed or practice runs, Golden Touch from crystals too; Q&A log

@@ -45,9 +45,9 @@ Items.
 Items work just as they do when you find them on the belt, as each one's document explains. Keys and gold packs aren't sold.
 
 Ammo pack: 500 gold coins.
+Hand teleporter: 1,500 gold coins.
 Health potion: 1,000 gold coins.
 Life capsule: 5,000 gold coins.
-Player teleporter: 1,500 gold coins.
 Steel shield: 2,000 gold coins.
 
 Powerups.

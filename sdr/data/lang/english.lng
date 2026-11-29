@@ -54,7 +54,7 @@ This environment has no slides.=This environment has no slides.
 This environment has no trampolines.=This environment has no trampolines.
 You're already sliding.=You're already sliding.
 
-// Player teleporters
+// Hand teleporters
 You were moved * 1 step.=You were moved $1 1 step.
 You were moved * * steps.=You were moved $1 $2 steps.
 
@@ -1242,7 +1242,7 @@ nine lives=nine lives
 Capsules are rare. Grab every one you hear, then use them when it counts.=Capsules are rare. Grab every one you hear, then use them when it counts.
 Beam Me Up=Beam Me Up
 beam me up=beam me up
-Use * player teleporters over all your runs.=Use $1 player teleporters over all your runs.
+Use * hand teleporters over all your runs.=Use $1 hand teleporters over all your runs.
 A teleporter throws you forward or back. Be ready to react the moment you land.=A teleporter throws you forward or back. Be ready to react the moment you land.
 Teleport Junkie=Teleport Junkie
 teleport junkie=teleport junkie
@@ -1493,7 +1493,7 @@ mines=mines
 movement=movement
 player shop=player shop
 player stats=player stats
-player teleporters=player teleporters
+hand teleporters=hand teleporters
 power crystals=power crystals
 powerup helpers=powerup helpers
 practice runs=practice runs
@@ -1616,7 +1616,7 @@ pink key=pink key
 pistol=pistol
 plastic=plastic
 platforms=platforms
-player teleporter=player teleporter
+hand teleporter=hand teleporter
 pole=pole
 powerline=powerline
 purple key=purple key
