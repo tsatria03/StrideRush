@@ -37,7 +37,7 @@ return pair >= 0 ? free_pair_name(pair) + " " + name : name;
 (the one you're in as each appears), or a set lane. It rides to the spawner in free_lane_next, as the health does. */
 const int free_lane_random = -1;
 const int free_lane_own = -2;
-const string[] free_lane_kinds = {"barriers", "vehicles", "aircrafts", "trampolines", "ammo_packs", "gold_packs", "hand_teleporters", "health_potions", "keys", "life_capsules", "steel_shields"};
+const string[] free_lane_kinds = {"barriers", "vehicles", "aircrafts", "trampolines", "ammo_packs", "gold_packs", "hand_gliders", "hand_teleporters", "health_potions", "keys", "life_capsules", "steel_shields"};
 int free_lane_next = free_lane_random;
 // The lane for the thing being placed now: lane_left to lane_right, or -1 for its usual random lane.
 int free_placed_lane()
@@ -75,13 +75,13 @@ int free_hp_next = 0; // the next placed breakable obstacle's set health, or 0
 const string[] free_obstacle_ids = {"aircrafts", "animals", "barriers", "combinations", "fake_doors", "walls", "floor_breakers", "force_fields", "hazards", "insects", "mines", "projectiles", "real_doors", "ladders", "spikes", "trampolines", "vehicles", "winds"};
 const string[] free_obstacle_names = {"aircrafts", "animals", "barriers", "combinations", "fake doors", "fake walls", "floor breakers", "force fields", "hazards", "insects", "mines", "projectiles", "real doors", "real walls", "spikes", "trampolines", "vehicles", "winds"};
 const string[] free_obstacle_singulars = {"aircraft", "animal", "barrier", "combination", "fake door", "fake wall", "floor breaker", "force field", "hazard", "insect", "mine", "projectile", "real door", "real wall", "spike", "trampoline", "vehicle", "wind"};
-const string[] free_item_ids = {"ammo_packs", "gold_packs", "hand_teleporters", "health_potions", "keys", "life_capsules", "steel_shields"};
-const string[] free_item_names = {"ammo packs", "gold packs", "hand teleporters", "health potions", "keys", "life capsules", "steel shields"};
-const string[] free_item_singulars = {"ammo pack", "gold pack", "hand teleporter", "health potion", "key", "life capsule", "steel shield"};
+const string[] free_item_ids = {"ammo_packs", "gold_packs", "hand_gliders", "hand_teleporters", "health_potions", "keys", "life_capsules", "steel_shields"};
+const string[] free_item_names = {"ammo packs", "gold packs", "hand gliders", "hand teleporters", "health potions", "keys", "life capsules", "steel shields"};
+const string[] free_item_singulars = {"ammo pack", "gold pack", "hand glider", "hand teleporter", "health potion", "key", "life capsule", "steel shield"};
 // The player shop's helpers, powerup tokens and specials, which give, set and take items list but add items doesn't, since they never come on the belt.
-const string[] free_bought_ids = {"ammo_pack_helpers", "animal_helpers", "door_helpers", "floor_helpers", "force_field_helpers", "gold_pack_helpers", "item_helpers", "ladder_helpers", "master_helpers", "master_helper_deluxes", "powerup_helpers", "golden_touch_tokens", "long_crouch_tokens", "moon_jump_tokens", "power_crystals", "quick_swings_tokens", "rapid_fire_tokens", "slow_motion_tokens", "sturdy_shield_tokens", "tough_hide_tokens", "safety_nets", "slides", "trampolines"};
-const string[] free_bought_names = {"ammo pack helpers", "animal helpers", "door helpers", "floor helpers", "force field helpers", "gold pack helpers", "item helpers", "ladder helpers", "master helpers", "master helpers deluxe", "powerup helpers", "golden touch tokens", "long crouch tokens", "moon jump tokens", "power crystals", "quick swings tokens", "rapid fire tokens", "slow motion tokens", "sturdy shield tokens", "tough hide tokens", "safety nets", "slides", "trampolines"};
-const string[] free_bought_singulars = {"ammo pack helper", "animal helper", "door helper", "floor helper", "force field helper", "gold pack helper", "item helper", "ladder helper", "master helper", "master helper deluxe", "powerup helper", "golden touch token", "long crouch token", "moon jump token", "power crystal", "quick swings token", "rapid fire token", "slow motion token", "sturdy shield token", "tough hide token", "safety net", "slide", "trampoline"};
+const string[] free_bought_ids = {"ammo_pack_helpers", "animal_helpers", "door_helpers", "floor_helpers", "force_field_helpers", "gold_pack_helpers", "item_helpers", "ladder_helpers", "master_helpers", "master_helper_deluxes", "powerup_helpers", "golden_touch_tokens", "long_crouch_tokens", "moon_jump_tokens", "power_crystals", "quick_swings_tokens", "rapid_fire_tokens", "slow_motion_tokens", "sturdy_shield_tokens", "tough_hide_tokens", "safety_nets", "trampolines"};
+const string[] free_bought_names = {"ammo pack helpers", "animal helpers", "door helpers", "floor helpers", "force field helpers", "gold pack helpers", "item helpers", "ladder helpers", "master helpers", "master helpers deluxe", "powerup helpers", "golden touch tokens", "long crouch tokens", "moon jump tokens", "power crystals", "quick swings tokens", "rapid fire tokens", "slow motion tokens", "sturdy shield tokens", "tough hide tokens", "safety nets", "trampolines"};
+const string[] free_bought_singulars = {"ammo pack helper", "animal helper", "door helper", "floor helper", "force field helper", "gold pack helper", "item helper", "ladder helper", "master helper", "master helper deluxe", "powerup helper", "golden touch token", "long crouch token", "moon jump token", "power crystal", "quick swings token", "rapid fire token", "slow motion token", "sturdy shield token", "tough hide token", "safety net", "trampoline"};
 const string[] free_special_ids = {"powerups", "slides"};
 const string[] free_special_names = {"powerups", "slides"};
 const string[] free_special_singulars = {"powerup", "slide"};
@@ -292,6 +292,7 @@ else if (type == "keys") destroy_all_keys();
 else if (type == "steel_shields") destroy_all_shields();
 else if (type == "life_capsules") destroy_all_capsules();
 else if (type == "health_potions") destroy_all_potions();
+else if (type == "hand_gliders") destroy_all_gliders();
 else if (type == "hand_teleporters") destroy_all_teleporters();
 else if (type == "powerups") destroy_all_powerups();
 else if (type == "slides") reset_slides();

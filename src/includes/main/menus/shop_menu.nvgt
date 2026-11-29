@@ -111,6 +111,7 @@ if (id == "powerup_helper") return translate("Collects every powerup while it's 
 if (id == "ammo_pack") return translate("Adds 5 to 10 bullets to the gun you're holding when you open it.");
 if (id == "health_potion") return translate("Heals 5 to 10 percent of your full health.");
 if (id == "life_capsule") return translate("Gives you 1 or 2 more lives.");
+if (id == "hand_glider") return translate("Starts a glide straight away, carrying you like a slide at double speed for 2 to 4 seconds.");
 if (id == "hand_teleporter") return translate("Throws you 2 to 5 seconds along the belt, forward or back.");
 if (id == "steel_shield") return translate("Takes the blows in place of your health until it breaks, and switches on and off from your inventory.");
 if (id == "golden_touch_token") return translate("Starts Golden Touch for 15 seconds, so the gold packs you open pay double.");
@@ -123,7 +124,6 @@ if (id == "sturdy_shield_token") return translate("Starts Sturdy Shield for 15 s
 if (id == "tough_hide_token") return translate("Starts Tough Hide for 15 seconds, so hits do half damage to your health.");
 if (id == "power_crystal") return translate("Starts every good powerup that can work right then, all at once, for 15 seconds.");
 if (id == "safety_net") return translate("Saves you once from falling into a hazard or a floor breaker, by itself.");
-if (id == "slide") return translate("Puts you on a slide straight away, carrying you at double speed for 2 to 4 seconds.");
 if (id == "trampoline") return translate("Launches you on a good trampoline's flight over everything, from where you are.");
 return "";
 }

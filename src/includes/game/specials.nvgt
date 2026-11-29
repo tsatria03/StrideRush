@@ -58,22 +58,6 @@ p.play_stationary(get_pack_sound("main/misc/player/global/*move*"), false); // m
 speak_buffer("Your safety net caught you.", "items");
 return true;
 }
-// The use key on a slide: one starts at once, as a free run's give slide does. True if it was used.
-bool use_slide_item()
-{
-if (flying)
-{
-speak_buffer("You're already in the air.", "items");
-return false;
-}
-if (!slides_available())
-{
-speak_buffer("This environment has no slides.", "items");
-return false;
-}
-give_slide();
-return true;
-}
 // The use key on a trampoline: a good pad's flight from where you are, with a random pad's sounds. True if it was used.
 bool use_trampoline_item()
 {
@@ -94,14 +78,14 @@ pad.env = current_env;
 launch(pad);
 return true;
 }
-// The inventory's use key while on a slide or glide, where nothing else can be used: a slide, trampoline or hand glider says why.
+// The inventory's use key while on a slide or glide, where nothing else can be used: a trampoline or hand glider says why.
 void sliding_item_note()
 {
 if (!controls.action_pressed("item_use")) return;
 string[] keys = inventory_keys();
 if (keys.length() == 0) return;
 string item = keys[invpos];
-if (item == "slide" or item == "trampoline" or item == "hand_glider") speak_buffer(gliding ? "You're already gliding." : "You're already sliding.", "items");
+if (item == "trampoline" or item == "hand_glider") speak_buffer(gliding ? "You're already gliding." : "You're already sliding.", "items");
 }
 // Every frame from run_loop(): what the helpers do, while your hands are free.
 void helpers_update()

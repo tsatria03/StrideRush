@@ -55,5 +55,6 @@ A7 (dev): "yes"
 1. The glider: the item on the belt, pickup and breaking, the glide with its sounds, the refusals, the spawner and schedule.
    BUILT and tested 2026-11-28 (all 3 passed: on the belt; the glide; the refusals). glider.nvgt from teleporter.nvgt's pattern; a glide is a slide_obj with glide set (give_glide(), slide.nvgt), gliding skipping slides_ridden and slide_items_caught (slide_caught()). Found in test 3: the use key on a glider during a slide or glide was silent (sliding_item_note() only spoke for slides and trampolines); now "You're already gliding." or "You're already sliding.".
 2. The shop and console: the items tab entry and description, the slide special removed, the free run console lists, template.lng.
+   BUILT and tested 2026-11-28 (all 3 passed, temporary unlock since removed: the items and specials tabs, buying and gliding; add items, own lane and clear items; give, set and take without slides, and give slide still a belt slide). The slide item's use code (use_slide_item()) removed with it.
 3. Statistics and achievements: the three statistics and the six achievements.
 4. Docks: a new hand_gliders.txt; slides.txt, player_shop.txt, inventory.txt, statistics.txt, free_runs.txt and any other mention of the slide special; the two changelog entries (3.1's 6th and 7th of 10); the todo item moved to finished.
