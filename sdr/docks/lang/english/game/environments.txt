@@ -1,10 +1,10 @@
 Environments.
 
-Every run takes place in an environment, a place with its own ground, music, ambience and obstacle sounds. A run moves you from one environment to another as you go, so you'll hear the world around you change.
+Every run takes place in an environment, a place with its own ground, music, ambience and obstacle sounds. The game comes with one, the default environment, and you can add your own, as described at the end of this document. With more than one, a run moves you from one environment to another as you go, so you'll hear the world around you change.
 
 How environments work.
 
-A run starts in a random environment, and every 1 to 2 minutes it moves you to a different one, telling you which, such as "You've entered the uncharted environment." Press V to hear which environment you're in.
+With more than one environment, a run starts in a random one, and every 1 to 2 minutes it moves you to a different one, telling you which, such as "You've entered the forest environment." Press V to hear which environment you're in.
 The ground and the ambience change straight away, and the obstacles that come next belong to the new place, while anything already on its way keeps its own sounds. The song that's playing finishes first, and the next one comes from the new environment's music.
 If a run has only one environment to be in, its ambience fades into another of that place's ambiences every 1 to 2 minutes instead.
 
@@ -21,7 +21,7 @@ A practice run only moves between environments that have the obstacle you're pra
 
 Environments in free runs.
 
-In a free run, you choose an environment to stay in, or random, when you start, and modify environment in the console changes it at any time. A free run can go to any environment, even one with no obstacles, so you can try out a place's surfaces, music and ambience on their own.
+A free run starts in a random environment, and once there's more than one, modify environment in the console lets you stay in one of them, or go back to random, at any time. A free run can go to any environment, even one with no obstacles, so you can try out a place's surfaces, music and ambience on their own.
 Each add list only has the kinds your current environment has, and anything you've added that it can't bring waits until you're somewhere that has it.
 
 Learning and making environments.

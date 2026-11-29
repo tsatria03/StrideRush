@@ -1,4 +1,5 @@
 New in 3.1.
+Removed the uncharted environment, which was never finished, so the game is smaller and comes with just the default environment, while you can still add environments of your own, as the customizing sounds document explains.
 Removed slides from the player shop's specials, since hand gliders now do the same from the items tab.
 Added hand gliders, a portable slide you find in a lane on the belt or buy in the player shop's items tab for 1,250 gold coins, which carries you like a slide when you use it, with statistics and achievements of their own.
 Fixed a bug where a spike with several swing sounds played a different one on every swing, so each spike now keeps the same one.
