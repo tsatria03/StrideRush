@@ -1,6 +1,6 @@
 ---
 name: project_unlock_announcements_plan
-description: SETTLED (2026-11-29, for 3.1, 2 sections): announcing difficulty and mode unlocks earned in endless and timed runs, as practice already announces its unlocks; Q&A log
+description: COMPLETE (2026-11-29, 3.1's 9th entry, 2 sections): announcing difficulty and mode unlocks earned in endless and timed runs, as practice already announces its unlocks; Q&A log
 metadata:
   type: project
 ---
@@ -39,4 +39,4 @@ Change (dev, after settling): "I renamed the pracunlock sound to unloc.ogg. This
 
 1. Code: the pending unlock lines in difficulty.nvgt and timerun.nvgt, the dialogs with unlock.ogg in play_game(), practice's two lines repointed to *unlock*, template.lng.
    BUILT and tested 2026-11-29 (all 3 passed, with temporary overrides making every counted run announce, since removed: easy endless gave medium then timed runs; hard gave insane then free runs; an easy timed run that died gave timed medium, and a quit gave nothing). The dev's save has nearly everything unlocked, hence the overrides. The dev noted they never reach a timed run's finish line even unhit: a possible balance question for later.
-2. Docks: difficulty.txt, timed_runs.txt and free_runs.txt, then the changelog entry (3.1's 9th of 10).
+2. WRITTEN 2026-11-29 (no tests for docks); PLAN COMPLETE. Also fixed difficulty.txt's stale "after completing" example. Docks: difficulty.txt, timed_runs.txt and free_runs.txt, then the changelog entry (3.1's 9th of 10).
