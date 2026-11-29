@@ -1,4 +1,5 @@
 New in 3.1.
+Fixed a bug where a spike with several swing sounds played a different one on every swing, so each spike now keeps the same one.
 Added a voice to every melee swing, which you hear along with the weapon's own swing and which follows your character gender.
 Made it so the player teleporter is now called the hand teleporter everywhere, while your statistics and achievements for it carry over.
 Added a character gender list in the game tab of the settings menu, before the health format, which chooses whether your character's hits, deaths, landings and jumps sound male or female.

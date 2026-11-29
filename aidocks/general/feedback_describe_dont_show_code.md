@@ -9,6 +9,8 @@ When a feature takes several sections, give the whole plan in one message: how m
 
 Docks are always their own last section, even for a one-section code change (dev, 2026-11-28: "docks is always the last section"). So the smallest plan is two sections: code, then docks with the changelog entry.
 
+Exception for small fixes (dev, 2026-11-28, twice: "This fixed seems small" for the console focus, and "add the docks now since the code was small" for the spike loops): when the code change is a few lines and its test has passed, offer to add the docks straight away in the same turn, so code and docks can go in one commit.
+
 **Why:** the dev reviews the real files after each section. Code pasted into chat is redundant and clutters the screen-reader read-through. Carried over from SimpleFighter.
 
 **How to apply:** save the plan in aidocks/plans/ ([[feedback_memory_folder_layout]]). Each section still waits for a go-ahead ([[feedback_confirm_before_implementing]]) and ends with [[feedback_list_modified_files]].

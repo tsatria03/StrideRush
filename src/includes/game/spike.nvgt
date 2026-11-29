@@ -1,5 +1,5 @@
 /* Spikes: jump-over obstacles that do spike_damage through take_damage() if you're on the ground when you step onto their tile.
-Sounds: the theme's loop clip is one SWING, played once per swing on the spike's own rhythm, a random
+Sounds: the theme's loop clip is one SWING, one of its loop variants picked when the spike appears, played once per swing on the spike's own rhythm, a random
 swing time between spike_swing_min and spike_swing_max picked when it appears, so some spikes are fast and others slow.
 The hit clip is the spike hitting you, played together with the player's hit; with lives left the run carries on,
 otherwise it ends with the player's death and the tile's fall. Swings are positioned oneshots at the spike's tile and
@@ -14,6 +14,7 @@ string theme;
 string env; // the environment it spawned in, for its sounds after a switch (environments.nvgt)
 int pair = 0; // the combination it belongs to, or 0 (combo.nvgt)
 int swing_time;
+string swing_clip; // the one loop variant this spike swings with, picked when it appears
 int64 next_swing;
 double countdown_start;
 }
@@ -29,6 +30,7 @@ s.env = current_env;
 s.pair = placing_pair;
 s.countdown_start = sx - countdown;
 s.swing_time = random(spike_swing_min, spike_swing_max);
+s.swing_clip = get_pack_sound(trap_folder(s.env, "spikes") + theme + "/*loop*"); // once, so a theme with several loops keeps one per spike
 s.next_swing = runtimer.elapsed; // the first swing plays straight away
 for (uint i = 0; i < spikes.length(); i++)
 {
@@ -47,7 +49,7 @@ for (uint i = 0; i < spikes.length(); i++)
 {
 if (@spikes[i] == null) continue;
 if (runtimer.elapsed < spikes[i].next_swing) continue;
-spikepool.play_2d(get_pack_sound(trap_folder(spikes[i].env, "spikes") + spikes[i].theme + "/*loop*"), 0, me.x, 0, spikes[i].x, false);
+spikepool.play_2d(spikes[i].swing_clip, 0, me.x, 0, spikes[i].x, false);
 spikes[i].next_swing = runtimer.elapsed + spikes[i].swing_time;
 }
 }
