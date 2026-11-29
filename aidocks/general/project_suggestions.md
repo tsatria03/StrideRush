@@ -60,6 +60,12 @@ The dev asked whether free run is basically complete and what might be missing. 
 28. Spacing: a tighter or looser gap between spawns than the usual one for your speed, to drill fast sequences or learn something slowly.
 29. Choose a combination pair: one of the 16 pairs (each order) instead of a random one.
 
+## The dev's next ideas, sounds already in (2026-11-28, for 3.1)
+
+- Hand gliders: "basicly the portable version of slides." Sounds in game/equipments/items/common/hand_glider (break1-6, get, loop, spawn, start, move, stop), committed in 64bfd2c. Needs a plan. Settled so far (dev, same day): "I think slides should be taken off the special shop, and yes, hand gliders will appear on the belt, and in the item shop." So the slide special leaves the specials tab (leaving the safety net and trampoline), and the hand glider is an item found in a lane on the belt and sold in the items tab. Open for the plan: what using one does next to a belt slide (length, speed, lanes), its price, its spawn rate, what happens to slides already in an inventory, and the free run console's slide entries.
+- Melee swing voices: "the swing sounds are for melee weapons." swing1-3 in main/misc/player/gender/male and female, so they follow the character gender setting (voice_folder()). Needs a plan: when they play (every melee swing or some), alongside the weapon's own swing sound.
+- Both wait until the hand teleporter rename ([[project_hand_teleporter_plan]]) is built.
+
 ## Lane-changing barriers in detail (as explained to the dev, 2026-11-10)
 - In play: a barrier (a car, say) is heard coming in one lane, then plays a swerve cue (tyre squeal, horn) and its sound slides into a neighbouring lane; you track where it ends up and dodge that. The skill is listening for where it lands, not where it started.
 - Fairness: the drift is always announced by its own cue; it moves once, one lane, never at the last moment, finishing while there's still time to react; at least one lane always stays open, as with pairs today. Its countdown (which plays only in its own lane) picks up as it drifts into yours.
