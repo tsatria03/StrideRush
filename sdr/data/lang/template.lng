@@ -277,6 +277,9 @@ input is required=input is required
 Achievement unlocked: *. *=Achievement unlocked: $1. $2
 
 // Difficulty
+Difficulty unlocked: * is now available to play.=Difficulty unlocked: $1 is now available to play.
+Mode unlocked: Timed run is now available to play.=Mode unlocked: Timed run is now available to play.
+Mode unlocked: Free run is now available to play.=Mode unlocked: Free run is now available to play.
 *. Available.=$1. Available.
 *. Unlocked *=$1. Unlocked $2
 This difficulty is unlocked *=This difficulty is unlocked $1
@@ -524,6 +527,7 @@ after you get through a real door in * more easy endless runs.=after you get thr
 after you get through a real door in * easy endless run.=after you get through a real door in $1 easy endless run.
 after you get through a real door in * easy endless runs.=after you get through a real door in $1 easy endless runs.
 * seconds left.=$1 seconds left.
+Timed difficulty unlocked: * is now available for timed runs.=Timed difficulty unlocked: $1 is now available for timed runs.
 You crossed the finish line.=You crossed the finish line.
 Time's up.=Time's up.
 You have died.=You have died.

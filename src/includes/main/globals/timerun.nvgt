@@ -112,6 +112,7 @@ void count_timed_run()
 if (timed_outcome == "") timed_outcome = "death";
 int level = run_difficulty;
 timed_level_runs[level] += 1;
+if (timed_level_runs[level] == timed_unlock_runs and level + 1 < int(difficulty_names.length())) pending_unlocks.insert_last("Timed difficulty unlocked: " + learn_upper_first(difficulty_names[level + 1]) + " is now available for timed runs."); // shown before the results (difficulty.nvgt)
 timed_played[level] += 1;
 timed_end_time = runtimer.elapsed;
 timed_end_left = timed_left_ms() < 0 ? 0 : timed_left_ms();

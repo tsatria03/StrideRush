@@ -38,4 +38,5 @@ Change (dev, after settling): "I renamed the pracunlock sound to unloc.ogg. This
 ## Sections (PLAN SETTLED 2026-11-29)
 
 1. Code: the pending unlock lines in difficulty.nvgt and timerun.nvgt, the dialogs with unlock.ogg in play_game(), practice's two lines repointed to *unlock*, template.lng.
+   BUILT and tested 2026-11-29 (all 3 passed, with temporary overrides making every counted run announce, since removed: easy endless gave medium then timed runs; hard gave insane then free runs; an easy timed run that died gave timed medium, and a quit gave nothing). The dev's save has nearly everything unlocked, hence the overrides. The dev noted they never reach a timed run's finish line even unhit: a possible balance question for later.
 2. Docks: difficulty.txt, timed_runs.txt and free_runs.txt, then the changelog entry (3.1's 9th of 10).

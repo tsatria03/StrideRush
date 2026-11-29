@@ -27,12 +27,30 @@ if (level <= 0) return true;
 if (timed_run) return timed_level_runs[level - 1] >= timed_unlock_runs; // a timed run's own counts (timerun.nvgt)
 return difficulty_runs[level - 1] >= difficulty_unlock_runs;
 }
-// Called by finish_run(), at a death: counts the run toward its level if it qualifies, and saves at once.
+/* What a run's count has just opened, one whole sentence each, a difficulty before a mode, shown by show_unlocks()
+once the run's end has played out. */
+string[] pending_unlocks;
+/* Called by finish_run(), at a death: counts the run toward its level if it qualifies, and saves at once. The count that
+reaches difficulty_unlock_runs opens the next level, and on easy timed runs, on hard free runs. */
 void count_difficulty_run()
 {
 if (run_difficulty < 0 or !run_door_passed) return;
 difficulty_runs[run_difficulty] += 1;
 writegame();
+if (difficulty_runs[run_difficulty] != difficulty_unlock_runs) return; // only the count that reaches it opens anything
+if (run_difficulty + 1 < int(difficulty_names.length())) pending_unlocks.insert_last("Difficulty unlocked: " + learn_upper_first(difficulty_names[run_difficulty + 1]) + " is now available to play.");
+if (run_difficulty == 0) pending_unlocks.insert_last("Mode unlocked: Timed run is now available to play.");
+if (run_difficulty == 2) pending_unlocks.insert_last("Mode unlocked: Free run is now available to play.");
+}
+// From play_game() after a run: each unlock in a dialog of its own, with the unlock sound, before the results.
+void show_unlocks()
+{
+for (uint i = 0; i < pending_unlocks.length(); i++)
+{
+p.play_stationary(get_pack_sound("main/misc/global/*unlock*"), false);
+dlgmessage_return(pending_unlocks[i]);
+}
+pending_unlocks.resize(0);
 }
 /* A level's line in the difficulty menu: "Easy. Available.", or for a locked level "Medium. Unlocked after you get
 through a real door in 3 more easy runs." ("run" for 1), leaving out "more" when the level below is itself locked, in
