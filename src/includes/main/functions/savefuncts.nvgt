@@ -170,6 +170,7 @@ if (gs.d.exists("rhythm_timed_deaths_" + lv)) rhythm_timed_deaths[i] = gs.read_i
 if (gs.d.exists("rhythm_timed_best_" + lv)) rhythm_timed_best[i] = gs.read_int("rhythm_timed_best_" + lv);
 }
 if (gs.d.exists("rhythm_steps")) rhythm_total_steps = gs.read_int64("rhythm_steps");
+if (gs.d.exists("rhythm_best_run_steps")) rhythm_best_run_steps = gs.read_int("rhythm_best_run_steps");
 if (gs.d.exists("rhythm_drags")) rhythm_total_drags = gs.read_int64("rhythm_drags");
 if (gs.d.exists("rhythm_stumbles")) rhythm_total_stumbles = gs.read_int64("rhythm_stumbles");
 if (gs.d.exists("rhythm_trips")) rhythm_total_trips = gs.read_int64("rhythm_trips");
@@ -259,6 +260,7 @@ gs.add("rhythm_timed_deaths_" + difficulty_names[i], rhythm_timed_deaths[i]);
 gs.add("rhythm_timed_best_" + difficulty_names[i], rhythm_timed_best[i]);
 }
 gs.add("rhythm_steps", rhythm_total_steps);
+gs.add("rhythm_best_run_steps", rhythm_best_run_steps);
 gs.add("rhythm_drags", rhythm_total_drags);
 gs.add("rhythm_stumbles", rhythm_total_stumbles);
 gs.add("rhythm_trips", rhythm_total_trips);

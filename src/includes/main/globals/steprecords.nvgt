@@ -15,6 +15,7 @@ int[] rhythm_timed_wins = {0, 0, 0, 0, 0};
 int[] rhythm_timed_timeouts = {0, 0, 0, 0, 0};
 int[] rhythm_timed_deaths = {0, 0, 0, 0, 0};
 int[] rhythm_timed_best = {0, 0, 0, 0, 0}; // the most clock left at the finish line in ms, 0 for none yet
+int rhythm_best_run_steps = 0; // the most good steps in one counted rhythmic run, for achievement statistics
 int64 rhythm_total_steps = 0, rhythm_total_drags = 0, rhythm_total_stumbles = 0, rhythm_total_trips = 0, rhythm_total_falls = 0;
 // This run's counts, from steps.nvgt.
 int rhythm_run_steps = 0, rhythm_run_drags = 0, rhythm_run_stumbles = 0, rhythm_run_trips = 0, rhythm_run_falls = 0;
@@ -55,6 +56,7 @@ rhythm_total_drags += rhythm_run_drags;
 rhythm_total_stumbles += rhythm_run_stumbles;
 rhythm_total_trips += rhythm_run_trips;
 rhythm_total_falls += rhythm_run_falls;
+if (rhythm_run_steps > rhythm_best_run_steps) rhythm_best_run_steps = rhythm_run_steps;
 rhythm_end_distance = int(me.x);
 rhythm_end_time = runtimer.elapsed;
 if (!timed_run)
@@ -66,7 +68,38 @@ rhythm_best[run_difficulty] = rhythm_end_distance;
 rhythm_new_best = true;
 }
 }
+check_rhythm_achievements(); // after the run's records are in, so they're shown before the results
 writegame();
+}
+// The rhythm and rhythm_total achievement scopes (achievements.nvgt).
+bool rhythm_scope(achievement@ a)
+{
+return a.scope == "rhythm" or a.scope == "rhythm_total";
+}
+/* A rhythmic achievement's stat: rhythm_run_steps this run's good steps, rhythm_steps, rhythm_stumbles and rhythm_falls
+the totals, and rhythm_timed_wins_<level> a level's rhythmic timed wins. */
+int64 rhythm_stat_value(const string&in stat)
+{
+if (stat == "rhythm_run_steps") return rhythm_run_steps;
+if (stat == "rhythm_steps") return rhythm_total_steps;
+if (stat == "rhythm_stumbles") return rhythm_total_stumbles;
+if (stat == "rhythm_falls") return rhythm_total_falls;
+if (stat.length() > 18 and stat.substr(0, 18) == "rhythm_timed_wins_")
+{
+int level = difficulty_names.find(stat.substr(18));
+return level < 0 ? 0 : rhythm_timed_wins[level];
+}
+return 0;
+}
+// From end_rhythm_records(), as a counted rhythmic run ends: each rhythmic achievement it's reached, in dialogs before the results.
+void check_rhythm_achievements()
+{
+for (uint i = 0; i < achievements.length(); i++)
+{
+achievement@ a = achievements[i];
+if (!rhythm_scope(a) or achievement_earned(a)) continue;
+if (rhythm_stat_value(a.stat) >= a.threshold) earn_achievement(a);
+}
 }
 // From count_timed_run() for a rhythmic timed run: its level's records, as a classic timed run's.
 void count_rhythm_timed_run(int level)
@@ -96,6 +129,7 @@ rhythm_timed_timeouts[i] = 0;
 rhythm_timed_deaths[i] = 0;
 rhythm_timed_best[i] = 0;
 }
+rhythm_best_run_steps = 0;
 rhythm_total_steps = 0;
 rhythm_total_drags = 0;
 rhythm_total_stumbles = 0;

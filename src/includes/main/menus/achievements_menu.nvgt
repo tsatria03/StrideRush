@@ -46,7 +46,8 @@ else dlgmessage_return("This achievement is locked. " + a.hint);
 // Which menu group an achievement sits in: the timed run ones (scope timed) go with session achievements, each earned in a single run.
 bool achievement_in_group(achievement@ a, const string&in group)
 {
-if (group == "session") return a.scope == "session" or a.scope == "timed";
+if (group == "session") return a.scope == "session" or a.scope == "timed" or a.scope == "rhythm"; // the rhythmic run ones too
+if (group == "lifetime") return a.scope == "lifetime" or a.scope == "rhythm_total"; // and the rhythmic totals
 return a.scope == group;
 }
 // How many achievements of a group ("" for all) are earned.
@@ -84,9 +85,11 @@ continue;
 int64 value = 0;
 if (a.scope == "session") best_runs.get(a.stat, value);
 else if (a.scope == "timed") value = timed_stat_value(a.stat); // timerun.nvgt
+else if (a.stat == "rhythm_run_steps") value = rhythm_best_run_steps; // your best rhythmic run (steprecords.nvgt)
+else if (rhythm_scope(a)) value = rhythm_stat_value(a.stat);
 else value = stat_value(lifetime_stats, a.stat);
 string amount = stat_amount_text(a.stat, value) + " of " + stat_threshold_text(a) + stat_unit(a.stat, a.threshold);
-if (a.scope == "session") amount = "best record, " + amount; // your best single run
+if (a.scope == "session" or a.stat == "rhythm_run_steps") amount = "best record, " + amount; // your best single run
 lines.insert_last(a.name.lower() + ", incomplete, " + amount);
 }
 }
@@ -113,6 +116,11 @@ string[] one = {"step", "minute", "steps a second", "lane change", "hazard jumpe
 string[] many = {"steps", "minutes", "steps a second", "lane changes", "hazards jumped", "spikes jumped", "mines jumped", "projectiles ducked", "force fields switched off", "animals scared", "insects killed", "barriers dodged", "fake walls broken", "real walls climbed", "ladders broken", "ladder falls", "fake doors broken", "real doors opened", "floor breakers repaired", "vehicles destroyed", "vehicles dodged", "aircrafts destroyed", "aircrafts dodged", "damage", "lives lost", "hazard falls", "spike hits", "mine hits", "projectile hits", "force field hits", "animal run-ins", "insect stings", "barrier hits", "fake wall crashes", "real wall crashes", "door crashes", "floor breaker falls", "vehicle hits", "aircraft landings", "vehicle shots taken", "aircraft shots taken", "ground powerups collected", "air powerups collected", "melee swings", "gunshots fired", "gun reloads", "gold coins earned", "gold coins spent"};
 int i = keys.find(stat);
 if (i >= 0) return " " + (amount == 1 ? one[i] : many[i]);
+// The rhythmic records (steprecords.nvgt): "1 good step", "2 stumbles", "1 easy rhythmic timed run won".
+if (stat == "rhythm_run_steps" or stat == "rhythm_steps") return amount == 1 ? " good step" : " good steps";
+if (stat == "rhythm_stumbles") return amount == 1 ? " stumble" : " stumbles";
+if (stat == "rhythm_falls") return amount == 1 ? " fall off the belt" : " falls off the belt";
+if (stat.length() > 18 and stat.substr(0, 18) == "rhythm_timed_wins_") return " " + stat.substr(18) + (amount == 1 ? " rhythmic timed run won" : " rhythmic timed runs won");
 // A timed run's wins on a level, "timed_wins_easy": "1 easy timed run won" (timerun.nvgt).
 if (stat.length() > 11 and stat.substr(0, 11) == "timed_wins_") return " " + stat.substr(11) + (amount == 1 ? " timed run won" : " timed runs won");
 // The six items, "<item>_used": "1 ammo pack used", "10 ammo packs used".
