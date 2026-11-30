@@ -1,12 +1,28 @@
 /* Step modes. Endless and timed runs ask for classic steps, where the step timer moves you a tile each tick with a
 footstep, or rhythmic steps, where you take every step yourself on foot_left and foot_right. play_game() sets
 rhythmic_steps from the steps menu or the debug option, a free run from its console's modify step mode, and practice
-runs stay classic; restarts and replays keep it. Rhythmic endless and timed runs each have their own difficulty chain,
+runs stay classic; restarts and replays keep it. Rhythmic steps open in endless and timed runs as rhythmic_steps_unlocked() says. Rhythmic endless and timed runs each have their own difficulty chain,
 counted as their classic runs count and saved as rhythm_runs_<level> and rhythm_timed_runs_<level>, and they stay out
 of the endless statistics and the timed records, with records of their own (steprecords.nvgt). */
 bool rhythmic_steps = false;
 int[] rhythm_level_runs = {0, 0, 0, 0, 0}; // counted rhythmic endless runs per level, as difficulty_runs is for classic
 int[] rhythm_timed_level_runs = {0, 0, 0, 0, 0}; // completed rhythmic timed runs per level, as timed_level_runs is for classic
+/* Rhythmic steps open in endless runs with classic hard, once medium classic endless runs have difficulty_unlock_runs
+counted runs, and in timed runs with rhythmic medium, once easy rhythmic endless runs do. The steps menu reads them for
+the mode it's in (timed_run); free and debug runs can always take them. */
+bool rhythmic_steps_unlocked()
+{
+if (timed_run) return rhythm_level_runs[0] >= difficulty_unlock_runs;
+return difficulty_runs[1] >= difficulty_unlock_runs;
+}
+// "after you get through a real door in 5 medium endless runs.", or "in 2 more easy rhythmic endless runs." ("run" for 1).
+string rhythmic_lock_reason()
+{
+int have = timed_run ? rhythm_level_runs[0] : difficulty_runs[1];
+int left = difficulty_unlock_runs - have;
+string runs = timed_run ? "easy rhythmic endless " : "medium endless ";
+return "after you get through a real door in " + left + (have > 0 ? " more " : " ") + runs + (left == 1 ? "run." : "runs.");
+}
 // "classic steps" or "rhythmic steps", as the menus name them.
 string step_mode_name()
 {

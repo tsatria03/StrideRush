@@ -440,7 +440,7 @@ else m.add_item("Endless run. Unlocked " + endless_lock_reason(), "endless");
 // Timed run, open once medium is (timerun.nvgt).
 if (timed_mode_unlocked()) m.add_item("Timed run. This mode gives you a countdown clock: clean passes add time, hits take it away, and you win by reaching the finish line before your time runs out.", "timed");
 else m.add_item("Timed run. Unlocked " + timed_mode_lock_reason(), "timed");
-// Free run, open once insane is (freerun.nvgt).
+// Free run, last, open once rhythmic hard is (freerun.nvgt).
 if (free_mode_unlocked()) m.add_item("Free run. This mode lets you set up a run however you like, choosing the obstacles, the speed and more, and change it at any time from the free run console, with nothing counted toward your progress.", "free");
 else m.add_item("Free run. Unlocked " + free_mode_lock_reason(), "free");
 // Practice run, last.
@@ -471,20 +471,34 @@ return m.selected_item_id;
 return "";
 }
 /* The steps menu, after endless or timed run and before the difficulty: classic steps, where the belt steps for you, or
-rhythmic steps, where you take every step yourself; both always open. The cursor starts on the last pick until the game
-closes. Returns 0 for classic, 1 for rhythmic, or -1 for escape or back, which step back to the mode menu silently. */
+rhythmic steps, where you take every step yourself, until it opens for this mode (rhythmic_steps_unlocked(), steps.nvgt)
+reading only what opens it, as a locked mode does; choosing it then says why in a dialog and stays on it. The cursor
+starts on the last pick until the game closes. Returns 0 for classic, 1 for rhythmic, or -1 for escape or back, which
+step back to the mode menu silently. */
 int last_steps = -1;
 int choose_steps()
+{
+int focus = last_steps;
+while (true)
 {
 setupmenu();
 m.intro_text = "Choose how you'd like to step.";
 m.add_item("Classic steps. The belt steps for you, so all you have to do is get past whatever comes.", "classic");
-m.add_item("Rhythmic steps. You take every step yourself, left foot then right foot, in time with the belt, and slip back if you fall behind.", "rhythmic");
+if (rhythmic_steps_unlocked()) m.add_item("Rhythmic steps. You take every step yourself, left foot then right foot, in time with the belt, and slip back if you fall behind.", "rhythmic");
+else m.add_item("Rhythmic steps. Unlocked " + rhythmic_lock_reason(), "rhythmic");
 m.add_item("back", "back");
-int mres = m.run(last_steps, false, last_steps >= 0);
+int mres = m.run(focus, false, focus >= 0);
 if (mres < 0 or m.selected_item_id == "back") return -1;
+if (m.selected_item_id == "rhythmic" and !rhythmic_steps_unlocked())
+{
+dlgmessage_return("Rhythmic steps are unlocked " + rhythmic_lock_reason()); // say why, and stay on it
+focus = mres;
+continue;
+}
 last_steps = m.selected_item_id == "rhythmic" ? 1 : 0;
 return last_steps;
+}
+return -1;
 }
 /* The difficulty menu, after endless or timed run: the five levels in difficulty order (not alphabetical), then back.
 Each level reads as difficulty_line() puts it: "Easy. Available." or, locked, "Medium. Unlocked after you get through

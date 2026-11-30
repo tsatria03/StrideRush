@@ -32,7 +32,9 @@ return difficulty_runs[level - 1] >= difficulty_unlock_runs;
 once the run's end has played out. */
 string[] pending_unlocks;
 /* Called by finish_run(), at a death: counts the run toward its level if it qualifies, and saves at once. The count that
-reaches difficulty_unlock_runs opens the next level; every mode is open for now, so no mode is announced. */
+reaches difficulty_unlock_runs opens the next level, and some open a mode after it: classic easy opens timed runs,
+classic medium rhythmic steps in endless runs, rhythmic easy rhythmic steps in timed runs, and rhythmic medium free
+run, unless a save kept it open. One run never brings more than two. */
 void count_difficulty_run()
 {
 if (run_difficulty < 0 or !run_door_passed) return;
@@ -44,6 +46,11 @@ if (run_difficulty + 1 >= int(difficulty_names.length())) return;
 string next = learn_upper_first(difficulty_names[run_difficulty + 1]);
 if (rhythmic_steps) pending_unlocks.insert_last("Rhythmic difficulty unlocked: " + next + " is now available for rhythmic endless runs.");
 else pending_unlocks.insert_last("Difficulty unlocked: " + next + " is now available to play.");
+// Then the mode the same count opens, if any (timerun.nvgt, steps.nvgt, freerun.nvgt).
+if (!rhythmic_steps and run_difficulty == 0) pending_unlocks.insert_last("Mode unlocked: Timed run is now available to play.");
+if (!rhythmic_steps and run_difficulty == 1) pending_unlocks.insert_last("Mode unlocked: Rhythmic steps are now available in endless runs.");
+if (rhythmic_steps and run_difficulty == 0) pending_unlocks.insert_last("Mode unlocked: Rhythmic steps are now available in timed runs.");
+if (rhythmic_steps and run_difficulty == 1 and !free_kept_open) pending_unlocks.insert_last("Mode unlocked: Free run is now available to play.");
 }
 // From play_game() after a run: each unlock in a dialog of its own, with the unlock sound, before the results.
 void show_unlocks()

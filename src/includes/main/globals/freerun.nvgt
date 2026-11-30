@@ -28,17 +28,20 @@ int free_spacing = 2; // modify spacing: an index into free_spacing_names and th
 const string[] free_spacing_names = {"very close", "close", "normal", "far", "very far"};
 string free_console_focus = ""; // the console line you last chose, by its id, since which lines show changes as you start running or draw a gun
 
-// The mode opens with insane in endless: once hard has its difficulty_unlock_runs counted runs.
+/* The last mode to open: with rhythmic hard, once medium rhythmic endless runs have their difficulty_unlock_runs counted
+runs, so every other mode is open first. free_kept_open keeps it for a save that had it under the old rule, 5 counted
+hard classic endless runs (readgame()). */
+bool free_kept_open = false;
 bool free_mode_unlocked()
 {
-return true; // every mode is open for now; it opened after 5 counted hard endless runs (difficulty_runs[2])
+return free_kept_open or rhythm_level_runs[1] >= difficulty_unlock_runs;
 }
-// "after you get through a real door in 5 hard endless runs.", or "in 2 more hard endless runs." once started ("run" for 1).
+// "after you get through a real door in 5 medium rhythmic endless runs.", or "in 2 more ..." once started ("run" for 1).
 string free_mode_lock_reason()
 {
-int left = difficulty_unlock_runs - difficulty_runs[2];
-bool started = difficulty_runs[2] > 0;
-return "after you get through a real door in " + left + (started ? " more " : " ") + "hard endless " + (left == 1 ? "run." : "runs.");
+int left = difficulty_unlock_runs - rhythm_level_runs[1];
+bool started = rhythm_level_runs[1] > 0;
+return "after you get through a real door in " + left + (started ? " more " : " ") + "medium rhythmic endless " + (left == 1 ? "run." : "runs.");
 }
 bool free_standing()
 {
