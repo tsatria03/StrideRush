@@ -463,8 +463,6 @@ You have been running for *.=You have been running for $1.
 * environment.=$1 environment.
 You are running * milliseconds per step.=You are running $1 milliseconds per step.
 You are running * steps a second.=You are running $1 steps a second.
-You have run 1 step.=You have run 1 step.
-You have run * steps.=You have run $1 steps.
 * and *=$1 and $2
 track *=track $1
 source *=source $1
@@ -479,6 +477,8 @@ Your safety net will save you from a hazard or floor breaker.=Your safety net wi
 // Joystick
 Joystick connected.=Joystick connected.
 Joystick disconnected.=Joystick disconnected.
+left trigger=left trigger
+right trigger=right trigger
 button *=button $1
 
 // Health and lives

@@ -136,3 +136,7 @@ A19 (dev): "Yes. That works. split the commits after recording."
 5. Records and statistics, and the session results.
 6. Achievements on the rhythmic records.
 7. Docks, then the two changelog entries (3.2's 9th and 10th of 10).
+
+## Build log
+
+Section 1 BUILT (2026-11-30, with section 2 at the dev's word, "please try to do sections 1 and 2, if they are small"): foot_left (Z) and foot_right (C) in keyboard.ini's [movement] after the lanes, press only, no repeat. The dev then edited keyboard.ini: info_distance and info_speed removed outright, and :repeat taken off jump, the lanes, the hands and reload (so each acts once per press); at the dev's word ("Yes. take them off") the two actions left joystick.ini and game.nvgt too, with distance_phrase() (the distance and speed stay in view session statuses), and the 3.0 changelog entry on held keys and keyboard_and_joystick.txt were corrected. joystick.ini: foot_left=LEFT_TRIGGER, foot_right=RIGHT_TRIGGER. The triggers are axes in SDL (joy.z and joy.r_z, 0 to 65534), so key_config.nvgt names them as buttons KC_LEFT_TRIGGER (100) and KC_RIGHT_TRIGGER (101), well past the DualSense's own buttons (its mic button is SDL's 15), read through extra_button (stick_button() and update_triggers() in joystick.nvgt) with trigger_press_at 32768 and trigger_release_at 16384 (tuning.nvgt); the binding screen captures a pulled trigger and says "left trigger" and "right trigger". Nothing reads the feet until section 3.

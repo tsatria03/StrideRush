@@ -182,14 +182,21 @@ string kc_code_to_name(uint code) {
 }
 
 // Joystick buttons by name, as joystick.ini writes them like keyboard.ini's key names: SDL's gamepad buttons 0 to 14, then BUTTON_<n>.
+/* The analog triggers aren't SDL buttons, so they get numbers well past any button (extra_button reads them, joystick.nvgt). */
+const int KC_LEFT_TRIGGER = 100;
+const int KC_RIGHT_TRIGGER = 101;
 const string[] _kc_button_names = {"A", "B", "X", "Y", "BACK", "GUIDE", "START", "LEFT_STICK", "RIGHT_STICK", "LEFT_SHOULDER", "RIGHT_SHOULDER", "DPAD_UP", "DPAD_DOWN", "DPAD_LEFT", "DPAD_RIGHT"};
 string kc_button_name(int button) {
+	if (button == KC_LEFT_TRIGGER) return "LEFT_TRIGGER";
+	if (button == KC_RIGHT_TRIGGER) return "RIGHT_TRIGGER";
 	if (button >= 0 && button < int(_kc_button_names.length())) return _kc_button_names[button];
 	return "BUTTON_" + button;
 }
 // The button for a name, in any case, or a plain number as an older joystick.ini has it; -1 if it's neither.
 int kc_button_from_name(const string&in name) {
 	string n = name.upper().trim_whitespace();
+	if (n == "LEFT_TRIGGER") return KC_LEFT_TRIGGER;
+	if (n == "RIGHT_TRIGGER") return KC_RIGHT_TRIGGER;
 	int i = _kc_button_names.find(n);
 	if (i >= 0) return i;
 	if (n.length() > 7 && n.substr(0, 7) == "BUTTON_") n = n.substr(7);
@@ -786,7 +793,7 @@ class key_config {
 	private bool check_button(int b, kc_trigger trig) {
 		if (trig == KC_UP) return !check_button(b, KC_DOWN); // up only when neither the pad nor an extra button holds it
 		if (@extra_button != null && extra_button(b, trig)) return true;
-		if (@pad == null) return false;
+		if (@pad == null || b >= KC_LEFT_TRIGGER) return false; // a trigger is only ever an extra button
 		// joystick has no native "repeating" — map to "pressed" for consistency.
 		if (trig == KC_PRESS || trig == KC_REPEAT) return pad.button_pressed(b);
 		if (trig == KC_DOWN)                       return pad.button_down(b);

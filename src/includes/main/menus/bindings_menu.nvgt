@@ -309,12 +309,14 @@ if (replacing) controls.clear_joystick_action(action);
 controls.bind_joystick_button(action, b, kc_trigger(trig));
 save_joystick_bindings(replacing ? action + " is now bound to " + button_name(b) + "." : "Added " + button_name(b) + " to " + action + ".");
 }
-/* Waits for one joystick button, any of them, and returns its number; escape on the keyboard, or joystick_capture_time
-with no press, cancels (-1). Its loop isn't a form, so the menu buttons don't turn into keys here. */
+/* Waits for one joystick button, any of them or a trigger, and returns its number; escape on the keyboard, or joystick_capture_time
+with no press, cancels (-1). Its loop isn't a form, so the menu buttons don't turn into keys here. A trigger already held
+as the prompt starts must be let go first. */
 int joystick_capture_button(const string&in prompt)
 {
 speak(prompt);
 joy.buttons_pressed(); // a press from before the prompt doesn't count
+bool[] held = {int(joy.z) > trigger_press_at, int(joy.r_z) > trigger_press_at};
 timer waited;
 while (waited.elapsed < joystick_capture_time)
 {
@@ -322,6 +324,12 @@ wait(5);
 if (key_pressed(KEY_ESCAPE)) return -1;
 int[]@ pressed = joy.buttons_pressed();
 if (pressed.length() > 0) return pressed[0];
+for (int t = 0; t < 2; t++)
+{
+int pull = int(t == 0 ? joy.z : joy.r_z);
+if (held[t] and pull < trigger_release_at) held[t] = false;
+else if (!held[t] and pull > trigger_press_at) return KC_LEFT_TRIGGER + t;
+}
 }
 return -1;
 }

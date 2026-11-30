@@ -387,6 +387,9 @@ checked every joystick_check_time ms. A run frame more than joystick_gap_time ms
 open, so presses made meanwhile are dropped rather than carried into the run. */
 const int stick_press_at = 16384;
 const int stick_release_at = 8192;
+// A trigger (0 to 65534 pulled) counts as pressed past trigger_press_at, half way, and must ease back under trigger_release_at before it counts again.
+const int trigger_press_at = 32768;
+const int trigger_release_at = 16384;
 const int joystick_check_time = 1000;
 const int joystick_gap_time = 250;
 // In menus, a held d-pad or left stick taps again after joystick_repeat_delay ms, then every joystick_repeat_interval ms.
