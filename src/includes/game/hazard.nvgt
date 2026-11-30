@@ -123,6 +123,51 @@ if (x != f.x and x >= f.countdown_start and x <= f.x + ledge_after_tiles) return
 }
 return "";
 }
+/* A lane change on the ground on a ledge (lane_input(), lane.nvgt) drops you into what it's beside: the ledge's fall, together with
+the usual fall in, as if you'd run into it, but with its own cause for the death line and outcome. True if you slipped.
+A safety net still catches you. A floor breaker already repaired or crossed has nothing to fall into. */
+bool ledge_slip()
+{
+if (!is_grounded() or carried()) return false; // in the air, or carried on a slide or flight, you're above the ledge
+for (uint i = 0; i < hazards.length(); i++)
+{
+if (@hazards[i] == null) continue;
+hazard@ h = hazards[i];
+if (me.x == h.x or me.x < h.ledge_start or me.x > h.ledge_end) continue;
+ledge_slip_clip = get_pack_sound(type_path(env_root(h.env), "hazards") + "ledge/*fall*"); // played with the drop (endrun.nvgt)
+if (safety_net_catch(h.x))
+{
+ledge_slip_clip = "";
+pair_part_hit(h.pair);
+return true;
+}
+string drop_clip = get_pack_sound(trap_folder(h.env, "hazards") + h.theme + "/*drop*");
+if (set_down_deaths())
+{
+last_caught = "hazard_ledge"; // its own practice death line
+practice_death(max(h.x + 1, me.x), drop_clip);
+}
+else
+{
+stat_caught("hazards"); // still counted as falling into a hazard
+last_caught = "hazard_ledge";
+pair_part_hit(h.pair);
+end_run_hazard(drop_clip);
+}
+return true;
+}
+for (uint i = 0; i < floor_breakers.length(); i++)
+{
+if (@floor_breakers[i] == null or floor_breakers[i].spent) continue;
+floor_breaker@ f = floor_breakers[i];
+if (me.x == f.x or me.x < f.countdown_start or me.x > f.x + ledge_after_tiles) continue;
+ledge_slip_clip = get_pack_sound(type_path(env_root(f.env), "floor_breakers") + "ledge/*fall*");
+fall_through(f, false, true);
+ledge_slip_clip = ""; // a safety net catch never played it
+return true;
+}
+return false;
+}
 // True if x is on a ledge around any hazard or floor breaker (not the tile itself).
 bool on_ledge(double x)
 {

@@ -52,6 +52,8 @@ string practice_death_text()
 {
 string how = "";
 if (last_caught == "hazards") how = "You fell into a hazard. Jump just before you reach the edge.";
+else if (last_caught == "hazard_ledge") how = "You switched lanes on a hazard's ledge and fell in. Stay in your lane at the edge, or jump before you switch.";
+else if (last_caught == "floor_breaker_ledge") how = "You switched lanes on a floor breaker's ledge and fell in. Stay in your lane at the edge, or jump before you switch.";
 else if (last_caught == "spikes") how = "A spike hit you. Jump as its last countdown cue plays to sail over it.";
 else if (last_caught == "mines") how = "A mine went off under you. Jump as its last countdown cue plays to clear it.";
 else if (last_caught == "projectiles") how = "A projectile hit you. Crouch before it reaches you, and stay down until it passes.";

@@ -212,6 +212,8 @@ if (cause == "ladder_collapse") return "a ladder collapsing on you";
 if (cause == "ladder_fall") return "falling off a ladder";
 if (cause == "doors") return "crashing into a door";
 if (cause == "floor_breakers") return "falling into a floor breaker";
+if (cause == "hazard_ledge") return "slipping off a hazard's ledge";
+if (cause == "floor_breaker_ledge") return "slipping off a floor breaker's ledge";
 if (cause == "vehicles") return "a vehicle ramming you";
 if (cause == "vehicle_shots") return "a vehicle's shot";
 if (cause == "aircrafts") return "an aircraft landing on you";

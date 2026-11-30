@@ -10,12 +10,22 @@ bool restart_run_requested = false;
 whether to play again. play_game() clears it before each run. */
 bool run_died = false;
 
-// A hazard: its own fall clip is the whole death; no player death sound and no tile fall.
+/* A ledge slip (ledge_slip(), hazard.nvgt): the ledge's fall, started through p by whichever ending follows, once the run
+is quiet, so it plays together with the drop; then cleared. "" for every other death. */
+string ledge_slip_clip = "";
+void play_ledge_slip_clip()
+{
+if (ledge_slip_clip == "") return;
+p.play_stationary(ledge_slip_clip, false); // not blocking: the drop starts with it
+ledge_slip_clip = "";
+}
+// A hazard: its own fall clip is the whole death; no player death sound and no tile fall. A ledge slip adds the ledge's fall, together with it.
 void end_run_hazard(string fall_clip)
 {
-run_end_cause = "hazards"; // the statistics: what ended the run
+run_end_cause = last_caught == "hazard_ledge" ? "hazard_ledge" : "hazards"; // the statistics: what ended the run
 joystick_rumble(rumble_death);
 silence_run();
+play_ledge_slip_clip();
 if (fall_clip != "") dlgplay(fall_clip);
 if (!lives_can_end) restart_run_requested = true;
 finish_run();
@@ -25,9 +35,10 @@ plays through p, which silence_run() leaves alone, while the fall plays blocking
 ends. */
 void end_run_floor(string fall_clip)
 {
-run_end_cause = "floor_breakers"; // the statistics: what ended the run
+run_end_cause = last_caught == "floor_breaker_ledge" ? "floor_breaker_ledge" : "floor_breakers"; // the statistics: what ended the run
 joystick_rumble(rumble_death);
 silence_run();
+play_ledge_slip_clip(); // a ledge slip's fall, with the drop
 p.play_stationary(get_pack_sound(voice_folder() + "*death*"), false);
 if (fall_clip != "") dlgplay(fall_clip);
 wait_for_pool(p);
@@ -129,11 +140,13 @@ you like to do now?": retry sets you down at past_x, just past what caught you, 
 practice_lives, and steel shields topped up to practice_shields, keys kept), and the run picks up where it froze, with
 a landing; return to game menu, or Escape ("canceled"), ends the run as quit run does. With the retry options hidden
 in the settings, the menu is skipped and closing the dialog retries. */
-void practice_death(double past_x, const string&in fall_clip)
+void practice_death(double past_x, const string&in fall_clip, bool death_voice = false)
 {
 joystick_rumble(rumble_death); // the same as a real death
 pause_timers();
 pause_pools(true);
+play_ledge_slip_clip(); // a ledge slip's fall, with the drop (hazard.nvgt)
+if (death_voice) p.play_stationary(get_pack_sound(voice_folder() + "*death*"), false); // a floor breaker slip's voice, with its drop
 if (fall_clip != "") dlgplay(fall_clip);
 else
 {
@@ -142,7 +155,7 @@ wait_for_pool(p); // the blow's hit, if it's still going
 }
 /* A free run on no deaths: only the fall, then set down past it, with no dying line and no retry menu, and what caught
 you comes again (free_requeue()). */
-if (free_no_deaths()) free_requeue(last_caught); // freebelt.nvgt
+if (free_no_deaths()) free_requeue(last_caught == "hazard_ledge" ? "hazards" : (last_caught == "floor_breaker_ledge" ? "floor_breakers" : last_caught)); // freebelt.nvgt; a slip sends back what you slipped into
 else
 {
 dlgmessage_return(practice_death_text()); // practice_hints.nvgt

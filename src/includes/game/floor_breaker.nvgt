@@ -155,10 +155,10 @@ void floor_breaker_update()
 if (repairing and runtimer.elapsed >= repair_deadline) fall_through(repair_floor, true);
 }
 /* Through the hole: its fall and your death together, ending the run outright like a hazard (no shield or life saves you).
-With set_down_deaths(), a practice death set down just past the hole. mistake is a repair that gave way, rather than a hole
+With set_down_deaths(), a practice death set down just past the hole. slip is a lane change on its ledge (ledge_slip(), hazard.nvgt), whose ledge fall plays with the drop. mistake is a repair that gave way, rather than a hole
 never opened: the practice death says which (last_caught_kind "repair"). In an endless run it counts caught_floor_breakers;
 a practice fall counts nothing, as a hazard's. */
-void fall_through(floor_breaker@ f, bool mistake)
+void fall_through(floor_breaker@ f, bool mistake, bool slip = false)
 {
 reset_repair();
 f.spent = true;
@@ -166,10 +166,16 @@ stop_floor_loop(f);
 if (safety_net_catch(f.x)) return; // specials.nvgt: set down just past the hole
 if (set_down_deaths()) last_caught = "floor_breakers"; // what caught you (practice_hints.nvgt)
 else stat_caught("floor_breakers"); // the statistics: times fell into floor breakers, and the death outcome
+if (slip) last_caught = "floor_breaker_ledge"; // its own death line and outcome, still counted as caught by floor breakers
 last_caught_kind = mistake ? "repair" : "";
 string fall_clip = get_pack_sound(floor_folder(f) + "*drop*"); // drop: falling in (the ledge's fall is its own)
 if (set_down_deaths()) // a practice run, or a free run on practice or no deaths (freerun.nvgt)
 {
+if (slip)
+{
+practice_death(f.x + 1, fall_clip, true); // the ledge's fall, the voice and the drop together
+return;
+}
 p.play_stationary(get_pack_sound(voice_folder() + "*death*"), false); // with the fall, at the same time; practice_death() keeps p playing
 practice_death(f.x + 1, fall_clip);
 return;
