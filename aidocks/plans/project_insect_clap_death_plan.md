@@ -25,6 +25,6 @@ A2 (dev): "Yes. that works. If I find a bug, then I'll let you know to split the
 
 ## Built (2026-11-29)
 
-- insect.provoked, set in provoke_insect(); insect_sting() sets last_caught = "insect_clap" after stat_caught("insects") when provoked; its practice line (practice_hints.nvgt) and end_cause_text() (stats_menu.nvgt); a free run on no deaths requeues an insect for it (endrun.nvgt).
-- Noticed, not changed: free_requeue(last_caught) also receives vehicle_shots, aircraft_shots, ladder_fall and ladder_collapse, which aren't obstacle types, so a no-deaths free run may queue nothing useful for those; worth checking with the dev.
+- insect.provoked, set in provoke_insect(); insect_sting() sets last_caught = "insect_clap" after stat_caught("insects") when provoked; its practice line (practice_hints.nvgt) and end_cause_text() (stats_menu.nvgt).
+- Claude flagged free_requeue(last_caught) as getting non-obstacle causes on no deaths; checked afterwards and wrong: only hazard and floor breaker falls reach it there, so the insect_clap mapping added to that line did nothing, and was taken back out (dev: "yes").
 - Docks: insects.txt's practice line; the changelog.

@@ -68,7 +68,7 @@ The dev asked whether free run is basically complete and what might be missing. 
 
 ## Next, after the insect clap death plan (dev, 2026-11-29)
 
-- Free run send-back: on no deaths, endrun.nvgt calls free_requeue(last_caught), but last_caught can be vehicle_shots, aircraft_shots, ladder_fall or ladder_collapse, which aren't obstacle types, so dying to one may bring nothing back. The dev: "We should look at this after the plan is done." (insect_clap is already mapped to insects; see [[project_insect_clap_death_plan]].)
+- CHECKED, NOT A BUG (2026-11-29): Claude thought free_requeue(last_caught) in endrun.nvgt could get vehicle_shots, aircraft_shots, ladder_fall or ladder_collapse. It can't: on no deaths a fatal blow refills health instead (take_damage(), lives.nvgt), so only hazard and floor breaker falls reach practice_death() there, with valid causes. Claude flagged it from one line without tracing the callers. The dev: "We should look at this after the plan is done." (insect_clap is already mapped to insects; see [[project_insect_clap_death_plan]].)
 
 ## Lane-changing barriers in detail (as explained to the dev, 2026-11-10)
 - In play: a barrier (a car, say) is heard coming in one lane, then plays a swerve cue (tyre squeal, horn) and its sound slides into a neighbouring lane; you track where it ends up and dodge that. The skill is listening for where it lands, not where it started.
