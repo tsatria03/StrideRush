@@ -4,7 +4,8 @@ Hazards, such as pits, chasms, fire, lava, water, quicksand and electricity, end
 
 How a hazard works.
 
-A hazard fills the whole belt, so switching lanes won't help. Each one has a five-step ledge leading up to it, and as you step along the ledge you'll hear a five-cue countdown, one cue per step, with the last cue on the step right before the hazard.
+A hazard fills the whole belt, so switching lanes won't help. Each one has a five-step ledge leading up to it, and as you step along the ledge you'll hear a five-cue countdown, one cue per step, with the last cue on the step right before the hazard. The ledge has steps of its own, which you hear even with your footsteps silenced or turned all the way down.
+Never switch lanes while you're on the ground on a hazard's ledge, before it or the two steps after it: you'll slip off the edge and fall straight in. A lane change in the middle of a jump is safe, since you're above the ledge.
 If you're still on the ground when you step onto it, you fall in, and your run ends, unless you're carrying a safety net, as its document explains.
 
 Getting past a hazard.

@@ -1,4 +1,6 @@
 New in 3.2.
+Added a danger to ledges: switching lanes while you're on the ground at a hazard's or floor breaker's edge now drops you into it, so stay in your lane or jump before you switch.
+Made it so the ledges around hazards and floor breakers now each have their own sounds, while falling into a hazard or floor breaker has a sound of its own too.
 Made it so each timed run difficulty now opens after 5 timed runs on the level below instead of 3, the same as endless runs, while any level you'd already opened stays open.
 Made it so the player shop's pack menus now count from 1 to 10 in ones, then in tens up to 100 and hundreds up to 1,000, so you can buy just the amount you want, such as 3, while buy all stays last.
 Made it so a practice death from an insect you clapped at now tells you that's what stung you, and to crouch and fight insects instead.

@@ -1,6 +1,6 @@
 ---
 name: project_ledge_lanes_plan
-description: SETTLED (2026-11-29, for 3.2, 3 sections): ledges move to traps/<hazards|floor_breakers>/ledge with each theme's old fall now drop; switching lanes on a ledge drops you into the hazard or floor breaker, with the ledge's fall; Q&A log
+description: COMPLETE (2026-11-29, 3.2's 6th and 7th entries, 3 sections): ledges move to traps/<hazards|floor_breakers>/ledge with each theme's old fall now drop; switching lanes on a ledge drops you into the hazard or floor breaker, with the ledge's fall; Q&A log
 metadata:
   type: project
 ---
@@ -50,4 +50,4 @@ A4 (dev): "yes. that works. Please commit the plan after. I would commit myself,
    BUILT and tested 2026-11-29 (all 3 passed: hazard ledges and drop; floor breaker ledges and drop with the death voice; a fatal animal blow on a hazard's ledge playing the ledge's fall). ledge_folder_at() (hazard.nvgt) and tile_folder() (surface.nvgt) replace tile_at()'s "ledge". Added in testing at the dev's word: "please make hazards nd floor breakers play there ledge sounds even though footsteps are off. I know ladders still play them." and "the ledge steps do not play after I set the fot step volume to 0 percent. They are supposed to play no matter what, just like ladder steps." So a ledge's steps play with footsteps off and at full volume whatever the footsteps slider says. The free run and settings docs need to say so (section 3).
 2. The lane slip: the drop in lane_input(), its sounds, causes, practice lines, results outcomes and the free run send-back, template.lng.
    BUILT and tested 2026-11-29 (all 4 passed: a hazard slip; a lane change mid-jump safe; a floor breaker slip, heard with its drop briefly silenced by a temporary line, since removed; the practice death line and set-down). ledge_slip() (hazard.nvgt), checked first in lane_input(); ledge_slip_clip played by play_ledge_slip_clip() (endrun.nvgt) in each ending; causes hazard_ledge and floor_breaker_ledge. Changed in testing (dev): "The ledges fall sound is supposed to play at the same time as the hazard's drop sound." So the ledge's fall starts through p without blocking, with the drop. The dev then evened the sound levels and renamed the floor breaker theme air to hole, and added wind7 (no code needed).
-3. Docks: hazards.txt, floor_breakers.txt, movement.txt and customizing_sounds.txt (platforms/ledge is gone), then the two changelog entries.
+3. WRITTEN 2026-11-29 (no tests for docks); PLAN COMPLETE. Also free_runs.txt and the readme's Game tab, for ledge steps with footsteps off or turned down. Docks: hazards.txt, floor_breakers.txt, movement.txt and customizing_sounds.txt (platforms/ledge is gone), then the two changelog entries.
