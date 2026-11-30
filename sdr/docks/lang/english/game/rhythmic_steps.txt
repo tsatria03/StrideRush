@@ -4,7 +4,8 @@ In endless runs and timed runs, you choose how you step. With classic steps, the
 
 Choosing them.
 
-After you choose endless run or timed run in play game, you're asked how you'd like to step: classic steps or rhythmic steps, both open from the start. Then you choose a difficulty. Escape steps back one menu at a time.
+After you choose endless run or timed run in play game, you're asked how you'd like to step: classic steps or rhythmic steps. Then you choose a difficulty. Escape steps back one menu at a time.
+Classic steps are always open, while rhythmic steps open later. In endless runs, they open once you've got through a real door in 5 medium endless runs on classic steps, the same time hard opens. In timed runs, they open once you've got through a real door in 5 easy endless runs on rhythmic steps, the same time rhythmic medium opens. Until then the steps menu reads, for example, "Rhythmic steps. Unlocked after you get through a real door in 3 more medium endless runs.", choosing them tells you the same, and the run that opens them tells you as it ends, such as "Mode unlocked: Rhythmic steps are now available in endless runs."
 In a free run, modify step mode in the free run console switches between classic steps and rhythmic steps at any time, as described under free runs. Practice runs always use classic steps.
 
 Taking steps.
@@ -29,7 +30,7 @@ On a ledge before a hazard or a floor breaker, a stumble or a trip drops you int
 Speeds and unlocks.
 
 Rhythmic steps start at the same speeds as classic steps, but stop speeding up sooner: their top speed is 4 steps a second on easy, 5 on medium, 6 on hard, 7 on insane and 8 on chaos. On easy, the barriers, winds, vehicles, aircrafts and powerups that join at 5 steps a second with classic steps join at the top speed of 4 instead.
-Rhythmic endless runs and rhythmic timed runs each have their own difficulty unlocks, counted the same way as their classic ones, so medium opens after 5 easy rhythmic runs, whatever you've opened with classic steps. The run that opens a level tells you as it ends, such as "Rhythmic difficulty unlocked: Medium is now available for rhythmic endless runs."
+Rhythmic endless runs and rhythmic timed runs each have their own difficulty unlocks, counted the same way as their classic ones, so medium opens after 5 easy rhythmic runs, whatever you've opened with classic steps. 5 medium rhythmic endless runs also open free run, the last mode of all. The run that opens a level tells you as it ends, such as "Rhythmic difficulty unlocked: Medium is now available for rhythmic endless runs."
 
 Gold, records and results.
 

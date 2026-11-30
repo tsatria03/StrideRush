@@ -95,7 +95,7 @@ The [[name]] links across these memories resolve to aidocks/general/<name>.md or
 - [Presets need a driving need](general/feedback_presets_need_driving_need.md) — no presets or type abstractions without a real pain point
 
 ## Plans
-- [Mode unlocks plan](plans/project_mode_unlocks_plan.md) — SETTLED (2026-11-30, for 3.3, 2 sections): practice, then classic endless, classic timed with medium, rhythmic endless with hard, rhythmic timed with rhythmic medium, free run last with rhythmic hard; locking play game's modes and their classic and rhythmic steps again; Q&A log
+- [Mode unlocks plan](plans/project_mode_unlocks_plan.md) — COMPLETE (2026-11-30, 3.3's 4th entry, 2 sections): practice, then classic endless, classic timed with medium, rhythmic endless with hard, rhythmic timed with rhythmic medium, free run last with rhythmic hard; locking play game's modes and their classic and rhythmic steps again; Q&A log
 - [Action grace plan](plans/project_action_grace_plan.md) — COMPLETE (2026-11-30, 3.3's 1st and 2nd entries, the 2nd the dev's arrow feet): with rhythmic steps, lane changes, hands, weapon hits and item use give the start grace, renewable for real actions, once per step for free ones; Q&A log
 - [Manual stepping mode plan](plans/project_manual_step_mode_plan.md) — COMPLETE (2026-11-30, 3.2's 9th and 10th entries, 7 sections): Classic steps and Rhythmic steps inside endless and timed runs, Z and C as feet, scuff, drag, trips and falls; Q&A log
 - [Ledge lanes plan](plans/project_ledge_lanes_plan.md) — COMPLETE (2026-11-29, 3.2's 6th and 7th entries): ledges moved into the trap folders, drop for the fall in; switching lanes on a ledge drops you in; Q&A log
