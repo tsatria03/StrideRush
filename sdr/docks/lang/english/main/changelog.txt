@@ -1,4 +1,5 @@
 New in 3.1.
+Made it so timed runs are much easier to win, since each obstacle you get past cleanly now adds more time, from 10 seconds on easy down to 7 on insane and chaos, while each item you pick up adds time and each one you break takes it away, more so on harder levels.
 Added a message at the end of an endless or timed run that unlocks a difficulty or a mode, such as "Difficulty unlocked: Medium is now available to play.", before the session results.
 Removed the uncharted environment, which was never finished, so the game is smaller and comes with just the default environment, while you can still add environments of your own, as the customizing sounds document explains.
 Removed slides from the player shop's specials, since hand gliders now do the same from the items tab.

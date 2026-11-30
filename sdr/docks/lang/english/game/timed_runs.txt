@@ -8,15 +8,15 @@ Timed run, in play game after endless run, opens once you've got through a real 
 
 The clock.
 
-The clock starts at 60 seconds on easy, 50 on medium, 40 on hard, 30 on insane and 20 on chaos, and ticks down as you run. Every obstacle you get past the right way adds time, and every hit takes some away:
+The clock starts at 60 seconds on easy, 50 on medium, 40 on hard, 30 on insane and 20 on chaos, and ticks down as you run. Every obstacle you get past the right way adds time, every item you pick up adds a little, and every hit or item you break takes some away:
 
-Easy: 7 seconds a pass, 5 a hit.
-Medium: 6 seconds a pass, 5 a hit.
-Hard: 5 seconds a pass, 7 a hit.
-Insane: 4 seconds a pass, 8 a hit.
-Chaos: 4 seconds a pass, 10 a hit.
+Easy: 10 seconds a pass, 5 an item, 5 a hit, 5 a broken item.
+Medium: 9 seconds a pass, 4 an item, 5 a hit, 6 a broken item.
+Hard: 8 seconds a pass, 3 an item, 7 a hit, 7 a broken item.
+Insane: 7 seconds a pass, 2 an item, 8 a hit, 8 a broken item.
+Chaos: 7 seconds a pass, 2 an item, 10 a hit, 8 a broken item.
 
-A vehicle's or an aircraft's burst costs one hit, however many of its shots land.
+A vehicle's or an aircraft's burst costs one hit, however many of its shots land. An item counts whether you pick it up yourself or a helper or slide catches it, and breaks whether you run onto it, land on it or hit it with a weapon.
 As the clock drops past 45, 30, 15, 10 and 5 seconds, a sound plays and you're told how much is left. Once you've heard a warning, it only comes again after the clock climbs more than 10 seconds back above it.
 
 The finish line.

@@ -1,6 +1,6 @@
 ---
 name: project_timed_balance_plan
-description: SETTLED (2026-11-29, for 3.1, 2 sections): timed runs can barely or never be won, since clean passes can't keep the countdown ahead of the finish line; Q&A log
+description: COMPLETE (2026-11-29, 3.1's 10th entry, 2 sections): timed runs can barely or never be won, since clean passes can't keep the countdown ahead of the finish line; Q&A log
 metadata:
   type: project
 ---
@@ -34,10 +34,11 @@ A3 (dev): "yes."
 ## Settled design
 
 - timed_pass_seconds {10, 9, 8, 7, 7}.
-- A new timed_item_seconds 2: timed_pass() (timerun.nvgt, called from stat_add()) also adds it for any "<item>_picked_up" statistic (ammo packs, keys, shields, capsules, potions, teleporters, gliders; gold packs never come in timed runs), however it was picked up; a broken item adds nothing.
+- (As built, after the dev's two changes.) timed_item_seconds {5, 4, 3, 2, 2} added for each item picked up, however it was picked up, and timed_break_seconds {5, 6, 7, 8, 8} taken for each one broken, in timed_pass() (timerun.nvgt, from stat_add()), matched by name through timed_item_kinds. The first idea was 2 s for a pickup and nothing for a break.
 - Hits, finish lines, starting clocks and warnings unchanged.
 
 ## Sections (PLAN SETTLED 2026-11-29)
 
 1. Code: the tuning values and the item time in timed_pass().
-2. Docks: timed_runs.txt, then the changelog entry (3.1's 10th of 10).
+   BUILT and tested 2026-11-29 (both passed: the dev reached the finish line on easy; picking up an item added time). Changed after the test (dev): "picking up items should add 5 seconds, and breaking them should take 5. on medium, it's 4 for both, hard is 3 for both , and insaine/chaos is 2 for both." So timed_item_seconds {5, 4, 3, 2, 2}, added on a pickup and taken on a break, matched by name through timed_item_kinds (walls_broken, fake_doors_broken and ladders_broken also end in _broken). Then corrected (dev): "I just realized I got the item breaks in reverse." easy break 5 get 5, medium 6 and 4, hard 7 and 3, insane and chaos 8 and 2: timed_item_seconds {5, 4, 3, 2, 2} for a pickup, timed_break_seconds {5, 6, 7, 8, 8} for a break. The corrected values PASSED their test (2026-11-29). The changelog wording needs updating to match.
+2. WRITTEN 2026-11-29 (no tests for docks); PLAN COMPLETE. The changelog reworded (dev): "I think timed runs could always be won in earler game versions, but it was much harder to do so." So "Made it so timed runs are much easier to win, ...". Docks: timed_runs.txt, then the changelog entry (3.1's 10th of 10).
