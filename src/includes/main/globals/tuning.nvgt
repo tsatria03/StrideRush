@@ -337,6 +337,7 @@ const int animal_damage = 10;
 duck_time so the insect ends the window, not your crouch; a sting does insect_damage; its health grows with the belt's
 speed from insect_min_hp to insect_max_hp, as a vehicle's does. */
 const int insect_dive_time = 1000;
+const double insect_rush_time = 500; // a clap sets an insect off: it closes in on you in half the time it would have taken, never more than this many ms, then stings
 /* An insect closes in this many times as fast as a still obstacle seems to, like projectile_speed_factor but its own: at
 2, the same as a projectile, it flies toward you at the belt's speed and is heard as early in its countdown as one. A
 higher factor starts it farther out, and the belt's fade (belt_fade_ms) then hides it until after its countdown begins. */

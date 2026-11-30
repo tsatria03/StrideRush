@@ -24,6 +24,10 @@ double countdown_start;
 int hp;
 bool hovering = false; // reached you while you were crouched
 double hover_start = 0; // runtimer time it began hovering
+bool rushing = false; // set off by a clap: flying straight at you to sting (provoke_insect())
+double rush_from = 0; // where it was when the clap set it off
+double rush_start = 0; // runtimer time the rush began
+double rush_time = 0; // how long this rush takes (provoke_insect())
 bool spent = false; // stung, killed or passed on a slide: nothing more can happen to it
 int loopslot = -1;
 }
@@ -60,6 +64,7 @@ double insect_x(insect@ ins)
 {
 double player_pos = me.x + min(1, double(steptimer.elapsed) / current_step_time());
 if (ins.hovering) return player_pos;
+if (ins.rushing) return ins.rush_from + (player_pos - ins.rush_from) * min(1, (runtimer.elapsed - ins.rush_start) / ins.rush_time); // closing in on you over its rush_time
 return ins.meet_x + (insect_speed_factor - 1) * (ins.meet_x - player_pos);
 }
 /* Every frame: each loop to its place, and a hovering insect's watch: standing up stings at once, and so does its dive
@@ -70,6 +75,12 @@ for (uint i = 0; i < insects.length(); i++)
 {
 if (@insects[i] == null) continue;
 insect@ ins = insects[i];
+if (ins.rushing and !ins.spent and runtimer.elapsed - ins.rush_start >= ins.rush_time)
+{
+insect_sting(ins); // the rush arrives
+if (!running) return;
+continue;
+}
 if (ins.hovering and !ins.spent)
 {
 if (!is_ducked() or runtimer.elapsed - ins.hover_start >= insect_dive_time)
@@ -97,7 +108,7 @@ if (ins.spent)
 remove_insect(i);
 continue;
 }
-if (ins.hovering) continue;
+if (ins.hovering or ins.rushing) continue; // a rushing one stings when it arrives (insect_flight())
 if (me.x == ins.meet_x)
 {
 if (carried())
@@ -139,6 +150,33 @@ return;
 }
 insectpool.play_2d(hit_clip, 0, me.x, 0, me.x, false);
 if (blow != blow_shielded) p.play_stationary(get_pack_sound(voice_folder() + "*hit*"), false);
+}
+/* Called from a clap (empty_hand_sound() in forcefield.nvgt): a clap doesn't scare an insect, it sets it off. The nearest
+unspent insect within the hands' reach (the window a clap scares an animal from) rushes at you, in half the time it would
+have taken but never more than insect_rush_time, and stings as it arrives (insect_flight()); one hovering at you is already there and stings at once. True if one was set off. */
+bool provoke_insect()
+{
+insect@ target = null;
+for (uint i = 0; i < insects.length(); i++)
+{
+if (@insects[i] == null or insects[i].spent) continue;
+insect@ ins = insects[i];
+if (!ins.hovering and (me.x < hand_window_start(ins.meet_x, ins.countdown_start) or ins.meet_x < me.x)) continue;
+if (@target == null or ins.meet_x < target.meet_x) @target = ins;
+}
+if (@target == null) return false;
+if (target.hovering)
+{
+insect_sting(target);
+return true;
+}
+target.rush_from = insect_x(target);
+target.rush_start = runtimer.elapsed;
+double player_pos = me.x + min(1, double(steptimer.elapsed) / current_step_time());
+double left_ms = (target.meet_x - player_pos) * current_step_time(); // how long it would have taken to reach you
+target.rush_time = max(1, min(insect_rush_time, left_ms / 2)); // half that, never more than insect_rush_time, so a clap always brings it sooner
+target.rushing = true;
+return true;
 }
 // How far ahead of you an insect is right now, in tiles: 0 while it hovers at you, below 0 once it's behind you.
 double insect_distance(insect@ ins)
@@ -207,7 +245,7 @@ void insect_countdown()
 {
 for (uint i = 0; i < insects.length(); i++)
 {
-if (@insects[i] == null or insects[i].spent or insects[i].hovering) continue;
+if (@insects[i] == null or insects[i].spent or insects[i].hovering or insects[i].rushing) continue;
 play_countdown(insectpool, "insects", insects[i].meet_x, insects[i].countdown_start, insects[i].env);
 }
 }
