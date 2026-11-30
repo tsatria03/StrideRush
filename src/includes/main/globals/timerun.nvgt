@@ -1,7 +1,7 @@
 /* Timed runs. A mode after endless run in the mode menu: an endless run on one of the five levels (its speed, schedule,
 spacing, items, doors, damage, health and lives), plus two clocks on runtimer, so pausing freezes both.
 - The countdown starts at timed_start_seconds for the level; each clean pass (a stat in timed_pass_stats, so a
-  combination's parts each, not the pair) adds timed_pass_seconds, each hit (stat_caught(), a ladder's blow, a vehicle's
+  combination's parts each, not the pair) adds timed_pass_seconds, each item picked up adds timed_item_seconds and each broken takes timed_break_seconds, each hit (stat_caught(), a ladder's blow, a vehicle's
   burst once however many of its shots land) takes timed_hit_seconds. At zero: "Time's up."
 - The finish line is timed_finish_seconds of running; reached with time left: "You crossed the finish line."
 - T says both clocks; the countdown warns at timed_warn_seconds in the status buffer, once each as it drops past, again
@@ -48,10 +48,16 @@ double timed_finish_ms()
 {
 return timed_finish_seconds[run_difficulty] * 1000.0;
 }
-// From stat_add(): a clean pass adds the level's time.
+/* From stat_add(): a clean pass adds the level's time; an item picked up (by hand, a helper or a slide) adds the level's
+timed_item_seconds, and one broken (run onto, landed on or hit) takes timed_break_seconds. */
 void timed_pass(const string&in key)
 {
 if (!timed_run or !running or run_difficulty < 0) return;
+for (uint i = 0; i < timed_item_kinds.length(); i++)
+{
+if (key == timed_item_kinds[i] + "_picked_up") timed_bank += timed_item_seconds[run_difficulty] * 1000.0;
+else if (key == timed_item_kinds[i] + "_broken") timed_bank -= timed_break_seconds[run_difficulty] * 1000.0; // by name, since walls_broken is a clean pass
+}
 if (timed_pass_stats.find(key) < 0) return;
 timed_bank += timed_pass_seconds[run_difficulty] * 1000.0;
 }

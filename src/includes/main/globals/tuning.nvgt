@@ -153,12 +153,15 @@ const int[] schedule_join_times = {450, 400, 350, 300, 300, 250, 250, 200, 200, 
 const int chaos_level = 4; // difficulty_names' index of chaos, which ignores the schedule
 // The locks: easy is always open, and each other level opens after this many counted runs on the level below.
 const int difficulty_unlock_runs = 5;
-/* Timed runs: the countdown's start and the finish line in seconds of running; each clean pass adds and each hit takes
-away; a level opens after timed_unlock_runs completed timed runs on the one below; warnings as the countdown drops past
+/* Timed runs: the countdown's start and the finish line in seconds of running; each clean pass adds, each item picked up adds
+timed_item_seconds and each one broken takes timed_break_seconds, and each hit takes away; a level opens after timed_unlock_runs completed timed runs on the one below; warnings as the countdown drops past
 timed_warn_seconds, highest first, so a drop past several says only the lowest. */
 const int[] timed_start_seconds = {60, 50, 40, 30, 20};
 const int[] timed_finish_seconds = {300, 270, 240, 210, 180};
-const int[] timed_pass_seconds = {7, 6, 5, 4, 4};
+const int[] timed_pass_seconds = {10, 9, 8, 7, 7};
+const int[] timed_item_seconds = {5, 4, 3, 2, 2}; // each item picked up adds this, however it was picked up
+const int[] timed_break_seconds = {5, 6, 7, 8, 8}; // each item broken takes this away, run onto, landed on or hit
+const string[] timed_item_kinds = {"ammo_packs", "gold_packs", "keys", "steel_shields", "life_capsules", "health_potions", "hand_gliders", "hand_teleporters"};
 const int[] timed_hit_seconds = {5, 5, 7, 8, 10};
 const int timed_unlock_runs = 3;
 const int[] timed_warn_seconds = {45, 30, 15, 10, 5};
