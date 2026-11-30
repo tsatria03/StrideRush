@@ -64,7 +64,7 @@ The [[name]] links across these memories resolve to aidocks/general/<name>.md or
 - [Don't run or build the game](general/feedback_dont_run_or_build_the_game.md) — never launch or compile; the dev verifies
 - [Verify code while fixing](general/feedback_verify_code_while_fixing.md) — locate by symbol, confirm the finding, flag adjacent bugs
 - [No release records](general/feedback_no_release_records.md) — record version tags and their commits (2026-11-27), never GitHub releases; read git tags and build/version.txt for the current version
-- [Check git log](general/feedback_check_git_log_for_commits.md) — always check the latest commit before each section and at the start of every coding message (2026-11-28); the dev commits between turns; never commit unless asked
+- [Check git log](general/feedback_check_git_log_for_commits.md) — always check the latest commit before each section and at the start of every coding message (2026-11-28); the dev commits between turns; never commit unless asked; never split commits unless the dev says so (2026-11-30)
 - [Tag full versions](general/feedback_tag_full_versions.md) — when a changelog block reaches its last entry, ask "Shall I tag it?"; on yes, record the version, commit, tag and push (dev, 2026-11-28)
 - [Push tagged commits](general/feedback_push_tagged_commits.md) — Claude may push, or force push a moved tag, but only for tagged commits; never force push a branch (dev, 2026-11-28)
 - [Stage commits before big changes](general/feedback_stage_commits_before_big_changes.md) — flag a commit break point before a risky stage; before a big commit, say how many changes git shows and what they are

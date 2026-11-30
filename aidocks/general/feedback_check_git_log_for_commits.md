@@ -15,4 +15,6 @@ Dev rule (2026-11-28): "When I send you a coding related message, please make su
 
 When the dev does ask Claude to commit (2026-11-19: splitting the main and game reorg into 4 commits), use their "Major ... enhancements." style title (or the changelog entry for a feature), a short body saying what moved or changed, and end with the Co-Authored-By line for Claude; the dev approved it ("The co-author line is fine since you made the commits"). Stage by folder with git add -A so moves record as renames, and don't push unless asked.
 
+SPLITTING (dev, 2026-11-30): "Because your commit memmory rules are super inconsistent, from now on, I'll tell you when I'll need commits to be split." Claude had been offering or making its own splits (memory in a commit of its own, keys apart, code apart from docks), which kept changing. Now: never split on Claude's own initiative and never propose a split plan; when asked to commit, make one commit of everything, unless the dev says to split it and how. When the dev commits, don't suggest which files go where unless asked.
+
 **How to apply:** the repo was created 2026-11-01 (branch main, remote tsatria03/StrideRush; see [[project_runner_overview]]). Related: [[feedback_stage_commits_before_big_changes]].
