@@ -9,9 +9,10 @@ In a free run, modify step mode in the free run console switches between classic
 
 Taking steps.
 
-Press Z for your left foot and C for your right foot, or pull the left and right triggers on a joystick, stepping with the other foot every time. The belt still moves on its own beat, but with rhythmic steps it makes no footsteps, so the footsteps you hear are your own.
+Press the left arrow for your left foot and the right arrow for your right foot, or pull the left and right triggers on a joystick, stepping with the other foot every time. The belt still moves on its own beat, but with rhythmic steps it makes no footsteps, so the footsteps you hear are your own.
 A step is in time when your pace over your last few steps is within a quarter of a step of the belt's, and an in-time step plays the ground's footstep as usual. Your first step, with either foot, always counts. Slow Motion and Rush Hour change the belt's pace, so your steps should follow them.
 You don't step in the air, while crouched, on a slide or a hand glider, while a real door carries you, on a ladder, while you rebuild a floor breaker, or standing still in a free run. Afterwards, and after a force field throws you or a hand teleporter moves you, you start fresh, and either foot can go first.
+Switching lanes and using your hands, your weapons and your inventory give you the same fresh start, a moment to stop stepping before you slip, about 2 seconds at the slowest. A hand that picks up, opens, unlocks, switches off, grabs or scares something, a weapon hit that lands, and an item you use up give you it every time, so you can stop to grab an item, open a door or break a wall. A lane change, a swing or shot that misses, drawing a weapon, reloading or moving through your inventory gives it once, then not again until your next step.
 
 Slipping.
 

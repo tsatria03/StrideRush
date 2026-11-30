@@ -40,6 +40,7 @@ int rhythm_back_peak = 0; // the furthest back this slip
 int rhythm_good_count = 0; // good steps since the slip, or since a stumble or trip during it
 bool rhythm_stepped = false; // a good step since the last beat
 double rhythm_locked_until = -1; // a trip's lock on your feet, -1 for none
+bool rhythm_grace_spent = false; // a free action's grace already given since your last step (rhythm_action())
 double rhythm_trip_guard_until = -1; // after a trip's lock, no new trip until then; stepping too fast just plays no footstep
 // A fall's or trip's share of your full health from percents, for the run's level (a free run's own), the last with none.
 int rhythm_level_percent(const int[]&in percents)
@@ -80,6 +81,7 @@ rhythm_slip = 0;
 rhythm_scuff_slot = -1;
 rhythm_locked_until = -1;
 rhythm_trip_guard_until = -1;
+rhythm_grace_spent = false;
 clear_rhythm_pace();
 }
 /* Stepping pauses in the air (a jump or a trampoline flight), crouched, on a slide or a glide, carried through a real
@@ -170,6 +172,7 @@ void take_rhythm_step(int foot)
 {
 double now = runtimer.elapsed;
 int beat = current_step_time();
+rhythm_grace_spent = false; // any step earns the next free action its grace
 if (foot == rhythm_last_foot)
 {
 if (foot != rhythm_stumble_foot) rhythm_stumble(foot);
@@ -242,6 +245,22 @@ int rhythm_fall_beats()
 {
 int beats = rhythm_fall_time / current_step_time();
 return beats < rhythm_fall_min ? rhythm_fall_min : beats;
+}
+/* An action that takes your mind off your feet gives you the start grace, as after a jump: rhythm_start_beats before a
+missed beat counts, and either foot can go first. renewable is an action on something real, which can be repeated
+until it's done: a hand that picks up, opens, unlocks, switches off, grabs, opens a corridor or scares something, a
+weapon hit that lands, or an item used up. Anything else (a lane change, a swing or shot that hits nothing, drawing a
+weapon, reloading, moving through your inventory) gives it once, then not again until you've taken a step, so it can
+never carry you instead of your feet. Only while you're in step, never while slipping, dragged or tripped. */
+void rhythm_action(bool renewable)
+{
+if (!rhythmic_steps or rhythm_slip != 0 or rhythm_locked_until >= 0 or rhythm_paused()) return;
+if (!renewable)
+{
+if (rhythm_grace_spent) return;
+rhythm_grace_spent = true;
+}
+clear_rhythm_pace();
 }
 // True while a drag holds you in place (step_check(), game.nvgt).
 bool rhythm_held()

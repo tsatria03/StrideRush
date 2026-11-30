@@ -116,22 +116,32 @@ if (climbing)
 if (!helper_working("ladder_helper")) climb_hand(left, right); // the helper climbs, so a stray press can't break its rhythm
 return;
 }
-if (grab_ladder(left, right)) return;
+if (grab_ladder(left, right))
+{
+rhythm_action(true); // steps.nvgt
+return;
+}
 // At a floor breaker's edge your hands rebuild it; a press in its window opens its corridor (floor_breaker.nvgt).
 if (repairing)
 {
 if (!helper_working("floor_helper")) repair_hand(left, right); // likewise for the floor helper
 return;
 }
-if (open_floor_breaker(left, right)) return;
+if (open_floor_breaker(left, right))
+{
+rhythm_action(true);
+return;
+}
 forcefield@ target = forcefield_in_reach();
 // No field counting down: the same press can act on a door, or else pick up an ammo pack, a key, a shield, a capsule, a potion, a teleporter or a glider, or does nothing.
 if (@target == null)
 {
-if (!open_door() and !pick_up_ammopack() and !pick_up_goldpack() and !pick_up_key() and !pick_up_shield() and !pick_up_capsule() and !pick_up_potion() and !pick_up_teleporter() and !pick_up_glider()) empty_hand_sound(left, right);
+if (open_door() or pick_up_ammopack() or pick_up_goldpack() or pick_up_key() or pick_up_shield() or pick_up_capsule() or pick_up_potion() or pick_up_teleporter() or pick_up_glider()) rhythm_action(true);
+else empty_hand_sound(left, right);
 return;
 }
 press_forcefield_switch(target);
+rhythm_action(true);
 if (left) left_used_on_field = true;
 if (right) right_used_on_field = true;
 }
@@ -176,7 +186,7 @@ if (both)
 {
 woosh_pending_side = 0; // the waiting woosh becomes this clap
 p.play_stationary(get_pack_sound("main/misc/player/global/*clap*"), false);
-scare_animal(); // a clap scares off the nearest animal in reach, if there is one
+if (scare_animal()) rhythm_action(true); // a clap scares off the nearest animal in reach, if there is one
 provoke_insect(); // but an insect in reach rushes in and stings (insect.nvgt)
 return;
 }

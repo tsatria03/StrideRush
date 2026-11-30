@@ -60,6 +60,7 @@ b.x += 1;
 if (b.loopslot > -1) bulletpool.update_sound_2d(b.loopslot, 0, int(b.x));
 if (bullet_hits(b))
 {
+rhythm_action(true); // a shot that lands (steps.nvgt)
 remove_bullet(i);
 break;
 }

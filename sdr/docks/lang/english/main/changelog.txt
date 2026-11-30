@@ -1,3 +1,6 @@
+New in 3.3.
+Made it so with rhythmic steps you now step with the left and right arrows, while Z and C switch lanes along with Q and E.
+Made it so with rhythmic steps, switching lanes, using your hands, landing a hit with a weapon or using up an item now gives you a moment before you need to step again, so you can stop to grab an item or open a door without slipping.
 New in 3.2.
 Removed the Z and C readouts for your distance and speed, which are now in view session statuses in the pause menu, since Z and C are your feet in rhythmic steps.
 Added rhythmic steps to endless and timed runs, chosen alongside classic steps, where you take every step yourself with Z and C in time with the belt, slipping back if you fall behind, with records and achievements of their own.

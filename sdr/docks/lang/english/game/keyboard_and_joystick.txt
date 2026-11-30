@@ -8,10 +8,10 @@ These are the keys to start with, and you can change any of them in the keyboard
 
 Space, up arrow or letter W: Jumps.
 Down arrow or letter S: Crouches, to duck under projectiles and to fight insects.
-Left arrow or letter Q: Moves one lane to the left.
-Right arrow or letter E: Moves one lane to the right.
-Letter Z: With rhythmic steps, steps with your left foot.
-Letter C: With rhythmic steps, steps with your right foot.
+Letter Z or letter Q: Moves one lane to the left.
+Letter C or letter E: Moves one lane to the right.
+Left arrow: With rhythmic steps, steps with your left foot.
+Right arrow: With rhythmic steps, steps with your right foot.
 Letter A: Uses your left hand, to switch off a force field, open a door or pick up an item.
 Letter D: Uses your right hand, to switch off a force field, open a door or pick up an item.
 Both hand keys together, A and D: Claps, to scare away an animal. With nothing for your hands to do, a single hand makes a whoosh and a clap is just a clap.
