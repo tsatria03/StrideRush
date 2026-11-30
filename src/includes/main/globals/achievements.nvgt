@@ -81,13 +81,39 @@ if (achievement_earned(a) or a.scope == "timed") continue; // timed ones are che
 if (achievement_progress(a) >= a.threshold) earn_achievement(a);
 }
 }
-// Earned for good: its sound, "Achievement unlocked: First Steps. Run 1,000 steps over all your runs." in the buffer, and saved at once.
+/* True once a run has started to end (silence_run(), endrun.nvgt), until the next one starts: an achievement earned then
+waits for show_end_achievements(), since the run's sounds are stopping and the results would talk over it. */
+bool run_ending = false;
+string[] pending_achievement_lines; // each waiting achievement's line, with its sound in pending_achievement_sounds
+string[] pending_achievement_sounds;
+/* Earned for good and saved at once. Mid-run: its sound, and "Achievement unlocked: First Steps. Run 1,000 steps over all
+your runs." in the buffer. As a run ends or after it (a quit too): the same, but in a dialog before the results. */
 void earn_achievement(achievement@ a)
 {
 earned_achievements.set(a.id, true);
-p.play_stationary(get_pack_sound("main/misc/global/" + (a.scope == "lifetime" ? "*achlife*" : "*achsession*")), false); // timed run ones are single-run, like session
-speak_buffer("Achievement unlocked: " + a.name + ". " + achievement_description(a), "achievements"); // how you got it too
 writegame();
+string clip = get_pack_sound("main/misc/global/" + (a.scope == "lifetime" ? "*achlife*" : "*achsession*")); // timed run ones are single-run, like session
+string line = translate("Achievement unlocked: " + a.name + ". " + achievement_description(a)); // how you got it too, translated here so the language template finds it
+if (run_ending or !running)
+{
+pending_achievement_lines.insert_last(line);
+pending_achievement_sounds.insert_last(clip);
+return;
+}
+p.play_stationary(clip, false);
+speak_buffer(line, "achievements");
+}
+// From play_game() after a run, before the unlocks: each achievement earned as it ended, its sound and a dialog.
+void show_end_achievements()
+{
+for (uint i = 0; i < pending_achievement_lines.length(); i++)
+{
+p.play_stationary(pending_achievement_sounds[i], false);
+dlgmessage_return(pending_achievement_lines[i]);
+}
+pending_achievement_lines.resize(0);
+pending_achievement_sounds.resize(0);
+run_ending = false;
 }
 // Every stat a session achievement reads, once each: the stats whose best single run is kept.
 string[] best_run_stats()

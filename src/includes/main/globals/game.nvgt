@@ -56,6 +56,7 @@ reset_timed(); // a timed run's clocks, once runtimer has restarted (timerun.nvg
 start_run_stats(); // an endless run starts a fresh session (stats.nvgt)
 start_run_audio();
 wait_for_enter_up(); // the Enter that started the run, held, would otherwise carry in as the use key (pause_menu.nvgt)
+run_ending = false; // a fresh run announces its achievements as they come
 running = true;
 run_loop();
 end_run_stats(); // the session into the lifetime and saved, however the run ended (stats.nvgt)

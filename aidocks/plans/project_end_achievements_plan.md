@@ -1,6 +1,6 @@
 ---
 name: project_end_achievements_plan
-description: WAITING for 3.2 (raised 2026-11-29): achievements earned as a run ends are announced in dialogs before the results, since their sound and buffer line get cut off; approach agreed, not yet planned in full; Q&A log
+description: COMPLETE (2026-11-29, 3.2's 1st entry, both sections built together at the dev's word): achievements earned as a run ends are announced in dialogs before the results, since their sound and buffer line get cut off; approach agreed, not yet planned in full; Q&A log
 metadata:
   type: project
 ---
@@ -23,3 +23,12 @@ The dev (2026-11-29), testing the timed balance: "Sometimes they show up as you 
 
 ## Q&A log
 
+Q1. The changelog wording (3.2's first, opening it): "Fixed a bug where an achievement earned as a run ended, such as reaching a timed run's finish line, was cut off, so each one now comes in a dialog before your session results." Two sections, code then docks (achievements.txt).
+A1 (dev): "Yes. Is the code small? If so, I suggest doing both sections."
+
+## Built (2026-11-29)
+
+- run_ending (achievements.nvgt), set in silence_run() (endrun.nvgt), cleared as a run starts (game.nvgt) and after show_end_achievements(); earn_achievement() queues the line (through translate(), so the template still finds it) and its clip while run_ending or !running; play_game() calls show_end_achievements() then show_unlocks().
+- A first build named a variable sound, a type name, and failed to compile ("Illegal variable name 'sound'"); renamed clip ([[project_angelscript_reserved_words]]).
+- Test 1 PASSED with a temporary override letting an earned timed achievement announce again (Beat the Clock at an easy finish), since removed.
+- Docks: achievements.txt; changelog opened New in 3.2, build/version.txt 3.2.

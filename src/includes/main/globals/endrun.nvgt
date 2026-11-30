@@ -75,6 +75,7 @@ wait(5);
 // Stops the run's music, ambience and every obstacle, so only the death sounds are heard.
 void silence_run()
 {
+run_ending = true; // achievements from here on wait for a dialog (achievements.nvgt)
 stop_run_audio();
 clear_run_objects();
 }

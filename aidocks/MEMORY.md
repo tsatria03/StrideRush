@@ -93,7 +93,7 @@ The [[name]] links across these memories resolve to aidocks/general/<name>.md or
 - [Presets need a driving need](general/feedback_presets_need_driving_need.md) — no presets or type abstractions without a real pain point
 
 ## Plans
-- [End-of-run achievements plan](plans/project_end_achievements_plan.md) — WAITING for 3.2 (2026-11-29): achievements earned as a run ends shown as dialogs before the unlocks and results, approach agreed; Q&A log
+- [End-of-run achievements plan](plans/project_end_achievements_plan.md) — COMPLETE (2026-11-29, 3.2's 1st entry): achievements earned as a run ends shown as dialogs before the unlocks and results; Q&A log
 - [Timed balance plan](plans/project_timed_balance_plan.md) — COMPLETE (2026-11-29, 3.1's 10th entry): passes 10 to 7 s, items add 5 to 2 and breaks take 5 to 8, since timed runs were barely or never winnable, passes can't outpace the finish line; Q&A log
 - [Unlock announcements plan](plans/project_unlock_announcements_plan.md) — COMPLETE (2026-11-29, 3.1's 9th entry, 2 sections): dialogs before the results announcing difficulty and mode unlocks earned in endless and timed runs; Q&A log
 - [Hand glider plan](plans/project_hand_glider_plan.md) — COMPLETE (2026-11-28, 3.1's 6th and 7th entries, 4 sections): a portable slide found on the belt and sold in the items tab, the slide special leaving the shop; Q&A log

@@ -5,7 +5,7 @@ View game achievements, in the game menu, holds over 100 achievements to work to
 How achievements work.
 
 Session achievements are earned within a single run, and lifetime achievements add up over all of your runs. Endless runs count toward them, and timed runs have a few of their own, while practice runs and free runs never earn achievements.
-The moment you earn one, mid-run or as a run ends, a sound plays and the game tells you its name and what you did, and the message is kept in the achievements speech buffer. Each achievement is earned once and stays earned for good, unless you clear all of your game progress.
+The moment you earn one during a run, a sound plays and the game tells you its name and what you did, and the message is kept in the achievements speech buffer. One you earn as a run ends, such as reaching a timed run's finish line, comes after it instead, with its sound and a message you close with enter, before any unlocks and your session results. Each achievement is earned once and stays earned for good, unless you clear all of your game progress.
 
 The achievements menu.
 

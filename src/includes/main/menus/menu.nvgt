@@ -378,6 +378,7 @@ run_died = false;
 reaches the after death menu. */
 int life_count = practicing ? practice_lives : (free_run ? free_lives : (only_type == "all" ? starting_lives : debug_lives));
 start_run(speed, life_count, only_type, can_run_out == 1, practicing, level);
+show_end_achievements(); // achievements earned as the run ended, first (achievements.nvgt)
 show_unlocks(); // a difficulty or mode the run just opened, before the results (difficulty.nvgt)
 if (run_died and !restart_run_requested and after_death_menu()) restart_run_requested = true;
 }
