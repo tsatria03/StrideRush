@@ -4,7 +4,7 @@ You can play Stride Rush with the keyboard, or with a joystick or game controlle
 
 Keyboard commands.
 
-These are the keys to start with, and you can change any of them in the keyboard tab of the settings menu, though not during a run. Most keys repeat while you hold them, at your keyboard's repeat rate, and you can change any key's trigger in the keyboard tab of the settings menu. These are the following:
+These are the keys to start with, and you can change any of them in the keyboard tab of the settings menu, though not during a run. The readouts, including your ammo, the inventory keys and the volume keys repeat while you hold them, at your keyboard's repeat rate, while jumping, changing lanes, your hands and reloading act once for each press, and you can change any key's trigger in the keyboard tab of the settings menu. These are the following:
 
 Space, up arrow or letter W: Jumps.
 Down arrow or letter S: Crouches, to duck under projectiles and to fight insects.
