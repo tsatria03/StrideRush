@@ -125,9 +125,12 @@ return "";
 }
 /* A lane change on the ground on a ledge (lane_input(), lane.nvgt) drops you into what it's beside: the ledge's fall, together with
 the usual fall in, as if you'd run into it, but with its own cause for the death line and outcome. True if you slipped.
-A safety net still catches you. A floor breaker already repaired or crossed has nothing to fall into. */
-bool ledge_slip()
+A safety net still catches you. A floor breaker already repaired or crossed has nothing to fall into. by_step is a
+rhythmic step's stumble or trip there instead (steps.nvgt), which the practice death line tells apart. */
+bool ledge_slip_by_step = false;
+bool ledge_slip(bool by_step = false)
 {
+ledge_slip_by_step = by_step;
 if (!is_grounded() or carried()) return false; // in the air, or carried on a slide or flight, you're above the ledge
 for (uint i = 0; i < hazards.length(); i++)
 {

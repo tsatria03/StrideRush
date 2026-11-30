@@ -37,7 +37,7 @@ reset_lane();
 give_debug_shield(); // after clear_inventory(), so the debug shield isn't wiped
 reset_spawner();
 reset_heartbeat(); // a fresh heart, its first beat on the run's first frame
-reset_rhythm(); // no foot yet (steps.nvgt)
+reset_rhythm(true); // no foot yet, and nothing from the last run's drag (steps.nvgt)
 update_listeners();
 }
 /* Normally start_step_time, starting_lives, every obstacle type, and a run that ends when lives run out; the source-only
@@ -215,6 +215,7 @@ jump_check();
 duck_check();
 hand_check(); // also before step_check(), so a switch press on the step's frame counts on the warn5 step
 rhythm_check(); // rhythmic steps' feet (steps.nvgt)
+if (!running) break; // a fall off the back or a trip ended the run
 step_check();
 if (!running) break; // an obstacle hit on this step ended the run; skip the rest of the frame
 spike_swing();
@@ -305,7 +306,12 @@ powerup_check();
 surface_check(); // before the footstep, so a new surface is heard on its first step
 // A throw lands with the tile's landing sound instead of a footstep, without the player's own land sound.
 if (thrown) play_landing(false);
-else if (!rhythmic_steps) play_step(); // with rhythmic steps, your feet play it (steps.nvgt)
+else if (!rhythmic_steps) play_step();
+else
+{
+rhythm_beat(); // your feet play the footsteps, and a drag its steps (steps.nvgt)
+if (!running) return;
+}
 hazard_countdown();
 spike_countdown();
 mine_countdown();

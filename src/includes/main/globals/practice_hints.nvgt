@@ -52,6 +52,11 @@ string practice_death_text()
 {
 string how = "";
 if (last_caught == "hazards") how = "You fell into a hazard. Jump just before you reach the edge.";
+else if (last_caught == "hazard_ledge" and ledge_slip_by_step) how = "You stumbled on a hazard's ledge and fell in. Keep your steps in time at the edge, or jump over it.";
+else if (last_caught == "floor_breaker_ledge" and ledge_slip_by_step) how = "You stumbled on a floor breaker's ledge and fell in. Keep your steps in time at the edge.";
+else if (last_caught == "belt_fall") how = "You fell off the back of the belt. Keep stepping in time with the belt, and if you slip, step in time again to win your place back.";
+else if (last_caught == "stumble") how = "You stumbled by stepping with the same foot twice. Always step with the other foot.";
+else if (last_caught == "trip") how = "You tripped by stepping too fast. Step in time with the belt, not ahead of it.";
 else if (last_caught == "hazard_ledge") how = "You switched lanes on a hazard's ledge and fell in. Stay in your lane at the edge, or jump before you switch.";
 else if (last_caught == "floor_breaker_ledge") how = "You switched lanes on a floor breaker's ledge and fell in. Stay in your lane at the edge, or jump before you switch.";
 else if (last_caught == "spikes") how = "A spike hit you. Jump as its last countdown cue plays to sail over it.";

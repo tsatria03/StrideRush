@@ -218,6 +218,9 @@ if (cause == "vehicles") return "a vehicle ramming you";
 if (cause == "vehicle_shots") return "a vehicle's shot";
 if (cause == "aircrafts") return "an aircraft landing on you";
 if (cause == "aircraft_shots") return "an aircraft's shot";
+if (cause == "belt_fall") return "falling off the back of the belt";
+if (cause == "stumble") return "stumbling over your own feet";
+if (cause == "trip") return "tripping by stepping too fast";
 return "none";
 }
 // A whole number with a comma every three digits: 4000 reads "4,000".
