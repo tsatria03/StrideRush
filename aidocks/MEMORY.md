@@ -93,6 +93,7 @@ The [[name]] links across these memories resolve to aidocks/general/<name>.md or
 - [Presets need a driving need](general/feedback_presets_need_driving_need.md) — no presets or type abstractions without a real pain point
 
 ## Plans
+- [Timed balance plan](plans/project_timed_balance_plan.md) — SETTLED (2026-11-29, for 3.1, 2 sections): passes 10 to 7 s and 2 s per item, since timed runs were barely or never winnable, passes can't outpace the finish line; Q&A log
 - [Unlock announcements plan](plans/project_unlock_announcements_plan.md) — COMPLETE (2026-11-29, 3.1's 9th entry, 2 sections): dialogs before the results announcing difficulty and mode unlocks earned in endless and timed runs; Q&A log
 - [Hand glider plan](plans/project_hand_glider_plan.md) — COMPLETE (2026-11-28, 3.1's 6th and 7th entries, 4 sections): a portable slide found on the belt and sold in the items tab, the slide special leaving the shop; Q&A log
 - [Swing voices plan](plans/project_swing_voices_plan.md) — COMPLETE (2026-11-28, 3.1's 4th entry, tested by the dev): the character's voice on every melee swing, following the character gender; Q&A log
