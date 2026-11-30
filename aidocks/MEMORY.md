@@ -93,6 +93,7 @@ The [[name]] links across these memories resolve to aidocks/general/<name>.md or
 - [Presets need a driving need](general/feedback_presets_need_driving_need.md) — no presets or type abstractions without a real pain point
 
 ## Plans
+- [Timed unlock five plan](plans/project_timed_unlock_five_plan.md) — COMPLETE (2026-11-29, 3.2's 5th entry): timed levels open after 5 like endless, levels already open kept; Q&A log
 - [Pack steps plan](plans/project_pack_steps_plan.md) — COMPLETE (2026-11-29, 3.2's 4th entry): pack menus counting 1 to 10, then tens, then hundreds to 1,000; Q&A log
 - [Insect clap death plan](plans/project_insect_clap_death_plan.md) — COMPLETE (2026-11-29, 3.2's 3rd entry): a practice death from a clapped insect says so; Q&A log
 - [Insect clap plan](plans/project_insect_clap_plan.md) — COMPLETE (2026-11-29, 3.2's 2nd entry): clapping at an insect makes it rush you, in half its flight time capped at 500 ms, and sting; Q&A log
