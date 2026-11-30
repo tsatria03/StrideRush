@@ -48,8 +48,11 @@ finish_run();
 /* A fatal blow on the last life. The caller plays the object's sounds (a spike's hit, a mine's explode and hit) through p
 just before this, which silence_run() leaves alone. Those and the player's death play together; only once ALL of them
 have finished does the tile's fall play, so nothing is cut off. Enter skips, as in dlgplay. */
+bool hit_fall_played = false; // the fall already played as you went (a fall off the back of the belt, steps.nvgt), so no tile fall after the death
 void end_run_hit()
 {
+bool fall_played = hit_fall_played;
+hit_fall_played = false;
 // A practice run, or a free run on practice deaths, never ends: its last life lost is a practice death instead, set down just past what caught you.
 if (practice_deaths())
 {
@@ -62,7 +65,7 @@ string tile = tile_folder(me.x); // the ground you died on: a ledge's own fall, 
 silence_run();
 dlgplay(get_pack_sound(voice_folder() + "*death*"));
 wait_for_pool(p);
-if (tile != "") dlgplay(get_pack_sound(tile + "*fall*"));
+if (tile != "" and !fall_played) dlgplay(get_pack_sound(tile + "*fall*"));
 finish_run();
 }
 // Blocks until every sound in the pool has finished, or Enter is pressed.

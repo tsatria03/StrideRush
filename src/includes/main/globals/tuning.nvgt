@@ -152,7 +152,8 @@ rhythm_miss_percent of a beat (rhythm_start_beats after a fresh start) is a miss
 back takes rhythm_min_pairs good pairs after a short drag, up to rhythm_max_pairs near the fall; you fall off once
 carried back rhythm_fall_time ms worth of beats, never fewer than rhythm_fall_min (8 at 2 steps a second). Falling off
 costs a share of your full health by level, rhythm_fall_percents from easy to chaos, and a stumble or trip
-rhythm_trip_percents, each the last with no level; a trip locks your feet for rhythm_trip_lock ms. */
+rhythm_trip_percents, each the last with no level; a trip locks your feet for rhythm_trip_lock ms, and can't come again
+for rhythm_trip_guard ms after that. */
 const int[] rhythm_top_step_times = {250, 200, 167, 143, 125};
 const int rhythm_pace_steps = 4;
 const int rhythm_pace_window = 25;
@@ -165,6 +166,7 @@ const int rhythm_fall_min = 8;
 const int[] rhythm_fall_percents = {60, 70, 80, 90, 100};
 const int[] rhythm_trip_percents = {2, 4, 6, 8, 10};
 const int rhythm_trip_lock = 2000;
+const int rhythm_trip_guard = 5000;
 /* The schedule: on easy to insane, each of these types and items joins the mix once the belt reaches its step time, in
 the same order as schedule_types. Anything not listed is in from the start: hazards, spikes and mines, health potions,
 life capsules and steel shields, and keys, which come before every real door outside the schedule. Chaos has everything

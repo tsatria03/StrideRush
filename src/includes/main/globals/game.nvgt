@@ -250,8 +250,8 @@ run_input();
 }
 void step_check()
 {
-// A ladder holds you where you are while you climb (ladder.nvgt), and a floor breaker's edge while you repair it, and a free run until you start running (freerun.nvgt).
-if (climbing or repairing or free_standing())
+// A ladder holds you where you are while you climb (ladder.nvgt), and a floor breaker's edge while you repair it, a free run until you start running (freerun.nvgt), and a rhythmic drag until you're back in step (steps.nvgt).
+if (climbing or repairing or free_standing() or rhythm_held())
 {
 steptimer.restart();
 return;
@@ -306,12 +306,7 @@ powerup_check();
 surface_check(); // before the footstep, so a new surface is heard on its first step
 // A throw lands with the tile's landing sound instead of a footstep, without the player's own land sound.
 if (thrown) play_landing(false);
-else if (!rhythmic_steps) play_step();
-else
-{
-rhythm_beat(); // your feet play the footsteps, and a drag its steps (steps.nvgt)
-if (!running) return;
-}
+else if (!rhythmic_steps) play_step(); // with rhythmic steps, your feet play it (steps.nvgt)
 hazard_countdown();
 spike_countdown();
 mine_countdown();

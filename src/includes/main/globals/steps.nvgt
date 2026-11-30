@@ -19,22 +19,28 @@ within rhythm_pace_window percent either side it's good and plays the surface's 
 slower is a missed beat; faster, judged over at least two gaps, is a trip. The first step after a fresh start is always
 good, either foot. Everything is timed on runtimer, which the pause menu freezes. */
 int rhythm_last_foot = 0; // -1 left, 1 right, 0 none yet
+int rhythm_stumble_foot = 0; // the foot you just stumbled on, ignored until the other foot steps; 0 for none
 double rhythm_last_step_at = -1; // runtimer.elapsed at the last step, -1 for none yet
 double rhythm_fresh_at = 0; // when the pace last started fresh, for the grace before a first step
 double[] rhythm_gaps; // the last few gaps between steps, oldest first
 /* Slipping. A missed beat (no step for rhythm_miss_percent of a beat, or rhythm_start_beats after a fresh start, or a
 step too slow) plays the surface's scuff, none on a ledge; after the scuff's own length, dragstart (main/misc/global),
-then dragstep on every beat while you're dragged. Each beat with no good step since the last one carries you a beat
+then dragstep on every beat while you're dragged, and while you're dragged the belt holds you where you are, as a
+ladder does (rhythm_held()): no distance, nothing new reaching you, and everything on the belt waiting with you. A good step while the scuff still plays cuts it off and cancels the
+slip, with no drag at all; a stumble's slip can't be caught that way. Each beat with no good step since the last one carries you a beat
 further back (rhythm_back); rhythm_fall_beats() back and you fall off. Good steps while slipping play their footsteps
 alongside the drag steps, and once you've taken rhythm_min_pairs to rhythm_max_pairs good pairs, more the further back
 you were carried, dragstop plays and you're back in step. */
 int rhythm_slip = 0; // 0 in step, 1 slipping (the scuff or a stumble's trip playing), 2 dragged
 double rhythm_drag_at = 0; // when a slip's drag starts
+double rhythm_next_drag_beat = 0; // when the next dragstep plays, on runtimer, since the held step timer has no ticks
+int rhythm_scuff_slot = -1; // the scuff playing in p while a slip can still be caught, -1 for none
 int rhythm_back = 0; // beats carried back with no good step
 int rhythm_back_peak = 0; // the furthest back this slip
 int rhythm_good_count = 0; // good steps since the slip, or since a stumble or trip during it
 bool rhythm_stepped = false; // a good step since the last beat
 double rhythm_locked_until = -1; // a trip's lock on your feet, -1 for none
+double rhythm_trip_guard_until = -1; // after a trip's lock, no new trip until then; stepping too fast just plays no footstep
 // A fall's or trip's share of your full health from percents, for the run's level (a free run's own), the last with none.
 int rhythm_level_percent(const int[]&in percents)
 {
@@ -59,6 +65,7 @@ return length < 0 ? 0 : length;
 void clear_rhythm_pace()
 {
 rhythm_last_foot = 0;
+rhythm_stumble_foot = 0;
 rhythm_last_step_at = -1;
 rhythm_gaps.resize(0);
 rhythm_fresh_at = runtimer.elapsed;
@@ -70,7 +77,9 @@ void reset_rhythm(bool quiet = false)
 {
 if (rhythm_slip == 2 and !quiet) play_rhythm_clip("main/misc/global/*dragstop*");
 rhythm_slip = 0;
+rhythm_scuff_slot = -1;
 rhythm_locked_until = -1;
+rhythm_trip_guard_until = -1;
 clear_rhythm_pace();
 }
 /* Stepping pauses in the air (a jump or a trampoline flight), crouched, on a slide or a glide, carried through a real
@@ -101,6 +110,12 @@ rhythm_locked_until = -1;
 clear_rhythm_pace();
 }
 if (rhythm_slip == 1 and now >= rhythm_drag_at) start_rhythm_drag();
+if (rhythm_slip == 2 and now >= rhythm_next_drag_beat)
+{
+rhythm_next_drag_beat += beat;
+rhythm_beat();
+if (!running or rhythm_slip != 2) return; // the run ended, or you fell off and start fresh
+}
 if (rhythm_slip == 0)
 {
 bool started = rhythm_last_step_at >= 0;
@@ -108,7 +123,7 @@ double since = now - (started ? rhythm_last_step_at : rhythm_fresh_at);
 double allowed = started ? beat * rhythm_miss_percent / 100.0 : beat * rhythm_start_beats;
 if (since > allowed)
 {
-start_rhythm_slip(rhythm_scuff());
+start_rhythm_slip(rhythm_scuff(), true);
 return;
 }
 }
@@ -117,16 +132,20 @@ int foot = left ? -1 : 1;
 if (left and right) foot = rhythm_last_foot == -1 ? 1 : -1;
 take_rhythm_step(foot);
 }
-// The surface's scuff for a missed beat, and its length; none on a ledge.
+// The surface's scuff for a missed beat, kept in rhythm_scuff_slot, and its length; none on a ledge.
 double rhythm_scuff()
 {
+rhythm_scuff_slot = -1;
 string folder = tile_folder(me.x);
 if (folder == "" or on_ledge(me.x)) return 0;
-return rhythm_clip_length(play_rhythm_clip(folder + "*scuff*"));
+rhythm_scuff_slot = play_rhythm_clip(folder + "*scuff*");
+return rhythm_clip_length(rhythm_scuff_slot);
 }
-// A slip begins: the drag starts after delay ms, the length of what's playing (a scuff or a stumble's trip), at once for none.
-void start_rhythm_slip(double delay)
+/* A slip begins: the drag starts after delay ms, the length of what's playing (a scuff or a stumble's trip), at once for
+none. Only a scuffed slip can be caught before its drag. */
+void start_rhythm_slip(double delay, bool scuffed = false)
 {
+if (!scuffed) rhythm_scuff_slot = -1;
 rhythm_slip = 1;
 rhythm_back = 0;
 rhythm_back_peak = 0;
@@ -139,10 +158,12 @@ if (delay <= 0) start_rhythm_drag();
 void start_rhythm_drag()
 {
 rhythm_slip = 2;
+rhythm_next_drag_beat = runtimer.elapsed + current_step_time();
+rhythm_scuff_slot = -1;
 play_rhythm_clip("main/misc/global/*dragstart*");
 rhythm_recover_check(); // good steps taken while the scuff played count
 }
-/* One foot down. The same foot twice is a stumble. While slipping, a gap of more than a missed beat starts the pace
+/* One foot down. The same foot twice is a stumble, once: pressing it again does nothing until the other foot steps. While slipping, a gap of more than a missed beat starts the pace
 fresh, so a stale gap never spoils the steps that win you back. */
 void take_rhythm_step(int foot)
 {
@@ -150,9 +171,10 @@ double now = runtimer.elapsed;
 int beat = current_step_time();
 if (foot == rhythm_last_foot)
 {
-rhythm_stumble();
+if (foot != rhythm_stumble_foot) rhythm_stumble(foot);
 return;
 }
+rhythm_stumble_foot = 0;
 if (rhythm_slip != 0 and rhythm_last_step_at >= 0 and now - rhythm_last_step_at > beat * rhythm_miss_percent / 100.0) clear_rhythm_pace();
 if (rhythm_last_step_at >= 0)
 {
@@ -162,6 +184,7 @@ if (rhythm_gaps.length() > uint(rhythm_pace_steps)) rhythm_gaps.remove_at(0);
 rhythm_last_foot = foot;
 rhythm_last_step_at = now;
 int verdict = rhythm_pace(beat);
+if (verdict == 2 and now < rhythm_trip_guard_until) verdict = 3; // just tripped: rushing again gets no footstep, not another trip
 if (verdict == 2)
 {
 rhythm_trip();
@@ -169,12 +192,20 @@ return;
 }
 if (verdict == 1)
 {
-if (rhythm_slip == 0) start_rhythm_slip(rhythm_scuff()); // too slow: a missed beat
+if (rhythm_slip == 0) start_rhythm_slip(rhythm_scuff(), true); // too slow: a missed beat
 return;
 }
 if (verdict == 3) return; // a little fast, too soon to call a trip: no footstep
 play_step();
 if (rhythm_slip == 0) return;
+if (rhythm_slip == 1 and rhythm_scuff_slot >= 0)
+{
+// Caught in time: the scuff stops and you're back in step, never dragged.
+p.destroy_sound(rhythm_scuff_slot);
+rhythm_scuff_slot = -1;
+rhythm_slip = 0;
+return;
+}
 rhythm_stepped = true;
 rhythm_good_count++;
 rhythm_recover_check();
@@ -210,8 +241,12 @@ int rhythm_fall_beats()
 int beats = rhythm_fall_time / current_step_time();
 return beats < rhythm_fall_min ? rhythm_fall_min : beats;
 }
-/* From step_check() on every tick with rhythmic steps, where the tick's footstep used to play: while you're dragged,
-dragstep on the beat, a beat further back without a good step since the last one, and off the back at
+// True while a drag holds you in place (step_check(), game.nvgt).
+bool rhythm_held()
+{
+return rhythmic_steps and rhythm_slip == 2;
+}
+/* From rhythm_check() on every beat of a drag: dragstep, a beat further back without a good step since the last one, and off the back at
 rhythm_fall_beats(). */
 void rhythm_beat()
 {
@@ -236,13 +271,14 @@ clear_rhythm_pace();
 last_caught = "belt_fall";
 last_caught_kind = "";
 string tile = tile_folder(me.x);
+if (tile != "") play_rhythm_clip(tile + "*fall*"); // the fall as you go off, a fatal one too
 int blow = take_damage(max_health() * rhythm_level_percent(rhythm_fall_percents) / 100, false); // the level's own percent, so not scaled again
 if (blow == blow_fatal)
 {
-end_run_hit(); // the death, then the ground's fall
+hit_fall_played = true; // the death plays over it, with no second fall after (end_run_hit(), endrun.nvgt)
+end_run_hit();
 return;
 }
-if (tile != "") play_rhythm_clip(tile + "*fall*");
 if (blow != blow_shielded) p.play_stationary(get_pack_sound(voice_folder() + "*hit*"), false);
 }
 /* A stumble (the same foot twice) or a trip (stepping far too fast): on a hazard's or floor breaker's ledge you drop in
@@ -268,23 +304,30 @@ trip_length = rhythm_clip_length(slot);
 return false;
 }
 // The same foot twice: the blow, then the drag starts at once, its dragstart after the trip sound; while slipping, your good steps start over.
-void rhythm_stumble()
+void rhythm_stumble(int foot)
 {
 double length;
 if (rhythm_fall_blow("stumble", length)) return;
 if (rhythm_slip == 0) start_rhythm_slip(length);
 else
 {
+rhythm_scuff_slot = -1; // a stumble during the scuff can't be caught any more
 rhythm_good_count = 0;
 clear_rhythm_pace();
 }
+// That foot stays the last one, so mashing it stumbles only once; the other foot steps on fresh.
+rhythm_last_foot = foot;
+rhythm_stumble_foot = foot;
 }
-// Stepping far too fast: the blow, then your feet locked for rhythm_trip_lock ms; a drag already going carries on.
+/* Stepping far too fast: the blow, then your feet locked for rhythm_trip_lock ms, and for rhythm_trip_guard ms after
+that, rushing again plays no footstep instead of tripping you again; a drag already going carries on. */
 void rhythm_trip()
 {
 double length;
 if (rhythm_fall_blow("trip", length)) return;
+rhythm_scuff_slot = -1; // nor a trip during it
 rhythm_good_count = 0;
 clear_rhythm_pace();
 rhythm_locked_until = runtimer.elapsed + rhythm_trip_lock;
+rhythm_trip_guard_until = rhythm_locked_until + rhythm_trip_guard;
 }
