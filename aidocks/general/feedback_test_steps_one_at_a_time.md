@@ -12,7 +12,7 @@ After a section is built, walk the dev through testing it one step at a time. Ea
 Never put a test step in a build summary (dev, 2026-11-02). End the summary by asking whether they're ready for the test steps, and give Test 1 only after they say yes. The dev was handed a test inside the summary for the spike and mine countdowns and asked for this.
 
 **How to apply:**
-- A build or fix turn ends with the summary, "Files changed:", the relaunch note, then "Are you ready for the test steps?" No test steps in that turn.
+- A build or fix turn ends with the summary, "Files changed:", the relaunch note, then "Are you ready for the test steps?" No test steps in that turn. Say how many tests there are in that question, such as "There are 4. Are you ready for the test steps?" (dev, 2026-11-29: "Please tell me how many test steps there are from now on").
 - Number the steps ("Test 3 of 11") so progress is clear.
 - If a test fails, stop and fix it before moving on ([[feedback_verify_code_while_fixing]]).
 - Record results in the build plan as the section's test outcome. Related: [[feedback_ask_one_question_at_a_time]], [[project_first_build_plan]].
