@@ -24,7 +24,7 @@ run_max_floor_time = level < 0 ? max_floor_time : difficulty_max_floor_times[lev
 bool difficulty_unlocked(int level)
 {
 if (level <= 0) return true;
-if (timed_run) return timed_level_runs[level - 1] >= timed_unlock_runs; // a timed run's own counts (timerun.nvgt)
+if (timed_run) return timed_kept_open[level] or timed_level_runs[level - 1] >= timed_unlock_runs; // a timed run's own counts, or a level kept open from the old rule (timerun.nvgt)
 return difficulty_runs[level - 1] >= difficulty_unlock_runs;
 }
 /* What a run's count has just opened, one whole sentence each, a difficulty before a mode, shown by show_unlocks()

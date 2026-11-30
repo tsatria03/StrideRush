@@ -15,6 +15,7 @@ spacing, items, doors, damage, health and lives), plus two clocks on runtimer, s
   (each warning). */
 bool timed_run = false; // the mode's runs, set by play_game() and kept through restarts and replays
 int[] timed_level_runs = {0, 0, 0, 0, 0}; // completed timed runs per level, as difficulty_runs is for endless
+bool[] timed_kept_open = {false, false, false, false, false}; // a level already open under the old rule of 3 timed runs, kept open (readgame())
 double timed_bank = 0; // the countdown is timed_bank minus runtimer.elapsed, in ms
 string timed_outcome = ""; // "win", "timeout" or "death" once a timed run ends, "" while it runs or after a quit
 bool[] timed_warned = {false, false, false, false, false}; // one per timed_warn_seconds entry
@@ -118,7 +119,7 @@ void count_timed_run()
 if (timed_outcome == "") timed_outcome = "death";
 int level = run_difficulty;
 timed_level_runs[level] += 1;
-if (timed_level_runs[level] == timed_unlock_runs and level + 1 < int(difficulty_names.length())) pending_unlocks.insert_last("Timed difficulty unlocked: " + learn_upper_first(difficulty_names[level + 1]) + " is now available for timed runs."); // shown before the results (difficulty.nvgt)
+if (timed_level_runs[level] == timed_unlock_runs and level + 1 < int(difficulty_names.length()) and !timed_kept_open[level + 1]) pending_unlocks.insert_last("Timed difficulty unlocked: " + learn_upper_first(difficulty_names[level + 1]) + " is now available for timed runs."); // shown before the results (difficulty.nvgt)
 timed_played[level] += 1;
 timed_end_time = runtimer.elapsed;
 timed_end_left = timed_left_ms() < 0 ? 0 : timed_left_ms();
