@@ -286,7 +286,7 @@ stage = 8;
 }
 else if (mode == "free")
 {
-// A free run (freerun.nvgt): its setup (a difficulty), then standing on an empty belt; back out of it to the mode menu.
+// A free run (freerun.nvgt): its setup (the steps, then a difficulty), then standing on an empty belt; back out of it to the mode menu.
 if (!choose_free_setup()) continue;
 free_run = true;
 practice_choice = ""; // so no practice choice's closing line runs in it (practice_hints.nvgt)
@@ -476,7 +476,7 @@ reading only what opens it, as a locked mode does; choosing it then says why in 
 starts on the last pick until the game closes. Returns 0 for classic, 1 for rhythmic, or -1 for escape or back, which
 step back to the mode menu silently. */
 int last_steps = -1;
-int choose_steps()
+int choose_steps(bool always_open = false) // always_open: a free run's, where both are always open
 {
 int focus = last_steps;
 while (true)
@@ -484,12 +484,12 @@ while (true)
 setupmenu();
 m.intro_text = "Choose how you'd like to step.";
 m.add_item("Classic steps. The belt steps for you, so all you have to do is get past whatever comes.", "classic");
-if (rhythmic_steps_unlocked()) m.add_item("Rhythmic steps. You take every step yourself, left foot then right foot, in time with the belt, and slip back if you fall behind.", "rhythmic");
+if (always_open or rhythmic_steps_unlocked()) m.add_item("Rhythmic steps. You take every step yourself, left foot then right foot, in time with the belt, and slip back if you fall behind.", "rhythmic");
 else m.add_item("Rhythmic steps. Unlocked " + rhythmic_lock_reason(), "rhythmic");
 m.add_item("back", "back");
 int mres = m.run(focus, false, focus >= 0);
 if (mres < 0 or m.selected_item_id == "back") return -1;
-if (m.selected_item_id == "rhythmic" and !rhythmic_steps_unlocked())
+if (m.selected_item_id == "rhythmic" and !always_open and !rhythmic_steps_unlocked())
 {
 dlgmessage_return("Rhythmic steps are unlocked " + rhythmic_lock_reason()); // say why, and stay on it
 focus = mres;

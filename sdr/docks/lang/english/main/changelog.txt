@@ -1,4 +1,5 @@
 New in 3.3.
+Made it so a free run now asks whether you'd like classic steps or rhythmic steps before its difficulty, the same way endless and timed runs do.
 Made it so play game's modes now open one after another again: endless runs once you've practiced hazards, timed runs with medium, rhythmic steps in endless runs with hard and in timed runs with rhythmic medium, and free runs last of all, with rhythmic hard, while anyone who already had free runs keeps them.
 Made it so with rhythmic steps, falling off the back of the belt after a drag now takes less of your health on easier levels, from 20 percent of your full health on easy up to all of it on chaos.
 Made it so with rhythmic steps you now step with the left and right arrows, while Z and C switch lanes along with Q and E.

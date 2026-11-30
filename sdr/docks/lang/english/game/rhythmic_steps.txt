@@ -6,7 +6,7 @@ Choosing them.
 
 After you choose endless run or timed run in play game, you're asked how you'd like to step: classic steps or rhythmic steps. Then you choose a difficulty. Escape steps back one menu at a time.
 Classic steps are always open, while rhythmic steps open later. In endless runs, they open once you've got through a real door in 5 medium endless runs on classic steps, the same time hard opens. In timed runs, they open once you've got through a real door in 5 easy endless runs on rhythmic steps, the same time rhythmic medium opens. Until then the steps menu reads, for example, "Rhythmic steps. Unlocked after you get through a real door in 3 more medium endless runs.", choosing them tells you the same, and the run that opens them tells you as it ends, such as "Mode unlocked: Rhythmic steps are now available in endless runs."
-In a free run, modify step mode in the free run console switches between classic steps and rhythmic steps at any time, as described under free runs. Practice runs always use classic steps.
+A free run asks the same before its difficulty, and its console's modify step mode switches between them at any time, as described under free runs. Practice runs always use classic steps.
 
 Taking steps.
 

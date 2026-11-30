@@ -167,11 +167,20 @@ debug_env = m.selected_item_id == "random" ? "" : m.selected_item_id; // environ
 return true;
 }
 // The setup: only the difficulty, with the speed and environment on their defaults. False if backed out of.
+/* A new free run's setup: the steps menu (choose_steps(), menu.nvgt, always open here), then the difficulty; escaping
+the difficulty steps back to the steps, and escaping the steps returns false, to the mode menu. */
 bool choose_free_setup()
 {
 reset_free_settings(); // a fixed 2 steps a second, difficulty none
 debug_env = ""; // a random environment
-return choose_free_difficulty();
+while (true)
+{
+int step_mode = choose_steps(true);
+if (step_mode < 0) return false;
+rhythmic_steps = step_mode == 1;
+if (choose_free_difficulty()) return true;
+}
+return false;
 }
 // A difficulty's name as the menus say it: "hard", or "none".
 string free_level_name()
