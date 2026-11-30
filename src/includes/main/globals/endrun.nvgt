@@ -47,11 +47,11 @@ return;
 }
 run_end_cause = last_caught; // the statistics: the obstacle whose blow was fatal (stat_caught())
 joystick_rumble(rumble_death); // after the practice branch, which rumbles in practice_death()
-string tile = tile_at(me.x);
+string tile = tile_folder(me.x); // the ground you died on: a ledge's own fall, or the surface's (surface.nvgt)
 silence_run();
 dlgplay(get_pack_sound(voice_folder() + "*death*"));
 wait_for_pool(p);
-if (tile != "") dlgplay(get_pack_sound(env_root(current_env) + "platforms/" + tile + "/*fall*"));
+if (tile != "") dlgplay(get_pack_sound(tile + "*fall*"));
 finish_run();
 }
 // Blocks until every sound in the pool has finished, or Enter is pressed.

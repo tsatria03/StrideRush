@@ -1,6 +1,6 @@
 /* The ground under the belt. Surfaces are whatever folders exist in the current environment's platforms
-(environments.nvgt), found at runtime, so adding or removing a folder changes the pool with no code change. "ledge" is
-reserved for the edges around hazards and floor breakers and is never picked as a normal surface. */
+(environments.nvgt), found at runtime, so adding or removing a folder changes the pool with no code change. Ledges, the
+edges around hazards and floor breakers, have their own folders in traps (ledge_folder_at(), hazard.nvgt). */
 string current_surface = "";
 int64 surface_end_time = 0; // on runtimer, which pauses with the game, so a pause doesn't use up a stretch
 
@@ -9,14 +9,14 @@ void reset_surface()
 current_surface = "";
 pick_surface();
 }
-// Picks a random surface other than ledge and other than the current one, so the change is always audible.
+// Picks a random surface other than the current one, so the change is always audible.
 void pick_surface()
 {
 string[] tiles = get_pack_sound_folders(env_root(current_env) + "platforms/*");
 string[] choices;
 for (uint i = 0; i < tiles.length(); i++)
 {
-if (tiles[i] == "ledge" or tiles[i] == current_surface) continue;
+if (tiles[i] == current_surface) continue;
 choices.insert_last(tiles[i]);
 }
 // With only one usable surface, keep it; with none at all, footsteps stay silent.
@@ -27,23 +27,28 @@ void surface_check()
 {
 if (runtimer.elapsed >= surface_end_time) pick_surface(); // checked each step, so the change lands on a footstep
 }
-// The tile under a position: "ledge" just before and after a hazard or floor breaker, otherwise the current surface.
-string tile_at(double x)
+/* The sound folder of the ground under a position: the ledge folder just before and after a hazard or floor breaker
+(ledge_folder_at(), hazard.nvgt), otherwise the current surface's platforms folder; "" with no surface at all. */
+string tile_folder(double x)
 {
-if (on_ledge(x)) return "ledge";
-return current_surface;
+string ledge = ledge_folder_at(x);
+if (ledge != "") return ledge;
+if (current_surface == "") return "";
+return env_root(current_env) + "platforms/" + current_surface + "/";
 }
 /* A oneshot footstep on every step, never thinned, at any speed. Silent in the air and while crouched. footsteps_on is
-false only from the source-only debug footsteps option or a free run's footsteps setting. */
+false only from the source-only debug footsteps option or a free run's footsteps setting, and silences only the ground:
+a ledge's steps play regardless. */
 bool footsteps_on = true;
 /* The step sounds' volume in dB, -100 to 0: the Game tab's "Game footsteps volume," slider, saved in settings.srf. Only
-the steps use it (ledges too); landings and falls stay at full volume. */
+the ground's steps use it; a ledge's steps, landings and falls stay at full volume. */
 int footstep_volume = 0;
 void play_step()
 {
-if (!footsteps_on) return;
 if (!is_grounded() or is_ducked() or door_moving or sliding) return; // a door ride is silent, and slidemove plays on a slide
-string tile = tile_at(me.x);
-if (tile == "") return;
-p.play_stationary_extended(get_pack_sound(env_root(current_env) + "platforms/" + tile + "/*step*"), false, 0, 0, footstep_volume, 100, false);
+string folder = tile_folder(me.x);
+if (folder == "") return;
+bool ledge = on_ledge(me.x);
+if (!footsteps_on and !ledge) return; // footsteps off silences the ground, but a ledge still warns you, as a ladder's rungs do
+p.play_stationary_extended(get_pack_sound(folder + "*step*"), false, 0, 0, ledge ? 0 : footstep_volume, 100, false); // a ledge at full volume, whatever the footsteps slider says
 }

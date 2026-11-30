@@ -47,5 +47,6 @@ A4 (dev): "yes. that works. Please commit the plan after. I would commit myself,
 ## Sections (PLAN SETTLED 2026-11-29)
 
 1. The sound repoint: the ledge folders for steps, landings and the death fall, and drop for falling in.
+   BUILT and tested 2026-11-29 (all 3 passed: hazard ledges and drop; floor breaker ledges and drop with the death voice; a fatal animal blow on a hazard's ledge playing the ledge's fall). ledge_folder_at() (hazard.nvgt) and tile_folder() (surface.nvgt) replace tile_at()'s "ledge". Added in testing at the dev's word: "please make hazards nd floor breakers play there ledge sounds even though footsteps are off. I know ladders still play them." and "the ledge steps do not play after I set the fot step volume to 0 percent. They are supposed to play no matter what, just like ladder steps." So a ledge's steps play with footsteps off and at full volume whatever the footsteps slider says. The free run and settings docs need to say so (section 3).
 2. The lane slip: the drop in lane_input(), its sounds, causes, practice lines, results outcomes and the free run send-back, template.lng.
 3. Docks: hazards.txt, floor_breakers.txt, movement.txt and customizing_sounds.txt (platforms/ledge is gone), then the two changelog entries.

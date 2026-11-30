@@ -167,7 +167,7 @@ if (safety_net_catch(f.x)) return; // specials.nvgt: set down just past the hole
 if (set_down_deaths()) last_caught = "floor_breakers"; // what caught you (practice_hints.nvgt)
 else stat_caught("floor_breakers"); // the statistics: times fell into floor breakers, and the death outcome
 last_caught_kind = mistake ? "repair" : "";
-string fall_clip = get_pack_sound(floor_folder(f) + "*fall*");
+string fall_clip = get_pack_sound(floor_folder(f) + "*drop*"); // drop: falling in (the ledge's fall is its own)
 if (set_down_deaths()) // a practice run, or a free run on practice or no deaths (freerun.nvgt)
 {
 p.play_stationary(get_pack_sound(voice_folder() + "*death*"), false); // with the fall, at the same time; practice_death() keeps p playing

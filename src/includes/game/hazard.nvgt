@@ -50,7 +50,7 @@ if (safety_net_catch(hazards[i].x)) // specials.nvgt: it passes, neither caught 
 pair_part_hit(hazards[i].pair); // so a combination it was part of doesn't count as cleared
 return;
 }
-string fall_clip = get_pack_sound(trap_folder(hazards[i].env, "hazards") + hazards[i].theme + "/*fall*");
+string fall_clip = get_pack_sound(trap_folder(hazards[i].env, "hazards") + hazards[i].theme + "/*drop*"); // drop: falling in (the ledge's fall is its own)
 if (set_down_deaths()) // a practice run, or a free run on practice or no deaths (freerun.nvgt)
 {
 last_caught = "hazards"; // the practice death's line (practice_hints.nvgt); a practice fall counts nothing, so no stat_caught()
@@ -105,19 +105,26 @@ hazardpool.destroy_sound(hazards[i].loopslot);
 }
 hazards.resize(0);
 }
-// True if x is on a ledge around any hazard or floor breaker (not the tile itself); tile_at() uses this.
-bool on_ledge(double x)
+/* The ledge folder for x when it's on a ledge around a hazard or floor breaker (not the tile itself), or "" if it isn't:
+each kind's own traps/hazards/ledge or traps/floor_breakers/ledge in the environment it spawned in, with fall, land and
+step1-5. tile_folder() (surface.nvgt) uses it. */
+string ledge_folder_at(double x)
 {
 for (uint i = 0; i < hazards.length(); i++)
 {
 if (@hazards[i] == null) continue;
-if (x != hazards[i].x and x >= hazards[i].ledge_start and x <= hazards[i].ledge_end) return true;
+if (x != hazards[i].x and x >= hazards[i].ledge_start and x <= hazards[i].ledge_end) return type_path(env_root(hazards[i].env), "hazards") + "ledge/";
 }
 for (uint i = 0; i < floor_breakers.length(); i++)
 {
 if (@floor_breakers[i] == null) continue;
 floor_breaker@ f = floor_breakers[i];
-if (x != f.x and x >= f.countdown_start and x <= f.x + ledge_after_tiles) return true;
+if (x != f.x and x >= f.countdown_start and x <= f.x + ledge_after_tiles) return type_path(env_root(f.env), "floor_breakers") + "ledge/";
 }
-return false;
+return "";
+}
+// True if x is on a ledge around any hazard or floor breaker (not the tile itself).
+bool on_ledge(double x)
+{
+return ledge_folder_at(x) != "";
 }

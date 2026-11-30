@@ -1,5 +1,5 @@
 /* Environments. Each folder in sounds/environments is a place with its own audio (tracks, ambiences), platforms
-(surfaces, its ledge) and traps (<type>/countdown and <type>/general/<theme>); equipments, misc and ui stay shared. A
+(surfaces) and traps (<type>/countdown, <type>/general/<theme>, and hazards/ledge and floor_breakers/ledge); equipments, misc and ui stay shared. A
 run plays in current_env, picked at random when it starts and switched every env_switch_min_time to
 env_switch_max_time. Every obstacle remembers the environment it spawned in (its env field), so one still on the
 belt after a switch keeps its own sounds. Nothing ever falls back to another environment: a type with no folder there
