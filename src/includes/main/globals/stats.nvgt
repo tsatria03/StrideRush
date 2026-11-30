@@ -116,6 +116,7 @@ void clear_lifetime_stats()
 lifetime_stats.delete_all();
 best_runs.delete_all(); // the best runs go with the lifetime
 clear_timed_records(); // and the timed run records, listed with it; the timed level unlocks stay (timerun.nvgt)
+clear_rhythm_records(); // and the rhythmic records; their unlocks stay too (steprecords.nvgt)
 last_played_date = "";
 last_played_time = "";
 }

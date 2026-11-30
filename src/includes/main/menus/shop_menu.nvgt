@@ -7,7 +7,7 @@ const string shop_sounds = "main/misc/store/";
 // Endless, debug and free runs have the shop; debug and free runs are the ones with no difficulty that aren't practice.
 bool shop_available()
 {
-return stats_counting or (run_difficulty < 0 and !practice_run);
+return saved_coins_run() or (run_difficulty < 0 and !practice_run); // every endless run, classic or rhythmic (goldpack.nvgt)
 }
 // The shop's tabs, in order, as shop_menu() adds them.
 const string[] shop_tab_names = {"character", "helpers", "items", "powerups", "specials"};

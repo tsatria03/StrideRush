@@ -123,6 +123,9 @@ add_obstacle_and_hit_lines(lines, lifetime_stats, true);
 // Then the timed run records, level by level (timerun.nvgt).
 string[] timed = timed_record_lines();
 for (uint i = 0; i < timed.length(); i++) lines.insert_last(timed[i]);
+// Then the rhythmic records (steprecords.nvgt).
+string[] rhythm = rhythm_record_lines();
+for (uint i = 0; i < rhythm.length(); i++) lines.insert_last(rhythm[i]);
 return lines;
 }
 // A count stat's line: "total " first in the lifetime, then the label and the count.

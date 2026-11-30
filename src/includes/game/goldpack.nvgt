@@ -10,6 +10,12 @@ bool gold_packs_allowed()
 {
 return !timed_run and !practice_run;
 }
+/* An endless run, classic or rhythmic steps: the runs that earn and spend your saved coins, and have the shop's level
+scaling of gold packs. Apart from stats_counting, which rhythmic steps keep off. */
+bool saved_coins_run()
+{
+return run_difficulty >= 0 and !timed_run and !practice_run;
+}
 // The balance Y reads: a free or debug run's own, otherwise your saved coins.
 int64 shown_coins()
 {
@@ -18,7 +24,7 @@ return free_run or (run_difficulty < 0 and !practice_run) ? run_coins : player_c
 // A shop purchase: an endless run's comes off your saved coins, counted and saved at once; a debug or free run's off its own.
 void spend_coins(int64 cost)
 {
-if (!stats_counting)
+if (!saved_coins_run())
 {
 run_coins -= cost;
 return;
@@ -190,7 +196,7 @@ goldpacks.resize(0);
 up to 100 at its top speed, by the belt's own speed so powerups don't change it. Every other run pays it all. */
 int goldpack_percent()
 {
-if (!stats_counting) return 100;
+if (!saved_coins_run()) return 100;
 int start = difficulty_start_times[run_difficulty];
 int top = run_top_step_time();
 if (step_time <= top) return 100;
@@ -208,7 +214,7 @@ int amount = 0;
 for (int i = 0; i < packs; i++) amount += powerup_gold(random(gold_pack_min_coins[at], gold_pack_max_coins[at]) * goldpack_percent() / 100); // Golden Touch or Leaky Purse last (powerup.nvgt)
 p.play_stationary(get_pack_sound(goldpack_folder + "*use*"), false);
 speak_buffer("You got " + coins_text(amount) + ".", "items");
-if (!stats_counting)
+if (!saved_coins_run())
 {
 run_coins += amount;
 return packs;

@@ -94,7 +94,7 @@ The [[name]] links across these memories resolve to aidocks/general/<name>.md or
 - [Presets need a driving need](general/feedback_presets_need_driving_need.md) — no presets or type abstractions without a real pain point
 
 ## Plans
-- [Manual stepping mode plan](plans/project_manual_step_mode_plan.md) — SETTLED (2026-11-30, for 3.2, 7 sections; 1 keys, 2 menus, 3 stepping and 4 slipping BUILT): Classic steps and Rhythmic steps inside endless and timed runs, Z and C as feet, scuff, drag, trips and falls; Q&A log
+- [Manual stepping mode plan](plans/project_manual_step_mode_plan.md) — SETTLED (2026-11-30, for 3.2, 7 sections; 1 keys, 2 menus, 3 stepping, 4 slipping and 5 records BUILT): Classic steps and Rhythmic steps inside endless and timed runs, Z and C as feet, scuff, drag, trips and falls; Q&A log
 - [Ledge lanes plan](plans/project_ledge_lanes_plan.md) — COMPLETE (2026-11-29, 3.2's 6th and 7th entries): ledges moved into the trap folders, drop for the fall in; switching lanes on a ledge drops you in; Q&A log
 - [Timed unlock five plan](plans/project_timed_unlock_five_plan.md) — COMPLETE (2026-11-29, 3.2's 5th entry): timed levels open after 5 like endless, levels already open kept; Q&A log
 - [Pack steps plan](plans/project_pack_steps_plan.md) — COMPLETE (2026-11-29, 3.2's 4th entry): pack menus counting 1 to 10, then tens, then hundreds to 1,000; Q&A log

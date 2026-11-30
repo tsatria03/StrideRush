@@ -160,7 +160,20 @@ if (gs.d.exists("timed_timeouts_" + lv)) timed_timeouts[i] = gs.read_int("timed_
 if (gs.d.exists("timed_deaths_" + lv)) timed_deaths[i] = gs.read_int("timed_deaths_" + lv);
 if (gs.d.exists("timed_best_" + lv)) timed_best[i] = gs.read_int("timed_best_" + lv);
 if (gs.d.exists("timed_kept_open_" + lv)) timed_kept_open[i] = gs.read_bool("timed_kept_open_" + lv);
+// The rhythmic records (steprecords.nvgt).
+if (gs.d.exists("rhythm_played_" + lv)) rhythm_played[i] = gs.read_int("rhythm_played_" + lv);
+if (gs.d.exists("rhythm_best_" + lv)) rhythm_best[i] = gs.read_int("rhythm_best_" + lv);
+if (gs.d.exists("rhythm_timed_played_" + lv)) rhythm_timed_played[i] = gs.read_int("rhythm_timed_played_" + lv);
+if (gs.d.exists("rhythm_timed_wins_" + lv)) rhythm_timed_wins[i] = gs.read_int("rhythm_timed_wins_" + lv);
+if (gs.d.exists("rhythm_timed_timeouts_" + lv)) rhythm_timed_timeouts[i] = gs.read_int("rhythm_timed_timeouts_" + lv);
+if (gs.d.exists("rhythm_timed_deaths_" + lv)) rhythm_timed_deaths[i] = gs.read_int("rhythm_timed_deaths_" + lv);
+if (gs.d.exists("rhythm_timed_best_" + lv)) rhythm_timed_best[i] = gs.read_int("rhythm_timed_best_" + lv);
 }
+if (gs.d.exists("rhythm_steps")) rhythm_total_steps = gs.read_int64("rhythm_steps");
+if (gs.d.exists("rhythm_drags")) rhythm_total_drags = gs.read_int64("rhythm_drags");
+if (gs.d.exists("rhythm_stumbles")) rhythm_total_stumbles = gs.read_int64("rhythm_stumbles");
+if (gs.d.exists("rhythm_trips")) rhythm_total_trips = gs.read_int64("rhythm_trips");
+if (gs.d.exists("rhythm_falls")) rhythm_total_falls = gs.read_int64("rhythm_falls");
 /* A save from before timed levels needed timed_unlock_runs (5) instead of 3: each level its 3 runs had already opened
 stays open (timed_kept_open), once, so nobody loses a level they had. */
 if (!gs.d.exists("timed_unlock_rule_5"))
@@ -237,7 +250,19 @@ gs.add("timed_timeouts_" + difficulty_names[i], timed_timeouts[i]);
 gs.add("timed_deaths_" + difficulty_names[i], timed_deaths[i]);
 gs.add("timed_best_" + difficulty_names[i], timed_best[i]);
 gs.add("timed_kept_open_" + difficulty_names[i], timed_kept_open[i]);
+gs.add("rhythm_played_" + difficulty_names[i], rhythm_played[i]);
+gs.add("rhythm_best_" + difficulty_names[i], rhythm_best[i]);
+gs.add("rhythm_timed_played_" + difficulty_names[i], rhythm_timed_played[i]);
+gs.add("rhythm_timed_wins_" + difficulty_names[i], rhythm_timed_wins[i]);
+gs.add("rhythm_timed_timeouts_" + difficulty_names[i], rhythm_timed_timeouts[i]);
+gs.add("rhythm_timed_deaths_" + difficulty_names[i], rhythm_timed_deaths[i]);
+gs.add("rhythm_timed_best_" + difficulty_names[i], rhythm_timed_best[i]);
 }
+gs.add("rhythm_steps", rhythm_total_steps);
+gs.add("rhythm_drags", rhythm_total_drags);
+gs.add("rhythm_stumbles", rhythm_total_stumbles);
+gs.add("rhythm_trips", rhythm_total_trips);
+gs.add("rhythm_falls", rhythm_total_falls);
 gs.add("timed_unlock_rule_5", true); // the old-save check above is done
 string[] keys = lifetime_stat_keys();
 for (uint i = 0; i < keys.length(); i++) gs.add("stat_" + keys[i], stat_value(lifetime_stats, keys[i]));

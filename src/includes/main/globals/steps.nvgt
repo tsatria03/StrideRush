@@ -3,7 +3,7 @@ footstep, or rhythmic steps, where you take every step yourself on foot_left and
 rhythmic_steps from the steps menu or the debug option, a free run from its console's modify step mode, and practice
 runs stay classic; restarts and replays keep it. Rhythmic endless and timed runs each have their own difficulty chain,
 counted as their classic runs count and saved as rhythm_runs_<level> and rhythm_timed_runs_<level>, and they stay out
-of the endless statistics, the timed records and achievements. */
+of the endless statistics and the timed records, with records of their own (steprecords.nvgt). */
 bool rhythmic_steps = false;
 int[] rhythm_level_runs = {0, 0, 0, 0, 0}; // counted rhythmic endless runs per level, as difficulty_runs is for classic
 int[] rhythm_timed_level_runs = {0, 0, 0, 0, 0}; // completed rhythmic timed runs per level, as timed_level_runs is for classic
@@ -158,6 +158,7 @@ if (delay <= 0) start_rhythm_drag();
 void start_rhythm_drag()
 {
 rhythm_slip = 2;
+rhythm_run_drags++;
 rhythm_next_drag_beat = runtimer.elapsed + current_step_time();
 rhythm_scuff_slot = -1;
 play_rhythm_clip("main/misc/global/*dragstart*");
@@ -197,6 +198,7 @@ return;
 }
 if (verdict == 3) return; // a little fast, too soon to call a trip: no footstep
 play_step();
+rhythm_run_steps++; // steprecords.nvgt
 if (rhythm_slip == 0) return;
 if (rhythm_slip == 1 and rhythm_scuff_slot >= 0)
 {
@@ -265,6 +267,7 @@ health for the level, a worn shield taking it as any blow, and you're back in st
 fatal blow does, or is a practice death in a free run on practice deaths. */
 void rhythm_fall_off()
 {
+rhythm_run_falls++;
 play_rhythm_clip("main/misc/global/*dragstop*");
 rhythm_slip = 0;
 clear_rhythm_pace();
@@ -306,6 +309,7 @@ return false;
 // The same foot twice: the blow, then the drag starts at once, its dragstart after the trip sound; while slipping, your good steps start over.
 void rhythm_stumble(int foot)
 {
+rhythm_run_stumbles++;
 double length;
 if (rhythm_fall_blow("stumble", length)) return;
 if (rhythm_slip == 0) start_rhythm_slip(length);
@@ -323,6 +327,7 @@ rhythm_stumble_foot = foot;
 that, rushing again plays no footstep instead of tripping you again; a drag already going carries on. */
 void rhythm_trip()
 {
+rhythm_run_trips++;
 double length;
 if (rhythm_fall_blow("trip", length)) return;
 rhythm_scuff_slot = -1; // nor a trip during it

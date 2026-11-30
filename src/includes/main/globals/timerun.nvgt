@@ -121,10 +121,11 @@ int level = run_difficulty;
 timed_end_time = runtimer.elapsed;
 timed_end_left = timed_left_ms() < 0 ? 0 : timed_left_ms();
 timed_new_best = false;
-// Rhythmic steps: only their own chain (steps.nvgt), none of these records or achievements.
+// Rhythmic steps: their own chain (steps.nvgt) and records (steprecords.nvgt), none of these or the achievements.
 if (rhythmic_steps)
 {
 rhythm_timed_level_runs[level] += 1;
+count_rhythm_timed_run(level);
 if (rhythm_timed_level_runs[level] == timed_unlock_runs and level + 1 < int(difficulty_names.length())) pending_unlocks.insert_last("Rhythmic timed difficulty unlocked: " + learn_upper_first(difficulty_names[level + 1]) + " is now available for rhythmic timed runs.");
 writegame();
 return;

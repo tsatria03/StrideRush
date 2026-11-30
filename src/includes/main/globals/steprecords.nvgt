@@ -1,0 +1,173 @@
+/* Rhythmic records, apart from the endless statistics and the timed records, in lifetime statistics after them and
+cleared with them (clear_lifetime_stats(), stats.nvgt); the rhythmic difficulty unlocks are separate (steps.nvgt). They
+count only endless and timed runs on rhythmic steps (rhythm_counting()), never free, debug or practice runs.
+- Rhythmic endless, per level: runs played and the best distance in steps, at any ending, a quit or restart too, as the
+  endless statistics count (end_rhythm_records()).
+- Rhythmic timed, per level, as the timed records: runs played, wins, time-outs, deaths and the best finish, counted as
+  a timed run ends (count_timed_run(), timerun.nvgt).
+- Stepping totals over every rhythmic run: good steps, drags, stumbles, trips and falls off the belt, from this run's own
+  counts (rhythm_run_steps and the rest, kept in every run, added up only when counting).
+Saved in saves/game.srf as rhythm_<record>_<level> and rhythm_<total> (readgame(), writegame()). */
+int[] rhythm_played = {0, 0, 0, 0, 0};
+int[] rhythm_best = {0, 0, 0, 0, 0}; // steps, 0 for none yet
+int[] rhythm_timed_played = {0, 0, 0, 0, 0};
+int[] rhythm_timed_wins = {0, 0, 0, 0, 0};
+int[] rhythm_timed_timeouts = {0, 0, 0, 0, 0};
+int[] rhythm_timed_deaths = {0, 0, 0, 0, 0};
+int[] rhythm_timed_best = {0, 0, 0, 0, 0}; // the most clock left at the finish line in ms, 0 for none yet
+int64 rhythm_total_steps = 0, rhythm_total_drags = 0, rhythm_total_stumbles = 0, rhythm_total_trips = 0, rhythm_total_falls = 0;
+// This run's counts, from steps.nvgt.
+int rhythm_run_steps = 0, rhythm_run_drags = 0, rhythm_run_stumbles = 0, rhythm_run_trips = 0, rhythm_run_falls = 0;
+// How the run ended, for its results.
+int rhythm_end_distance = 0;
+double rhythm_end_time = 0;
+bool rhythm_new_best = false; // this run beat the level's best distance, or in a timed run its best finish
+bool rhythm_records_open = false; // a counted rhythmic run whose end hasn't been recorded yet
+
+// An endless or timed run on rhythmic steps, the runs the records count.
+bool rhythm_counting()
+{
+return rhythmic_steps and run_difficulty >= 0 and !practice_run;
+}
+// From start_run(), after start_run_stats(): this run's counts start at 0, and nothing caught you yet.
+void start_rhythm_records()
+{
+rhythm_run_steps = 0;
+rhythm_run_drags = 0;
+rhythm_run_stumbles = 0;
+rhythm_run_trips = 0;
+rhythm_run_falls = 0;
+rhythm_new_best = false;
+rhythm_records_open = rhythm_counting();
+if (!rhythm_records_open) return;
+last_caught = ""; // as start_run_stats() does for an endless run, so the results say what ended this one
+last_caught_kind = "";
+run_end_cause = "";
+}
+/* From start_run() as the run loop returns, however it ended, once: the stepping totals, and in an endless run its run
+and its distance; then saved. */
+void end_rhythm_records()
+{
+if (!rhythm_records_open) return;
+rhythm_records_open = false;
+rhythm_total_steps += rhythm_run_steps;
+rhythm_total_drags += rhythm_run_drags;
+rhythm_total_stumbles += rhythm_run_stumbles;
+rhythm_total_trips += rhythm_run_trips;
+rhythm_total_falls += rhythm_run_falls;
+rhythm_end_distance = int(me.x);
+rhythm_end_time = runtimer.elapsed;
+if (!timed_run)
+{
+rhythm_played[run_difficulty] += 1;
+if (rhythm_end_distance > rhythm_best[run_difficulty])
+{
+rhythm_best[run_difficulty] = rhythm_end_distance;
+rhythm_new_best = true;
+}
+}
+writegame();
+}
+// From count_timed_run() for a rhythmic timed run: its level's records, as a classic timed run's.
+void count_rhythm_timed_run(int level)
+{
+rhythm_timed_played[level] += 1;
+if (timed_outcome == "win")
+{
+rhythm_timed_wins[level] += 1;
+if (int(timed_end_left) > rhythm_timed_best[level])
+{
+rhythm_timed_best[level] = int(timed_end_left);
+rhythm_new_best = true;
+}
+}
+else if (timed_outcome == "timeout") rhythm_timed_timeouts[level] += 1;
+else rhythm_timed_deaths[level] += 1;
+}
+void clear_rhythm_records()
+{
+for (uint i = 0; i < rhythm_played.length(); i++)
+{
+rhythm_played[i] = 0;
+rhythm_best[i] = 0;
+rhythm_timed_played[i] = 0;
+rhythm_timed_wins[i] = 0;
+rhythm_timed_timeouts[i] = 0;
+rhythm_timed_deaths[i] = 0;
+rhythm_timed_best[i] = 0;
+}
+rhythm_total_steps = 0;
+rhythm_total_drags = 0;
+rhythm_total_stumbles = 0;
+rhythm_total_trips = 0;
+rhythm_total_falls = 0;
+}
+// "1,250 steps", "1 step", or "none yet" for 0.
+string rhythm_steps_text(int64 steps, bool none_yet = false)
+{
+if (none_yet and steps <= 0) return "none yet";
+return thousands_text(steps) + (steps == 1 ? " step" : " steps");
+}
+// This run's stepping counts as result lines.
+void add_rhythm_run_lines(string[]@ lines)
+{
+lines.insert_last(stat_line("steps taken", thousands_text(rhythm_run_steps)));
+lines.insert_last(stat_line("drags", thousands_text(rhythm_run_drags)));
+lines.insert_last(stat_line("stumbles", thousands_text(rhythm_run_stumbles)));
+lines.insert_last(stat_line("trips", thousands_text(rhythm_run_trips)));
+lines.insert_last(stat_line("falls off the belt", thousands_text(rhythm_run_falls)));
+}
+/* The results after a rhythmic run, in the results menu's "label, value" lines. Endless: the level, how it ended, the
+distance and time running, the stepping counts, then the level's best distance, marked when this run set it. Timed:
+the level, the outcome, the clock left or the time survived, the level's best finish, then the stepping counts. */
+string[] rhythm_result_lines()
+{
+string[] lines;
+int level = run_difficulty;
+lines.insert_last(stat_line("difficulty", difficulty_names[level]));
+if (timed_run)
+{
+lines.insert_last(stat_line("outcome", timed_outcome_text()));
+if (timed_outcome == "win") lines.insert_last(stat_line("time left on the clock", timed_clock_phrase(timed_end_left)));
+else lines.insert_last(stat_line("time survived", timed_clock_phrase(timed_end_time)));
+lines.insert_last(stat_line("best finish", rhythm_timed_best_text(level) + (rhythm_new_best ? ", a new record" : "")));
+add_rhythm_run_lines(lines);
+return lines;
+}
+lines.insert_last(stat_line("death outcome", end_cause_text(run_end_cause)));
+lines.insert_last(stat_line("distance", rhythm_steps_text(rhythm_end_distance)));
+lines.insert_last(stat_line("time running", time_phrase(int64(rhythm_end_time))));
+add_rhythm_run_lines(lines);
+lines.insert_last(stat_line("best distance", rhythm_steps_text(rhythm_best[level], true) + (rhythm_new_best ? ", a new record" : "")));
+return lines;
+}
+string rhythm_timed_best_text(int level)
+{
+return rhythm_timed_best[level] > 0 ? timed_clock_phrase(rhythm_timed_best[level]) + " left" : "none yet";
+}
+// The statistics menu's rhythmic records: each level's endless and timed lines, then the stepping totals.
+string[] rhythm_record_lines()
+{
+string[] lines;
+for (uint i = 0; i < difficulty_names.length(); i++)
+{
+string lv = difficulty_names[i];
+lines.insert_last(stat_line(lv + " rhythmic endless runs played", thousands_text(rhythm_played[i])));
+lines.insert_last(stat_line(lv + " rhythmic best distance", rhythm_steps_text(rhythm_best[i], true)));
+}
+for (uint i = 0; i < difficulty_names.length(); i++)
+{
+string lv = difficulty_names[i];
+lines.insert_last(stat_line(lv + " rhythmic timed runs played", thousands_text(rhythm_timed_played[i])));
+lines.insert_last(stat_line(lv + " rhythmic wins", thousands_text(rhythm_timed_wins[i])));
+lines.insert_last(stat_line(lv + " rhythmic time-outs", thousands_text(rhythm_timed_timeouts[i])));
+lines.insert_last(stat_line(lv + " rhythmic deaths", thousands_text(rhythm_timed_deaths[i])));
+lines.insert_last(stat_line(lv + " rhythmic best finish", rhythm_timed_best_text(i)));
+}
+lines.insert_last(stat_line("total rhythmic steps taken", thousands_text(rhythm_total_steps)));
+lines.insert_last(stat_line("total drags", thousands_text(rhythm_total_drags)));
+lines.insert_last(stat_line("total stumbles", thousands_text(rhythm_total_stumbles)));
+lines.insert_last(stat_line("total trips", thousands_text(rhythm_total_trips)));
+lines.insert_last(stat_line("total falls off the belt", thousands_text(rhythm_total_falls)));
+return lines;
+}
