@@ -19,6 +19,6 @@ Jumping over one counts toward hazards jumped in your statistics, and falling in
 
 Hazards in practice and free runs.
 
-Hazards is the first practice choice, open from the start, and you practice it without a steel shield, since a shield can't save you from a fall. Jumping over 5 hazards while practicing opens spikes, and opens endless run too, since a hazard is the one obstacle that ends a run outright. A fall in practice doesn't end the run: the death message tells you to jump just before you reach the edge.
+Hazards is the first practice choice, open from the start, and you practice it without a steel shield, since a shield can't save you from a fall. Jumping over 5 hazards while practicing opens spikes. A fall in practice doesn't end the run: the death message tells you to jump just before you reach the edge.
 
 In a free run, add hazards from add obstacles in the console. With no deaths, a fall sets you down just past the hazard and sends another one down the belt.

@@ -39,9 +39,10 @@ if (i <= 0) return true;
 return practice_passes[i - 1] >= practice_unlock_count;
 }
 // Endless run opens together with spikes.
+// Every mode is open for now; it opened with spikes in practice (practice_unlocked(1)).
 bool endless_unlocked()
 {
-return practice_unlocked(1);
+return true;
 }
 // A choice as players read it: "force fields", and "fake walls" for walls.
 string practice_noun(int i)
@@ -84,8 +85,7 @@ return practice_lock_reason(1) + " in a practice run.";
 }
 /* From stat_add() in stats.nvgt, before its endless-only check: in a practice run, a clean pass of the practiced
 obstacle's goal adds one, while it's under practice_unlock_count, and is saved at once. The pass that reaches it plays
-unlock and says "Obstacle unlocked: Spikes are now available for practice." in the misc buffer; for hazards the mode
-comes first, unlock and "Mode unlocked: Endless run is now available to play.", then the obstacle's. */
+unlock and says "Obstacle unlocked: Spikes are now available for practice." in the misc buffer. */
 void practice_pass(const string&in key)
 {
 if (!practice_run) return;
@@ -97,14 +97,8 @@ practice_passes[i] += 1;
 writegame();
 if (practice_passes[i] < practice_unlock_count) return;
 practice_unlock_said_at = runtimer.elapsed; // a hint right after waits for the unlock lines (practice_hints.nvgt)
-bool both = (i == 0);
-if (both)
-{
 p.play_stationary(get_pack_sound("main/misc/global/*unlock*"), false);
-speak_buffer("Mode unlocked: Endless run is now available to play.", "misc");
-}
-p.play_stationary(get_pack_sound("main/misc/global/*unlock*"), false);
-speak_buffer("Obstacle unlocked: " + practice_display_name(i + 1) + " are now available for practice.", "misc", both ? false : tts_default_interrupt); // after the mode's, queued, not cutting it off
+speak_buffer("Obstacle unlocked: " + practice_display_name(i + 1) + " are now available for practice.", "misc"); // every mode is open for now, so hazards no longer announce endless run
 }
 /* The returning player check, once per save, from readgame(): a save from before the practice locks that shows any endless
 play (a counted difficulty run, or a run in the lifetime statistics) gets every practice obstacle opened, which opens

@@ -23,7 +23,7 @@ bool[] timed_warned = {false, false, false, false, false}; // one per timed_warn
 // The mode opens with medium in endless: once easy has its difficulty_unlock_runs counted runs.
 bool timed_mode_unlocked()
 {
-return difficulty_runs[0] >= difficulty_unlock_runs;
+return true; // every mode is open for now; it opened after 5 counted easy endless runs (difficulty_runs[0])
 }
 // "after you get through a real door in 5 easy endless runs.", or "in 2 more easy endless runs." once started ("run" for 1).
 string timed_mode_lock_reason()

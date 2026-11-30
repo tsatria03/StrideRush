@@ -278,8 +278,6 @@ Achievement unlocked: *. *=Achievement unlocked: $1. $2
 
 // Difficulty
 Difficulty unlocked: * is now available to play.=Difficulty unlocked: $1 is now available to play.
-Mode unlocked: Timed run is now available to play.=Mode unlocked: Timed run is now available to play.
-Mode unlocked: Free run is now available to play.=Mode unlocked: Free run is now available to play.
 *. Available.=$1. Available.
 *. Unlocked *=$1. Unlocked $2
 This difficulty is unlocked *=This difficulty is unlocked $1
@@ -499,7 +497,6 @@ after you * * *=after you $1 $2 $3
 *. Unlocked *.=$1. Unlocked $2.
 This obstacle is unlocked *.=This obstacle is unlocked $1.
 * in a practice run.=$1 in a practice run.
-Mode unlocked: Endless run is now available to play.=Mode unlocked: Endless run is now available to play.
 Obstacle unlocked: * are now available for practice.=Obstacle unlocked: $1 are now available for practice.
 
 // Practice hints
@@ -1596,7 +1593,6 @@ fallback=fallback
 english=english
 
 // Environment, obstacle, item and weapon names
-air=air
 ammo pack=ammo pack
 artillery=artillery
 audio=audio
@@ -1670,6 +1666,7 @@ hand teleporter=hand teleporter
 health potion=health potion
 helicopter=helicopter
 helicopters=helicopters
+hole=hole
 knife=knife
 ladders=ladders
 large spike=large spike
@@ -1720,6 +1717,7 @@ wind3=wind3
 wind4=wind4
 wind5=wind5
 wind6=wind6
+wind7=wind7
 window=window
 yellow key=yellow key
 

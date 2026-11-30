@@ -31,7 +31,7 @@ string free_console_focus = ""; // the console line you last chose, by its id, s
 // The mode opens with insane in endless: once hard has its difficulty_unlock_runs counted runs.
 bool free_mode_unlocked()
 {
-return difficulty_runs[2] >= difficulty_unlock_runs;
+return true; // every mode is open for now; it opened after 5 counted hard endless runs (difficulty_runs[2])
 }
 // "after you get through a real door in 5 hard endless runs.", or "in 2 more hard endless runs." once started ("run" for 1).
 string free_mode_lock_reason()

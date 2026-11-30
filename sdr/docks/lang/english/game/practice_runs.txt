@@ -33,6 +33,6 @@ While you practice, each thing is described in the practice buffer as it appears
 
 Unlocking obstacles.
 
-At first, only hazards are open, and each obstacle after them opens once you've got past 5 of the one before it, while practicing that one. Each obstacle's document says what opens it. Jumping over your first 5 hazards also opens endless run.
+At first, only hazards are open, and each obstacle after them opens once you've got past 5 of the one before it, while practicing that one. Each obstacle's document says what opens it.
 Only getting past the right way counts, so a hit or a fall doesn't, but your count adds up over all your practice runs and deaths, and doesn't need to be in a row. The practice menu says each obstacle is available, or how many more of the one before it you need, and choosing a locked one tells you the same. Each time you open something, you hear a sound and are told what you've unlocked. Your unlocks are saved, and clearing your stats or progress never takes them away.
 Practice runs never change your statistics or earn achievements.

@@ -4,7 +4,7 @@ A timed run plays just like an endless run on the level you choose, with the sam
 
 Starting one.
 
-Timed run, in play game after endless run, opens once you've got through a real door in 5 easy endless runs, the same time medium opens, and that run tells you so as it ends, with "Mode unlocked: Timed run is now available to play." Choosing it asks for a difficulty level.
+Timed run, in play game after endless run, is open from the start. Choosing it asks for a difficulty level.
 
 The clock.
 
