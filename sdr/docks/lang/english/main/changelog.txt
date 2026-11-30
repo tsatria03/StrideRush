@@ -1,4 +1,6 @@
 New in 3.2.
+Removed the Z and C readouts for your distance and speed, which are now in view session statuses in the pause menu, since Z and C are your feet in rhythmic steps.
+Added rhythmic steps to endless and timed runs, chosen alongside classic steps, where you take every step yourself with Z and C in time with the belt, slipping back if you fall behind, with records and achievements of their own.
 Made it so every game mode in play game is now open from the start, including endless, timed and free runs, while each mode's difficulty levels still open one by one.
 Added a danger to ledges: switching lanes while you're on the ground at a hazard's or floor breaker's edge now drops you into it, so stay in your lane or jump before you switch.
 Made it so the ledges around hazards and floor breakers now each have their own sounds, while falling into a hazard or floor breaker has a sound of its own too.

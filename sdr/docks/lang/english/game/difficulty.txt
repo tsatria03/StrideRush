@@ -4,7 +4,7 @@ Endless runs and timed runs come in five difficulty levels: easy, medium, hard, 
 
 Starting and top speeds.
 
-Each level starts you at a different speed: easy at 2 steps a second, medium at 2.2, hard at 2.5, insane at 2.9 and chaos at 3.3. From there, every level speeds up the same way, a little every 10 seconds, up to that level's top speed: 5 steps a second on easy, 6.7 on medium, 10 on hard, 13.3 on insane and 20 on chaos. Once you reach it, the speed holds and no more real doors come.
+Each level starts you at a different speed: easy at 2 steps a second, medium at 2.2, hard at 2.5, insane at 2.9 and chaos at 3.3. From there, every level speeds up the same way, a little every 10 seconds, up to that level's top speed: 5 steps a second on easy, 6.7 on medium, 10 on hard, 13.3 on insane and 20 on chaos. Once you reach it, the speed holds and no more real doors come. With rhythmic steps the top speeds are lower, from 4 to 8 steps a second, as described under rhythmic steps.
 
 Damage and toughness.
 
@@ -37,5 +37,5 @@ Unlocking levels.
 
 Easy is always open, and each level after it opens once you've got through a real door in 5 endless runs on the level below. A run only counts if you opened a real door and got through it before you died, so quitting, restarting or dying before your first door doesn't count, and practice runs never do. The difficulty menu tells you how each level stands, such as "Easy. Available." or "Medium. Unlocked after you get through a real door in 3 more easy runs.", and choosing a locked level tells you the same and leaves you in the menu. Your progress is remembered from one launch to the next.
 The run that opens a level tells you as it ends, after your death and before your session results, with a sound and a message such as "Difficulty unlocked: Medium is now available to play.", which you close with enter.
-Timed runs use the same five levels with their own unlocks, as described under timed runs.
+Timed runs use the same five levels with their own unlocks, as described under timed runs, and rhythmic steps have unlocks of their own in both, as described under rhythmic steps.
 A free run can take any of the five levels, or none, whether you've unlocked it or not, and still counts nothing, as described under free runs.

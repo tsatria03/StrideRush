@@ -1,6 +1,6 @@
 Statistics.
 
-View game statistics, in the game menu, keeps track of how you play. Only endless runs count: practice runs and free runs never change your stats.
+View game statistics, in the game menu, keeps track of how you play. Only endless runs on classic steps count: practice runs and free runs never change your stats, and timed runs and rhythmic steps keep records of their own.
 
 The statistics menu.
 
@@ -17,8 +17,12 @@ Timed run records.
 
 At the end of lifetime statistics come your timed run records, level by level: timed runs played, wins, time-outs, deaths and your best finish. They're saved whenever a timed run ends, and clearing your lifetime stats clears them too.
 
+Rhythmic records.
+
+After your timed run records come your rhythmic records: rhythmic endless runs played and your best distance on each level, rhythmic timed runs played, wins, time-outs, deaths and your best finish on each level, then your total good steps, drags, stumbles, trips and falls off the belt, as described under rhythmic steps. They're saved whenever a rhythmic run ends, and clearing your lifetime stats clears them too.
+
 Clearing, copying and exporting.
 
 The statistics menu can also clear, copy or export your stats. Clear game statistics clears your session stats, your lifetime stats or both, after asking you first, and never clears your achievements or changes which difficulties, modes or practice obstacles you've unlocked. Copy all game statistics to clipboard copies your session and lifetime stats as one text, and export all game statistics to file saves the same text as player_statistics.txt in a stats folder beside your settings.
 The game menu does the same for all of your game progress at once. Clear game progresses clears your session and lifetime stats, your best records, your gold coins and every achievement you've earned, after asking you first, and still never changes which difficulties, modes or practice obstacles you've unlocked. Copy all game progresses to clipboard copies your achievement stats followed by your session and lifetime stats, and export all game progresses to file saves the same text as player_progresses.txt in the same stats folder.
-Your session results can be copied or exported on their own too, from the pause menu during an endless run or after a death. Copy session results to clipboard copies the run's stats as one text, and export session results to file saves the same text as player_results.txt in the same stats folder.
+Your session results can be copied or exported on their own too, from the pause menu during a classic endless run or after a death. Copy session results to clipboard copies the run's stats as one text, and export session results to file saves the same text as player_results.txt in the same stats folder.

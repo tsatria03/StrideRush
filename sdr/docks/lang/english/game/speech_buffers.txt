@@ -12,7 +12,7 @@ Items, for what you pick up, your inventory and what your items do.
 Misc, for your music and ambience volume, the environments you enter, anything you unlock in a practice run, and what you change in a free run's console.
 Powerups, for the powerups you collect and when they wear off.
 Practice, for the hints in a practice run.
-Status, for your health, shield, lane, distance, speed and running time.
+Status, for your health, shield, lane and running time.
 Weapons, for drawing, reloading and your ammo.
 
 A buffer only shows up once something has been spoken into it, and they come in alphabetical order after all.

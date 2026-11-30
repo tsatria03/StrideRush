@@ -4,6 +4,7 @@ Nothing is waiting here right now. New bugs, planned changes and anything still 
 
 ##These are the things that are already finished from earlier versions of the game.
 
+**Finished. Add rhythmic steps to endless and timed runs, chosen alongside classic steps, where you take every step yourself in time with the belt.
 **Finished. Add hand gliders, a portable slide you find on the belt or buy in the player shop's items tab, and take slides out of the player shop's specials.
 **Finished. Make the power crystal start every good powerup that can work, all at once, instead of one at random, and move it to the player shop's powerups tab.
 **Finished. Add a powerups tab to the player shop, with a token for each good powerup that starts it for 15 seconds when you use it.
