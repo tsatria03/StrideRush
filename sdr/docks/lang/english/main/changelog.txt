@@ -1,4 +1,5 @@
 New in 3.2.
+Made it so the player shop's pack menus now count from 1 to 10 in ones, then in tens up to 100 and hundreds up to 1,000, so you can buy just the amount you want, such as 3, while buy all stays last.
 Made it so a practice death from an insect you clapped at now tells you that's what stung you, and to crouch and fight insects instead.
 Made it so clapping with an insect within reach now makes it rush at you and sting, instead of doing nothing.
 Fixed a bug where an achievement earned as a run ended, such as reaching a timed run's finish line, was cut off, so each one now comes in a dialog before your session results.
