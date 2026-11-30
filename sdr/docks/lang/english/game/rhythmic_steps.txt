@@ -18,7 +18,7 @@ Slipping.
 
 If you stop stepping, or fall behind the belt's pace, you slip, and the ground's scuff plays. Step in time while the scuff is still playing and you catch yourself, losing nothing. Let it play out and you're dragged: a sound as the drag starts, then a drag step on every beat. On a ledge before a hazard or a floor breaker there's no scuff, and the drag starts at once.
 While you're dragged, the belt holds you where you are: you go no further, and everything on the belt waits with you, though a timed run's clock keeps running. Step in time again to win your place back, your footsteps playing alongside the drag steps. It takes 3 to 6 good pairs of steps, more the longer you were dragged, and a last sound tells you you're back in step. Jumping or crouching also ends a drag.
-After about 4 seconds of dragging without a good step, you fall off the back of the belt. The ground's fall plays, and it takes 60 percent of your full health on easy, 70 on medium, 80 on hard, 90 on insane and all of it on chaos, which can cost you a life. A worn shield takes it, as it takes any blow, and on your last life, a fall that empties your health ends the run.
+After about 4 seconds of dragging without a good step, you fall off the back of the belt. The ground's fall plays, and it takes 20 percent of your full health on easy, 40 on medium, 60 on hard, 80 on insane and all of it on chaos, which can cost you a life. A worn shield takes it, as it takes any blow, and on your last life, a fall that empties your health ends the run.
 
 Stumbles and trips.
 

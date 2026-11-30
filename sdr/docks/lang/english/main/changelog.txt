@@ -1,4 +1,5 @@
 New in 3.3.
+Made it so with rhythmic steps, falling off the back of the belt after a drag now takes less of your health on easier levels, from 20 percent of your full health on easy up to all of it on chaos.
 Made it so with rhythmic steps you now step with the left and right arrows, while Z and C switch lanes along with Q and E.
 Made it so with rhythmic steps, switching lanes, using your hands, landing a hit with a weapon or using up an item now gives you a moment before you need to step again, so you can stop to grab an item or open a door without slipping.
 New in 3.2.
