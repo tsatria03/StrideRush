@@ -64,7 +64,7 @@ return keys;
 // From start_run(), once the run's difficulty is set: an endless run starts a fresh session.
 void start_run_stats()
 {
-stats_counting = run_difficulty >= 0 and !timed_run; // endless only: timed runs keep their own records
+stats_counting = run_difficulty >= 0 and !timed_run and !rhythmic_steps; // classic endless only: timed runs and rhythmic steps keep their own records
 if (!stats_counting) return;
 session_stats.delete_all();
 last_caught = "";

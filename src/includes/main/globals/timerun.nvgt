@@ -118,12 +118,20 @@ void count_timed_run()
 {
 if (timed_outcome == "") timed_outcome = "death";
 int level = run_difficulty;
-timed_level_runs[level] += 1;
-if (timed_level_runs[level] == timed_unlock_runs and level + 1 < int(difficulty_names.length()) and !timed_kept_open[level + 1]) pending_unlocks.insert_last("Timed difficulty unlocked: " + learn_upper_first(difficulty_names[level + 1]) + " is now available for timed runs."); // shown before the results (difficulty.nvgt)
-timed_played[level] += 1;
 timed_end_time = runtimer.elapsed;
 timed_end_left = timed_left_ms() < 0 ? 0 : timed_left_ms();
 timed_new_best = false;
+// Rhythmic steps: only their own chain (steps.nvgt), none of these records or achievements.
+if (rhythmic_steps)
+{
+rhythm_timed_level_runs[level] += 1;
+if (rhythm_timed_level_runs[level] == timed_unlock_runs and level + 1 < int(difficulty_names.length())) pending_unlocks.insert_last("Rhythmic timed difficulty unlocked: " + learn_upper_first(difficulty_names[level + 1]) + " is now available for rhythmic timed runs.");
+writegame();
+return;
+}
+timed_level_runs[level] += 1;
+if (timed_level_runs[level] == timed_unlock_runs and level + 1 < int(difficulty_names.length()) and !timed_kept_open[level + 1]) pending_unlocks.insert_last("Timed difficulty unlocked: " + learn_upper_first(difficulty_names[level + 1]) + " is now available for timed runs."); // shown before the results (difficulty.nvgt)
+timed_played[level] += 1;
 if (timed_outcome == "win")
 {
 timed_wins[level] += 1;

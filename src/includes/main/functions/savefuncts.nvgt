@@ -150,6 +150,8 @@ string name = "difficulty_runs_" + difficulty_names[i];
 if (gs.d.exists(name)) difficulty_runs[i] = gs.read_int(name);
 string timed_name = "timed_runs_" + difficulty_names[i]; // a timed run's own level counts (timerun.nvgt)
 if (gs.d.exists(timed_name)) timed_level_runs[i] = gs.read_int(timed_name);
+if (gs.d.exists("rhythm_runs_" + difficulty_names[i])) rhythm_level_runs[i] = gs.read_int("rhythm_runs_" + difficulty_names[i]); // rhythmic steps' chains (steps.nvgt)
+if (gs.d.exists("rhythm_timed_runs_" + difficulty_names[i])) rhythm_timed_level_runs[i] = gs.read_int("rhythm_timed_runs_" + difficulty_names[i]);
 // The timed run records (Section 2), "timed_played_easy" and so on.
 string lv = difficulty_names[i];
 if (gs.d.exists("timed_played_" + lv)) timed_played[i] = gs.read_int("timed_played_" + lv);
@@ -227,6 +229,8 @@ for (uint i = 0; i < difficulty_names.length(); i++)
 {
 gs.add("difficulty_runs_" + difficulty_names[i], difficulty_runs[i]);
 gs.add("timed_runs_" + difficulty_names[i], timed_level_runs[i]);
+gs.add("rhythm_runs_" + difficulty_names[i], rhythm_level_runs[i]);
+gs.add("rhythm_timed_runs_" + difficulty_names[i], rhythm_timed_level_runs[i]);
 gs.add("timed_played_" + difficulty_names[i], timed_played[i]);
 gs.add("timed_wins_" + difficulty_names[i], timed_wins[i]);
 gs.add("timed_timeouts_" + difficulty_names[i], timed_timeouts[i]);

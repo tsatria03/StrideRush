@@ -1,0 +1,14 @@
+/* Step modes. Endless and timed runs ask for classic steps, where the step timer moves you a tile each tick with a
+footstep, or rhythmic steps, where you take every step yourself on foot_left and foot_right. play_game() sets
+rhythmic_steps from the steps menu or the debug option, a free run from its console's modify step mode, and practice
+runs stay classic; restarts and replays keep it. Rhythmic endless and timed runs each have their own difficulty chain,
+counted as their classic runs count and saved as rhythm_runs_<level> and rhythm_timed_runs_<level>, and they stay out
+of the endless statistics, the timed records and achievements. */
+bool rhythmic_steps = false;
+int[] rhythm_level_runs = {0, 0, 0, 0, 0}; // counted rhythmic endless runs per level, as difficulty_runs is for classic
+int[] rhythm_timed_level_runs = {0, 0, 0, 0, 0}; // completed rhythmic timed runs per level, as timed_level_runs is for classic
+// "classic steps" or "rhythmic steps", as the menus name them.
+string step_mode_name()
+{
+return rhythmic_steps ? "rhythmic steps" : "classic steps";
+}

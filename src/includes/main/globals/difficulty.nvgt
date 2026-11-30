@@ -24,6 +24,7 @@ run_max_floor_time = level < 0 ? max_floor_time : difficulty_max_floor_times[lev
 bool difficulty_unlocked(int level)
 {
 if (level <= 0) return true;
+if (rhythmic_steps) return timed_run ? rhythm_timed_level_runs[level - 1] >= timed_unlock_runs : rhythm_level_runs[level - 1] >= difficulty_unlock_runs; // rhythmic steps' own chains (steps.nvgt)
 if (timed_run) return timed_kept_open[level] or timed_level_runs[level - 1] >= timed_unlock_runs; // a timed run's own counts, or a level kept open from the old rule (timerun.nvgt)
 return difficulty_runs[level - 1] >= difficulty_unlock_runs;
 }
@@ -35,10 +36,14 @@ reaches difficulty_unlock_runs opens the next level; every mode is open for now,
 void count_difficulty_run()
 {
 if (run_difficulty < 0 or !run_door_passed) return;
-difficulty_runs[run_difficulty] += 1;
+int[]@ counts = rhythmic_steps ? @rhythm_level_runs : @difficulty_runs; // rhythmic steps count apart (steps.nvgt)
+counts[run_difficulty] += 1;
 writegame();
-if (difficulty_runs[run_difficulty] != difficulty_unlock_runs) return; // only the count that reaches it opens anything
-if (run_difficulty + 1 < int(difficulty_names.length())) pending_unlocks.insert_last("Difficulty unlocked: " + learn_upper_first(difficulty_names[run_difficulty + 1]) + " is now available to play.");
+if (counts[run_difficulty] != difficulty_unlock_runs) return; // only the count that reaches it opens anything
+if (run_difficulty + 1 >= int(difficulty_names.length())) return;
+string next = learn_upper_first(difficulty_names[run_difficulty + 1]);
+if (rhythmic_steps) pending_unlocks.insert_last("Rhythmic difficulty unlocked: " + next + " is now available for rhythmic endless runs.");
+else pending_unlocks.insert_last("Difficulty unlocked: " + next + " is now available to play.");
 }
 // From play_game() after a run: each unlock in a dialog of its own, with the unlock sound, before the results.
 void show_unlocks()
@@ -66,7 +71,7 @@ return "This difficulty is unlocked " + difficulty_lock_reason(level);
 }
 /* The shared end of both, saying what counts: an endless run only once you've got through a real door ("after you get
 through a real door in 3 more easy runs."), a timed run however it ends but a quit or restart ("after you play 2 more
-easy timed runs to the end."). "run" for 1; no "more" while the level below is locked. */
+easy timed runs to the end."), with "rhythmic" before the run for rhythmic steps. "run" for 1; no "more" while the level below is locked. */
 string difficulty_lock_reason(int level)
 {
 string below = difficulty_names[level - 1];
@@ -74,8 +79,9 @@ bool below_open = difficulty_unlocked(level - 1);
 // In a timed run, its own counts and "timed runs" (timerun.nvgt).
 int need = timed_run ? timed_unlock_runs : difficulty_unlock_runs;
 int have = timed_run ? timed_level_runs[level - 1] : difficulty_runs[level - 1];
+if (rhythmic_steps) have = timed_run ? rhythm_timed_level_runs[level - 1] : rhythm_level_runs[level - 1]; // and rhythmic steps' (steps.nvgt)
 int left = below_open ? need - have : need;
-string runs = left + (below_open ? " more " : " ") + below + (timed_run ? " timed run" : " run") + (left == 1 ? "" : "s");
+string runs = left + (below_open ? " more " : " ") + below + (rhythmic_steps ? " rhythmic" : "") + (timed_run ? " timed run" : " run") + (left == 1 ? "" : "s");
 if (timed_run) return "after you play " + runs + " to the end.";
 return "after you get through a real door in " + runs + ".";
 }

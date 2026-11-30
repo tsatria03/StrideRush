@@ -242,12 +242,12 @@ else if(m.selected_item_id=="exportall") export_all_progress();
 else play_game();
 }
 }
-/* Play game. It opens the mode menu: endless and timed runs go on to the difficulty menu (choose_difficulty()) and play
+/* Play game. It opens the mode menu: endless and timed runs go on to the steps menu (choose_steps()), then the difficulty menu (choose_difficulty()), and play
 the real game (the level's speed and floor, everything spawning, starting_lives, and the run ends when lives run out);
 practice run goes on to the practice menus (choose_practice()); free run to its setup (choose_free_setup()); and debug
 run, from source only, goes on to the debug options in this order: the environment, spawn, speed, footsteps, heartbeat, then
 whether lives can run out. Escape steps back one menu silently: from the mode menu to the game menu, and from each
-debug option to the one before. They're all nested menus, so nothing says "canceled". A debug run of "all" starts with
+debug option to the one before, the last being the steps. They're all nested menus, so nothing says "canceled". A debug run of "all" starts with
 starting_lives, and any single-type choice with debug_lives. */
 void play_game()
 {
@@ -256,7 +256,7 @@ string only_type = "all";
 bool practicing = false;
 int level = -1; // the endless or timed run's difficulty, or -1
 int stage = 0;
-while (stage < 7)
+while (stage < 8)
 {
 if (stage == 0)
 {
@@ -267,6 +267,7 @@ timed_run = false; // likewise a timed run (timerun.nvgt)
 free_run = false; // and a free run (freerun.nvgt)
 level = -1; // likewise the difficulty, which only endless and timed runs have
 debug_env = ""; // and the debug environment choice, which only a debug run has (environments.nvgt)
+rhythmic_steps = false; // and rhythmic steps, which practice runs never take (steps.nvgt)
 if (mode == "practice")
 {
 // Escaping the obstacle menu stays on the mode menu (stage 0); otherwise straight to the run.
@@ -281,7 +282,7 @@ only_type = practice_spawn_id(practice_type);
 can_run_out = 0;
 steps = 1;
 beats = 1;
-stage = 7;
+stage = 8;
 }
 else if (mode == "free")
 {
@@ -294,14 +295,22 @@ only_type = "free"; // only what you add from the console (freebelt.nvgt)
 can_run_out = 1;
 steps = 1;
 beats = 1;
-stage = 7;
+stage = 8;
 }
 else if (mode == "endless" or mode == "timed")
 {
-/* Escaping the difficulty menu stays on the mode menu (stage 0); otherwise straight to the run at the level's speed. A
-timed run is an endless run with its clocks, and its difficulty menu reads its own counts (timerun.nvgt). */
+/* The steps menu, then the difficulty menu; escaping the difficulty steps back to the steps, and escaping the steps
+stays on the mode menu (stage 0); otherwise straight to the run at the level's speed. A timed run is an endless run
+with its clocks, and the difficulty menu reads the counts of its own mode and steps (difficulty_unlocked()). */
 timed_run = mode == "timed";
+level = -1;
+while (level < 0)
+{
+int step_mode = choose_steps();
+if (step_mode < 0) break;
+rhythmic_steps = step_mode == 1;
 level = choose_difficulty();
+}
 if (level < 0) continue;
 /* The real game. Set every choice here, not just once above, since escaping back from a debug option leaves
 its "escaped" value behind (a speed of -1 ran every step at once). */
@@ -310,7 +319,7 @@ only_type = "all";
 can_run_out = 1;
 steps = 1;
 beats = 1;
-stage = 7;
+stage = 8;
 }
 else stage = 1;
 }
@@ -348,10 +357,20 @@ else if (stage == 5)
 beats = choose_heartbeat();
 stage = beats < 0 ? 4 : 6;
 }
-else
+else if (stage == 6)
 {
 can_run_out = choose_lives_can_end();
 stage = can_run_out < 0 ? 5 : 7;
+}
+else
+{
+int step_mode = choose_debug_steps();
+if (step_mode < 0) stage = 6;
+else
+{
+rhythmic_steps = step_mode == 1;
+stage = 8;
+}
 }
 }
 footsteps_on = steps == 1;
@@ -385,6 +404,7 @@ if (run_died and !restart_run_requested and after_death_menu()) restart_run_requ
 while (restart_run_requested);
 timed_run = false; // back at the game menu, no run is timed
 free_run = false; // or free
+rhythmic_steps = false; // or rhythmic
 }
 /* Restart game: starts a fresh copy of the game and closes this one. Compiled, it runs
 sdr.exe, the name nvgt -c gives sdr.nvgt's build; from source, the pinned engine's nvgtw.exe on
@@ -449,6 +469,22 @@ continue;
 return m.selected_item_id;
 }
 return "";
+}
+/* The steps menu, after endless or timed run and before the difficulty: classic steps, where the belt steps for you, or
+rhythmic steps, where you take every step yourself; both always open. The cursor starts on the last pick until the game
+closes. Returns 0 for classic, 1 for rhythmic, or -1 for escape or back, which step back to the mode menu silently. */
+int last_steps = -1;
+int choose_steps()
+{
+setupmenu();
+m.intro_text = "Choose how you'd like to step.";
+m.add_item("Classic steps. The belt steps for you, so all you have to do is get past whatever comes.", "classic");
+m.add_item("Rhythmic steps. You take every step yourself, left foot then right foot, in time with the belt, and slip back if you fall behind.", "rhythmic");
+m.add_item("back", "back");
+int mres = m.run(last_steps, false, last_steps >= 0);
+if (mres < 0 or m.selected_item_id == "back") return -1;
+last_steps = m.selected_item_id == "rhythmic" ? 1 : 0;
+return last_steps;
 }
 /* The difficulty menu, after endless or timed run: the five levels in difficulty order (not alphabetical), then back.
 Each level reads as difficulty_line() puts it: "Easy. Available." or, locked, "Medium. Unlocked after you get through
@@ -690,6 +726,20 @@ m.add_item("random", "random"); // last
 int mres = m.run();
 if (mres < 0) return "-"; // silent: escape just steps back to the mode menu
 return m.selected_item_id == "random" ? "" : m.selected_item_id;
+}
+/* DEBUG OPTION: classic or rhythmic steps, the last debug option, after whether lives can run out. It only appears when
+running from source; a compiled release always answers classic. Returns 0 for classic, 1 for rhythmic, or -1 if
+escaped. */
+int choose_debug_steps()
+{
+if (SCRIPT_COMPILED) return 0;
+setupmenu();
+m.intro_text = "Which steps do you want to take?";
+m.add_item("classic steps", "classic");
+m.add_item("rhythmic steps", "rhythmic");
+int mres = m.run();
+if (mres < 0) return -1; // silent: escape just steps back to the lives question
+return m.selected_item_id == "rhythmic" ? 1 : 0;
 }
 /* DEBUG OPTION: whether running out of lives ends the run. No means blows can never end it: lives stop at 1 and 0
 health just refills; hazards still end it. It only appears when running from source; a compiled release always answers

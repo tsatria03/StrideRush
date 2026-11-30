@@ -12,14 +12,14 @@ same item; escape says "canceled" and returns to the game menu. A run with nothi
 only replay run and return to game menu. True to replay the run with the same choices. */
 bool after_death_menu()
 {
-bool endless = run_difficulty >= 0 and !timed_run; // a timed run has its own results instead
+bool endless = run_difficulty >= 0 and !timed_run and !rhythmic_steps; // a timed run has its own results instead, and rhythmic steps none yet
 /* The Game tab's two death settings, each on by default: one skips the results menu, the other leaves copy and export
 out of the question menu, as a run with nothing counted always does. */
 bool copy_shown = endless and show_death_copy_export;
 bool results_shown = endless and show_death_results;
 if (results_shown) show_stat_lines("You have died. Here are your current results for this session.", session_stat_lines());
 // A timed run's own results, under the same setting: how it ended, its clock, the level's best.
-bool timed_results = timed_run and show_death_results;
+bool timed_results = timed_run and !rhythmic_steps and show_death_results;
 if (timed_results) show_stat_lines(timed_end_line() + " Here are your results for this timed run.", timed_result_lines());
 int focus = -1;
 while (true)
