@@ -245,9 +245,9 @@ else play_game();
 /* Play game. It opens the mode menu: endless and timed runs go on to the steps menu (choose_steps()), then the difficulty menu (choose_difficulty()), and play
 the real game (the level's speed and floor, everything spawning, starting_lives, and the run ends when lives run out);
 practice run goes on to the practice menus (choose_practice()); free run to its setup (choose_free_setup()); and debug
-run, from source only, goes on to the debug options in this order: the environment, spawn, speed, footsteps, heartbeat, then
+run, from source only, goes on to the debug options in this order: the environment, spawn, speed, steps, footsteps, heartbeat, then
 whether lives can run out. Escape steps back one menu silently: from the mode menu to the game menu, and from each
-debug option to the one before, the last being the steps. They're all nested menus, so nothing says "canceled". A debug run of "all" starts with
+debug option to the one before. They're all nested menus, so nothing says "canceled". A debug run of "all" starts with
 starting_lives, and any single-type choice with debug_lives. */
 void play_game()
 {
@@ -349,28 +349,28 @@ stage = speed < 0 ? 2 : 4;
 }
 else if (stage == 4)
 {
-steps = choose_footsteps();
-stage = steps < 0 ? 3 : 5;
-}
-else if (stage == 5)
-{
-beats = choose_heartbeat();
-stage = beats < 0 ? 4 : 6;
-}
-else if (stage == 6)
-{
-can_run_out = choose_lives_can_end();
-stage = can_run_out < 0 ? 5 : 7;
-}
-else
-{
 int step_mode = choose_debug_steps();
-if (step_mode < 0) stage = 6;
+if (step_mode < 0) stage = 3;
 else
 {
 rhythmic_steps = step_mode == 1;
-stage = 8;
+stage = 5;
 }
+}
+else if (stage == 5)
+{
+steps = choose_footsteps();
+stage = steps < 0 ? 4 : 6;
+}
+else if (stage == 6)
+{
+beats = choose_heartbeat();
+stage = beats < 0 ? 5 : 7;
+}
+else
+{
+can_run_out = choose_lives_can_end();
+stage = can_run_out < 0 ? 6 : 8;
 }
 }
 footsteps_on = steps == 1;
@@ -684,7 +684,7 @@ void add_spawn_choice(string[]@ labels, dictionary@ ids, const string&in label, 
 labels.insert_last(label);
 ids.set(label, id);
 }
-/* DEBUG OPTION: whether you hear your footsteps while running, asked before the heartbeat question. No silences every
+/* DEBUG OPTION: whether you hear your footsteps while running, asked after the steps and before the heartbeat question. No silences every
 footstep, so only the belt's sounds are left; landings still play. It only appears when running from source; a
 compiled release always answers Yes. Returns 1 for Yes, 0 for No, or -1 if escaped. */
 int choose_footsteps()
@@ -695,7 +695,7 @@ m.intro_text = "Do you want to hear your footsteps while running?";
 m.add_item("Yes", "yes");
 m.add_item("No", "no");
 int mres = m.run();
-if (mres < 0) return -1; // silent: escape just steps back to the speed menu
+if (mres < 0) return -1; // silent: escape just steps back to the steps question
 return m.selected_item_id == "yes" ? 1 : 0;
 }
 /* DEBUG OPTION: whether you hear your heartbeat while running, asked after the footsteps. It only appears when running
@@ -727,18 +727,18 @@ int mres = m.run();
 if (mres < 0) return "-"; // silent: escape just steps back to the mode menu
 return m.selected_item_id == "random" ? "" : m.selected_item_id;
 }
-/* DEBUG OPTION: classic or rhythmic steps, the last debug option, after whether lives can run out. It only appears when
+/* DEBUG OPTION: classic or rhythmic steps, after the speed and before the footsteps. It only appears when
 running from source; a compiled release always answers classic. Returns 0 for classic, 1 for rhythmic, or -1 if
 escaped. */
 int choose_debug_steps()
 {
 if (SCRIPT_COMPILED) return 0;
 setupmenu();
-m.intro_text = "Which steps do you want to take?";
+m.intro_text = "Choose the steps you want to take.";
 m.add_item("classic steps", "classic");
 m.add_item("rhythmic steps", "rhythmic");
 int mres = m.run();
-if (mres < 0) return -1; // silent: escape just steps back to the lives question
+if (mres < 0) return -1; // silent: escape just steps back to the speed menu
 return m.selected_item_id == "rhythmic" ? 1 : 0;
 }
 /* DEBUG OPTION: whether running out of lives ends the run. No means blows can never end it: lives stop at 1 and 0
