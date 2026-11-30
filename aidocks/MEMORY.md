@@ -95,6 +95,7 @@ The [[name]] links across these memories resolve to aidocks/general/<name>.md or
 - [Presets need a driving need](general/feedback_presets_need_driving_need.md) — no presets or type abstractions without a real pain point
 
 ## Plans
+- [Action grace plan](plans/project_action_grace_plan.md) — COMPLETE (2026-11-30, 3.3's 1st and 2nd entries, the 2nd the dev's arrow feet): with rhythmic steps, lane changes, hands, weapon hits and item use give the start grace, renewable for real actions, once per step for free ones; Q&A log
 - [Manual stepping mode plan](plans/project_manual_step_mode_plan.md) — COMPLETE (2026-11-30, 3.2's 9th and 10th entries, 7 sections): Classic steps and Rhythmic steps inside endless and timed runs, Z and C as feet, scuff, drag, trips and falls; Q&A log
 - [Ledge lanes plan](plans/project_ledge_lanes_plan.md) — COMPLETE (2026-11-29, 3.2's 6th and 7th entries): ledges moved into the trap folders, drop for the fall in; switching lanes on a ledge drops you in; Q&A log
 - [Timed unlock five plan](plans/project_timed_unlock_five_plan.md) — COMPLETE (2026-11-29, 3.2's 5th entry): timed levels open after 5 like endless, levels already open kept; Q&A log
