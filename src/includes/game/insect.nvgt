@@ -24,6 +24,7 @@ double countdown_start;
 int hp;
 bool hovering = false; // reached you while you were crouched
 double hover_start = 0; // runtimer time it began hovering
+bool provoked = false; // a clap set it off, so its sting is your doing (its own death line and outcome)
 bool rushing = false; // set off by a clap: flying straight at you to sting (provoke_insect())
 double rush_from = 0; // where it was when the clap set it off
 double rush_start = 0; // runtimer time the rush began
@@ -141,6 +142,7 @@ stop_insect(ins);
 stat_caught("insects"); // the statistics: what caught you, and what ended the run if it's fatal
 pair_part_hit(ins.pair);
 last_caught_kind = animal_singular(ins.theme.substr(0, ins.theme.find_first("/"))); // "bees/bee2" is a bee (practice_hints.nvgt)
+if (ins.provoked) last_caught = "insect_clap"; // still caught_insects, but the death line and outcome say you clapped at it
 int blow = take_damage(insect_damage); // a worn shield, else your health
 if (blow == blow_fatal)
 {
@@ -165,6 +167,7 @@ if (!ins.hovering and (me.x < hand_window_start(ins.meet_x, ins.countdown_start)
 if (@target == null or ins.meet_x < target.meet_x) @target = ins;
 }
 if (@target == null) return false;
+target.provoked = true;
 if (target.hovering)
 {
 insect_sting(target);

@@ -66,6 +66,10 @@ The dev asked whether free run is basically complete and what might be missing. 
 - DONE (3.1's 4th entry, [[project_swing_voices_plan]]). Melee swing voices: "the swing sounds are for melee weapons." swing1-3 in main/misc/player/gender/male and female, so they follow the character gender setting (voice_folder()). Needs a plan: when they play (every melee swing or some), alongside the weapon's own swing sound.
 - Both wait until the hand teleporter rename ([[project_hand_teleporter_plan]]) is built.
 
+## Next, after the insect clap death plan (dev, 2026-11-29)
+
+- Free run send-back: on no deaths, endrun.nvgt calls free_requeue(last_caught), but last_caught can be vehicle_shots, aircraft_shots, ladder_fall or ladder_collapse, which aren't obstacle types, so dying to one may bring nothing back. The dev: "We should look at this after the plan is done." (insect_clap is already mapped to insects; see [[project_insect_clap_death_plan]].)
+
 ## Lane-changing barriers in detail (as explained to the dev, 2026-11-10)
 - In play: a barrier (a car, say) is heard coming in one lane, then plays a swerve cue (tyre squeal, horn) and its sound slides into a neighbouring lane; you track where it ends up and dodge that. The skill is listening for where it lands, not where it started.
 - Fairness: the drift is always announced by its own cue; it moves once, one lane, never at the last moment, finishing while there's still time to react; at least one lane always stays open, as with pairs today. Its countdown (which plays only in its own lane) picks up as it drifts into yours.

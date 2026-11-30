@@ -21,6 +21,6 @@ Killing one counts toward insects killed in your statistics, and a sting counts 
 
 Insects in practice and free runs.
 
-Insects has its own practice choice, with your weapons drawn. It opens once you've scared away 5 animals while practicing them, and killing 5 insects while practicing opens fake walls. If an insect stings you in practice, the death message tells you to crouch as it reaches you, then hit it with your weapons before it dives.
+Insects has its own practice choice, with your weapons drawn. It opens once you've scared away 5 animals while practicing them, and killing 5 insects while practicing opens fake walls. If an insect stings you in practice, the death message tells you to crouch as it reaches you, then hit it with your weapons before it dives, and if you clapped at it, it says so and tells you never to clap at an insect.
 
 In a free run, add insects from add obstacles in the console, and give each one its own health, or leave it empty for the normal health for your speed.

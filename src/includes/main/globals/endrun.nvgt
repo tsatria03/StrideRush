@@ -142,7 +142,7 @@ wait_for_pool(p); // the blow's hit, if it's still going
 }
 /* A free run on no deaths: only the fall, then set down past it, with no dying line and no retry menu, and what caught
 you comes again (free_requeue()). */
-if (free_no_deaths()) free_requeue(last_caught); // freebelt.nvgt
+if (free_no_deaths()) free_requeue(last_caught == "insect_clap" ? "insects" : last_caught); // freebelt.nvgt; a clapped insect brings back an insect
 else
 {
 dlgmessage_return(practice_death_text()); // practice_hints.nvgt

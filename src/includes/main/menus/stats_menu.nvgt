@@ -204,6 +204,7 @@ if (cause == "projectiles") return "a projectile hit";
 if (cause == "force_fields") return "a force field hit";
 if (cause == "animals") return "an animal running into you";
 if (cause == "insects") return "an insect stinging you";
+if (cause == "insect_clap") return "an insect you clapped at stinging you";
 if (cause == "barriers") return "a barrier hit";
 if (cause == "walls") return "crashing into a fake wall";
 if (cause == "real_walls") return "crashing into a real wall";
