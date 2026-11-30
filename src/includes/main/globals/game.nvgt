@@ -37,6 +37,7 @@ reset_lane();
 give_debug_shield(); // after clear_inventory(), so the debug shield isn't wiped
 reset_spawner();
 reset_heartbeat(); // a fresh heart, its first beat on the run's first frame
+reset_rhythm(); // no foot yet (steps.nvgt)
 update_listeners();
 }
 /* Normally start_step_time, starting_lives, every obstacle type, and a run that ends when lives run out; the source-only
@@ -213,6 +214,7 @@ joystick_run_frame(); // the left stick's presses, before anything reads input (
 jump_check();
 duck_check();
 hand_check(); // also before step_check(), so a switch press on the step's frame counts on the warn5 step
+rhythm_check(); // rhythmic steps' feet (steps.nvgt)
 step_check();
 if (!running) break; // an obstacle hit on this step ended the run; skip the rest of the frame
 spike_swing();
@@ -303,7 +305,7 @@ powerup_check();
 surface_check(); // before the footstep, so a new surface is heard on its first step
 // A throw lands with the tile's landing sound instead of a footstep, without the player's own land sound.
 if (thrown) play_landing(false);
-else play_step();
+else if (!rhythmic_steps) play_step(); // with rhythmic steps, your feet play it (steps.nvgt)
 hazard_countdown();
 spike_countdown();
 mine_countdown();
@@ -330,7 +332,7 @@ if (practice_run and !practice_rising) return;
 if (speeduptimer.elapsed < (practice_run ? practice_rising_period : speedup_period)) return;
 speeduptimer.restart();
 int top = practice_run ? practice_rising_top : run_top_step_time(); // the level's top speed, so insane stops at 75 (difficulty.nvgt)
-step_time = int(max(top, step_time - speedup_amount));
+if (step_time > top) step_time = int(max(top, step_time - speedup_amount)); // a debug start already past a rhythmic top stays there
 }
 void run_input()
 {

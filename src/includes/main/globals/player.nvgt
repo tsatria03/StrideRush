@@ -101,6 +101,7 @@ jump_state = 0;
 reset_flight(); // trampoline.nvgt
 reset_climb(); // ladder.nvgt
 reset_repair(); // floor_breaker.nvgt
+reset_rhythm(); // set down anywhere, your steps start fresh (steps.nvgt)
 if (ducked)
 {
 ducked = false;

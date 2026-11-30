@@ -12,3 +12,69 @@ string step_mode_name()
 {
 return rhythmic_steps ? "rhythmic steps" : "classic steps";
 }
+/* The beat. The step timer still moves the belt a tile each tick at the run's speed, but with rhythmic steps the tick
+plays no footstep (step_check(), game.nvgt): your feet do. A step is good when it's the other foot from the last one
+and your recent pace, the average of your last rhythm_pace_steps gaps between steps, is within rhythm_pace_window
+percent of a beat (current_step_time(), so Slow Motion and Rush Hour count); a good step plays the surface's footstep
+(play_step(), surface.nvgt). The first step after a fresh start is always good, either foot. Gaps are timed on
+runtimer, which the pause menu freezes. */
+int rhythm_last_foot = 0; // -1 left, 1 right, 0 none yet
+double rhythm_last_step_at = -1; // runtimer.elapsed at the last step, -1 for none yet
+double[] rhythm_gaps; // the last few gaps between steps, oldest first
+/* A fresh start: no foot yet and no pace. From reset_run() and cancel_movement() (a throw, a teleport, a set-down, a
+door, a ladder, a floor breaker's edge), and every frame stepping is paused. */
+void reset_rhythm()
+{
+rhythm_last_foot = 0;
+rhythm_last_step_at = -1;
+rhythm_gaps.resize(0);
+}
+/* Stepping pauses in the air (a jump or a trampoline flight), crouched, on a slide or a glide, carried through a real
+door, on a ladder, repairing a floor breaker, and standing still in a free run; the belt carries you as before. */
+bool rhythm_paused()
+{
+return !is_grounded() or is_ducked() or sliding or door_moving or climbing or repairing or free_standing();
+}
+/* Every run frame, before step_check(): reads the feet. Both on one frame count as one step, with the foot that isn't
+the last one. While stepping is paused, presses do nothing and your pace starts fresh. */
+void rhythm_check()
+{
+if (!rhythmic_steps) return;
+bool left = controls.action_triggered("foot_left");
+bool right = controls.action_triggered("foot_right");
+if (rhythm_paused())
+{
+reset_rhythm();
+return;
+}
+if (!left and !right) return;
+int foot = left ? -1 : 1;
+if (left and right) foot = rhythm_last_foot == -1 ? 1 : -1;
+take_rhythm_step(foot);
+}
+/* One foot down. A gap of more than rhythm_restart_beats beats since the last step starts your pace fresh; the same
+foot twice isn't a step. */
+void take_rhythm_step(int foot)
+{
+double now = runtimer.elapsed;
+int beat = current_step_time();
+if (rhythm_last_step_at >= 0 and now - rhythm_last_step_at > beat * rhythm_restart_beats) reset_rhythm();
+if (foot == rhythm_last_foot) return;
+if (rhythm_last_step_at >= 0)
+{
+rhythm_gaps.insert_last(now - rhythm_last_step_at);
+if (rhythm_gaps.length() > uint(rhythm_pace_steps)) rhythm_gaps.remove_at(0);
+}
+rhythm_last_foot = foot;
+rhythm_last_step_at = now;
+if (rhythm_in_pace(beat)) play_step();
+}
+// True while your recent pace is within rhythm_pace_window percent of beat, or with no gap yet to judge.
+bool rhythm_in_pace(int beat)
+{
+if (rhythm_gaps.length() == 0) return true;
+double total = 0;
+for (uint i = 0; i < rhythm_gaps.length(); i++) total += rhythm_gaps[i];
+double pace = total / rhythm_gaps.length();
+return abs(pace - beat) <= beat * rhythm_pace_window / 100.0;
+}

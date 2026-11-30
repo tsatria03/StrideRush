@@ -93,7 +93,9 @@ bool has_joined(const string&in type)
 if (run_difficulty < 0 or run_difficulty == chaos_level) return true;
 int i = schedule_types.find(type);
 if (i < 0) return true;
-return step_time <= schedule_join_times[i];
+int join = schedule_join_times[i];
+if (rhythmic_steps and join < run_top_step_time()) join = run_top_step_time(); // past a rhythmic top, it joins at the top (steps.nvgt)
+return step_time <= join;
 }
 /* The level the scaling reads: the endless or timed run's, or in a free run its own chosen one (free_level, freerun.nvgt),
 which leaves run_difficulty at -1 so nothing counts. -1 is no level. Read by level_percent(), run_top_step_time(), floor
@@ -127,6 +129,7 @@ doors past it. */
 int run_top_step_time()
 {
 int level = scaling_level(); // a free run's own level too
+if (rhythmic_steps) return rhythm_top_step_times[level < 0 ? int(rhythm_top_step_times.length()) - 1 : level]; // rhythmic steps' own, slower tops (steps.nvgt)
 if (level < 0) return min_step_time;
 return difficulty_top_step_times[level];
 }

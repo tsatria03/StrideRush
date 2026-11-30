@@ -144,6 +144,15 @@ const int trampoline_air_time = 2500;
 second. Every obstacle and item has joined by easy's 200. Debug runs keep min_step_time, and Rush Hour can still go
 speedup_amount past the cap, never past min_step_time. */
 const int[] difficulty_top_step_times = {200, 150, 100, 75, 50};
+/* Rhythmic steps (steps.nvgt): the top speeds, 4, 5, 6, 7 and 8 steps a second from easy to chaos, starting values to
+tune in testing; a debug or free run with no level tops out at the last. Anything in schedule_types joining after a
+level's rhythmic top joins at the top instead (has_joined(), difficulty.nvgt). Your pace is the average of your last
+rhythm_pace_steps gaps between steps, in step within rhythm_pace_window percent of a beat either side, and a gap of
+more than rhythm_restart_beats beats starts it fresh. */
+const int[] rhythm_top_step_times = {250, 200, 167, 143, 125};
+const int rhythm_pace_steps = 4;
+const int rhythm_pace_window = 25;
+const int rhythm_restart_beats = 2;
 /* The schedule: on easy to insane, each of these types and items joins the mix once the belt reaches its step time, in
 the same order as schedule_types. Anything not listed is in from the start: hazards, spikes and mines, health potions,
 life capsules and steel shields, and keys, which come before every real door outside the schedule. Chaos has everything

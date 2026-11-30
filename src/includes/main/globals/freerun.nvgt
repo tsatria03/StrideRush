@@ -361,6 +361,7 @@ m.add_item("back", "back");
 int mres = m.run(rhythmic_steps ? 1 : 0, false, true);
 if (mres < 0 or m.selected_item_id == "back") return false;
 rhythmic_steps = m.selected_item_id == "rhythmic";
+reset_rhythm();
 speak_buffer(rhythmic_steps ? "You now take rhythmic steps." : "You now take classic steps.", "misc");
 return true;
 }
