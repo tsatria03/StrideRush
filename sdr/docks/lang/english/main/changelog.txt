@@ -1,3 +1,5 @@
+New in 3.4.
+Made it so the free run console now lists all obstacles, all items, all specials and all keys first in its menus, before each kind.
 New in 3.3.
 Added autopilot difficulties to free runs, chosen from the console's modify autopilot difficulty, from none, which never makes a mistake, through easy, medium, hard and insane up to chaos, where each of its actions fails more often as the belt speeds up, while the run's own difficulty is now modify player difficulty.
 Added an autopilot to free runs, switched on from the console's modify autopilot mode, which plays the run for you, jumping, crouching, switching lanes, stepping, and using your hands, weapons and items, while you can still check your statuses and change the volume.
