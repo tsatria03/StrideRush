@@ -628,6 +628,66 @@ def do_publish_draft():
     print(f"\nPublished {name}.\n")
     do_website_update(version, tag, SKIP)
 
+# ── Cleanup ───────────────────────────────────────────────────────────────────
+
+def do_delete_packages():
+    # The installer and the portable 7z in releases/archives, which the package stage rebuilds.
+    found = [p for p in (INSTALLER, ARCHIVE) if os.path.exists(p)]
+    if not found:
+        print("There are no packages to delete.")
+        return
+    print("These packages will be deleted:")
+    for p in found:
+        print(f"  {os.path.basename(p)}")
+    print()
+    if not ask("Delete them?"):
+        print("Cancelled.")
+        return
+    for p in found:
+        try:
+            os.remove(p)
+            print(f"Deleted {os.path.basename(p)}.")
+        except OSError as e:
+            print(f"ERROR: Could not delete {os.path.basename(p)}: {e}")
+
+def do_delete_compiled():
+    # The compiled game itself, the sdr folder nvgt -c makes, inside releases/windows; the compile stage rebuilds it.
+    if not os.path.exists(WIN_SOURCE):
+        print("There is no compiled game to delete.")
+        return
+    print(f"This compiled game folder will be deleted:\n  {os.path.relpath(WIN_SOURCE, REPO_DIR)}\n")
+    if not ask("Delete it?"):
+        print("Cancelled.")
+        return
+    try:
+        shutil.rmtree(WIN_SOURCE)
+        print(f"Deleted {NVGT_OUT}.")
+    except OSError as e:
+        print(f"ERROR: Could not delete the compiled game: {e}")
+
+def do_delete_all_builds():
+    # Both packages and the compiled game, listed together, then one question.
+    found = [p for p in (INSTALLER, ARCHIVE, WIN_SOURCE) if os.path.exists(p)]
+    if not found:
+        print("There is nothing to delete.")
+        return
+    print("These will be deleted:")
+    for p in found:
+        print(f"  {os.path.basename(p)}")
+    print()
+    if not ask("Delete them all?"):
+        print("Cancelled.")
+        return
+    for p in found:
+        try:
+            if os.path.isdir(p):
+                shutil.rmtree(p)
+            else:
+                os.remove(p)
+            print(f"Deleted {os.path.basename(p)}.")
+        except OSError as e:
+            print(f"ERROR: Could not delete {os.path.basename(p)}: {e}")
+
 # ── Main menu ─────────────────────────────────────────────────────────────────
 
 def menu():
@@ -647,11 +707,16 @@ def menu():
         print(" 6. Full release")
         print(" 7. Compile only")
         print(" 8. Package only")
-        print(" 9. Release only")
-        print(" 10. Website only")
-        print(" 11. Publish a draft or pre-release")
+        print(" 9. Compile and package only")
+        print(" 10. Release only")
+        print(" 11. Website only")
+        print(" 12. Publish a draft or pre-release")
+        print(" --- Cleanup ---")
+        print(" 13. Delete packages")
+        print(" 14. Delete compiled game")
+        print(" 15. Delete packages and compiled game")
         print(" ---")
-        print(" 12. Exit")
+        print(" 16. Exit")
         print("========================")
         choice = input("Choose an option: ").strip()
         print()
@@ -672,15 +737,23 @@ def menu():
         elif choice == "8":
             run_release(SILENT_SKIP, DO, SILENT_SKIP, SILENT_SKIP, SILENT_SKIP)
         elif choice == "9":
-            run_release(SILENT_SKIP, SILENT_SKIP, DO, SILENT_SKIP, DO)
+            run_release(DO, DO, SILENT_SKIP, SILENT_SKIP, SILENT_SKIP)
         elif choice == "10":
-            run_release(SILENT_SKIP, SILENT_SKIP, SILENT_SKIP, DO, SILENT_SKIP)
+            run_release(SILENT_SKIP, SILENT_SKIP, DO, SILENT_SKIP, DO)
         elif choice == "11":
-            do_publish_draft()
+            run_release(SILENT_SKIP, SILENT_SKIP, SILENT_SKIP, DO, SILENT_SKIP)
         elif choice == "12":
+            do_publish_draft()
+        elif choice == "13":
+            do_delete_packages()
+        elif choice == "14":
+            do_delete_compiled()
+        elif choice == "15":
+            do_delete_all_builds()
+        elif choice == "16":
             sys.exit(0)
         else:
-            print("Invalid choice. Please enter 1-12.")
+            print("Invalid choice. Please enter 1-16.")
 
 if __name__ == "__main__":
     args = sys.argv[1:]
