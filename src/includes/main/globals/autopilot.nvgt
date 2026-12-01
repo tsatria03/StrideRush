@@ -28,7 +28,8 @@ return autopilot_on ? "auto control" : "manual control";
 counts on a step that comes the same frame. Every contact in the game is decided on the frame you step onto an object's
 tile, so it reads how long until that step (ap_time_to()). It calls the same functions your keys do: start_jump(),
 start_duck(), move_lane(), hand_press() and the weapons' own draw, fire, swing and reload, keeping their rules itself
-(no jump in the air or on a ladder, no lane change on a ledge). Each action goes through ap_does(), where its mistakes will come in; for now it never fails. */
+(no jump in the air or on a ladder, no lane change on a ledge). Each action goes through ap_does(), where its
+difficulty's mistakes come in. On rhythmic steps it steps too (ap_steps()). */
 void autopilot_update()
 {
 if (!autopilot_active() or !running or free_standing()) return;
@@ -37,6 +38,7 @@ ap_hands();
 ap_jump_and_duck();
 ap_weapons();
 ap_lanes();
+ap_steps();
 }
 /* Varied timing: as a person reacts on a different countdown cue each time, the autopilot picks, once for each thing the
 first time it looks, the tile it acts on (ap_cue()) or how long before arrival (ap_lead()), at random within that thing's
@@ -85,10 +87,34 @@ if (colon < 0) continue;
 if (parse_double(keys[i].substr(colon + 1)) < me.x - 20) ap_picks.delete(keys[i]);
 }
 }
-// Whether an action the autopilot tries happens: always, until its mistakes are built.
-bool ap_does()
+/* Mistakes. On none it never fails; on the other levels each action it tries fails (simply doesn't happen) at a chance
+rising in a straight line with the belt's steps a second from 2 to 20, held past either end: easy 1 to 5 percent,
+medium 2 to 10, hard 4 to 20, insane 6 to 30, chaos 10 to 50. A failed action leaves it hesitating over that kind of
+action for ap_fumble_min to ap_fumble_max ms, as a person does after a fumble, so a mistake costs something however
+often the action is tried; at speed that hesitation is many tiles. A step only misses its own beat (hesitate false),
+at ap_step_share of the chance, since steps come far more often than anything else (20 a second at the top). */
+const int[] ap_fail_low = {0, 1, 2, 4, 6, 10};
+const int[] ap_fail_high = {0, 5, 10, 20, 30, 50};
+const int ap_fumble_min = 300;
+const int ap_fumble_max = 700;
+const double ap_step_share = 0.2;
+double ap_fail_chance()
 {
-return true;
+if (autopilot_level <= 0 or autopilot_level >= int(ap_fail_low.length())) return 0;
+double per_second = 1000.0 / current_step_time();
+double along = (per_second - 2) / 18;
+if (along < 0) along = 0;
+if (along > 1) along = 1;
+return ap_fail_low[autopilot_level] + (ap_fail_high[autopilot_level] - ap_fail_low[autopilot_level]) * along;
+}
+bool ap_does(const string&in kind, bool hesitate = true)
+{
+double now = runtimer.elapsed;
+double until = 0;
+if (ap_picks.get("fumble " + kind, until) and now < until) return false; // still hesitating
+if (random(1, 10000) > ap_fail_chance() * (kind == "step" ? ap_step_share : 1) * 100) return true;
+if (hesitate) ap_picks.set("fumble " + kind, now + random(ap_fumble_min, ap_fumble_max));
+return false;
 }
 // Milliseconds until the step onto tile x, at the current speed.
 double ap_time_to(double x)
@@ -120,7 +146,7 @@ if (@insects[i] == null or insects[i].spent or insects[i].hovering) continue;
 double t = ap_time_to(insects[i].meet_x);
 if (insects[i].meet_x - me.x >= 1 and (t <= ap_lead("insect", insects[i].meet_x, 150, 500) or t <= ap_late)) want_duck = true;
 }
-if (want_duck and !is_ducked() and can_duck() and ap_does()) start_duck();
+if (want_duck and !is_ducked() and can_duck() and ap_does("duck")) start_duck();
 if (!ap_can_jump()) return;
 bool want_jump = false;
 for (uint i = 0; i < hazards.length(); i++)
@@ -146,7 +172,7 @@ aircraft@ h = aircrafts[i];
 if (@h == null or h.lane != current_lane or !ap_fights("aircraft", h.meet_x)) continue;
 if (h.phase == aircraft_hovering or (h.phase == aircraft_flying and h.meet_x - me.x >= 1 and ap_time_to(h.meet_x) <= ap_jump_lead_max)) want_jump = true;
 }
-if (want_jump and ap_does()) start_jump();
+if (want_jump and ap_does("jump")) start_jump();
 }
 // A jump for the thing at x is due: still ahead, and within its picked moment before arrival, or ap_late.
 bool ap_jump_due(const string&in kind, double x)
@@ -211,12 +237,12 @@ void ap_hands()
 if (door_moving or sliding or rhythm_footing_lost()) return;
 if (climbing)
 {
-if (!helper_working("ladder_helper") and runtimer.elapsed - climb_last_rung_at >= ladder_rung_min_time() + ap_hand_pace and ap_does()) hand_press(climb_last_hand == 1, climb_last_hand != 1);
+if (!helper_working("ladder_helper") and runtimer.elapsed - climb_last_rung_at >= ladder_rung_min_time() + ap_hand_pace and ap_does("climb")) hand_press(climb_last_hand == 1, climb_last_hand != 1);
 return;
 }
 if (repairing)
 {
-if (!helper_working("floor_helper") and (repair_laid == 0 or runtimer.elapsed - repair_last_at >= ladder_rung_min_time() + ap_hand_pace) and ap_does()) hand_press(repair_last_hand == 1, repair_last_hand != 1);
+if (!helper_working("floor_helper") and (repair_laid == 0 or runtimer.elapsed - repair_last_at >= ladder_rung_min_time() + ap_hand_pace) and ap_does("repair")) hand_press(repair_last_hand == 1, repair_last_hand != 1);
 return;
 }
 if (ap_hand_timer.elapsed < ap_hand_gap) return;
@@ -231,7 +257,7 @@ bool door_in_window = @next != null and me.x >= hand_window_start(next.x, next.c
 if (@next != null and next.real and next.locked)
 {
 string held = first_key_item();
-if (held != "" and next.x - me.x <= key_reach() and (me.x >= ap_cue("key", next.x, next.x - key_reach(), next.x - 2) or ap_time_to(next.x) <= ap_late * 2) and ap_does() and use_key(held))
+if (held != "" and next.x - me.x <= key_reach() and (me.x >= ap_cue("key", next.x, next.x - key_reach(), next.x - 2) or ap_time_to(next.x) <= ap_late * 2) and ap_does("key") and use_key(held))
 {
 item_used(held);
 ap_hand_timer.restart();
@@ -258,13 +284,13 @@ if (ap_item_in_reach()) press = true;
 }
 if (press)
 {
-if (ap_does()) hand_press(true, false);
+if (ap_does("hand")) hand_press(true, false);
 ap_hand_timer.restart();
 return;
 }
 if (!door_in_window and ap_animal_in_reach() and !ap_insect_about())
 {
-if (ap_does()) hand_press(true, true); // a clap
+if (ap_does("clap")) hand_press(true, true); // a clap
 ap_hand_timer.restart();
 }
 }
@@ -350,7 +376,7 @@ return;
 ap_bump_dir = 0;
 ap_return_wait = random(ap_return_min, ap_return_max); // the next return to the middle waits a fresh moment
 int dir = target > current_lane ? 1 : -1;
-if (ap_does())
+if (ap_does("lane"))
 {
 move_lane(dir);
 if (current_lane == lane_left or current_lane == lane_right) ap_bump_dir = dir; // at an edge now: the bump comes next
@@ -539,12 +565,12 @@ return;
 }
 if (t.hp - ap_bullets_damage() <= 0) return; // the bullets already in the air will break it
 if (firetimer.elapsed < ap_gun_gap(w)) return;
-if (ap_does()) fire_weapon();
+if (ap_does("fire")) fire_weapon();
 else firetimer.restart();
 return;
 }
 if (swinging or firetimer.elapsed < swing_recovery) return;
-if (ap_does()) start_swing();
+if (ap_does("swing")) start_swing();
 else firetimer.restart();
 }
 // The nearest target ahead within the longest reach of any weapon, or null.
@@ -810,7 +836,7 @@ void ap_draw(int w, bool urgent)
 {
 if (swinging or w == current_weapon) return;
 if (!urgent and ap_draw_timer.elapsed < ap_draw_gap) return;
-if (!ap_does()) return;
+if (!ap_does("draw")) return;
 draw_weapon(w);
 ap_draw_timer.restart();
 }
@@ -819,7 +845,7 @@ void ap_reload()
 {
 int w = current_weapon;
 if (!is_gun(w) or reloading or weapon_loaded[w] > 0 or weapon_reserve[w] <= 0) return;
-if (ap_does()) start_reload();
+if (ap_does("reload")) start_reload();
 }
 // Between fights: the drawn gun reloaded once it's empty, or an empty gun drawn to reload it.
 void ap_idle_guns()
@@ -844,9 +870,113 @@ void ap_ammo()
 int w = current_weapon;
 if (!is_gun(w) or reserve_unlimited(w) or item_count("ammo_pack") <= 0) return;
 if (weapon_loaded[w] + weapon_reserve[w] >= gun_start_loaded or weapon_reserve[w] >= gun_max_reserve) return;
-if (!ap_does()) return;
+if (!ap_does("ammo")) return;
 int opened = use_ammopacks();
 for (int i = 0; i < opened; i++) item_used("ammo_pack");
+}
+/* Rhythmic steps: one foot then the other, a beat apart, each gap a little off the beat (up to ap_step_jitter percent
+either way, well inside the pace window) as a person's are; the first step after a fresh start half a beat to a beat
+and a half in, inside the start grace. Nothing while stepping is paused (in the air, crouched, on a slide, a door, a
+ladder, a repair) or tripped. A step mistake is one of three stumbles, as a person's vary: half the time a missed beat
+(the scuff plays, and the next step catches it); three times in ten a stall, no steps until the scuff has run out and
+the drag has begun (scuffs last a second or more), then stepped out of beat by beat; two times in ten a rush, its next
+ap_rush_steps steps at ap_rush_pace percent of the beat, which the pace check calls a trip. The next step's time and a
+rush's steps left are kept in ap_picks, cleared with every new run.
+A drag is a chance to flounder: once as each drag starts it rolls at its full action chance (not the steps' share), and
+on a fail it flounders for ap_flounder_min to ap_flounder_max percent of the time the drag takes to throw you off
+(rhythm_fall_beats() beats), so past 100 it always falls, at any speed, half the time frozen, no steps at all, half the time
+too slow, steps ap_flounder_pace percent of a beat apart, slower than the pace window allows (125) but never so slow
+(over 150) that the pace starts fresh and a step counts. Then, if it hasn't fallen, it snaps out and steps in time again:
+at speed the good pairs come quickly, so it often wins its place back just short of the fall; at slow speeds there's
+seldom time left. */
+const int ap_step_jitter = 8;
+const int ap_rush_steps = 4;
+const int ap_rush_pace = 60;
+const int ap_flounder_min = 50;
+const int ap_flounder_max = 150; // about half of flounders fall
+const int ap_flounder_pace = 140;
+void ap_steps()
+{
+if (!rhythmic_steps) return;
+double now = runtimer.elapsed;
+if (rhythm_paused() or rhythm_locked_until >= 0)
+{
+ap_picks.delete("step due");
+ap_picks.delete("rush left"); // a trip ends a rush
+ap_picks.delete("stalling");
+return;
+}
+if (ap_picks.exists("stalling"))
+{
+if (rhythm_slip != 2)
+{
+ap_picks.set("step due", now); // stalled: the scuff plays out; stepping again the moment the drag begins
+return;
+}
+ap_picks.delete("stalling");
+}
+int beat = current_step_time();
+double due = -1;
+if (!ap_picks.get("step due", due))
+{
+due = rhythm_last_step_at >= 0 ? rhythm_last_step_at + beat : now + beat * random(50, 150) / 100.0;
+ap_picks.set("step due", due);
+}
+int foot = rhythm_last_foot == 0 ? (random(0, 1) == 0 ? -1 : 1) : -rhythm_last_foot;
+if (rhythm_slip == 2)
+{
+double drag_seen = -1;
+if (!ap_picks.get("drag seen", drag_seen) or drag_seen != rhythm_drag_at)
+{
+// A new drag: the roll for a flounder, once.
+ap_picks.set("drag seen", rhythm_drag_at);
+ap_picks.delete("flounder until");
+if (!ap_does("recover", false))
+{
+ap_picks.set("flounder until", now + rhythm_fall_beats() * beat * random(ap_flounder_min, ap_flounder_max) / 100.0);
+ap_picks.set("flounder slow", double(random(0, 1)));
+}
+}
+double until = 0;
+if (ap_picks.get("flounder until", until) and now < until)
+{
+double slow = 0;
+ap_picks.get("flounder slow", slow);
+if (slow < 1)
+{
+ap_picks.set("step due", now); // frozen; stepping again at once when it snaps out
+return;
+}
+if (now < due) return;
+take_rhythm_step(foot);
+ap_picks.set("step due", now + beat * ap_flounder_pace / 100.0);
+return;
+}
+}
+if (now < due) return;
+double next = now + beat * (100 + random(-ap_step_jitter, ap_step_jitter)) / 100.0;
+double rush = 0;
+if (ap_picks.get("rush left", rush) and rush > 0)
+{
+take_rhythm_step(foot); // rushing: no roll, the rush is the mistake
+ap_picks.set("rush left", rush - 1);
+ap_picks.set("step due", now + beat * ap_rush_pace / 100.0);
+return;
+}
+if (ap_does("step", false)) take_rhythm_step(foot);
+else
+{
+int stumble = random(1, 10);
+if (stumble >= 9)
+{
+take_rhythm_step(foot); // a rush begins with this step, too soon after it the next ones
+ap_picks.set("rush left", double(ap_rush_steps - 1));
+next = now + beat * ap_rush_pace / 100.0;
+}
+else if (stumble >= 6) ap_picks.set("stalling", 1.0); // a stall, until the drag begins
+// otherwise a missed beat: no step this time
+}
+ap_picks.set("step due", next);
 }
 // True while your own gameplay keys work: whenever the autopilot isn't playing.
 bool you_play()

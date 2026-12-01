@@ -367,10 +367,15 @@ key_before_door = true;
 choose_next_obstacle();
 next_spawn_x = me.x + spawn_distance() + next_countdown + floor_tiles(run_min_floor_time); // quietly: the speed line already said what changed
 }
+/* After a debug speed change: the belt rebuilt once the keys settle, and on rhythmic steps the pace starts fresh (with
+the start grace), since gaps stepped at the old speed would judge the new beat as rushing (a trip) or dragging (a scuff). */
 void debug_speed_changed()
 {
 debug_speed_pending = true;
 debug_speed_timer.restart();
+if (!rhythmic_steps) return;
+clear_rhythm_pace(); // steps.nvgt
+ap_picks.delete("step due"); // the autopilot's next step, from the new beat (autopilot.nvgt)
 }
 /* DEBUG OPTION: the speed keys, read each frame from run_input(); marked so the language template leaves their lines out
 (build/lang_template.py skips the body after this comment). */
@@ -389,14 +394,11 @@ return;
 }
 bool slower = key_repeating(KEY_MINUS), faster = key_repeating(KEY_EQUALS); // each read once a frame
 if (!slower and !faster) return;
-int t = step_time + (slower ? 10 : -10);
+int change = (key_down(KEY_LSHIFT) or key_down(KEY_RSHIFT)) ? 50 : 10; // shift held: 50 ms a press
+int t = step_time + (slower ? change : -change);
 if (t > start_step_time) t = start_step_time;
 if (t < min_step_time) t = min_step_time;
-if (t == step_time)
-{
-speak_buffer(slower ? "That's the slowest debug speed." : "That's the fastest debug speed.", "status");
-return;
-}
+if (t == step_time) return; // at either end, silently
 step_time = t;
 speeduptimer.restart(); // its next speed-up a full period from now
 debug_speed_changed();

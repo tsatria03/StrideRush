@@ -632,12 +632,12 @@ int choose_start_speed()
 if (SCRIPT_COMPILED) return start_step_time;
 setupmenu();
 m.intro_text = "Choose a starting speed for debugging.";
-for (int t = start_step_time; t >= 100; t -= 100)
+// Every 50 ms from the start speed down to the top speed itself, 20 steps a second, to test any speed without waiting.
+for (int t = start_step_time; t >= min_step_time; t -= 50)
 {
-m.add_item(t + " ms", "" + t);
+debug_add(t + " ms", "" + t);
 }
-m.add_item(min_step_time + " ms", "" + min_step_time); // the top speed itself, 20 steps a second, to test it without waiting
-int mres = m.run();
+int mres = debug_run("speed");
 if (mres < 0) return -1; // silent: escape just steps back to the spawn menu
 return int(parse_int(m.selected_item_id));
 }
@@ -703,9 +703,9 @@ for (uint i = 0; i < labels.length(); i++)
 {
 string id;
 ids.get(labels[i], id);
-m.add_item(labels[i], id);
+debug_add(labels[i], id);
 }
-int mres = m.run();
+int mres = debug_run("spawn");
 if (mres < 0) return ""; // silent: escape just steps back to the environment menu
 return m.selected_item_id;
 }
@@ -725,15 +725,15 @@ while (true)
 {
 setupmenu();
 m.intro_text = "Do you want the autopilot to play?";
-m.add_item("Yes", "yes");
-m.add_item("No", "no");
-int mres = m.run(1, false, true);
+debug_add("Yes", "yes");
+debug_add("No", "no");
+int mres = debug_run("autopilot", 1);
 if (mres < 0) return -1; // silent: escape just steps back to the steps question
 if (m.selected_item_id == "no") return 0;
 setupmenu();
 m.intro_text = "Choose the autopilot's difficulty.";
-for (uint i = 0; i < autopilot_level_names.length(); i++) m.add_item(autopilot_level_names[i], "" + i);
-mres = m.run(0, false, true);
+for (uint i = 0; i < autopilot_level_names.length(); i++) debug_add(autopilot_level_names[i], "" + i);
+mres = debug_run("autopilot difficulty", 0);
 if (mres < 0) continue; // back to the question
 return 1 + int(parse_int(m.selected_item_id));
 }
@@ -747,9 +747,9 @@ int choose_footsteps()
 if (SCRIPT_COMPILED) return 1;
 setupmenu();
 m.intro_text = "Do you want to hear your footsteps while running?";
-m.add_item("Yes", "yes");
-m.add_item("No", "no");
-int mres = m.run();
+debug_add("Yes", "yes");
+debug_add("No", "no");
+int mres = debug_run("footsteps");
 if (mres < 0) return -1; // silent: escape just steps back to the autopilot question
 return m.selected_item_id == "yes" ? 1 : 0;
 }
@@ -760,9 +760,9 @@ int choose_heartbeat()
 if (SCRIPT_COMPILED) return 1;
 setupmenu();
 m.intro_text = "Do you want to hear your heartbeat while running?";
-m.add_item("Yes", "yes");
-m.add_item("No", "no");
-int mres = m.run();
+debug_add("Yes", "yes");
+debug_add("No", "no");
+int mres = debug_run("heartbeat");
 if (mres < 0) return -1; // silent: escape just steps back to the footsteps question
 return m.selected_item_id == "yes" ? 1 : 0;
 }
@@ -776,9 +776,9 @@ if (SCRIPT_COMPILED or env_names().length() <= 1) return "";
 setupmenu();
 m.intro_text = "Which environment do you want to run in?";
 string[] names = env_names();
-for (uint i = 0; i < names.length(); i++) m.add_item(names[i].replace("_", " ", true), names[i]);
-m.add_item("random", "random"); // last
-int mres = m.run();
+for (uint i = 0; i < names.length(); i++) debug_add(names[i].replace("_", " ", true), names[i]);
+debug_add("random", "random"); // last
+int mres = debug_run("environment", int(names.length())); // random, last, the first time
 if (mres < 0) return "-"; // silent: escape just steps back to the mode menu
 return m.selected_item_id == "random" ? "" : m.selected_item_id;
 }
@@ -790,9 +790,9 @@ int choose_debug_steps()
 if (SCRIPT_COMPILED) return 0;
 setupmenu();
 m.intro_text = "Choose the steps you want to take.";
-m.add_item("classic steps", "classic");
-m.add_item("rhythmic steps", "rhythmic");
-int mres = m.run();
+debug_add("classic steps", "classic");
+debug_add("rhythmic steps", "rhythmic");
+int mres = debug_run("steps");
 if (mres < 0) return -1; // silent: escape just steps back to the speed menu
 return m.selected_item_id == "rhythmic" ? 1 : 0;
 }
@@ -804,9 +804,33 @@ int choose_lives_can_end()
 if (SCRIPT_COMPILED) return 1;
 setupmenu();
 m.intro_text = "Do you want the run to end when you run out of lives?";
-m.add_item("Yes", "yes");
-m.add_item("No", "no");
-int mres = m.run();
+debug_add("Yes", "yes");
+debug_add("No", "no");
+int mres = debug_run("lives");
 if (mres < 0) return -1; // silent: escape just steps back to the heartbeat question
 return m.selected_item_id == "yes" ? 1 : 0;
+}
+/* The debug options remember what you chose last, for as long as the game is open: each question opens on its last
+choice, or on its own default the first time (the first item unless it says otherwise), spoken either way. debug_add() adds an item and notes its
+id; debug_run() runs the menu from there and keeps what was picked. */
+dictionary debug_choices; // question -> the id last picked
+string[] debug_menu_ids; // the ids of the debug menu being built, in order
+void debug_add(const string&in label, const string&in id)
+{
+m.add_item(label, id);
+debug_menu_ids.insert_last(id);
+}
+int debug_run(const string&in question, int default_position = 0)
+{
+int position = default_position;
+string last;
+if (debug_choices.get(question, last))
+{
+int at = debug_menu_ids.find(last);
+if (at >= 0) position = at;
+}
+debug_menu_ids.resize(0);
+int mres = m.run(position, false, true); // focused and spoken, as the autopilot's questions always were
+if (mres >= 0) debug_choices.set(question, m.selected_item_id);
+return mres;
 }
