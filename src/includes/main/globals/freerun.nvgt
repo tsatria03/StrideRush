@@ -283,7 +283,7 @@ reset_practice_hints();
 free_clear_queue(); // every batch and continuous rule (freebelt.nvgt)
 clear_inventory();
 reset_shield();
-reset_weapons(); // the guns refilled to their start, the fist drawn (weapons.nvgt)
+reset_weapons(); // the guns refilled to their start, the fist drawn, or the sword under auto control (weapons.nvgt)
 reset_powerups(); // every running powerup ends, quietly (powerup.nvgt)
 free_moving = false;
 }
@@ -564,8 +564,8 @@ done = true;
 else if (id == "clear_belt")
 {
 bool autopilot_changed = autopilot_on or autopilot_level != 0;
+reset_autopilot(); // manual and none again, as a new free run starts (autopilot.nvgt), first so the fist is drawn
 free_clear_belt();
-reset_autopilot(); // manual and none again, as a new free run starts (autopilot.nvgt)
 speak_buffer(autopilot_changed ? "The belt has been cleared, and you have manual control again, with the autopilot's difficulty back on none." : "The belt has been cleared.", "misc");
 done = true;
 }

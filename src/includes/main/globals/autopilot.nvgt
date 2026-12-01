@@ -27,14 +27,15 @@ return autopilot_on ? "auto control" : "manual control";
 /* The autopilot's play, once a frame from run_loop() before anything reads input, so a jump, crouch or hand it starts
 counts on a step that comes the same frame. Every contact in the game is decided on the frame you step onto an object's
 tile, so it reads how long until that step (ap_time_to()). It calls the same functions your keys do: start_jump(),
-start_duck(), move_lane() and hand_press(), keeping their rules itself (no jump in the air or on a ladder, no lane
-change on a ledge). Each action goes through ap_does(), where its mistakes will come in; for now it never fails. */
+start_duck(), move_lane(), hand_press() and the weapons' own draw, fire, swing and reload, keeping their rules itself
+(no jump in the air or on a ladder, no lane change on a ledge). Each action goes through ap_does(), where its mistakes will come in; for now it never fails. */
 void autopilot_update()
 {
 if (!autopilot_active() or !running or free_standing()) return;
 ap_forget_passed();
 ap_hands();
 ap_jump_and_duck();
+ap_weapons();
 ap_lanes();
 }
 /* Varied timing: as a person reacts on a different countdown cue each time, the autopilot picks, once for each thing the
@@ -137,6 +138,13 @@ if (@mines[i] != null and !mines[i].spent and ap_jump_due("mine", mines[i].x)) w
 for (uint i = 0; i < powerups.length(); i++)
 {
 if (@powerups[i] != null and !powerups[i].spent and powerups[i].flight and ap_jump_due("powerup", powerups[i].x)) want_jump = true;
+}
+// An aircraft in your lane is only hit from the air: up as it hovers over you, or as it's about to arrive.
+for (uint i = 0; i < aircrafts.length(); i++)
+{
+aircraft@ h = aircrafts[i];
+if (@h == null or h.lane != current_lane or !ap_fights("aircraft", h.meet_x)) continue;
+if (h.phase == aircraft_hovering or (h.phase == aircraft_flying and h.meet_x - me.x >= 1 and ap_time_to(h.meet_x) <= ap_jump_lead_max)) want_jump = true;
 }
 if (want_jump and ap_does()) start_jump();
 }
@@ -283,8 +291,9 @@ return false;
 }
 /* Lanes, one move every ap_lane_gap ms. Out of a lane something will hit in time, to the nearest lane that's clear: a
 barrier, a worn lane trampoline, a wind's or vehicle's lane once it can't drift again before reaching you, an
-aircraft's lane as it's about to touch down, and a shot about to land. Otherwise over to collect an item in another
-lane when every lane on the way is clear. Never on the ground on a ledge, which would drop you in, nor on a ladder, at a
+aircraft's lane as it's about to touch down, and a shot about to land, unless it will break the vehicle or aircraft
+first (ap_vehicle_breaks_first()). Otherwise into the lane of a vehicle or aircraft it fights, to line up with it,
+or over to collect an item in another lane, when every lane on the way is clear. Never on the ground on a ledge, which would drop you in, nor on a ladder, at a
 floor breaker's edge, carried by a door or dragged. */
 const int ap_lane_gap = 120;
 timer ap_lane_timer;
@@ -315,16 +324,16 @@ break;
 }
 else
 {
-int item_lane = ap_item_lane();
-if (item_lane >= lane_left and item_lane != current_lane)
+int fight_lane = ap_fight_lane();
+int item_lane = fight_lane >= lane_left ? -1 : ap_item_lane(); // lined up with a fight, it stays there
+if (fight_lane >= lane_left and fight_lane != current_lane)
 {
-bool clear = true;
-int step = item_lane > current_lane ? 1 : -1;
-for (int l = current_lane + step; l != item_lane + step; l += step)
-{
-if (ap_lane_danger(l, false)) clear = false;
+if (ap_way_clear(fight_lane)) target = fight_lane;
 }
-if (clear) target = item_lane;
+else if (fight_lane >= lane_left) {} // already lined up
+else if (item_lane >= lane_left and item_lane != current_lane)
+{
+if (ap_way_clear(item_lane)) target = item_lane;
 }
 else if (current_lane != lane_middle and ap_bump_dir == 0 and ap_lane_timer.elapsed >= ap_return_wait and !ap_lane_danger(lane_middle, false)) target = lane_middle; // home to the middle
 }
@@ -347,6 +356,68 @@ move_lane(dir);
 if (current_lane == lane_left or current_lane == lane_right) ap_bump_dir = dir; // at an edge now: the bump comes next
 }
 ap_lane_timer.restart();
+}
+// Every lane from the next one over up to lane, the lane itself included, clear to move through.
+bool ap_way_clear(int lane)
+{
+int step = lane > current_lane ? 1 : -1;
+for (int l = current_lane + step; l != lane + step; l += step)
+{
+if (ap_lane_danger(l, false)) return false;
+}
+return true;
+}
+/* The lane of the nearest vehicle or aircraft it fights (ap_fights()) once its countdown has begun, or -1: it lines up
+with it there, since weapons only reach one in your own lane, instead of heading for an item or the middle. */
+int ap_fight_lane()
+{
+double best = 1000000;
+int lane = -1;
+for (uint i = 0; i < vehicles.length(); i++)
+{
+vehicle@ v = vehicles[i];
+if (@v == null or !vehicle_active(v) or me.x < v.countdown_start or v.meet_x - me.x < 1 or !ap_fights("vehicle", v.meet_x)) continue;
+if (v.meet_x < best)
+{
+best = v.meet_x;
+lane = v.lane;
+}
+}
+for (uint i = 0; i < aircrafts.length(); i++)
+{
+aircraft@ h = aircrafts[i];
+if (@h == null or h.phase == aircraft_landing or !ap_fights("aircraft", h.meet_x)) continue;
+if (h.phase == aircraft_flying and me.x < h.countdown_start) continue;
+if (h.meet_x < best)
+{
+best = h.meet_x;
+lane = h.lane;
+}
+}
+return lane;
+}
+/* A vehicle or aircraft it fights, in your lane, that it will break within ms: then what it would do to you in that
+time doesn't count, since breaking it takes its shots in the air with it, and it never arrives. An aircraft only while
+you're in the air or about to jump, for ap_air_share of the time. */
+bool ap_vehicle_breaks_first(vehicle@ v, double ms)
+{
+if (@v == null or v.lane != current_lane or !vehicle_active(v) or !ap_fights("vehicle", v.meet_x)) return false;
+double a = vehicle_x(v) - me.x;
+if (a <= 0) return false;
+return ap_breaks_first(ap_closer(null, "fight vehicle", v.meet_x, a, vehicle_speed_factor, ms, v.countdown_start, v.hp));
+}
+bool ap_aircraft_breaks_first(aircraft@ h, double ms)
+{
+if (@h == null or h.lane != current_lane or h.phase == aircraft_landing or !ap_fights("aircraft", h.meet_x)) return false;
+if (!aircraft_hittable_now() and !ap_can_jump()) return false;
+double a = h.phase == aircraft_hovering ? 0 : aircraft_x(h) - me.x;
+if (a < 0) return false;
+return ap_breaks_first(ap_closer(null, "fight aircraft", h.meet_x, a, aircraft_speed_factor, ms * ap_air_share, h.countdown_start, h.hp));
+}
+bool ap_breaks_first(ap_target@ t)
+{
+if (@t == null or !ap_uses(current_weapon)) return false;
+return ap_damage(current_weapon, t, t.deadline) >= t.hp - (is_gun(current_weapon) ? ap_bullets_damage() : 0);
 }
 /* Will something in this lane hit you soon, wherever you are? For your own lane (cued), a barrier or worn pad only once
 its picked tile comes (6 or 4 tiles off down to the tile before), or within ap_late * 2 ms, time for two lane moves;
@@ -372,12 +443,14 @@ if (@w != null and !w.spent and w.lane == lane and w.meet_x - me.x >= 1 and ap_t
 for (uint i = 0; i < vehicles.length(); i++)
 {
 vehicle@ v = vehicles[i];
-if (@v != null and !v.spent and !v.destroyed and v.lane == lane and v.meet_x - me.x >= 1 and ap_time_to(v.meet_x) < v.next_beat - now) return true;
+if (@v != null and !v.spent and !v.destroyed and v.lane == lane and v.meet_x - me.x >= 1 and ap_time_to(v.meet_x) < v.next_beat - now and !ap_vehicle_breaks_first(v, ap_time_to(v.meet_x))) return true;
 }
 for (uint i = 0; i < vehicle_shots.length(); i++)
 {
 vehicle_shot@ s = vehicle_shots[i];
-if (@s != null and s.lane == lane and s.x - me.x <= 3) return true;
+if (@s == null or s.lane != lane) continue;
+double lands = (s.x - vehicle_player_pos()) / (1.0 / vehicle_shot_tile_time + 1.0 / current_step_time()); // as it and you close in
+if (lands <= 400 and !ap_vehicle_breaks_first(s.owner, lands)) return true;
 }
 for (uint i = 0; i < aircrafts.length(); i++)
 {
@@ -387,9 +460,393 @@ if (@h != null and h.phase == aircraft_landing and h.lane == lane and now >= h.p
 for (uint i = 0; i < aircraft_shots.length(); i++)
 {
 aircraft_shot@ s = aircraft_shots[i];
-if (@s != null and s.lane == lane and s.lands_at - now <= 400) return true;
+if (@s != null and s.lane == lane and s.lands_at - now <= 400 and !ap_aircraft_breaks_first(s.owner, s.lands_at - now)) return true;
 }
 return false;
+}
+/* Weapons. The target is the nearest thing ahead that a weapon has to break or fight: a fake wall or fake door, a vehicle
+in your lane, an insect while you're crouched, an aircraft in your lane while you're in the air. ap_damage() works out
+what a weapon does to it in the time left (ap_fight_margin of it, to be safe): the hits that fit, from when it comes
+within the weapon's reach, through its windup and recovery or its fire gap and the bullet's flight, the guns limited to
+what's loaded, times the weapon's damage with your attack. A weapon is chosen once for each target (ap_kept_weapon(),
+ap_choose_weapon()), only ever the sword or the machine gun (ap_weapon_names): the sword when it breaks the target in
+time in at most 3 hits, saving ammo, else the gun. Like every other obstacle, it starts on a countdown cue picked at
+random, from the first cue to the tile before; if starting there would leave too little time (the countdown is 5
+steps at any speed, so only a quarter of a second at the top), it starts at the latest moment that still breaks it, as
+early as it has to and no earlier. It holds
+fire while a real wall or door, or an item in your lane, is nearer (the hit would go there), and doesn't fire more
+bullets than the ones in the air need. A gun fires every round it has loaded, then reloads at once; a reload is part of
+its plan (ap_damage()), so a gun short of rounds is still chosen when a reload lets it break the target in time. Between fights it reloads
+an empty gun, draws an empty gun to reload it, and opens ammo packs into the drawn gun once it's down to less than a
+load. */
+class ap_target
+{
+string kind; // its kind, for its picks
+double x = 0; // its tile, or its meeting tile for one that moves
+double ahead = 0; // tiles ahead of you now, 0 while it's at you
+double factor = 1; // how fast it closes on you, against a still obstacle
+double deadline = 0; // ms left to break it
+double cs = 0; // where its countdown starts
+int hp = 1;
+}
+const double ap_fight_margin = 0.8;
+const double ap_air_share = 0.75; // the share of an aircraft's time you spend in the air, jumping again and again
+void ap_weapons()
+{
+if (practice_weapons_off() or current_weapon < 0) return;
+if (door_moving or sliding or climbing or repairing or rhythm_footing_lost()) return;
+if (!ap_uses(current_weapon))
+{
+ap_draw(weapon_names.find("sword"), true); // its melee weapon, as on switching to auto control mid-run
+return;
+}
+ap_ammo();
+ap_target@ t = ap_next_target();
+if (@t == null)
+{
+ap_idle_guns();
+return;
+}
+int w = ap_kept_weapon(t);
+if (w != current_weapon)
+{
+ap_draw(w, ap_damage(current_weapon, t, t.deadline / ap_fight_margin) < t.hp); // at once when the drawn one can't finish it
+return;
+}
+// An empty gun reloads at once, as you would, whatever is coming.
+if (is_gun(w) and !reloading and weapon_loaded[w] <= 0 and weapon_reserve[w] > 0)
+{
+ap_reload();
+return;
+}
+if (t.ahead > weapon_reach(w) or ap_blocked(t)) return;
+// Its picked countdown cue, unless waiting for it would leave too little time: judged as it would stand at the cue.
+double cue = ap_cue(t.kind, t.x, t.cs, t.x - 1);
+if (me.x < cue)
+{
+double wait = ap_time_to(cue);
+double moved = (cue - me.x) * t.factor;
+ap_target@ at_cue = ap_closer(null, t.kind, t.x, t.ahead > moved ? t.ahead - moved : 0, t.factor, t.deadline - wait, t.cs, t.hp);
+if (@at_cue != null and ap_damage(w, at_cue, at_cue.deadline) >= t.hp) return;
+}
+if (is_gun(w))
+{
+if (reloading) return;
+if (weapon_loaded[w] <= 0)
+{
+ap_reload();
+return;
+}
+if (t.hp - ap_bullets_damage() <= 0) return; // the bullets already in the air will break it
+if (firetimer.elapsed < ap_gun_gap(w)) return;
+if (ap_does()) fire_weapon();
+else firetimer.restart();
+return;
+}
+if (swinging or firetimer.elapsed < swing_recovery) return;
+if (ap_does()) start_swing();
+else firetimer.restart();
+}
+// The nearest target ahead within the longest reach of any weapon, or null.
+ap_target@ ap_next_target()
+{
+ap_target@ best = null;
+double now = runtimer.elapsed;
+double horizon = 0;
+for (int w = 0; w < int(weapon_names.length()); w++) if (weapon_reach(w) > horizon) horizon = weapon_reach(w);
+for (uint i = 0; i < walls.length(); i++)
+{
+wall@ wl = walls[i];
+if (@wl != null and wall_standing(wl) and wl.x - me.x >= 1 and wl.x - me.x <= horizon) @best = ap_closer(best, "fight wall", wl.x, wl.x - me.x, 1, ap_time_to(wl.x), wl.countdown_start, wl.hp);
+}
+for (uint i = 0; i < doors.length(); i++)
+{
+door@ d = doors[i];
+if (@d != null and !d.real and door_standing(d) and d.x - me.x >= 1 and d.x - me.x <= horizon) @best = ap_closer(best, "fight door", d.x, d.x - me.x, 1, ap_time_to(d.x), d.countdown_start, d.hp);
+}
+for (uint i = 0; i < vehicles.length(); i++)
+{
+vehicle@ v = vehicles[i];
+if (@v == null or !vehicle_active(v) or v.lane != current_lane or !ap_fights("vehicle", v.meet_x)) continue;
+double a = vehicle_x(v) - me.x;
+if (a > 0 and a <= horizon) @best = ap_closer(best, "fight vehicle", v.meet_x, a, vehicle_speed_factor, ap_time_to(v.meet_x), v.countdown_start, v.hp);
+}
+if (is_ducked())
+{
+for (uint i = 0; i < insects.length(); i++)
+{
+insect@ ins = insects[i];
+if (@ins == null or ins.spent or ins.rushing) continue;
+if (ins.hovering) @best = ap_closer(best, "fight insect", ins.meet_x, 0, insect_speed_factor, insect_dive_time - (now - ins.hover_start), ins.countdown_start, ins.hp);
+else
+{
+double a = insect_distance(ins);
+if (a >= 0 and a <= horizon) @best = ap_closer(best, "fight insect", ins.meet_x, a, insect_speed_factor, ap_time_to(ins.meet_x) + insect_dive_time, ins.countdown_start, ins.hp);
+}
+}
+}
+if (aircraft_hittable_now())
+{
+for (uint i = 0; i < aircrafts.length(); i++)
+{
+aircraft@ h = aircrafts[i];
+if (@h == null or h.lane != current_lane or !ap_fights("aircraft", h.meet_x)) continue;
+if (h.phase == aircraft_hovering) @best = ap_closer(best, "fight aircraft", h.meet_x, 0, aircraft_speed_factor, (h.phase_end - now) * ap_air_share, h.countdown_start, h.hp);
+else if (h.phase == aircraft_flying)
+{
+double a = aircraft_x(h) - me.x;
+if (a > 0 and a <= horizon) @best = ap_closer(best, "fight aircraft", h.meet_x, a, aircraft_speed_factor, (ap_time_to(h.meet_x) + aircraft_hover_time) * ap_air_share, h.countdown_start, h.hp);
+}
+}
+}
+return best;
+}
+// The nearer of best and this one, which takes the hit first.
+ap_target@ ap_closer(ap_target@ best, const string&in kind, double x, double ahead, double factor, double deadline, double cs, int hp)
+{
+if (deadline <= 0 or (@best != null and best.ahead <= ahead)) return best;
+ap_target t;
+t.kind = kind;
+t.x = x;
+t.ahead = ahead;
+t.factor = factor;
+t.deadline = deadline;
+t.cs = cs;
+t.hp = hp < 1 ? 1 : hp;
+return t;
+}
+/* Vehicles and aircraft: each one is either fought or dodged, an even chance picked once for it, so you hear both. One it
+dodges is left to the lanes (ap_lane_danger()), and an aircraft it dodges gets no jumps. */
+bool ap_fights(const string&in kind, double x)
+{
+return ap_cue("fights " + kind, x, 0, 1) == 1;
+}
+// The weapons it uses: the sword, the longest melee reach, and the machine gun, the fastest gun, so it switches simply.
+const string[] ap_weapon_names = {"sword", "machine_gun"};
+bool ap_uses(int w)
+{
+return w >= 0 and ap_weapon_names.find(weapon_names[w]) >= 0;
+}
+/* The weapon for this target, chosen once (ap_choose_weapon()) and kept, so it never wavers between two that are nearly
+as good. It changes its mind once per target, if the kept one can't finish it in all the time left (the bullets in the
+air counted) and another will. */
+int ap_kept_weapon(ap_target@ t)
+{
+string key = "weapon " + t.kind + ":" + t.x;
+double kept = -1;
+if (!ap_picks.get(key, kept))
+{
+int first = ap_choose_weapon(t);
+/* A drawn gun that's empty or reloading, with rounds to load, stays for it unless the other will finish it: at speed a
+reload rarely fits a fresh target, but a sword that can't finish it either would only cut the reload off. */
+bool gun_loading = is_gun(current_weapon) and (reloading or (weapon_loaded[current_weapon] <= 0 and weapon_reserve[current_weapon] > 0));
+if (first != current_weapon and ap_uses(current_weapon) and gun_loading and ap_damage(first, t, t.deadline / ap_fight_margin) < t.hp) first = current_weapon;
+ap_picks.set(key, double(first)); // stored as a double, as every pick is
+return first;
+}
+int w = int(kept);
+double full = t.deadline / ap_fight_margin; // all the time left, without the margin
+int left = t.hp - (is_gun(w) ? ap_bullets_damage() : 0);
+if (left <= 0) return w;
+int done = ap_damage(w, t, full);
+if (done >= left) return w;
+/* The kept weapon won't finish it. It gives way only to one that will, once per target, so an empty gun keeps its
+reload going rather than trading it for a sword that can't finish either; a gun with nothing loaded and nothing to
+reload gives way to whichever does the most. */
+bool dry = is_gun(w) and weapon_loaded[w] <= 0 and weapon_reserve[w] <= 0 and !(w == current_weapon and reloading);
+string changed_key = "changed " + t.kind + ":" + t.x;
+double changed = 0;
+if (!dry and ap_picks.get(changed_key, changed)) return w;
+int other = ap_choose_weapon(t);
+if (other == w) return w;
+int other_done = ap_damage(other, t, full);
+if (dry ? other_done <= 0 : other_done < left) return w;
+ap_picks.set(key, double(other));
+if (!dry) ap_picks.set(changed_key, 1.0);
+return other;
+}
+/* The drawn weapon while it's one it uses and good enough; else, with the most to spare in each group: a melee weapon
+that breaks it in time in at most ap_melee_hits hits, so anything tougher goes to the gun; then a gun that breaks it;
+then a melee weapon that breaks it in time in more hits, when the gun can't; else whichever does the most. */
+const int ap_melee_hits = 3;
+bool ap_melee_job(int w, ap_target@ t)
+{
+int per_hit = weapon_hit_damage(w);
+return (t.hp + per_hit - 1) / per_hit <= ap_melee_hits;
+}
+int ap_choose_weapon(ap_target@ t)
+{
+if (ap_uses(current_weapon) and ap_damage(current_weapon, t, t.deadline) >= t.hp and (is_gun(current_weapon) or ap_melee_job(current_weapon, t))) return current_weapon;
+int best = -1;
+double best_share = 0;
+for (int pass = 0; pass < 3 and best < 0; pass++)
+{
+for (int w = 0; w < int(weapon_names.length()); w++)
+{
+if (!ap_uses(w) or is_gun(w) != (pass == 1)) continue;
+double share = double(ap_damage(w, t, t.deadline)) / t.hp;
+if (share >= 1 and (pass != 0 or ap_melee_job(w, t)) and share > best_share)
+{
+best = w;
+best_share = share;
+}
+}
+}
+if (best >= 0) return best;
+for (int w = 0; w < int(weapon_names.length()); w++)
+{
+if (!ap_uses(w)) continue;
+double share = double(ap_damage(w, t, t.deadline)) / t.hp;
+if (share > best_share)
+{
+best = w;
+best_share = share;
+}
+}
+if (best >= 0) return best;
+return ap_uses(current_weapon) ? current_weapon : weapon_names.find("sword"); // the longest melee reach
+}
+/* What weapon w does to t within deadline ms, as described above. A gun's reload counts as time taken, overlapping the
+wait until it's in reach: one under way for what's left of it, an empty gun's or one asked for (ap_reload_first) for
+ap_reload_time(), each adding what the reserve can load. ap_reload_best, as plans go, takes the better of firing what's
+loaded and reloading first; ap_reload_none only what's loaded. */
+const int ap_reload_best = 0;
+const int ap_reload_first = 1;
+const int ap_reload_none = 2;
+int ap_damage(int w, ap_target@ t, double deadline, int reload = ap_reload_best)
+{
+double step = current_step_time();
+int reach = weapon_reach(w);
+double time = deadline * ap_fight_margin;
+double reach_wait = t.ahead > reach ? (t.ahead - reach) * step / t.factor : 0; // until it comes within reach
+int hits = 0;
+if (is_gun(w))
+{
+int loaded = weapon_loaded[w];
+int room = gun_start_loaded - loaded;
+int add = weapon_reserve[w] < room ? weapon_reserve[w] : room;
+double reload_wait = 0;
+if (w == current_weapon and reloading)
+{
+reload_wait = reload_length - reloadtimer.elapsed;
+loaded += add;
+}
+else if ((reload == ap_reload_first or loaded <= 0) and add > 0 and reload != ap_reload_none)
+{
+reload_wait = ap_reload_time();
+loaded += add;
+}
+else if (reload == ap_reload_best and add > 0)
+{
+int plain = ap_damage(w, t, deadline, ap_reload_none);
+int first = ap_damage(w, t, deadline, ap_reload_first);
+return plain > first ? plain : first;
+}
+if (loaded <= 0) return 0;
+time -= reload_wait > reach_wait ? reload_wait : reach_wait;
+time -= min(t.ahead, reach) / (1.0 / bullet_tile_time + t.factor / step); // the bullet's flight
+if (time >= 0) hits = 1 + int(time / ap_gun_gap(w));
+if (hits > loaded) hits = loaded;
+}
+else
+{
+time -= reach_wait;
+double windup = ap_fire_gap(w, melee_swing_times[w]);
+if (time >= windup) hits = 1 + int((time - windup) / (windup + ap_fire_gap(w, melee_recovery_times[w])));
+}
+return hits * weapon_hit_damage(w);
+}
+// A fire gap or swing time for weapon w with the weapon powerups, as current_fire_gap() does for the drawn one.
+double ap_fire_gap(int w, int gap)
+{
+if (powerup_active(is_gun(w) ? "Rapid Fire" : "Quick Swings")) return gap * powerup_fire_faster;
+if (powerup_active(is_gun(w) ? "Sticky Trigger" : "Clumsy Swings")) return gap * powerup_fire_slower;
+return gap;
+}
+double ap_gun_gap(int w)
+{
+return ap_fire_gap(w, weapon_names[w] == "machine_gun" ? machine_gun_fire_gap : pistol_fire_gap);
+}
+// How long a reload takes: the last one heard (reload_length, weapons.nvgt), or ap_reload_guess before the first.
+const int ap_reload_guess = 1500;
+double ap_reload_time()
+{
+return reload_length > 0 ? reload_length : ap_reload_guess;
+}
+// The damage the bullets still in the air carry.
+int ap_bullets_damage()
+{
+int total = 0;
+for (uint i = 0; i < bullets.length(); i++) if (@bullets[i] != null) total += bullets[i].damage;
+return total;
+}
+// Something nearer would take the hit: a real wall or real door, or an item in your lane.
+bool ap_blocked(ap_target@ t)
+{
+int reach = weapon_reach(current_weapon);
+double rw = real_wall_in_reach(reach);
+double rd = real_door_in_reach(reach);
+if (rw >= 0 and rw - me.x <= t.ahead) return true;
+if (rd >= 0 and rd - me.x <= t.ahead) return true;
+for (uint i = 0; i < ammopacks.length(); i++) if (@ammopacks[i] != null and ap_item_before(ammopacks[i].x, ammopacks[i].lane, ammopacks[i].spent, t.ahead)) return true;
+for (uint i = 0; i < goldpacks.length(); i++) if (@goldpacks[i] != null and ap_item_before(goldpacks[i].x, goldpacks[i].lane, goldpacks[i].spent, t.ahead)) return true;
+for (uint i = 0; i < doorkeys.length(); i++) if (@doorkeys[i] != null and ap_item_before(doorkeys[i].x, doorkeys[i].lane, doorkeys[i].spent, t.ahead)) return true;
+for (uint i = 0; i < shields.length(); i++) if (@shields[i] != null and ap_item_before(shields[i].x, shields[i].lane, shields[i].spent, t.ahead)) return true;
+for (uint i = 0; i < capsules.length(); i++) if (@capsules[i] != null and ap_item_before(capsules[i].x, capsules[i].lane, capsules[i].spent, t.ahead)) return true;
+for (uint i = 0; i < potions.length(); i++) if (@potions[i] != null and ap_item_before(potions[i].x, potions[i].lane, potions[i].spent, t.ahead)) return true;
+for (uint i = 0; i < teleporters.length(); i++) if (@teleporters[i] != null and ap_item_before(teleporters[i].x, teleporters[i].lane, teleporters[i].spent, t.ahead)) return true;
+for (uint i = 0; i < gliders.length(); i++) if (@gliders[i] != null and ap_item_before(gliders[i].x, gliders[i].lane, gliders[i].spent, t.ahead)) return true;
+return false;
+}
+bool ap_item_before(double x, int lane, bool spent, double ahead)
+{
+return !spent and lane == current_lane and x - me.x >= 1 and x - me.x < ahead;
+}
+/* A draw, never cutting off a swing on its way, and at most one every ap_draw_gap ms, so it never switches away and
+straight back (a reload between fights, then a target), unless it's urgent: the drawn weapon can't finish the target. */
+const int ap_draw_gap = 1500;
+timer ap_draw_timer;
+void ap_draw(int w, bool urgent)
+{
+if (swinging or w == current_weapon) return;
+if (!urgent and ap_draw_timer.elapsed < ap_draw_gap) return;
+if (!ap_does()) return;
+draw_weapon(w);
+ap_draw_timer.restart();
+}
+// A reload once the drawn gun is empty.
+void ap_reload()
+{
+int w = current_weapon;
+if (!is_gun(w) or reloading or weapon_loaded[w] > 0 or weapon_reserve[w] <= 0) return;
+if (ap_does()) start_reload();
+}
+// Between fights: the drawn gun reloaded once it's empty, or an empty gun drawn to reload it.
+void ap_idle_guns()
+{
+if (is_gun(current_weapon))
+{
+ap_reload();
+return;
+}
+if (swinging) return;
+for (int g = 0; g < int(weapon_names.length()); g++)
+{
+if (!is_gun(g) or !ap_uses(g) or weapon_loaded[g] > 0) continue;
+if (weapon_reserve[g] <= 0 and item_count("ammo_pack") <= 0) continue;
+ap_draw(g, false);
+return;
+}
+}
+// Ammo packs, all opened at once into the drawn gun, once it has less than a load left in all.
+void ap_ammo()
+{
+int w = current_weapon;
+if (!is_gun(w) or reserve_unlimited(w) or item_count("ammo_pack") <= 0) return;
+if (weapon_loaded[w] + weapon_reserve[w] >= gun_start_loaded or weapon_reserve[w] >= gun_max_reserve) return;
+if (!ap_does()) return;
+int opened = use_ammopacks();
+for (int i = 0; i < opened; i++) item_used("ammo_pack");
 }
 // True while your own gameplay keys work: whenever the autopilot isn't playing.
 bool you_play()
