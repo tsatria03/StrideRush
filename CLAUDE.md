@@ -12,7 +12,7 @@ Current state: `build/version.txt` holds the version; tags are recorded in memor
 
 Where the code lives (the core globals files, one file per obstacle or item type, the main and game splits) and every file a new obstacle type touches: **[[project_code_map]]**.
 
-The **debug options** ([[feedback_call_them_debug_options]]; never "testing menus") follow debug run in the mode menu: environment, spawn, speed, footsteps, heartbeat and lives, in `menus/menu.nvgt`. They're source only (`SCRIPT_COMPILED` hides them); keep them out of the docks.
+The **debug options** ([[feedback_call_them_debug_options]]; never "testing menus") follow debug run in the mode menu: environment, spawn, speed, steps, autopilot (then its difficulty), footsteps, heartbeat and lives, in `menus/menu.nvgt`; mid-run, dash, equals and backspace change or reset the speed (`debug_speed_keys()` in `globals/game.nvgt`). They're source only (`SCRIPT_COMPILED` hides them); keep them out of the docks.
 
 ## Layout: code and assets are split
 
