@@ -70,6 +70,10 @@ The dev asked whether free run is basically complete and what might be missing. 
 
 - CHECKED, NOT A BUG (2026-11-29): Claude thought free_requeue(last_caught) in endrun.nvgt could get vehicle_shots, aircraft_shots, ladder_fall or ladder_collapse. It can't: on no deaths a fatal blow refills health instead (take_damage(), lives.nvgt), so only hazard and floor breaker falls reach practice_death() there, with valid causes. Claude flagged it from one line without tracing the callers. The dev: "We should look at this after the plan is done." (insect_clap is already mapped to insects; see [[project_insect_clap_death_plan]].)
 
+## Later: the autopilot and the powerups tab (2026-12-01)
+
+- The dev wondered whether the autopilot should use the powerups tab (tokens, the power crystal). Claude advised leaving it out for now: they're the player's purchases, using them on sight wastes them, a good rule needs a moment for each of the eight, and Slow Motion trips rhythmic steps until [[project_powerup_rhythm_fix_after_3_3]] is done. The dev: "that's a good idea. leave them out." A later, separate plan could pick when each token is worth using (Rapid Fire before a tough door, Slow Motion at top speed and so on), after 3.4's Slow Motion fix. See [[project_autopilot_plan]].
+
 ## Lane-changing barriers in detail (as explained to the dev, 2026-11-10)
 - In play: a barrier (a car, say) is heard coming in one lane, then plays a swerve cue (tyre squeal, horn) and its sound slides into a neighbouring lane; you track where it ends up and dodge that. The skill is listening for where it lands, not where it started.
 - Fairness: the drift is always announced by its own cue; it moves once, one lane, never at the last moment, finishing while there's still time to react; at least one lane always stays open, as with pairs today. Its countdown (which plays only in its own lane) picks up as it drifts into yours.
