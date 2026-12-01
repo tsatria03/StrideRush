@@ -29,7 +29,7 @@ On a ledge before a hazard or a floor breaker, a stumble or a trip drops you int
 
 Speeds and unlocks.
 
-Rhythmic steps start at the same speeds as classic steps, but stop speeding up sooner: their top speed is 4 steps a second on easy, 5 on medium, 6 on hard, 7 on insane and 8 on chaos. On easy, the barriers, winds, vehicles, aircrafts and powerups that join at 5 steps a second with classic steps join at the top speed of 4 instead.
+Rhythmic steps start, speed up and top out just as classic steps do, from a top speed of 5 steps a second on easy up to 20 on chaos, so at the top of chaos you take 20 steps a second yourself.
 Rhythmic endless runs and rhythmic timed runs each have their own difficulty unlocks, counted the same way as their classic ones, so medium opens after 5 easy rhythmic runs, whatever you've opened with classic steps. 5 medium rhythmic endless runs also open free run, the last mode of all. The run that opens a level tells you as it ends, such as "Rhythmic difficulty unlocked: Medium is now available for rhythmic endless runs."
 
 Gold, records and results.

@@ -4,7 +4,7 @@ Endless runs and timed runs come in five difficulty levels: easy, medium, hard, 
 
 Starting and top speeds.
 
-Each level starts you at a different speed: easy at 2 steps a second, medium at 2.2, hard at 2.5, insane at 2.9 and chaos at 3.3. From there, every level speeds up the same way, a little every 10 seconds, up to that level's top speed: 5 steps a second on easy, 6.7 on medium, 10 on hard, 13.3 on insane and 20 on chaos. Once you reach it, the speed holds and no more real doors come. With rhythmic steps the top speeds are lower, from 4 to 8 steps a second, as described under rhythmic steps.
+Each level starts you at a different speed: easy at 2 steps a second, medium at 2.2, hard at 2.5, insane at 2.9 and chaos at 3.3. From there, every level speeds up the same way, a little every 10 seconds, up to that level's top speed: 5 steps a second on easy, 6.7 on medium, 10 on hard, 13.3 on insane and 20 on chaos. Once you reach it, the speed holds and no more real doors come. Rhythmic steps use the same speeds, as described under rhythmic steps.
 
 Damage and toughness.
 
