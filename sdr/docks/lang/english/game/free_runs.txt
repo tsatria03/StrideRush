@@ -9,10 +9,10 @@ The run starts with you standing still on an empty belt, hearing only the music 
 
 The console.
 
-Press backslash or F7 to open the free run console, which freezes the run while it's open and lists its choices in alphabetical order. Standing still, it has modify death mode, modify environment, modify footsteps, modify heartbeat, modify player difficulty, modify practice hints, modify running speed, modify spacing, modify step mode, start running and view current setup.
+Press backslash or F7 to open the free run console, which freezes the run while it's open and lists its choices in alphabetical order. Standing still, it has modify autopilot difficulty while you have auto control, modify autopilot mode, modify death mode, modify environment, modify footsteps, modify heartbeat, modify player difficulty, modify practice hints, modify running speed, modify spacing, modify step mode, start running and view current setup.
 Once you choose start running, your footsteps and heartbeat begin and the rest of the console appears: add items, add obstacles, add specials, clear belt, clear items, clear obstacles, clear specials, modify ammo limits and modify ammo reserves while a gun is drawn, modify player gold, modify player health, modify player inventory, modify player lives, modify player specials, modify player stats, and modify shield strength while your shield is on or after you've taken it off.
 The console opens on the choice you last made, even after a change closed it, or on its first choice if that one isn't there right now, such as start running once you're running. A new free run or a replay starts at the top.
-Every change closes the console and tells you what it did in the misc buffer, while view current setup lists your speed, player difficulty, spacing, death mode, footsteps, heartbeat, step mode, hints, environment, a slide you're riding and any powerups running, with how long they have left, and everything coming, one line for each kind.
+Every change closes the console and tells you what it did in the misc buffer, while view current setup lists your speed, player difficulty, autopilot mode and, under auto control, its difficulty, spacing, death mode, footsteps, heartbeat, step mode, hints, environment, a slide you're riding and any powerups running, with how long they have left, and everything coming, one line for each kind.
 
 Adding to the belt.
 
@@ -24,12 +24,13 @@ Each add list only has the kinds your current environment has, and if it has non
 Clearing the belt.
 
 Clear obstacles, clear items and clear specials list all of them together first, then only the kinds still coming, such as "barriers, 7 left", "vehicles, continuous" or "fake walls, 3 left, plus continuous", and remove that kind's batches, its continuous spawning and any already on the belt.
-Clear belt clears everything coming and on the belt, empties your inventory, takes off your shield, resets your weapons, ends any powerups and stands you still again, while keeping your settings.
+Clear belt clears everything coming and on the belt, empties your inventory, takes off your shield, resets your weapons, ends any powerups, gives you manual control again with the autopilot's difficulty back on none, and stands you still again, while keeping your other settings.
 
 Your settings.
 
 Each modify choice tells you what it's currently set to, or how much you currently have, as you open it, and its menu starts on your current choice.
 Modify death mode chooses no deaths, where your last life is never lost and your health just refills, while a hazard or a floor breaker sets you down just past it and sends another one down the belt; normal deaths, where losing your last life or falling into a hazard or a floor breaker ends the run; or practice deaths, which set you down just past what caught you with your lives back.
+Modify autopilot mode chooses manual control, where you play, or auto control, where the autopilot plays the run for you, and modify autopilot difficulty, there only under auto control, chooses how often it makes mistakes, both as described under autopilot.
 Modify player difficulty chooses none or any of the five levels for the run itself, apart from the autopilot's. A level scales your run like an endless run of that difficulty: how much each blow hurts, how tough fake walls, fake doors, vehicles and aircrafts are, the size of floor breakers and ladders, how much gold packs pay, at their full amount, and the top speed of the normal running speed. None plays as a free run always has. A change counts from that moment, while anything already on its way keeps what it came with. It never sets your speed, except that on the normal running speed, a belt already faster than the level's top slows to it at once, and tells you so.
 Modify spacing chooses how far apart things come on the belt: very close, with only a couple of steps between one thing and the next one's warning, close, normal, which is how a free run starts, far or very far, with up to 10 seconds between them. A change applies from the next gap on.
 Modify step mode chooses classic steps or rhythmic steps, as described under rhythmic steps, standing still or running. A new free run starts on the steps you chose for it, and a replay keeps your choice.

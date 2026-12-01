@@ -1,0 +1,62 @@
+Autopilot.
+
+In a free run, the autopilot can play the run for you while you listen: it jumps, crouches, switches lanes, steps, and uses your hands, your weapons and your items, each at its own moment, the way a player would. It's a good way to hear how every obstacle is passed, and its difficulty decides how often it makes mistakes. Like everything in a free run, nothing it does counts toward your statistics, achievements, records or unlocks.
+
+Switching it on.
+
+Open the free run console and choose modify autopilot mode, standing still or running. Manual control means you play, and auto control means the autopilot does. Once you have auto control, modify autopilot difficulty appears in the console too, as described under its difficulty below.
+Every new free run starts on manual control, with the autopilot's difficulty on none, and a replay keeps whatever you'd chosen. Clear belt gives you manual control again and puts its difficulty back on none, and says so. View current setup lists your autopilot mode, and its difficulty while you have auto control.
+The autopilot does nothing while you're standing still. Once you're running, it plays whatever you add to the belt, and every other console choice still works while it plays.
+
+Your keys while it plays.
+
+While you have auto control, these do nothing, on the keyboard or a joystick: jumping, crouching, switching lanes, your feet, your hands, firing, reloading, drawing a weapon, and moving through or using your inventory.
+Everything else still works: your status and ammo readouts, the volume keys, pausing, quitting the run, viewing your key bindings, the settings menu, the free run console, the player shop and the speech buffers.
+
+Moving.
+
+It jumps hazards, spikes, mines and flight powerups, and crouches under projectiles and insects, each at a slightly different moment within its countdown, never on exactly the same cue twice, but always in time.
+It switches out of a lane before a barrier, a worn trampoline, a wind or a vehicle reaches it there, out of an aircraft's lane as it lands, and out of the way of shots about to land, trying either side first. With nothing to dodge, it moves over to collect an item in another lane, and after a while heads back to the middle lane. Reaching the left or right lane, it bumps the edge once, so you hear it got there. It never switches lanes on a ledge, which would drop it in.
+
+Your hands.
+
+It picks up items in its lane, unlocks a real door with a key and opens it, switches off force fields, grabs and climbs ladders hand over hand, opens and rebuilds floor breakers, and claps to scare animals away, but never claps with an insect about, since a clap sets one off. It leaves a fake door alone, and a real door it has no key for.
+Any helpers you've switched on keep doing their jobs alongside it.
+
+Weapons.
+
+The autopilot only ever uses the sword and the machine gun. Under auto control, a run starts with the sword drawn, and switching to auto control draws it, while switching back to manual control draws your fist again.
+For each fake wall, fake door, vehicle, insect or aircraft, it picks one weapon from how tough the target is and how much time is left: the sword when it can break it in 3 hits or fewer, and the machine gun for anything tougher. It keeps that weapon for that target, changing its mind at most once, and only for a weapon that will finish the job.
+It starts fighting on one of the target's countdown cues, unless that would leave too little time, as it often would at top speed, when it starts only as early as it has to. It holds its fire while an item sits in its lane in front of the target, so it picks the item up rather than breaking it, and while a real wall or real door is nearer, since its hits would only ricochet.
+It fires every round the machine gun has loaded, then reloads at once, and once the gun has less than a full load left in all, it opens your ammo packs into it.
+It decides once for each vehicle and aircraft, about half the time each, whether to fight it or dodge it. One it fights, it lines up with in its lane, since weapons only reach them there; it jumps to fire at an aircraft, and stands its ground against a shot when it will break what fired it first, stepping aside for a burst when it won't. It fights insects from a crouch.
+
+Stepping.
+
+With rhythmic steps, the autopilot takes every step itself, one foot then the other in time with the belt, a little unevenly, as a person does. With classic steps, the belt steps for you, so it has nothing to do there.
+
+Items.
+
+The autopilot only uses keys, ammo packs, gold packs, health potions, life capsules, steel shields, hand gliders and trampolines. It never uses a hand teleporter, which could throw it in front of danger, a helper, a powerup token or a power crystal, and a safety net catches it by itself, as it would catch you. It still picks every item up, so the rest stay in your inventory for you.
+
+It opens gold packs as soon as it has any.
+It uses a life capsule on your last life.
+It drinks health potions below half your health, back up to half, and when a heavy blow is coming, toward full health, as far as its potions and the time allow.
+It switches a steel shield on only after one of its own mistakes with a heavy blow close, and off again once the way is clear, so small blows don't wear it down. A broken shield is replaced only the next time that happens.
+After one of its own mistakes with something about to reach it, it rescues itself with a hand glider, if it's on the ground, or else a trampoline, if it isn't already in the air.
+
+The heavy blows are crashing into a fake wall or a door, a mine, and a barrier in its lane.
+
+Its difficulty.
+
+Modify autopilot difficulty, there only while you have auto control, chooses how often it makes mistakes: none, which never makes one, then easy, medium, hard, insane and chaos. On every level but none, each thing it tries can simply fail, more often the faster the belt goes, from 2 steps a second up to 20:
+
+Easy, from 1 in 100 up to 1 in 20.
+Medium, from 2 in 100 up to 1 in 10.
+Hard, from 4 in 100 up to 1 in 5.
+Insane, from 6 in 100 up to 3 in 10.
+Chaos, from 1 in 10 up to 1 in 2.
+
+After a mistake, it hesitates over that kind of action for a moment, as a person does after a fumble. At slow speeds that rarely matters, but at top speed it often means a hit.
+With rhythmic steps, its steps go wrong at a fifth of those chances, in the ways yours can: a missed beat it catches, a stall that lets it be dragged, or a rush that trips it. While it's dragged, it sometimes flounders, too slow or frozen, and either snaps out of it just in time or falls off the back of the belt.
+Its difficulty is separate from the run's own, which you choose with modify player difficulty.

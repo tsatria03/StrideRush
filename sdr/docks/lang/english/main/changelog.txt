@@ -1,4 +1,6 @@
 New in 3.3.
+Added autopilot difficulties to free runs, chosen from the console's modify autopilot difficulty, from none, which never makes a mistake, through easy, medium, hard and insane up to chaos, where each of its actions fails more often as the belt speeds up, while the run's own difficulty is now modify player difficulty.
+Added an autopilot to free runs, switched on from the console's modify autopilot mode, which plays the run for you, jumping, crouching, switching lanes, stepping, and using your hands, weapons and items, while you can still check your statuses and change the volume.
 Added rhythmic steps to practice runs, last in the list: rhythmic steps, empty, a walking lesson on an empty belt with spoken hints, which opens with rhythmic steps in endless runs, and rhythmic steps, obstacles, every kind of obstacle while you step, which opens after 50 good steps in the first.
 Made it so with rhythmic steps, your weapons, your inventory, your hands and the lanes now do nothing while you're being dragged, so all you can do is step, jump or crouch until you're back on your feet.
 Made it so with rhythmic steps, each level now speeds up to the same top speed as classic steps, from 5 steps a second on easy up to 20 on chaos, instead of stopping sooner.
