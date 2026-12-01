@@ -210,8 +210,10 @@ void apply_powerup(int index, bool say = true)
 string name = powerup_names[index];
 if (say) speak_buffer(name + ".", "powerups"); // a power crystal says how many instead
 int kind = powerup_name_kinds[index];
+bool beat_changes = kind == powerup_kind_speed and active_powerups[kind] != name;
 active_powerups[kind] = name;
 powerup_ends[kind] = runtimer.elapsed + powerup_time;
+if (beat_changes) rhythm_beat_changed(); // Slow Motion or Rush Hour shifts the beat: rhythmic steps start fresh (steps.nvgt)
 }
 /* Powerup tokens: bought in the player shop's powerups tab, one for each good powerup, kept in the inventory. Its id is
 the powerup's name in lowercase with underscores and _token (slow_motion_token); used, it starts that powerup as a
@@ -307,6 +309,7 @@ if (active_powerups[k] == "" or runtimer.elapsed < powerup_ends[k]) continue;
 if (crystal_kinds.find(k) >= 0 and powerup_ends[k] == crystal_end) crystal_ended = true;
 else speak_buffer(active_powerups[k] + " wore off.", "powerups");
 active_powerups[k] = "";
+if (k == powerup_kind_speed) rhythm_beat_changed(); // the beat shifts back (steps.nvgt)
 }
 if (!crystal_ended) return;
 speak_buffer("Your power crystal wore off.", "powerups");

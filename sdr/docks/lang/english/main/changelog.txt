@@ -1,4 +1,5 @@
 New in 3.4.
+Fixed a bug where with rhythmic steps, Slow Motion or Rush Hour starting or wearing off near top speed could trip you or make you scuff, since you now start fresh whenever either one changes the belt's pace.
 Made it so the free run console now lists all obstacles, all items, all specials and all keys first in its menus, before each kind.
 New in 3.3.
 Added autopilot difficulties to free runs, chosen from the console's modify autopilot difficulty, from none, which never makes a mistake, through easy, medium, hard and insane up to chaos, where each of its actions fails more often as the belt speeds up, while the run's own difficulty is now modify player difficulty.

@@ -373,9 +373,7 @@ void debug_speed_changed()
 {
 debug_speed_pending = true;
 debug_speed_timer.restart();
-if (!rhythmic_steps) return;
-clear_rhythm_pace(); // steps.nvgt
-ap_picks.delete("step due"); // the autopilot's next step, from the new beat (autopilot.nvgt)
+rhythm_beat_changed(); // steps.nvgt
 }
 /* DEBUG OPTION: the speed keys, read each frame from run_input(); marked so the language template leaves their lines out
 (build/lang_template.py skips the body after this comment). */

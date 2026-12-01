@@ -81,6 +81,15 @@ double length = p.get_sound_length(slot);
 return length < 0 ? 0 : length;
 }
 // No foot yet and no pace, the grace for a first step starting now.
+/* The belt's beat jumped (Slow Motion or Rush Hour starting or wearing off, or a debug speed key): on rhythmic steps the
+pace starts fresh, with the start grace, since gaps stepped at the old beat would read as rushing (a trip) or dragging
+(a scuff) against the new one; the autopilot's next step is timed from the new beat too (autopilot.nvgt). */
+void rhythm_beat_changed()
+{
+if (!rhythmic_steps) return;
+clear_rhythm_pace();
+ap_picks.delete("step due");
+}
 void clear_rhythm_pace()
 {
 rhythm_last_foot = 0;

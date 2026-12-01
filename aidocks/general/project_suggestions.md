@@ -72,7 +72,7 @@ The dev asked whether free run is basically complete and what might be missing. 
 
 ## Later: the autopilot and the powerups tab (2026-12-01)
 
-- The dev wondered whether the autopilot should use the powerups tab (tokens, the power crystal). Claude advised leaving it out for now: they're the player's purchases, using them on sight wastes them, a good rule needs a moment for each of the eight, and Slow Motion trips rhythmic steps until [[project_powerup_rhythm_fix_after_3_3]] is done. The dev: "that's a good idea. leave them out." A later, separate plan could pick when each token is worth using (Rapid Fire before a tough door, Slow Motion at top speed and so on), after 3.4's Slow Motion fix. See [[project_autopilot_plan]].
+- The dev wondered whether the autopilot should use the powerups tab (tokens, the power crystal). Claude advised leaving it out for now: they're the player's purchases, using them on sight wastes them, a good rule needs a moment for each of the eight, and Slow Motion trips rhythmic steps until (fixed as 3.4's first entry, rhythm_beat_changed()) is done. The dev: "that's a good idea. leave them out." A later, separate plan could pick when each token is worth using (Rapid Fire before a tough door, Slow Motion at top speed and so on), after 3.4's Slow Motion fix. See [[project_autopilot_plan]].
 
 ## Lane-changing barriers in detail (as explained to the dev, 2026-11-10)
 - In play: a barrier (a car, say) is heard coming in one lane, then plays a swerve cue (tyre squeal, horn) and its sound slides into a neighbouring lane; you track where it ends up and dodge that. The skill is listening for where it lands, not where it started.
