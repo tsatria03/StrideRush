@@ -817,15 +817,15 @@ return;
 give_item(type.substr(0, type.length() - 1), amount); // "health_potions" is the inventory's "health_potion"
 }
 int free_key_focus = -1;
-/* Keys' color menu: each color, then all keys, then back. The color's folder ("red_key"), "keys" for all of them, or ""
+/* Keys' color menu: all keys first, then each color, then back. The color's folder ("red_key"), "keys" for all of them, or ""
 if backed out. */
 string free_choose_key(const string&in intro = "Choose the key you'd like to be given.")
 {
 setupmenu();
 m.intro_text = intro; // give items' wording, or set items'
 string[] colors = get_pack_sound_folders(key_folder + "*");
+m.add_item("all keys", "keys"); // first
 for (uint i = 0; i < colors.length(); i++) m.add_item(item_display_name(colors[i]), colors[i]);
-m.add_item("all keys", "keys");
 m.add_item("back", "back");
 int mres = m.run(free_key_focus, false, free_key_focus >= 0);
 if (mres < 0 or m.selected_item_id == "back") return "";
@@ -839,8 +839,8 @@ bool free_give_items()
 setupmenu();
 m.intro_text = "Choose the item you'd like to be given.";
 string[] ids = free_inventory_ids();
+m.add_item("all items", "all"); // first
 for (uint i = 0; i < ids.length(); i++) m.add_item(free_inventory_name(ids[i]), ids[i]);
-m.add_item("all items", "all");
 m.add_item("back", "back");
 int mres = m.run(free_give_focus, false, free_give_focus >= 0);
 if (mres < 0 or m.selected_item_id == "back") return false;
@@ -876,8 +876,8 @@ if (type == "keys") speak_buffer(n + " of each key given.", "misc");
 else speak_buffer(n + " " + free_inventory_name(type, n) + " given.", "misc");
 return true;
 }
-/* Take items: only what's in your inventory, each with its count ("health potion,
-3"), then all items, then back; "How many?" 1 to 1000, more than you have taking them all; all items empties the
+/* Take items: all items first, then only what's in your inventory, each with its count ("health potion,
+3"), then back; "How many?" 1 to 1000, more than you have taking them all; all items empties the
 inventory. True once taken, with a line in misc. An empty inventory just says so. */
 bool free_take_items()
 {
@@ -889,8 +889,8 @@ return false;
 }
 setupmenu();
 m.intro_text = "Choose the item you'd like to take.";
+m.add_item("all items", "all"); // first
 for (uint i = 0; i < keys.length(); i++) m.add_item(item_display_name(keys[i]) + ", " + item_count(keys[i]), keys[i]);
-m.add_item("all items", "all");
 m.add_item("back", "back");
 int mres = m.run();
 if (mres < 0 or m.selected_item_id == "back") return false;
@@ -975,8 +975,8 @@ bool free_set_items()
 setupmenu();
 m.intro_text = "Choose the item you'd like to set.";
 string[] ids = free_inventory_ids();
+m.add_item("all items", "all"); // first
 for (uint i = 0; i < ids.length(); i++) m.add_item(free_inventory_name(ids[i]), ids[i]);
-m.add_item("all items", "all");
 m.add_item("back", "back");
 int mres = m.run(free_set_focus, false, free_set_focus >= 0);
 if (mres < 0 or m.selected_item_id == "back") return false;

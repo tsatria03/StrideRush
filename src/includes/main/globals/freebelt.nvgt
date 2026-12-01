@@ -337,7 +337,7 @@ dlgmessage_return("Please type a number from " + low + " to " + high + ".");
 }
 return -1;
 }
-/* A group's kind menu: every kind this environment has, alphabetical, then all of the group, then back. "" if backed out,
+/* A group's kind menu: all of the group first, then every kind this environment has, alphabetical, then back. "" if backed out,
 or with "This environment has no obstacles." (or items, specials) when it has none. Each group's list remembers the kind
 you last picked, by name, for the run, since the lists are long and change with the environment. */
 dictionary free_kind_focus; // group -> the id last picked in its add list
@@ -356,12 +356,13 @@ return "";
 }
 setupmenu();
 m.intro_text = "Choose the " + group + " you'd like to add.";
+m.add_item("all " + free_group_name(group), "all"); // first
 for (uint i = 0; i < ids.length(); i++) m.add_item(free_kind_name(ids[i], group), ids[i]);
-m.add_item("all " + free_group_name(group), "all");
 m.add_item("back", "back");
 string last = "";
 free_kind_focus.get(group, last);
-int focus = last == "all" ? int(ids.length()) : ids.find(last);
+int found = ids.find(last);
+int focus = last == "all" ? 0 : (found >= 0 ? found + 1 : -1); // the kinds sit one down, after all
 int mres = m.run(focus, false, focus >= 0);
 if (mres < 0 or m.selected_item_id == "back") return "";
 free_kind_focus.set(group, m.selected_item_id);
@@ -490,16 +491,16 @@ if (continuous) return "continuous";
 if (left > 0) return left + " left";
 return "";
 }
-/* Clear obstacles, clear items or clear specials: each kind coming, then all of the group, then back. True once cleared,
+/* Clear obstacles, clear items or clear specials: all of the group first, then each kind coming, then back. True once cleared,
 with a line in the misc buffer. */
 bool free_clear(const string&in group)
 {
 setupmenu();
 m.intro_text = "Choose the " + free_group_name(group) + " you'd like to clear.";
 string[] kinds = free_kinds_coming(group);
-for (uint i = 0; i < kinds.length(); i++) m.add_item(free_kind_name(kinds[i], group) + ", " + free_coming_text(kinds[i], group), kinds[i]); // "barriers, 7 left"
 string all_text = free_coming_text("all", group);
-m.add_item("all " + free_group_name(group) + (all_text == "" ? "" : ", " + all_text), "all"); // the whole group's count too
+m.add_item("all " + free_group_name(group) + (all_text == "" ? "" : ", " + all_text), "all"); // first, with the whole group's count too
+for (uint i = 0; i < kinds.length(); i++) m.add_item(free_kind_name(kinds[i], group) + ", " + free_coming_text(kinds[i], group), kinds[i]); // "barriers, 7 left"
 m.add_item("back", "back");
 int mres = m.run();
 if (mres < 0 or m.selected_item_id == "back") return false;
