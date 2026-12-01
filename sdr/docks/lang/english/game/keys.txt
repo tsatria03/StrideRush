@@ -22,6 +22,6 @@ Each key counts toward keys picked up, keys broken or keys used in your statisti
 
 Keys in practice and free runs.
 
-Keys come in practice when you practice real doors, mixed doors or mixed obstacles, each one just before its real door.
+Keys come in practice when you practice real doors, mixed doors, mixed obstacles or rhythmic steps, obstacles, each one just before its real door.
 
 In a free run, every real door you add brings its key first. You can also add keys on their own from add items in the console, and choose their lane: random lanes, as usual, your own lane, or the left, middle or right lane. Modify player inventory can give, set or take keys too.

@@ -1,4 +1,5 @@
 New in 3.3.
+Added rhythmic steps to practice runs, last in the list: rhythmic steps, empty, a walking lesson on an empty belt with spoken hints, which opens with rhythmic steps in endless runs, and rhythmic steps, obstacles, every kind of obstacle while you step, which opens after 50 good steps in the first.
 Made it so with rhythmic steps, your weapons, your inventory, your hands and the lanes now do nothing while you're being dragged, so all you can do is step, jump or crouch until you're back on your feet.
 Made it so with rhythmic steps, each level now speeds up to the same top speed as classic steps, from 5 steps a second on easy up to 20 on chaos, instead of stopping sooner.
 Made it so a free run now asks whether you'd like classic steps or rhythmic steps before its difficulty, the same way endless and timed runs do.

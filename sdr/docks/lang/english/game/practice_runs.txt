@@ -4,13 +4,14 @@ Practice run lets you learn one kind of obstacle at a time, for as long as you l
 
 Starting one.
 
-Practice run is in play game. Choose an obstacle, listed in the order they join an endless run, with trampolines, combinations and mixed obstacles last:
+Practice run is in play game. Choose an obstacle, listed in the order they join an endless run, with trampolines, combinations and mixed obstacles near the end, then the two rhythmic steps choices last:
 
 Hazards, spikes, mines, projectiles, force fields, animals, insects.
 Fake walls, real walls, mixed walls.
 Fake doors, real doors, mixed doors, fake doors and walls.
 Floor breakers, barriers, winds, vehicles, aircrafts.
 Trampolines, combinations, mixed obstacles.
+Rhythmic steps, empty, rhythmic steps, obstacles.
 
 Then choose a speed of 2, 2.5, 3.3, 5 or 10 steps a second, or rising.
 
@@ -19,7 +20,7 @@ How a practice run works.
 The belt stays at the speed you chose for the whole run, and only that obstacle comes at you, with the same spacing as chaos. Mixed walls mixes fake and real walls, and mixed doors mixes fake and real doors, so you can practice telling them apart by their pitch. Fake doors and walls mixes fake doors and fake walls, half and half, so you can practice breaking both with your weapons. Trampolines brings a trampoline of any kind every other spawn, with an obstacle of any type in between. Mixed obstacles brings every kind at random, each about as often as the others, with each real door's key just before it, as a warm-up before an endless run.
 Rising starts at 2 steps a second and speeds up every 5 seconds, twice as fast as an endless run, until it reaches 10 steps a second about 3 and a half minutes in, then stays there. If you die, you try again at the speed you'd reached, while restarting the run starts you from 2 again.
 You start with 1 life and 1 steel shield in your inventory, except when practicing hazards or floor breakers, since a shield can't save you from either. Nothing else turns up on the belt except the keys for real doors, and no slides, and no trampolines unless you're practicing them. A practice run moves between environments too, but only ones that have the obstacle you're practicing.
-You only have weapons when practicing insects, fake walls, mixed walls, fake doors, mixed doors, fake doors and walls, vehicles, aircrafts, combinations, trampolines or mixed obstacles, and then your guns never run out of reserve rounds.
+You only have weapons when practicing insects, fake walls, mixed walls, fake doors, mixed doors, fake doors and walls, vehicles, aircrafts, combinations, trampolines, mixed obstacles or rhythmic steps, obstacles, and then your guns never run out of reserve rounds.
 
 Dying in practice.
 
@@ -34,5 +35,12 @@ While you practice, each thing is described in the practice buffer as it appears
 Unlocking obstacles.
 
 At first, only hazards are open, and each obstacle after them opens once you've got past 5 of the one before it, while practicing that one. Each obstacle's document says what opens it. Jumping over your first 5 hazards also opens endless run.
+The two rhythmic steps choices sit outside that chain. Rhythmic steps, empty opens with rhythmic steps in endless runs, once you've got through a real door in 5 medium endless runs, and rhythmic steps, obstacles opens after you take 50 good steps in rhythmic steps, empty, added up over all your runs of it.
 Only getting past the right way counts, so a hit or a fall doesn't, but your count adds up over all your practice runs and deaths, and doesn't need to be in a row. The practice menu says each obstacle is available, or how many more of the one before it you need, and choosing a locked one tells you the same. Each time you open something, you hear a sound and are told what you've unlocked. Your unlocks are saved, and clearing your stats or progress never takes them away.
 Practice runs never change your statistics or earn achievements.
+
+Practicing rhythmic steps.
+
+Every other practice choice uses classic steps, but the last two put you on rhythmic steps, where you take every step yourself, as described under rhythmic steps.
+Rhythmic steps, empty is a walking lesson on an empty belt, with no weapons drawn. As you start, the practice buffer tells you to step with one foot, then the other, in time with the belt, and the first 5 times you miss a beat, get dragged, win your place back, stumble or trip in a run, it tells you what happened and what to do. Every 5 good steps you take in step, you hear a word of encouragement and your count so far, and at 50 the closing line says the hints are done. Steps that catch a scuff or win your place back don't count.
+Rhythmic steps, obstacles brings every kind of obstacle at random, as mixed obstacles does, while you step, with each kind described the first time it appears, and no reminders about your stepping. A fall off the back, a stumble or a trip that takes your last life is a practice death like any other, with its own message.
