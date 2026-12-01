@@ -1654,6 +1654,7 @@ ammo pack helpers=ammo pack helpers
 ammo packs=ammo packs
 animal helpers=animal helpers
 animals=animals
+autopilot=autopilot
 barriers=barriers
 combinations=combinations
 customizing sounds=customizing sounds

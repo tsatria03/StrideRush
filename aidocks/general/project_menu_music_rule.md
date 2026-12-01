@@ -1,6 +1,6 @@
 ---
 name: project_menu_music_rule
-description: The menu music plays through every menu reached from the main menu and fades only when a run starts, when a document, the settings menu, learn sounds, change game version, test speakers or check for updates is opened from the main menu, for a clear, copy or export dialog, and on exit or restart game; run menus never play it (dev, 2026-11-07)
+description: The menu music plays through every menu reached from the main menu and fades only when a run starts, when a document, the settings menu, learn sounds, change game version, test speakers or check for updates is opened from the main menu, when the debug setup opens (back on cancel), for a clear, copy or export dialog, and on exit or restart game; run menus never play it (dev, 2026-11-07)
 metadata:
   type: project
 ---
@@ -18,3 +18,5 @@ No changelog entry (dev, 2026-11-07: "these menu changes do not require any chan
 Deliberately left over the music (dev, 2026-11-07: "You can leave them. That does it all for the menus"): the achievement description or locked hint dialog in the achievements lists, and the locked difficulty dialog in the difficulty menu, since they are opened often and a fade would restart the music each time. The menu music work is finished.
 
 Menu sounds are cached (dev, 2026-11-08): setupmenu.nvgt's menu_sound(name) searches sounds/ui/menu/*name* once per launch and keeps every match, picking one at random each time, so the music, click, close, edge, enter, open and wrap lookups no longer hit the disk on every menu. A new ui/menu file added while the game runs is only seen after a relaunch.
+
+The debug setup (dev, 2026-12-01: "The menu music should fade out if you enter the debug setup"): debug_setup() fades it as it opens, and on cancel plays it again for the mode menu; on okay the run starts with it faded.

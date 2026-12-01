@@ -245,9 +245,9 @@ else play_game();
 /* Play game. It opens the mode menu: endless and timed runs go on to the steps menu (choose_steps()), then the difficulty menu (choose_difficulty()), and play
 the real game (the level's speed and floor, everything spawning, starting_lives, and the run ends when lives run out);
 practice run goes on to the practice menus (choose_practice()); free run to its setup (choose_free_setup()); and debug
-run, from source only, goes on to the debug options in this order: the environment, spawn, speed, steps, the autopilot, footsteps, heartbeat, then
-whether lives can run out. Escape steps back one menu silently: from the mode menu to the game menu, and from each
-debug option to the one before. They're all nested menus, so nothing says "canceled". A debug run of "all" starts with
+run, from source only, goes on to the debug setup (debug_setup()), one window holding every debug option. Escape steps
+back silently: from the mode menu to the game menu, and from the debug setup to the mode menu. They're nested menus, so
+nothing says "canceled". A debug run of "all" starts with
 starting_lives, and any single-type choice with debug_lives. */
 void play_game()
 {
@@ -325,66 +325,10 @@ stage = 9;
 }
 else stage = 1;
 }
-else if (stage == 1)
-{
-// The environment first, before every other debug option: one to stay in, or "random".
-string env_choice = choose_debug_env();
-if (env_choice == "-") stage = 0;
 else
 {
-debug_env = env_choice;
-stage = 2;
-}
-}
-else if (stage == 2)
-{
-// Then the spawn choice, then the speed.
-only_type = choose_spawn_types();
-// Escape steps back to the environment, or past it to the mode menu when there's only one and it wasn't asked.
-if (only_type == "") stage = env_names().length() <= 1 ? 0 : 1;
-else stage = 3;
-}
-else if (stage == 3)
-{
-speed = choose_start_speed();
-stage = speed < 0 ? 2 : 4;
-}
-else if (stage == 4)
-{
-int step_mode = choose_debug_steps();
-if (step_mode < 0) stage = 3;
-else
-{
-rhythmic_steps = step_mode == 1;
-stage = 5;
-}
-}
-else if (stage == 5)
-{
-// Then the autopilot, and its difficulty if it's to play (autopilot.nvgt).
-int pilot = choose_debug_autopilot();
-if (pilot < 0) stage = 4;
-else
-{
-autopilot_on = pilot > 0;
-autopilot_level = pilot > 0 ? pilot - 1 : 0;
-stage = 6;
-}
-}
-else if (stage == 6)
-{
-steps = choose_footsteps();
-stage = steps < 0 ? 5 : 7;
-}
-else if (stage == 7)
-{
-beats = choose_heartbeat();
-stage = beats < 0 ? 6 : 8;
-}
-else
-{
-can_run_out = choose_lives_can_end();
-stage = can_run_out < 0 ? 7 : 9;
+// The debug setup, one window for every debug option; cancel or escape steps back to the mode menu.
+stage = debug_setup(only_type, speed, steps, beats, can_run_out) ? 9 : 0;
 }
 }
 footsteps_on = steps == 1;
@@ -624,30 +568,11 @@ if (practice_type == "mixed_obstacles" or practice_type == "rhythmic_steps_obsta
 if (practice_type == "rhythmic_steps_empty") return "nothing"; // an empty belt, a walking lesson
 return practice_type;
 }
-/* DEBUG OPTION: pick the starting step time, from start_step_time down in 100 ms steps, then min_step_time (50 ms), the
-top speed. The 50 ms steps in between were left out to keep the list short. It only appears when running from source; a compiled release always starts at
-start_step_time. Returns -1 if escaped. */
-int choose_start_speed()
+/* DEBUG OPTION: the spawn list's choices for the debug setup, as spoken labels and the spawn ids start_run() takes, in the
+same order: one type from obstacle_types and item_types (and any added later), the extra choices below, then all and
+nothing; alphabetical, with all first. */
+void debug_spawn_choices(string[]@ labels_out, string[]@ ids_out)
 {
-if (SCRIPT_COMPILED) return start_step_time;
-setupmenu();
-m.intro_text = "Choose a starting speed for debugging.";
-// Every 50 ms from the start speed down to the top speed itself, 20 steps a second, to test any speed without waiting.
-for (int t = start_step_time; t >= min_step_time; t -= 50)
-{
-debug_add(t + " ms", "" + t);
-}
-int mres = debug_run("speed");
-if (mres < 0) return -1; // silent: escape just steps back to the spawn menu
-return int(parse_int(m.selected_item_id));
-}
-/* DEBUG OPTION: pick which obstacles spawn: one type from obstacle_types and item_types (and any added later), one of
-the extra choices below, or all. Every choice is gathered first, then listed in alphabetical order, "all" included. It
-only appears when running from source; a compiled release always spawns all. Returns the type, "all", or "" if
-escaped. */
-string choose_spawn_types()
-{
-if (SCRIPT_COMPILED) return "all";
 string[] labels;
 dictionary ids; // label -> spawn id
 for (uint i = 0; i < obstacle_types.length(); i++)
@@ -697,140 +622,145 @@ if (all_at > 0)
 labels.remove_at(all_at);
 labels.insert_at(0, "all");
 }
-setupmenu();
-m.intro_text = "Choose which obstacles spawn for debugging.";
 for (uint i = 0; i < labels.length(); i++)
 {
 string id;
 ids.get(labels[i], id);
-debug_add(labels[i], id);
+labels_out.insert_last(labels[i]);
+ids_out.insert_last(id);
 }
-int mres = debug_run("spawn");
-if (mres < 0) return ""; // silent: escape just steps back to the environment menu
-return m.selected_item_id;
 }
-// One spawn choice for choose_spawn_types(): its spoken label and the id start_run() gets.
+// One spawn choice for debug_spawn_choices(): its spoken label and the id start_run() gets.
 void add_spawn_choice(string[]@ labels, dictionary@ ids, const string&in label, const string&in id)
 {
 labels.insert_last(label);
 ids.set(label, id);
 }
-/* DEBUG OPTION: the autopilot (autopilot.nvgt), after the steps: "Do you want the autopilot to play?", Yes then No,
-starting on No, and on Yes its difficulty, starting on none; escape on the difficulty goes back to the question.
-Returns -1 if escaped, 0 for No, or 1 plus the difficulty's index for Yes. A compiled release always answers No. */
-int choose_debug_autopilot()
+/* The debug setup's last choices, kept in preffs/debug.srf beside the settings, with its own key, so the form opens on
+them even after a relaunch; read as the form opens and written on okay. Only a debug run, from source, ever opens it. */
+savedata debug_saved(APPDATA_DIR + "preffs/debug.srf", "6hXXdsdFpPr1HxlS2sWt67UqYsqTQN0dJTVDkOsr80IeLRQFkoNKjNAsmDNKfnsVHUUL67f57sdFpe1mtJCqWwXv2hCpS7W1loZ3sbFPVjy60A3EQab9XH8gC1NIeDczzCBkxQKOxH0tcMKBLtxKSvL4sm2raWnc");
+string debug_death_mode = "normal"; // the death mode list's last choice: no, normal or practice
+// A list in the debug setup: its choices, focused on the saved id for key if it's still there, else on default_at.
+int debug_list(audio_form@ f, const string&in caption, const string[]@ labels, const string[]@ ids, const string&in key, int default_at)
 {
-if (SCRIPT_COMPILED) return 0;
+int list = f.create_list(caption);
+for (uint i = 0; i < labels.length(); i++) f.add_list_item(list, labels[i]);
+int at = default_at;
+if (debug_saved.d.exists(key))
+{
+int found = ids.find(debug_saved.read_string(key));
+if (found >= 0) at = found;
+}
+f.set_list_position(list, at);
+return list;
+}
+// The id of a debug setup list's chosen line.
+string debug_pick(audio_form@ f, int list, const string[]@ ids)
+{
+int at = f.get_list_position(list);
+return at >= 0 and at < int(ids.length()) ? ids[at] : ids[0];
+}
+/* DEBUG OPTION: the debug setup, debug run's one window in place of separate questions (source only): a list for the
+environment (each environment, default first, then random last; left out with only one), spawn, starting speed (every
+50 ms), steps, autopilot mode and its difficulty (used only under auto control), footsteps, heartbeat and death mode,
+then okay (the default button, so enter on any list starts the run) and cancel. Each list opens on its last choice
+(debug_saved), else its default: default, all, 500 ms, classic steps, manual control, none, heard, heard, normal
+deaths. Escape or cancel steps back to the mode menu silently, as a nested menu does; okay saves the choices and sets
+up the run. False if canceled. */
+bool debug_setup(string &out only_type, int &out speed, int &out steps, int &out beats, int &out can_run_out)
+{
+m.fade_music(); // the setup is a window of its own, so the menu music fades as the settings menu's does
+debug_saved.load();
+string[] env_labels, env_ids;
+string[] names = env_names();
+int default_env = names.find("default");
+if (default_env > 0)
+{
+names.remove_at(default_env);
+names.insert_at(0, "default"); // the default environment first
+}
+for (uint i = 0; i < names.length(); i++)
+{
+env_labels.insert_last(names[i].replace("_", " ", true));
+env_ids.insert_last(names[i]);
+}
+env_labels.insert_last("random"); // last
+env_ids.insert_last("random");
+string[] spawn_labels, spawn_ids;
+debug_spawn_choices(spawn_labels, spawn_ids);
+string[] speed_labels, speed_ids;
+for (int t = start_step_time; t >= min_step_time; t -= 50)
+{
+speed_labels.insert_last(t + " ms");
+speed_ids.insert_last("" + t);
+}
+string[] steps_labels = {"classic steps", "rhythmic steps"};
+string[] steps_ids = {"classic", "rhythmic"};
+string[] pilot_labels = {"manual control", "auto control"};
+string[] pilot_ids = {"manual", "auto"};
+string[] level_labels, level_ids;
+for (uint i = 0; i < autopilot_level_names.length(); i++)
+{
+level_labels.insert_last(autopilot_level_names[i]);
+level_ids.insert_last("" + i);
+}
+string[] hear_labels = {"heard", "silent"};
+string[] hear_ids = {"heard", "silent"};
+string[] death_labels = {"no deaths", "normal deaths", "practice deaths"};
+string[] death_ids = {"no", "normal", "practice"};
+audio_form f;
+f.create_window("Debug setup", false);
+int env_list = names.length() > 1 ? debug_list(f, "Environment", env_labels, env_ids, "environment", 0) : -1;
+int spawn_list = debug_list(f, "Spawn", spawn_labels, spawn_ids, "spawn", 0);
+int speed_list = debug_list(f, "Starting speed", speed_labels, speed_ids, "speed", 0);
+int steps_list = debug_list(f, "Steps", steps_labels, steps_ids, "steps", 0);
+int pilot_list = debug_list(f, "Autopilot mode", pilot_labels, pilot_ids, "autopilot", 0);
+int level_list = debug_list(f, "Autopilot difficulty", level_labels, level_ids, "autopilot_level", 0);
+int footsteps_list = debug_list(f, "Footsteps", hear_labels, hear_ids, "footsteps", 0);
+int heartbeat_list = debug_list(f, "Heartbeat", hear_labels, hear_ids, "heartbeat", 0);
+int death_list = debug_list(f, "Death mode", death_labels, death_ids, "death", 1);
+int ok_btn = f.create_button("&Okay", true);
+int cancel_btn = f.create_button("&Cancel", false, true);
+f.focus(env_list >= 0 ? env_list : spawn_list);
 while (true)
 {
-setupmenu();
-m.intro_text = "Do you want the autopilot to play?";
-debug_add("Yes", "yes");
-debug_add("No", "no");
-int mres = debug_run("autopilot", 1);
-if (mres < 0) return -1; // silent: escape just steps back to the steps question
-if (m.selected_item_id == "no") return 0;
-setupmenu();
-m.intro_text = "Choose the autopilot's difficulty.";
-for (uint i = 0; i < autopilot_level_names.length(); i++) debug_add(autopilot_level_names[i], "" + i);
-mres = debug_run("autopilot difficulty", 0);
-if (mres < 0) continue; // back to the question
-return 1 + int(parse_int(m.selected_item_id));
-}
-return -1;
-}
-/* DEBUG OPTION: whether you hear your footsteps while running, asked after the autopilot and before the heartbeat question. No silences every
-footstep, so only the belt's sounds are left; landings still play. It only appears when running from source; a
-compiled release always answers Yes. Returns 1 for Yes, 0 for No, or -1 if escaped. */
-int choose_footsteps()
+wait(5);
+f.monitor();
+if (f.is_pressed(cancel_btn))
 {
-if (SCRIPT_COMPILED) return 1;
-setupmenu();
-m.intro_text = "Do you want to hear your footsteps while running?";
-debug_add("Yes", "yes");
-debug_add("No", "no");
-int mres = debug_run("footsteps");
-if (mres < 0) return -1; // silent: escape just steps back to the autopilot question
-return m.selected_item_id == "yes" ? 1 : 0;
+m.play_music(); // back for the mode menu
+return false; // silent: back to the mode menu
 }
-/* DEBUG OPTION: whether you hear your heartbeat while running, asked after the footsteps. It only appears when running
-from source; a compiled release always answers Yes. Returns 1 for Yes, 0 for No, or -1 if escaped. */
-int choose_heartbeat()
-{
-if (SCRIPT_COMPILED) return 1;
-setupmenu();
-m.intro_text = "Do you want to hear your heartbeat while running?";
-debug_add("Yes", "yes");
-debug_add("No", "no");
-int mres = debug_run("heartbeat");
-if (mres < 0) return -1; // silent: escape just steps back to the footsteps question
-return m.selected_item_id == "yes" ? 1 : 0;
+if (!f.is_pressed(ok_btn)) continue;
+string env_id = env_list >= 0 ? debug_pick(f, env_list, env_ids) : "random";
+debug_env = env_id == "random" ? "" : env_id; // environments.nvgt
+only_type = debug_pick(f, spawn_list, spawn_ids);
+string speed_id = debug_pick(f, speed_list, speed_ids);
+speed = int(parse_int(speed_id));
+string steps_id = debug_pick(f, steps_list, steps_ids);
+rhythmic_steps = steps_id == "rhythmic"; // steps.nvgt
+string pilot_id = debug_pick(f, pilot_list, pilot_ids);
+string level_id = debug_pick(f, level_list, level_ids);
+autopilot_on = pilot_id == "auto"; // autopilot.nvgt
+autopilot_level = autopilot_on ? int(parse_int(level_id)) : 0;
+string footsteps_id = debug_pick(f, footsteps_list, hear_ids);
+string heartbeat_id = debug_pick(f, heartbeat_list, hear_ids);
+steps = footsteps_id == "heard" ? 1 : 0;
+beats = heartbeat_id == "heard" ? 1 : 0;
+debug_death_mode = debug_pick(f, death_list, death_ids);
+can_run_out = debug_death_mode == "normal" ? 1 : 0;
+if (env_list >= 0) debug_saved.add("environment", env_id);
+debug_saved.add("spawn", only_type);
+debug_saved.add("speed", speed_id);
+debug_saved.add("steps", steps_id);
+debug_saved.add("autopilot", pilot_id);
+debug_saved.add("autopilot_level", level_id);
+debug_saved.add("footsteps", footsteps_id);
+debug_saved.add("heartbeat", heartbeat_id);
+debug_saved.add("death", debug_death_mode);
+if (!directory_exists(APPDATA_DIR + "preffs")) directory_create(APPDATA_DIR + "preffs");
+debug_saved.save();
+return true;
 }
-/* DEBUG OPTION: the environment, the first debug option, before the spawn menu: each environment to stay in for the
-whole run, to test one environment's sounds directly, then "random" last, the normal random pick, which also lets the
-run switch between environments. Returns "" for random, the environment's name, or "-" if escaped. A compiled release
-always answers random, and so does a game with only one environment, without asking. */
-string choose_debug_env()
-{
-if (SCRIPT_COMPILED or env_names().length() <= 1) return "";
-setupmenu();
-m.intro_text = "Which environment do you want to run in?";
-string[] names = env_names();
-for (uint i = 0; i < names.length(); i++) debug_add(names[i].replace("_", " ", true), names[i]);
-debug_add("random", "random"); // last
-int mres = debug_run("environment", int(names.length())); // random, last, the first time
-if (mres < 0) return "-"; // silent: escape just steps back to the mode menu
-return m.selected_item_id == "random" ? "" : m.selected_item_id;
-}
-/* DEBUG OPTION: classic or rhythmic steps, after the speed and before the footsteps. It only appears when
-running from source; a compiled release always answers classic. Returns 0 for classic, 1 for rhythmic, or -1 if
-escaped. */
-int choose_debug_steps()
-{
-if (SCRIPT_COMPILED) return 0;
-setupmenu();
-m.intro_text = "Choose the steps you want to take.";
-debug_add("classic steps", "classic");
-debug_add("rhythmic steps", "rhythmic");
-int mres = debug_run("steps");
-if (mres < 0) return -1; // silent: escape just steps back to the speed menu
-return m.selected_item_id == "rhythmic" ? 1 : 0;
-}
-/* DEBUG OPTION: whether running out of lives ends the run. No means blows can never end it: lives stop at 1 and 0
-health just refills; hazards still end it. It only appears when running from source; a compiled release always answers
-Yes. Returns 1 for Yes, 0 for No, or -1 if escaped. */
-int choose_lives_can_end()
-{
-if (SCRIPT_COMPILED) return 1;
-setupmenu();
-m.intro_text = "Do you want the run to end when you run out of lives?";
-debug_add("Yes", "yes");
-debug_add("No", "no");
-int mres = debug_run("lives");
-if (mres < 0) return -1; // silent: escape just steps back to the heartbeat question
-return m.selected_item_id == "yes" ? 1 : 0;
-}
-/* The debug options remember what you chose last, for as long as the game is open: each question opens on its last
-choice, or on its own default the first time (the first item unless it says otherwise), spoken either way. debug_add() adds an item and notes its
-id; debug_run() runs the menu from there and keeps what was picked. */
-dictionary debug_choices; // question -> the id last picked
-string[] debug_menu_ids; // the ids of the debug menu being built, in order
-void debug_add(const string&in label, const string&in id)
-{
-m.add_item(label, id);
-debug_menu_ids.insert_last(id);
-}
-int debug_run(const string&in question, int default_position = 0)
-{
-int position = default_position;
-string last;
-if (debug_choices.get(question, last))
-{
-int at = debug_menu_ids.find(last);
-if (at >= 0) position = at;
-}
-debug_menu_ids.resize(0);
-int mres = m.run(position, false, true); // focused and spoken, as the autopilot's questions always were
-if (mres >= 0) debug_choices.set(question, m.selected_item_id);
-return mres;
+return false;
 }
