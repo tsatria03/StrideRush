@@ -503,6 +503,12 @@ button *=button $1
 
 // Practice runs
 fake walls=fake walls
+rhythmic steps, empty=rhythmic steps, empty
+rhythmic steps, obstacles=rhythmic steps, obstacles
+after you get through a real door in * more medium endless run=after you get through a real door in $1 more medium endless run
+after you get through a real door in * more medium endless runs=after you get through a real door in $1 more medium endless runs
+after you get through a real door in * medium endless run=after you get through a real door in $1 medium endless run
+after you get through a real door in * medium endless runs=after you get through a real door in $1 medium endless runs
 after you * * more *=after you $1 $2 more $3
 after you * * *=after you $1 $2 $3
 *. Unlocked *.=$1. Unlocked $2.
@@ -559,6 +565,16 @@ total drags=total drags
 total stumbles=total stumbles
 total trips=total trips
 total falls off the belt=total falls off the belt
+
+// Steps
+Good job, that's * good steps.=Good job, that's $1 good steps.
+Nice pace, * good steps.=Nice pace, $1 good steps.
+Keep it up, * good steps so far.=Keep it up, $1 good steps so far.
+Great rhythm, that's * good steps.=Great rhythm, that's $1 good steps.
+Steady feet, * good steps.=Steady feet, $1 good steps.
+You're finding the beat, * good steps.=You're finding the beat, $1 good steps.
+Nicely done, * good steps.=Nicely done, $1 good steps.
+Right in time, * good steps.=Right in time, $1 good steps.
 
 // Timed runs
 after you get through a real door in * more easy endless run.=after you get through a real door in $1 more easy endless run.

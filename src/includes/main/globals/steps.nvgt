@@ -1,7 +1,7 @@
 /* Step modes. Endless and timed runs ask for classic steps, where the step timer moves you a tile each tick with a
 footstep, or rhythmic steps, where you take every step yourself on foot_left and foot_right. play_game() sets
 rhythmic_steps from the steps menu or the debug option, a free run from its console's modify step mode, and practice
-runs stay classic; restarts and replays keep it. Rhythmic steps open in endless and timed runs as rhythmic_steps_unlocked() says. Rhythmic endless and timed runs each have their own difficulty chain,
+runs stay classic but for the two rhythmic practice choices; restarts and replays keep it. Rhythmic steps open in endless and timed runs as rhythmic_steps_unlocked() says. Rhythmic endless and timed runs each have their own difficulty chain,
 counted as their classic runs count and saved as rhythm_runs_<level> and rhythm_timed_runs_<level>, and they stay out
 of the endless statistics and the timed records, with records of their own (steprecords.nvgt). */
 bool rhythmic_steps = false;
@@ -56,6 +56,8 @@ int rhythm_back_peak = 0; // the furthest back this slip
 int rhythm_good_count = 0; // good steps since the slip, or since a stumble or trip during it
 bool rhythm_stepped = false; // a good step since the last beat
 double rhythm_locked_until = -1; // a trip's lock on your feet, -1 for none
+int rhythm_lesson_steps = 0; // good steps this run in rhythmic steps, empty, for its encouragement and closing line
+bool rhythm_start_hint_due = false; // a new run: rhythmic steps, empty says its first hint once stepping can start
 bool rhythm_grace_spent = false; // a free action's grace already given since your last step (rhythm_action())
 double rhythm_trip_guard_until = -1; // after a trip's lock, no new trip until then; stepping too fast just plays no footstep
 // A fall's or trip's share of your full health from percents, for the run's level (a free run's own), the last with none.
@@ -92,6 +94,11 @@ rhythm_fresh_at = runtimer.elapsed;
 mode, and every frame stepping is paused. */
 void reset_rhythm(bool quiet = false)
 {
+if (quiet)
+{
+rhythm_start_hint_due = true; // reset_run(): a new run
+rhythm_lesson_steps = 0;
+}
 if (rhythm_slip == 2 and !quiet) play_rhythm_clip("main/misc/global/*dragstop*");
 rhythm_slip = 0;
 rhythm_scuff_slot = -1;
@@ -121,6 +128,11 @@ return;
 }
 double now = runtimer.elapsed;
 int beat = current_step_time();
+if (rhythm_start_hint_due)
+{
+rhythm_start_hint_due = false;
+rhythm_hint("start", "Step with one foot, then the other, in time with the belt.");
+}
 if (rhythm_locked_until >= 0)
 {
 if (now < rhythm_locked_until) return; // tripped: your feet do nothing yet
@@ -163,6 +175,7 @@ return rhythm_clip_length(rhythm_scuff_slot);
 none. Only a scuffed slip can be caught before its drag. */
 void start_rhythm_slip(double delay, bool scuffed = false)
 {
+if (scuffed) rhythm_hint("scuff", "You missed a beat. Step again before the scuff ends to catch yourself.");
 if (!scuffed) rhythm_scuff_slot = -1;
 rhythm_slip = 1;
 rhythm_back = 0;
@@ -178,6 +191,7 @@ void start_rhythm_drag()
 rhythm_slip = 2;
 rhythm_run_drags++;
 rhythm_next_drag_beat = runtimer.elapsed + current_step_time();
+rhythm_hint("drag", "You're being dragged. Step in time again to win your place back.");
 rhythm_scuff_slot = -1;
 play_rhythm_clip("main/misc/global/*dragstart*");
 rhythm_recover_check(); // good steps taken while the scuff played count
@@ -218,6 +232,12 @@ return;
 if (verdict == 3) return; // a little fast, too soon to call a trip: no footstep
 play_step();
 rhythm_run_steps++; // steprecords.nvgt
+if (rhythm_slip == 0)
+{
+// Only a step taken in step counts for the lesson; one that wins your place back or catches a scuff doesn't.
+practice_pass("rhythm_good_steps"); // rhythmic steps, empty's goal (practice.nvgt)
+rhythm_lesson_step();
+}
 if (rhythm_slip == 0) return;
 if (rhythm_slip == 1 and rhythm_scuff_slot >= 0)
 {
@@ -255,6 +275,7 @@ void rhythm_recover_check()
 if (rhythm_slip != 2 or rhythm_good_count < rhythm_pairs_needed() * 2) return;
 play_rhythm_clip("main/misc/global/*dragstop*");
 rhythm_slip = 0;
+rhythm_hint("back", "You're back in step.");
 }
 // How many beats back you can be carried before you fall off: rhythm_fall_time's worth, never fewer than rhythm_fall_min.
 int rhythm_fall_beats()
@@ -278,6 +299,46 @@ rhythm_grace_spent = true;
 }
 clear_rhythm_pace();
 }
+/* Rhythmic steps, empty's walking lesson: each of its six hints the first practice_hint_limit times in a run, in the
+practice buffer, naming actions, never keys. Nothing in any other run. */
+void rhythm_hint(const string&in kind, const string&in line)
+{
+if (!practice_run or practice_choice != "rhythmic_steps_empty" or practice_hints_done) return;
+int64 said = 0;
+practice_hint_counts.get("rhythm_" + kind, said);
+if (said >= practice_hint_limit) return;
+practice_hint_counts.set("rhythm_" + kind, said + 1);
+speak_buffer(line, "practice");
+}
+/* Each good step taken in step in rhythmic steps, empty: every 5th in the run says one of rhythm_cheers at random, never
+the same one twice running, such as "Good job, that's 10 good steps.", and the
+practice_rhythm_steps one says practice's closing line (practice_say_closing(), practice_hints.nvgt), after any unlock
+line, ending the run's hints and encouragement. */
+void rhythm_lesson_step()
+{
+if (!practice_run or practice_choice != "rhythmic_steps_empty" or practice_hints_done) return;
+rhythm_lesson_steps++;
+if (rhythm_lesson_steps >= practice_rhythm_steps)
+{
+practice_say_closing();
+return;
+}
+if (rhythm_lesson_steps % 5 != 0) return;
+int pick = random(0, 7);
+if (pick == rhythm_last_cheer) pick = (pick + 1) % 8;
+rhythm_last_cheer = pick;
+int n = rhythm_lesson_steps;
+// Each spoken straight from here, so the language template finds them (build/lang_template.py).
+if (pick == 0) speak_buffer("Good job, that's " + n + " good steps.", "practice", false);
+else if (pick == 1) speak_buffer("Nice pace, " + n + " good steps.", "practice", false);
+else if (pick == 2) speak_buffer("Keep it up, " + n + " good steps so far.", "practice", false);
+else if (pick == 3) speak_buffer("Great rhythm, that's " + n + " good steps.", "practice", false);
+else if (pick == 4) speak_buffer("Steady feet, " + n + " good steps.", "practice", false);
+else if (pick == 5) speak_buffer("You're finding the beat, " + n + " good steps.", "practice", false);
+else if (pick == 6) speak_buffer("Nicely done, " + n + " good steps.", "practice", false);
+else speak_buffer("Right in time, " + n + " good steps.", "practice", false);
+}
+int rhythm_last_cheer = -1; // the last encouragement picked, so it never comes twice running
 /* True while you've lost your footing on rhythmic steps: dragged, from dragstart to dragstop or the fall. The belt holds
 you and everything waits, so all you can do is step, jump or crouch: weapons, the inventory, your hands and the lanes do
 nothing (weapons.nvgt, inventory.nvgt, forcefield.nvgt's hand_check(), lane.nvgt); a reload already under way finishes. A
@@ -355,6 +416,7 @@ void rhythm_stumble(int foot)
 rhythm_run_stumbles++;
 double length;
 if (rhythm_fall_blow("stumble", length)) return;
+rhythm_hint("stumble", "You stepped with the same foot twice. Always step with the other foot.");
 if (rhythm_slip == 0) start_rhythm_slip(length);
 else
 {
@@ -373,6 +435,7 @@ void rhythm_trip()
 rhythm_run_trips++;
 double length;
 if (rhythm_fall_blow("trip", length)) return;
+rhythm_hint("trip", "You stepped too fast. Keep to the belt's pace.");
 rhythm_scuff_slot = -1; // nor a trip during it
 rhythm_good_count = 0;
 clear_rhythm_pace();

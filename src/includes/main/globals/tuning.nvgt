@@ -208,6 +208,7 @@ const int starting_lives = 1;
 const int life_capsule_min_lives = 1; // a life capsule gives a random min to max lives
 const int life_capsule_max_lives = 2;
 const int debug_lives = 2; // source-only debug runs of a single type start with these; "all" uses starting_lives
+const int practice_rhythm_steps = 50; // good steps in rhythmic steps, empty that open rhythmic steps, obstacles
 const int practice_unlock_count = 5; // clean passes of a practice obstacle that open the next one; hazards open endless run too
 const int practice_hint_limit = 5; // hints per kind in each practice run, and the practiced choice's things before the closing line
 const int practice_unlock_hold = 3000; // a hint this soon after an unlock line waits its turn instead of cutting it off (ms, on runtimer)

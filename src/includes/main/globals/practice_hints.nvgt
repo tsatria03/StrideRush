@@ -34,7 +34,7 @@ practice_hints_done = false;
 practice_mix_count have been met, the closing line waits for that one to pass you. */
 void practice_mix_meet(const string&in kind, double x)
 {
-if (practice_choice != "mixed_obstacles" or practice_hints_done or practice_closing_x >= 0) return;
+if (!practice_mix_choice() or practice_hints_done or practice_closing_x >= 0) return;
 string k = kind.find("trampoline") >= 0 ? "trampolines" : kind;
 if (k == "keys") return;
 practice_mix_seen.set(k, true);
@@ -141,7 +141,7 @@ void practice_hint(const string&in kind, int lane, double x, const string&in ani
 if (!practice_hints_on() or practice_hints_done) return; // a practice run, or a free run with practice hints on (freerun.nvgt)
 int64 said = 0;
 practice_hint_counts.get(kind, said);
-int limit = practice_choice == "mixed_obstacles" ? 1 : practice_hint_limit; // one per kind in mixed obstacles
+int limit = practice_mix_choice() ? 1 : practice_hint_limit; // one per kind in mixed obstacles and rhythmic steps, obstacles
 if (said < limit)
 {
 practice_hint_counts.set(kind, said + 1);
@@ -149,7 +149,7 @@ bool interrupt = runtimer.elapsed - practice_last_hint_at >= practice_hint_toget
 practice_last_hint_at = runtimer.elapsed;
 speak_buffer(practice_hint_text(kind, lane, animal), "practice", interrupt);
 }
-if (practice_choice == "mixed_obstacles")
+if (practice_mix_choice())
 {
 practice_mix_meet(kind, x);
 return;
@@ -160,7 +160,7 @@ if (practice_choice != "combinations" and practice_goal_kind(kind)) practice_goa
 void practice_pair_placed(double second_x)
 {
 if (!practice_run or practice_hints_done) return;
-if (practice_choice == "mixed_obstacles")
+if (practice_mix_choice())
 {
 practice_mix_meet("combinations", second_x); // a pair is a kind of its own in mixed obstacles
 return;
@@ -177,6 +177,11 @@ if (practice_goal_placed == practice_hint_limit) practice_closing_x = x;
 void practice_hints_check()
 {
 if (!practice_run or practice_hints_done or practice_closing_x < 0 or me.x <= practice_closing_x) return;
+practice_say_closing();
+}
+// The closing line, and no more hints this run; queued, so an unlock line just before isn't cut off.
+void practice_say_closing()
+{
 practice_hints_done = true;
-speak_buffer("Well done, that's all the hints for this run, so keep practicing at your own pace and trust your ears, or quit the run whenever you're ready to stop.", "practice");
+speak_buffer("Well done, that's all the hints for this run, so keep practicing at your own pace and trust your ears, or quit the run whenever you're ready to stop.", "practice", false);
 }
