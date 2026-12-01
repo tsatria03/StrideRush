@@ -396,8 +396,9 @@ def run_release(skip_compile, skip_package, skip_release, skip_website, skip_emp
                 else:
                     print(f"  Tag already points to HEAD, so it will not move.")
             if existing_release:
-                if release_is_draft(tag):
-                    print(f"  GitHub release {tag} is a DRAFT, and will be deleted and recreated with new assets.")
+                kind = release_kind(tag)
+                if kind:
+                    print(f"  GitHub release {tag} is a {kind.upper()}, and will be deleted and recreated with new assets.")
                 else:
                     print(f"  GitHub release {tag} will be deleted and recreated with new assets.")
             print()
@@ -510,7 +511,10 @@ def run_release(skip_compile, skip_package, skip_release, skip_website, skip_emp
             return
 
     # A draft is private: only people with write access see it, and its files can't be downloaded until it's published.
+    # A pre-release is labeled not final and never marked latest; on its own it's public, so anyone with the link can
+    # download it, and as a draft too it stays hidden until published, then comes out as a public pre-release.
     draft = interactive and ask("Do you want to make this a draft?")
+    prerelease = interactive and ask("Do you want to make this a pre-release?")
     print()
 
     print(f"Tagging latest commit as {tag}...")
@@ -520,18 +524,22 @@ def run_release(skip_compile, skip_package, skip_release, skip_website, skip_emp
     print("\nDeleting existing release if it exists...")
     subprocess.run([GH, "release", "delete", tag, "--yes"], cwd=REPO_DIR, stderr=subprocess.DEVNULL)
 
-    print(f"\nCreating GitHub {'draft ' if draft else ''}release {title} with tag {tag}...\n")
+    kind = release_kind_name(draft, prerelease)
+    print(f"\nCreating GitHub {kind or 'release'} {title} with tag {tag}...\n")
     cmd = [GH, "release", "create", tag] + assets + ["--title", title, "--notes", ""]
     if draft:
         cmd.append("--draft")
+    if prerelease:
+        cmd.append("--prerelease")
     if not run_cmd(cmd, cwd=REPO_DIR):
         print("ERROR: GitHub release creation failed.")
         return
 
-    if draft:
-        # The website tells the game's updater about a new version, whose files a draft doesn't serve yet.
-        print("\nDraft created. Publish it with 'Publish a draft release' when you're ready.")
-        print("Skipping website update for a draft.\n")
+    if draft or prerelease:
+        # The website tells the game's updater about a new version: never for a draft, whose files can't be downloaded
+        # yet, nor a pre-release, which is only for the people you send it to.
+        print(f"\n{kind[0].upper() + kind[1:]} created. Publish it with 'Publish a draft or pre-release' when you're ready.")
+        print(f"Skipping website update for a {kind}.\n")
         return
 
     print("\nRelease complete.\n")
@@ -542,9 +550,23 @@ def run_release(skip_compile, skip_package, skip_release, skip_website, skip_emp
 
     do_website_update(version, tag, skip_website)
 
-def release_is_draft(tag):
-    out = subprocess.run([GH, "release", "view", tag, "--json", "isDraft", "-q", ".isDraft"], cwd=REPO_DIR, capture_output=True, text=True).stdout.strip()
-    return out == "true"
+def release_kind_name(draft, prerelease):
+    # "pre-release draft", "draft", "pre-release", or "" for a normal release.
+    if draft and prerelease:
+        return "pre-release draft"
+    if draft:
+        return "draft"
+    if prerelease:
+        return "pre-release"
+    return ""
+
+def release_kind(tag):
+    out = subprocess.run([GH, "release", "view", tag, "--json", "isDraft,isPrerelease"], cwd=REPO_DIR, capture_output=True, text=True).stdout
+    try:
+        info = json.loads(out or "{}")
+    except ValueError:
+        return ""
+    return release_kind_name(info.get("isDraft"), info.get("isPrerelease"))
 
 def tag_version(tag):
     # V3.30 -> 3.3, the version.txt form the website and title use.
@@ -557,43 +579,53 @@ def version_key(version):
         return (0,)
 
 def do_publish_draft():
-    result = subprocess.run([GH, "release", "list", "--limit", "100", "--json", "tagName,name,isDraft"], cwd=REPO_DIR, capture_output=True, text=True)
+    # Publishing keeps the files: a draft or a public pre-release becomes a normal release, and a pre-release draft
+    # becomes a public pre-release, to be published again later as a normal one.
+    result = subprocess.run([GH, "release", "list", "--limit", "100", "--json", "tagName,name,isDraft,isPrerelease"], cwd=REPO_DIR, capture_output=True, text=True)
     if result.returncode != 0:
         print("ERROR: Could not list the GitHub releases.")
         return
     releases = json.loads(result.stdout or "[]")
-    drafts = [r for r in releases if r.get("isDraft")]
+    drafts = [r for r in releases if r.get("isDraft") or r.get("isPrerelease")]
     if not drafts:
-        print("There are no draft releases.")
+        print("There are no drafts or pre-releases.")
         return
     drafts.sort(key=lambda r: version_key(tag_version(r["tagName"])))
-    print("Draft releases:")
+    print("Drafts and pre-releases:")
     print()
     for i, r in enumerate(drafts, 1):
-        print(f" {i}. {r['name'] or r['tagName']} ({r['tagName']})")
+        print(f" {i}. {r['name'] or r['tagName']} ({r['tagName']}, {release_kind_name(r.get('isDraft'), r.get('isPrerelease'))})")
     print(f" {len(drafts) + 1}. Cancel")
     print()
-    choice = input("Choose a draft to publish: ").strip()
+    choice = input("Choose one to publish: ").strip()
     if not choice.isdigit() or not 1 <= int(choice) <= len(drafts):
         print("Cancelled.")
         return
     picked = drafts[int(choice) - 1]
     tag = picked["tagName"]
     version = tag_version(tag)
+    name = picked["name"] or tag
+    to_prerelease = picked.get("isDraft") and picked.get("isPrerelease")
     print()
-    if not ask(f"Publish {picked['name'] or tag} to everyone?"):
+    if not ask(f"Publish {name} to everyone as a {'pre-release' if to_prerelease else 'normal release'}?"):
         print("Cancelled.")
         return
+    print()
+    if to_prerelease:
+        if not run_cmd([GH, "release", "edit", tag, "--draft=false"], cwd=REPO_DIR):
+            print("ERROR: Publishing the release failed.")
+            return
+        print(f"\nPublished {name} as a pre-release. Skipping website update for a pre-release.\n")
+        return
     # An older version published after a newer one isn't marked latest, so GitHub's latest stays the newest.
-    newest = max((version_key(tag_version(r["tagName"])) for r in releases if not r.get("isDraft")), default=(0,))
-    cmd = [GH, "release", "edit", tag, "--draft=false"]
+    newest = max((version_key(tag_version(r["tagName"])) for r in releases if not r.get("isDraft") and not r.get("isPrerelease")), default=(0,))
+    cmd = [GH, "release", "edit", tag, "--draft=false", "--prerelease=false"]
     if version_key(version) < newest:
         cmd.append("--latest=false")
-    print()
     if not run_cmd(cmd, cwd=REPO_DIR):
-        print("ERROR: Publishing the draft failed.")
+        print("ERROR: Publishing the release failed.")
         return
-    print(f"\nPublished {picked['name'] or tag}.\n")
+    print(f"\nPublished {name}.\n")
     do_website_update(version, tag, SKIP)
 
 # ── Main menu ─────────────────────────────────────────────────────────────────
@@ -617,7 +649,7 @@ def menu():
         print(" 8. Package only")
         print(" 9. Release only")
         print(" 10. Website only")
-        print(" 11. Publish a draft release")
+        print(" 11. Publish a draft or pre-release")
         print(" ---")
         print(" 12. Exit")
         print("========================")
