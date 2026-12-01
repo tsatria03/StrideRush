@@ -69,9 +69,10 @@ void weapon_input()
 {
 if (practice_weapons_off()) return; // silent: no weapons in this practice run (practice.nvgt)
 reload_check(); // a reload already under way still finishes
-/* No drawing, firing, reloading or ammo checks while a door carries you, on a slide, on a ladder or at a floor breaker's
-edge, and a swing winding up as one begins is canceled silently. */
-if (door_moving or sliding or climbing or repairing)
+/* No drawing, firing, reloading or ammo checks while a door carries you, on a slide, on a ladder, at a floor breaker's
+edge or with your footing lost on rhythmic steps (rhythm_footing_lost(), steps.nvgt), and a swing winding up as one
+begins is canceled silently. */
+if (door_moving or sliding or climbing or repairing or rhythm_footing_lost())
 {
 cancel_swing();
 return;

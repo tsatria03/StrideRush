@@ -278,6 +278,14 @@ rhythm_grace_spent = true;
 }
 clear_rhythm_pace();
 }
+/* True while you've lost your footing on rhythmic steps: dragged, from dragstart to dragstop or the fall. The belt holds
+you and everything waits, so all you can do is step, jump or crouch: weapons, the inventory, your hands and the lanes do
+nothing (weapons.nvgt, inventory.nvgt, forcefield.nvgt's hand_check(), lane.nvgt); a reload already under way finishes. A
+trip's lock only locks your feet, since the belt still carries you then. */
+bool rhythm_footing_lost()
+{
+return rhythmic_steps and rhythm_slip == 2;
+}
 // True while a drag holds you in place (step_check(), game.nvgt).
 bool rhythm_held()
 {

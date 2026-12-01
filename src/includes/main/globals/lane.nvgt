@@ -27,6 +27,7 @@ if (controls.action_triggered("lane_left") or controls.action_triggered("lane_ri
 return;
 }
 if (door_moving) return; // a door carries you straight through
+if (rhythm_footing_lost()) return; // dragged on rhythmic steps, you can't step aside (steps.nvgt)
 bool left = controls.action_triggered("lane_left"), right = controls.action_triggered("lane_right");
 if (!left and !right) return;
 if (ledge_slip()) return; // on the ground at a hazard's or floor breaker's edge, a lane change drops you in (hazard.nvgt)

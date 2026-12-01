@@ -60,7 +60,7 @@ return item.replace("_", " ", true);
 // Runs every frame from run_input(): the inventory keys, silent like hands and weapons while a door carries you, on a slide, a ladder or a floor breaker's edge.
 void inventory_input()
 {
-if (door_moving or climbing or repairing) return;
+if (door_moving or climbing or repairing or rhythm_footing_lost()) return; // nor while a rhythmic drag has you off your feet (steps.nvgt)
 if (sliding)
 {
 sliding_item_note(); // specials.nvgt

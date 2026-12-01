@@ -18,13 +18,13 @@ Switching lanes and using your hands, your weapons and your inventory give you t
 Slipping.
 
 If you stop stepping, or fall behind the belt's pace, you slip, and the ground's scuff plays. Step in time while the scuff is still playing and you catch yourself, losing nothing. Let it play out and you're dragged: a sound as the drag starts, then a drag step on every beat. On a ledge before a hazard or a floor breaker there's no scuff, and the drag starts at once.
-While you're dragged, the belt holds you where you are: you go no further, and everything on the belt waits with you, though a timed run's clock keeps running. Step in time again to win your place back, your footsteps playing alongside the drag steps. It takes 3 to 6 good pairs of steps, more the longer you were dragged, and a last sound tells you you're back in step. Jumping or crouching also ends a drag.
+While you're dragged, the belt holds you where you are: you go no further, and everything on the belt waits with you, though a timed run's clock keeps running. Step in time again to win your place back, your footsteps playing alongside the drag steps. It takes 3 to 6 good pairs of steps, more the longer you were dragged, and a last sound tells you you're back in step. Jumping or crouching also ends a drag. While you're dragged, all you can do is step, jump or crouch: your weapons, your inventory, your hands and the lanes do nothing until you're back on your feet, though a reload already under way still finishes. Everything on the belt waits while you're dragged, so nothing can reach you meanwhile.
 After about 4 seconds of dragging without a good step, you fall off the back of the belt. The ground's fall plays, and it takes 20 percent of your full health on easy, 40 on medium, 60 on hard, 80 on insane and all of it on chaos, which can cost you a life. A worn shield takes it, as it takes any blow, and on your last life, a fall that empties your health ends the run.
 
 Stumbles and trips.
 
 Stepping with the same foot twice is a stumble, and stepping far too fast is a trip. Either one plays the ground's trip and takes some of your full health: 2 percent on easy, 4 on medium, 6 on hard, 8 on insane and 10 on chaos, a worn shield taking it as any blow.
-A stumble starts a drag straight away, after the trip sound, and pressing that foot again does nothing until you step with the other one. A trip locks your feet for 2 seconds, then you start fresh, and rushing again in the next few seconds only costs you your footsteps, not another trip.
+A stumble starts a drag straight away, after the trip sound, and pressing that foot again does nothing until you step with the other one. A trip locks only your feet for 2 seconds, while everything else still works, since the belt keeps carrying you, then you start fresh, and rushing again in the next few seconds only costs you your footsteps, not another trip.
 On a ledge before a hazard or a floor breaker, a stumble or a trip drops you into it, as switching lanes there does.
 
 Speeds and unlocks.
