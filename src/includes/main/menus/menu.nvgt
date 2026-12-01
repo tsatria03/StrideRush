@@ -608,8 +608,8 @@ if (practice_type == "trampolines") return "practice_trampolines"; // a trampoli
 if (practice_type == "mixed_obstacles") return "practice_mixed"; // every kind at random (spawner.nvgt)
 return practice_type;
 }
-/* DEBUG OPTION: pick the starting step time, from start_step_time down in 100 ms steps. The 50 ms steps in between were
-left out to keep the list short. It only appears when running from source; a compiled release always starts at
+/* DEBUG OPTION: pick the starting step time, from start_step_time down in 100 ms steps, then min_step_time (50 ms), the
+top speed. The 50 ms steps in between were left out to keep the list short. It only appears when running from source; a compiled release always starts at
 start_step_time. Returns -1 if escaped. */
 int choose_start_speed()
 {
@@ -620,6 +620,7 @@ for (int t = start_step_time; t >= 100; t -= 100)
 {
 m.add_item(t + " ms", "" + t);
 }
+m.add_item(min_step_time + " ms", "" + min_step_time); // the top speed itself, 20 steps a second, to test it without waiting
 int mres = m.run();
 if (mres < 0) return -1; // silent: escape just steps back to the spawn menu
 return int(parse_int(m.selected_item_id));
