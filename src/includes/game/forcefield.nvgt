@@ -110,6 +110,14 @@ if (woosh_pending_side != 0 and wooshtimer.elapsed >= clap_window) play_pending_
 if (door_moving or sliding or rhythm_footing_lost()) return; // no hands while a door carries you, on a slide, or dragged on rhythmic steps (steps.nvgt)
 bool left = you_play() and controls.action_triggered("hand_left"), right = you_play() and controls.action_triggered("hand_right"); // not while the autopilot plays (autopilot.nvgt)
 if (!left and !right) return;
+hand_press(left, right);
+}
+/* What a press of either hand, or both, does, in this order: climbing, grabbing a ladder, repairing, opening a floor
+breaker's corridor, a force field's switch, a door, an item, or else a woosh or a clap. From hand_check() for your keys,
+and from the autopilot's hands (autopilot.nvgt), so its presses are exactly yours. */
+void hand_press(bool left, bool right)
+{
+if (door_moving or sliding or rhythm_footing_lost()) return;
 // On a ladder your hands climb; a press in a ladder's window grabs it (ladder.nvgt).
 if (climbing)
 {

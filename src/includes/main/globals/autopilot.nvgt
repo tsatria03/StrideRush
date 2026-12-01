@@ -24,6 +24,287 @@ string autopilot_mode_name()
 {
 return autopilot_on ? "auto control" : "manual control";
 }
+/* The autopilot's play, once a frame from run_loop() before anything reads input, so a jump, crouch or hand it starts
+counts on a step that comes the same frame. Every contact in the game is decided on the frame you step onto an object's
+tile, so it reads how long until that step (ap_time_to()). It calls the same functions your keys do: start_jump(),
+start_duck(), move_lane() and hand_press(), keeping their rules itself (no jump in the air or on a ladder, no lane
+change on a ledge). Each action goes through ap_does(), where its mistakes will come in; for now it never fails. */
+void autopilot_update()
+{
+if (!autopilot_active() or !running or free_standing()) return;
+ap_hands();
+ap_jump_and_duck();
+ap_lanes();
+}
+// Whether an action the autopilot tries happens: always, until its mistakes are built.
+bool ap_does()
+{
+return true;
+}
+// Milliseconds until the step onto tile x, at the current speed.
+double ap_time_to(double x)
+{
+return (x - me.x) * current_step_time() - steptimer.elapsed;
+}
+// A jump as your jump key allows one.
+bool ap_can_jump()
+{
+return is_grounded() and !door_moving and !sliding and !climbing and !repairing;
+}
+/* Jumps and crouches. A crouch for a projectile or an insect once it's at most ap_duck_lead ms away or a tile off, so a
+crouch still running from before or its cooldown can't make it miss; a jump on the tile before a hazard, spike, mine
+or flight powerup, which always clears it, since a jump outlasts a step at any speed. */
+const int ap_duck_lead = 600;
+void ap_jump_and_duck()
+{
+bool want_duck = false;
+for (uint i = 0; i < projectiles.length(); i++)
+{
+if (@projectiles[i] == null or projectiles[i].spent) continue;
+double d = projectiles[i].meet_x - me.x;
+if (d >= 1 and (d == 1 or ap_time_to(projectiles[i].meet_x) <= ap_duck_lead)) want_duck = true;
+}
+for (uint i = 0; i < insects.length(); i++)
+{
+if (@insects[i] == null or insects[i].spent or insects[i].hovering) continue;
+double d = insects[i].meet_x - me.x;
+if (d >= 1 and (d == 1 or ap_time_to(insects[i].meet_x) <= ap_duck_lead)) want_duck = true;
+}
+if (want_duck and !is_ducked() and can_duck() and ap_does()) start_duck();
+if (!ap_can_jump()) return;
+bool want_jump = false;
+for (uint i = 0; i < hazards.length(); i++)
+{
+if (@hazards[i] != null and hazards[i].x - me.x == 1) want_jump = true;
+}
+for (uint i = 0; i < spikes.length(); i++)
+{
+if (@spikes[i] != null and spikes[i].x - me.x == 1) want_jump = true;
+}
+for (uint i = 0; i < mines.length(); i++)
+{
+if (@mines[i] != null and !mines[i].spent and mines[i].x - me.x == 1) want_jump = true;
+}
+for (uint i = 0; i < powerups.length(); i++)
+{
+if (@powerups[i] != null and !powerups[i].spent and powerups[i].flight and powerups[i].x - me.x == 1) want_jump = true;
+}
+if (want_jump and ap_does()) start_jump();
+}
+// An item's hand window: its own lane, from hand_window_start() up to the tile before it (spawner.nvgt).
+bool ap_item_ready(double x, int lane, double cs, bool spent)
+{
+return !spent and lane == current_lane and me.x >= hand_window_start(x, cs) and x - me.x >= 1;
+}
+// An item in your lane that a hand can pick up now.
+bool ap_item_in_reach()
+{
+for (uint i = 0; i < ammopacks.length(); i++) if (@ammopacks[i] != null and ap_item_ready(ammopacks[i].x, ammopacks[i].lane, ammopacks[i].countdown_start, ammopacks[i].spent)) return true;
+for (uint i = 0; i < goldpacks.length(); i++) if (@goldpacks[i] != null and ap_item_ready(goldpacks[i].x, goldpacks[i].lane, goldpacks[i].countdown_start, goldpacks[i].spent)) return true;
+for (uint i = 0; i < doorkeys.length(); i++) if (@doorkeys[i] != null and ap_item_ready(doorkeys[i].x, doorkeys[i].lane, doorkeys[i].countdown_start, doorkeys[i].spent)) return true;
+for (uint i = 0; i < shields.length(); i++) if (@shields[i] != null and ap_item_ready(shields[i].x, shields[i].lane, shields[i].countdown_start, shields[i].spent)) return true;
+for (uint i = 0; i < capsules.length(); i++) if (@capsules[i] != null and ap_item_ready(capsules[i].x, capsules[i].lane, capsules[i].countdown_start, capsules[i].spent)) return true;
+for (uint i = 0; i < potions.length(); i++) if (@potions[i] != null and ap_item_ready(potions[i].x, potions[i].lane, potions[i].countdown_start, potions[i].spent)) return true;
+for (uint i = 0; i < teleporters.length(); i++) if (@teleporters[i] != null and ap_item_ready(teleporters[i].x, teleporters[i].lane, teleporters[i].countdown_start, teleporters[i].spent)) return true;
+for (uint i = 0; i < gliders.length(); i++) if (@gliders[i] != null and ap_item_ready(gliders[i].x, gliders[i].lane, gliders[i].countdown_start, gliders[i].spent)) return true;
+return false;
+}
+// The lane of the nearest item still to come within ap_item_seek tiles, or -1: the autopilot steps over to collect it.
+const int ap_item_seek = 6;
+int ap_item_lane()
+{
+double best = 1000000;
+int lane = -1;
+for (uint i = 0; i < ammopacks.length(); i++) if (@ammopacks[i] != null) ap_seek(ammopacks[i].x, ammopacks[i].lane, ammopacks[i].spent, best, lane);
+for (uint i = 0; i < goldpacks.length(); i++) if (@goldpacks[i] != null) ap_seek(goldpacks[i].x, goldpacks[i].lane, goldpacks[i].spent, best, lane);
+for (uint i = 0; i < doorkeys.length(); i++) if (@doorkeys[i] != null) ap_seek(doorkeys[i].x, doorkeys[i].lane, doorkeys[i].spent, best, lane);
+for (uint i = 0; i < shields.length(); i++) if (@shields[i] != null) ap_seek(shields[i].x, shields[i].lane, shields[i].spent, best, lane);
+for (uint i = 0; i < capsules.length(); i++) if (@capsules[i] != null) ap_seek(capsules[i].x, capsules[i].lane, capsules[i].spent, best, lane);
+for (uint i = 0; i < potions.length(); i++) if (@potions[i] != null) ap_seek(potions[i].x, potions[i].lane, potions[i].spent, best, lane);
+for (uint i = 0; i < teleporters.length(); i++) if (@teleporters[i] != null) ap_seek(teleporters[i].x, teleporters[i].lane, teleporters[i].spent, best, lane);
+for (uint i = 0; i < gliders.length(); i++) if (@gliders[i] != null) ap_seek(gliders[i].x, gliders[i].lane, gliders[i].spent, best, lane);
+return lane;
+}
+void ap_seek(double x, int lane, bool spent, double &inout best, int &inout best_lane)
+{
+double ahead = x - me.x;
+if (spent or ahead < 1 or ahead > ap_item_seek or ahead >= best) return;
+best = ahead;
+best_lane = lane;
+}
+/* The hands, at most one press every ap_hand_gap ms, through hand_press() as your keys go: climbing a ladder or
+rebuilding a floor breaker with alternating hands at a steady pace (ap_hand_pace past the fastest allowed), grabbing a
+ladder, opening a floor breaker's corridor, a force field's switch, unlocking a real door with a key and opening it,
+picking up an item in your lane, and clapping an animal away, but never with an insect about, which a clap provokes.
+A fake door, or a real one it has no key for, is never touched, since a hand on it would only jam or be denied, and
+while one is in reach it picks nothing up either, since the door would take the press. */
+const int ap_hand_gap = 100;
+const int ap_hand_pace = 100;
+timer ap_hand_timer;
+void ap_hands()
+{
+if (door_moving or sliding or rhythm_footing_lost()) return;
+if (climbing)
+{
+if (!helper_working("ladder_helper") and runtimer.elapsed - climb_last_rung_at >= ladder_rung_min_time() + ap_hand_pace and ap_does()) hand_press(climb_last_hand == 1, climb_last_hand != 1);
+return;
+}
+if (repairing)
+{
+if (!helper_working("floor_helper") and (repair_laid == 0 or runtimer.elapsed - repair_last_at >= ladder_rung_min_time() + ap_hand_pace) and ap_does()) hand_press(repair_last_hand == 1, repair_last_hand != 1);
+return;
+}
+if (ap_hand_timer.elapsed < ap_hand_gap) return;
+// A real door: its key as soon as it's within a key's reach, then a hand once it's open to one.
+door@ next = null;
+for (uint i = 0; i < doors.length(); i++)
+{
+if (@doors[i] == null or !door_standing(doors[i]) or doors[i].x - me.x < 1) continue;
+if (@next == null or doors[i].x < next.x) @next = doors[i];
+}
+bool door_in_window = @next != null and me.x >= hand_window_start(next.x, next.countdown_start);
+if (@next != null and next.real and next.locked)
+{
+string held = first_key_item();
+if (held != "" and next.x - me.x <= key_reach() and ap_does() and use_key(held))
+{
+item_used(held);
+ap_hand_timer.restart();
+return;
+}
+}
+bool press = false;
+if (door_in_window) press = next.real and !next.locked; // a fake or locked door is left alone
+else
+{
+for (uint i = 0; i < ladders.length(); i++)
+{
+ladder@ l = ladders[i];
+if (@l != null and !l.spent and !l.grabbed and me.x >= hand_window_start(l.x, l.countdown_start) and l.x - me.x >= 1) press = true;
+}
+for (uint i = 0; i < floor_breakers.length(); i++)
+{
+floor_breaker@ f = floor_breakers[i];
+if (@f != null and !f.spent and !f.opened and me.x >= hand_window_start(f.x, f.countdown_start) and f.x - me.x >= 1) press = true;
+}
+forcefield@ field = forcefield_in_reach();
+if (@field != null or ap_item_in_reach()) press = true;
+}
+if (press)
+{
+if (ap_does()) hand_press(true, false);
+ap_hand_timer.restart();
+return;
+}
+if (!door_in_window and ap_animal_in_reach() and !ap_insect_about())
+{
+if (ap_does()) hand_press(true, true); // a clap
+ap_hand_timer.restart();
+}
+}
+// An animal a clap would scare now (scare_animal()'s reach).
+bool ap_animal_in_reach()
+{
+for (uint i = 0; i < animals.length(); i++)
+{
+animal@ a = animals[i];
+if (@a != null and !a.spent and me.x >= hand_window_start(a.x, a.countdown_start) and a.x - me.x >= 1) return true;
+}
+return false;
+}
+// An insect a clap would set off: one in a hand's reach, or hovering.
+bool ap_insect_about()
+{
+for (uint i = 0; i < insects.length(); i++)
+{
+insect@ ins = insects[i];
+if (@ins == null or ins.spent) continue;
+if (ins.hovering or (me.x >= hand_window_start(ins.meet_x, ins.countdown_start) and ins.meet_x - me.x >= 1)) return true;
+}
+return false;
+}
+/* Lanes, one move every ap_lane_gap ms. Out of a lane something will hit in time, to the nearest lane that's clear: a
+barrier, a worn lane trampoline, a wind's or vehicle's lane once it can't drift again before reaching you, an
+aircraft's lane as it's about to touch down, and a shot about to land. Otherwise over to collect an item in another
+lane when every lane on the way is clear. Never on the ground on a ledge, which would drop you in, nor on a ladder, at a
+floor breaker's edge, carried by a door or dragged. */
+const int ap_lane_gap = 120;
+timer ap_lane_timer;
+void ap_lanes()
+{
+if (door_moving or climbing or repairing or rhythm_footing_lost()) return;
+if (ap_lane_timer.elapsed < ap_lane_gap) return;
+if (is_grounded() and on_ledge(me.x)) return;
+int target = current_lane;
+if (ap_lane_danger(current_lane))
+{
+int[] tries = {current_lane - 1, current_lane + 1, current_lane - 2, current_lane + 2};
+for (uint i = 0; i < tries.length(); i++)
+{
+if (tries[i] < lane_left or tries[i] > lane_right or ap_lane_danger(tries[i])) continue;
+target = tries[i];
+break;
+}
+}
+else
+{
+int item_lane = ap_item_lane();
+if (item_lane >= lane_left and item_lane != current_lane)
+{
+bool clear = true;
+int step = item_lane > current_lane ? 1 : -1;
+for (int l = current_lane + step; l != item_lane + step; l += step)
+{
+if (ap_lane_danger(l)) clear = false;
+}
+if (clear) target = item_lane;
+}
+}
+if (target == current_lane) return;
+if (ap_does()) move_lane(target > current_lane ? 1 : -1);
+ap_lane_timer.restart();
+}
+// Will something in this lane hit you soon, wherever you are?
+bool ap_lane_danger(int lane)
+{
+double now = runtimer.elapsed;
+for (uint i = 0; i < barriers.length(); i++)
+{
+barrier@ b = barriers[i];
+if (@b != null and !b.spent and b.lane == lane and b.x - me.x >= 1 and b.x - me.x <= 6) return true;
+}
+for (uint i = 0; i < trampolines.length(); i++)
+{
+trampoline@ t = trampolines[i];
+if (@t != null and !t.spent and t.worn and t.lane == lane and t.x - me.x >= 1 and t.x - me.x <= 4) return true;
+}
+for (uint i = 0; i < winds.length(); i++)
+{
+wind@ w = winds[i];
+if (@w != null and !w.spent and w.lane == lane and w.meet_x - me.x >= 1 and ap_time_to(w.meet_x) < w.next_beat - now) return true; // it can't drift away again first
+}
+for (uint i = 0; i < vehicles.length(); i++)
+{
+vehicle@ v = vehicles[i];
+if (@v != null and !v.spent and !v.destroyed and v.lane == lane and v.meet_x - me.x >= 1 and ap_time_to(v.meet_x) < v.next_beat - now) return true;
+}
+for (uint i = 0; i < vehicle_shots.length(); i++)
+{
+vehicle_shot@ s = vehicle_shots[i];
+if (@s != null and s.lane == lane and s.x - me.x <= 3) return true;
+}
+for (uint i = 0; i < aircrafts.length(); i++)
+{
+aircraft@ h = aircrafts[i];
+if (@h != null and h.phase == aircraft_landing and h.lane == lane and now >= h.phase_end - 750 + 30) return true; // after its last drift
+}
+for (uint i = 0; i < aircraft_shots.length(); i++)
+{
+aircraft_shot@ s = aircraft_shots[i];
+if (@s != null and s.lane == lane and s.lands_at - now <= 400) return true;
+}
+return false;
+}
 // True while your own gameplay keys work: whenever the autopilot isn't playing.
 bool you_play()
 {

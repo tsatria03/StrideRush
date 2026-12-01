@@ -95,7 +95,7 @@ The [[name]] links across these memories resolve to aidocks/general/<name>.md or
 - [Presets need a driving need](general/feedback_presets_need_driving_need.md) — no presets or type abstractions without a real pain point
 
 ## Plans
-- [Autopilot plan](plans/project_autopilot_plan.md) — SETTLED (2026-11-30, for 3.3's 9th and 10th entries, 6 sections; 1 BUILT): the game playing a run for you, modify autopilot mode and difficulty (perfect to chaos, rising with speed) in the free run console and as debug options; Q&A log
+- [Autopilot plan](plans/project_autopilot_plan.md) — SETTLED (2026-11-30, for 3.3's 9th and 10th entries, 7 sections; 1 and 2 BUILT): the game playing a run for you, modify autopilot mode and difficulty (perfect to chaos, rising with speed) in the free run console and as debug options; Q&A log
 - [Rhythmic practice plan](plans/project_rhythm_practice_plan.md) — COMPLETE (2026-11-30, 3.3's 8th entry, 2 sections): rhythmic steps, empty and rhythmic steps, obstacles, last in practice; Q&A log
 - [Mode unlocks plan](plans/project_mode_unlocks_plan.md) — COMPLETE (2026-11-30, 3.3's 4th entry, 2 sections): practice, then classic endless, classic timed with medium, rhythmic endless with hard, rhythmic timed with rhythmic medium, free run last with rhythmic hard; locking play game's modes and their classic and rhythmic steps again; Q&A log
 - [Action grace plan](plans/project_action_grace_plan.md) — COMPLETE (2026-11-30, 3.3's 1st and 2nd entries, the 2nd the dev's arrow feet): with rhythmic steps, lane changes, hands, weapon hits and item use give the start grace, renewable for real actions, once per step for free ones; Q&A log
