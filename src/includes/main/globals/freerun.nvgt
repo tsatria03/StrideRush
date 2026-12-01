@@ -52,16 +52,18 @@ bool practice_deaths()
 {
 return practice_run or (free_run and free_death_mode == "practice");
 }
-// A free run on no deaths: your last life is never lost (lives.nvgt).
-bool free_no_deaths()
+/* A free run on no deaths, or a debug run on no deaths (debug_no_deaths, the debug setup's death mode, menu.nvgt): your
+last life is never lost (lives.nvgt), and a hazard or floor breaker sets you down past it (practice_death()). */
+bool debug_no_deaths = false;
+bool no_deaths()
 {
-return free_run and free_death_mode == "no";
+return (free_run and free_death_mode == "no") or debug_no_deaths;
 }
 /* Hazards and floor breakers, which no refill can survive: a practice death sets you down past them, in a practice run,
 on practice deaths, and on no deaths. */
 bool set_down_deaths()
 {
-return practice_deaths() or free_no_deaths();
+return practice_deaths() or no_deaths();
 }
 // A practice run's hints, or a free run's with practice hints on (practice_hints.nvgt).
 bool practice_hints_on()

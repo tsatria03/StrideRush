@@ -27,7 +27,6 @@ joystick_rumble(rumble_death);
 silence_run();
 play_ledge_slip_clip();
 if (fall_clip != "") dlgplay(fall_clip);
-if (!lives_can_end) restart_run_requested = true;
 finish_run();
 }
 /* A floor breaker: its fall and the player's death at the same time, ending the run outright like a hazard. The death
@@ -42,7 +41,6 @@ play_ledge_slip_clip(); // a ledge slip's fall, with the drop
 p.play_stationary(get_pack_sound(voice_folder() + "*death*"), false);
 if (fall_clip != "") dlgplay(fall_clip);
 wait_for_pool(p);
-if (!lives_can_end) restart_run_requested = true;
 finish_run();
 }
 /* A fatal blow on the last life. The caller plays the object's sounds (a spike's hit, a mine's explode and hit) through p
@@ -156,11 +154,11 @@ else
 dlgplay(get_pack_sound(voice_folder() + "*death*"));
 wait_for_pool(p); // the blow's hit, if it's still going
 }
-/* A free run on no deaths: only the fall, then set down past it, with no dying line and no retry menu, and what caught
-you comes again (free_requeue()). */
-if (free_no_deaths())
+/* No deaths, in a free run or a debug run: only the fall, then set down past it, with no dying line and no retry menu;
+in a free run, what caught you comes again (free_requeue()). */
+if (no_deaths())
 {
-if (last_caught != "belt_fall" and last_caught != "stumble" and last_caught != "trip") free_requeue(last_caught == "hazard_ledge" ? "hazards" : (last_caught == "floor_breaker_ledge" ? "floor_breakers" : last_caught)); // freebelt.nvgt; a slip sends back what you slipped into, and your own steps send nothing (steps.nvgt)
+if (free_run and last_caught != "belt_fall" and last_caught != "stumble" and last_caught != "trip") free_requeue(last_caught == "hazard_ledge" ? "hazards" : (last_caught == "floor_breaker_ledge" ? "floor_breakers" : last_caught)); // freebelt.nvgt; a slip sends back what you slipped into, and your own steps send nothing (steps.nvgt)
 }
 else
 {
@@ -169,7 +167,7 @@ while (key_down(KEY_RETURN) or key_down(KEY_SPACE) or key_down(KEY_A) or key_dow
 }
 /* The retry menu, unless the game tab's "Show retry options after a practice death" is off (show_practice_retry): then
 closing the death dialog sets you straight down past what caught you. */
-if (!free_no_deaths() and show_practice_retry)
+if (!no_deaths() and show_practice_retry)
 {
 setupmenu();
 m.intro_text = "What would you like to do now?";
@@ -191,8 +189,9 @@ me.x = past_x;
 update_listeners();
 spawner_catch_up(); // so what comes next still arrives with its full warning
 player_health = max_health(); // a free run's set health (freerun.nvgt)
-lives = free_run ? free_lives : practice_lives; // a free run gets back the lives it's set to (freerun.nvgt)
-if (!free_run)
+if (practice_run) lives = practice_lives;
+else if (free_run) lives = free_lives; // a free run gets back the lives it's set to (freerun.nvgt); a debug run on no deaths keeps its own
+if (practice_run)
 {
 reset_shield(); // a worn shield comes off too, so you're back as a practice run starts
 int shields = item_count("steel_shield");

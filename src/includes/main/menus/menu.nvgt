@@ -269,6 +269,7 @@ level = -1; // likewise the difficulty, which only endless and timed runs have
 debug_env = ""; // and the debug environment choice, which only a debug run has (environments.nvgt)
 rhythmic_steps = false; // and rhythmic steps, which practice runs never take (steps.nvgt)
 reset_autopilot(); // and the autopilot, manual and none (autopilot.nvgt)
+debug_no_deaths = false; // and a debug run's no deaths (freerun.nvgt)
 if (mode == "practice")
 {
 // Escaping the obstacle menu stays on the mode menu (stage 0); otherwise straight to the run.
@@ -335,7 +336,7 @@ footsteps_on = steps == 1;
 heartbeat_on = beats == 1;
 m.fade_music();
 /* Returns when the run ends, back to the game menu. A run starts over with the same choices when restart run was picked,
-when the debug No answer turned a hazard death into a restart, or when you choose replay run after a death
+or when you choose replay run after a death
 (after_death_menu(), results_menu.nvgt), in releases too. Quitting from the pause menu or the Escape question just
 returns here. */
 bool first_run = true;
@@ -639,7 +640,7 @@ ids.set(label, id);
 /* The debug setup's last choices, kept in preffs/debug.srf beside the settings, with its own key, so the form opens on
 them even after a relaunch; read as the form opens and written on okay. Only a debug run, from source, ever opens it. */
 savedata debug_saved(APPDATA_DIR + "preffs/debug.srf", "6hXXdsdFpPr1HxlS2sWt67UqYsqTQN0dJTVDkOsr80IeLRQFkoNKjNAsmDNKfnsVHUUL67f57sdFpe1mtJCqWwXv2hCpS7W1loZ3sbFPVjy60A3EQab9XH8gC1NIeDczzCBkxQKOxH0tcMKBLtxKSvL4sm2raWnc");
-string debug_death_mode = "normal"; // the death mode list's last choice: no, normal or practice
+string debug_death_mode = "normal"; // the death mode list's last choice: no or normal
 // A list in the debug setup: its choices, focused on the saved id for key if it's still there, else on default_at.
 int debug_list(audio_form@ f, const string&in caption, const string[]@ labels, const string[]@ ids, const string&in key, int default_at)
 {
@@ -662,7 +663,8 @@ return at >= 0 and at < int(ids.length()) ? ids[at] : ids[0];
 }
 /* DEBUG OPTION: the debug setup, debug run's one window in place of separate questions (source only): a list for the
 environment (each environment, default first, then random last; left out with only one), spawn, starting speed (every
-50 ms), steps, autopilot mode and its difficulty (used only under auto control), footsteps, heartbeat and death mode,
+50 ms), steps, autopilot mode and its difficulty (used only under auto control), footsteps, heartbeat and death mode
+(no deaths or normal deaths, as a free run's),
 then okay (the default button, so enter on any list starts the run) and cancel. Each list opens on its last choice
 (debug_saved), else its default: default, all, 500 ms, classic steps, manual control, none, heard, heard, normal
 deaths. Escape or cancel steps back to the mode menu silently, as a nested menu does; okay saves the choices and sets
@@ -706,8 +708,8 @@ level_ids.insert_last("" + i);
 }
 string[] hear_labels = {"heard", "silent"};
 string[] hear_ids = {"heard", "silent"};
-string[] death_labels = {"no deaths", "normal deaths", "practice deaths"};
-string[] death_ids = {"no", "normal", "practice"};
+string[] death_labels = {"no deaths", "normal deaths"};
+string[] death_ids = {"no", "normal"};
 audio_form f;
 f.create_window("Debug setup", false);
 int env_list = names.length() > 1 ? debug_list(f, "Environment", env_labels, env_ids, "environment", 0) : -1;
@@ -748,7 +750,8 @@ string heartbeat_id = debug_pick(f, heartbeat_list, hear_ids);
 steps = footsteps_id == "heard" ? 1 : 0;
 beats = heartbeat_id == "heard" ? 1 : 0;
 debug_death_mode = debug_pick(f, death_list, death_ids);
-can_run_out = debug_death_mode == "normal" ? 1 : 0;
+debug_no_deaths = debug_death_mode == "no"; // as a free run's no deaths (freerun.nvgt)
+can_run_out = 1;
 if (env_list >= 0) debug_saved.add("environment", env_id);
 debug_saved.add("spawn", only_type);
 debug_saved.add("speed", speed_id);

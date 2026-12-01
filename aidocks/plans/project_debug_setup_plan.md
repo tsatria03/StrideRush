@@ -1,6 +1,6 @@
 ---
 name: project_debug_setup_plan
-description: SETTLED (2026-12-01, 2 sections): the debug run's nine questions replaced by one debug setup form, after SimpleFighter's arena setup; debug options only, so no docks or changelog; Q&A log
+description: COMPLETE (2026-12-01, 2 sections): the debug run's nine questions replaced by one debug setup form, after SimpleFighter's arena setup; debug options only, so no docks or changelog; Q&A log
 metadata:
   type: project
 ---
@@ -50,3 +50,8 @@ Section 1 BUILT (2026-12-01, on d58a51f): menu.nvgt. play_game()'s debug stages 
 - Then the dev: "The menu music should fade out if you enter the debug setup". debug_setup() calls m.fade_music() as it opens and m.play_music() on cancel, so the mode menu has it back ([[project_menu_music_rule]]).
 - Test 1 passed (the window, its defaults on a fresh launch, escape back to the mode menu with the music, a run started with the chosen lists).
 - Test 2 passed (the choices remembered within the session and after a relaunch, debug.srf in preffs). All of section 1's tests passed (2026-12-01).
+- Before section 2, the dev: "for section 2, take practice deaths out of that. I only want normal and no deaths." The death mode list becomes no deaths and normal deaths (the default); section 2 makes no deaths work as the free run's (the last life never lost, a hazard or floor breaker setting you down past it, replacing the hazard restart).
+
+Section 2 BUILT (2026-12-01, on 99b6a5b): death mode in debug runs. freerun.nvgt's free_no_deaths() is now no_deaths(), true for a free run on no deaths or a debug run on it (debug_no_deaths, set by debug_setup(), cleared when a mode is chosen in play_game()); every caller renamed (lives.nvgt's lose_life(), endrun.nvgt's practice_death(), set_down_deaths() for hazards and floor breakers). So a debug run on no deaths never loses its last life (health refills) and is set down past a hazard or floor breaker with only the fall; practice_death() only requeues what caught you in a free run (free_requeue()), gives back free_lives in a free run and practice_lives in a practice run (a debug run keeps its own), and only refills a practice run's shields. The death mode list is no deaths and normal deaths (default normal; a saved practice falls back to it); can_run_out is always 1 from the debug setup. Retired: the old No's hazard restart (endrun.nvgt's two "if (!lives_can_end) restart_run_requested = true;" lines, unreachable now that practice runs set down through practice_death()) and its mention in play_game()'s comment. lives_can_end stays for start_run()'s callers.
+- Test 1 passed (no deaths: health refilled on the last life, set down past hazards and floor breakers with only the fall, no restart).
+- Test 2 passed (normal deaths end the run as usual). All of section 2's tests passed (2026-12-01). PLAN COMPLETE.

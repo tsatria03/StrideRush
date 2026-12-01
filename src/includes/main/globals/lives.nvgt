@@ -43,7 +43,7 @@ return lose_life();
 // Your health has run out: a life goes, or the run ends on your last, with take_damage()'s codes.
 int lose_life()
 {
-if (((lives_can_end and !free_no_deaths()) or practice_deaths()) and lives <= 1) // a free run on no deaths refills instead (freerun.nvgt); in practice, or a free run on practice deaths, this is a practice death (end_run_hit())
+if (((lives_can_end and !no_deaths()) or practice_deaths()) and lives <= 1) // a free or debug run on no deaths refills instead (no_deaths(), freerun.nvgt); in practice, or a free run on practice deaths, this is a practice death (end_run_hit())
 {
 player_health = 0;
 lives = 0;
