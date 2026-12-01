@@ -390,8 +390,11 @@ m.add_item("auto control", "auto");
 m.add_item("back", "back");
 int mres = m.run(autopilot_on ? 1 : 0, false, true);
 if (mres < 0 or m.selected_item_id == "back") return false;
+bool was_on = autopilot_on;
 autopilot_on = m.selected_item_id == "auto";
 speak_buffer(autopilot_on ? "You now have auto control." : "You now have manual control.", "misc");
+// Back to manual control: the fist again, as a run starts, since the autopilot only uses the sword and machine gun (weapons.nvgt).
+if (was_on and !autopilot_on and current_weapon >= 0) draw_weapon(weapon_names.find("fist"));
 return true;
 }
 // Modify autopilot difficulty: how often it makes mistakes, none to chaos (autopilot.nvgt). True once chosen.

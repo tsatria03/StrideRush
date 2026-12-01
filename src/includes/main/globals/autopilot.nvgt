@@ -38,6 +38,7 @@ ap_hands();
 ap_jump_and_duck();
 ap_weapons();
 ap_lanes();
+ap_items();
 ap_steps();
 }
 /* Varied timing: as a person reacts on a different countdown cue each time, the autopilot picks, once for each thing the
@@ -114,6 +115,8 @@ double until = 0;
 if (ap_picks.get("fumble " + kind, until) and now < until) return false; // still hesitating
 if (random(1, 10000) > ap_fail_chance() * (kind == "step" ? ap_step_share : 1) * 100) return true;
 if (hesitate) ap_picks.set("fumble " + kind, now + random(ap_fumble_min, ap_fumble_max));
+ap_picks.set("last fail", now); // for a rescue or the shield (ap_items())
+ap_picks.set("last fail kind", kind);
 return false;
 }
 // Milliseconds until the step onto tile x, at the current speed.
@@ -977,6 +980,137 @@ else if (stumble >= 6) ap_picks.set("stalling", 1.0); // a stall, until the drag
 // otherwise a missed beat: no step this time
 }
 ap_picks.set("step due", next);
+}
+/* Items, one use every ap_item_gap ms, never on a door ride, a slide or glide, a ladder, a repair or a drag, as your
+inventory keys allow. It only ever uses keys, ammo packs, gold packs, health potions, life capsules, steel shields,
+hand gliders and trampolines; never a hand teleporter (it can throw you at danger), a helper, or anything from the
+powerups tab, and a safety net works by itself. A key on a real door is the hands' job (ap_hands()), ammo packs the
+weapons' (ap_ammo()). The rest, most urgent first:
+- A rescue, once, when an action it tried for something about to reach it (a jump, crouch, key, door hand, climb, repair,
+  swing or shot, or a lane move out of danger) has failed in the last ap_rescue_window ms: a hand glider (on the ground),
+  else a trampoline (not already flying), either of which carries you past it.
+- A steel shield switched on after such a failure with a hard hitter coming (ap_hard_hitter_ahead(): a blow of 50 or more
+  at full strength, by each kind's own damage, never a hazard or floor breaker), and off again only once none has been
+  within ap_heal_time ms for ap_shield_hold ms, so it doesn't flicker on and off between them; one that breaks is
+  replaced only the next time this calls for one.
+- A life capsule on your last life. A health potion below half health, back up to half; and with a heavy obstacle
+  coming (ap_hard_hitter_ahead() within ap_heal_time ms), up to full health, as far as its potions and the time allow.
+- Gold packs as soon as they're carried. */
+const int ap_item_gap = 400;
+const int ap_rescue_window = 400;
+const int ap_hard_time = 2000;
+const int ap_heal_time = 5000;
+const int ap_shield_hold = 1500;
+timer ap_item_timer;
+void ap_items()
+{
+if (door_moving or sliding or climbing or repairing or rhythm_footing_lost()) return;
+if (ap_item_timer.elapsed < ap_item_gap) return;
+double now = runtimer.elapsed;
+double failed_at = -1;
+string failed_kind = "";
+bool fresh_fail = ap_picks.get("last fail", failed_at) and now - failed_at <= ap_rescue_window and ap_picks.get("last fail kind", failed_kind) and ap_danger_fail(failed_kind);
+double rescued_at = -1;
+if (fresh_fail and !(ap_picks.get("rescued", rescued_at) and rescued_at == failed_at))
+{
+ap_picks.set("rescued", failed_at); // one rescue for each failure
+if (ap_rescue()) return;
+}
+// The shield rule.
+bool hard = ap_hard_hitter_ahead();
+if (fresh_fail and hard and !shield_worn and item_count("steel_shield") > 0 and ap_does("item"))
+{
+toggle_shield();
+ap_picks.set("shield on", 1.0);
+ap_item_done(false);
+return;
+}
+if (ap_hard_hitter_ahead(ap_heal_time)) ap_picks.set("heavy seen", now);
+double heavy_seen = 0;
+bool clear = !(ap_picks.get("heavy seen", heavy_seen) and now - heavy_seen < ap_shield_hold);
+if (shield_worn and ap_picks.exists("shield on") and clear)
+{
+if (ap_does("item"))
+{
+toggle_shield();
+ap_picks.delete("shield on");
+ap_item_done(false);
+}
+return;
+}
+if (!shield_worn) ap_picks.delete("shield on"); // broken, so a new one waits for the rule
+if (lives <= 1 and item_count("life_capsule") > 0 and ap_does("item"))
+{
+if (use_capsule()) item_used("life_capsule");
+ap_item_done(true);
+return;
+}
+bool heal = player_health < max_health() / 2 or (player_health < max_health() and ap_hard_hitter_ahead(ap_heal_time));
+if (heal and item_count("health_potion") > 0 and ap_does("item"))
+{
+if (use_potion()) item_used("health_potion");
+ap_item_done(true);
+return;
+}
+if (item_count("gold_pack") > 0 and ap_does("item"))
+{
+int opened = use_goldpacks();
+for (int i = 0; i < opened; i++) item_used("gold_pack");
+ap_item_done(true);
+}
+}
+// An item has been used: the pace restarts, and on rhythmic steps it gives its grace as your use key does.
+void ap_item_done(bool used_up)
+{
+ap_item_timer.restart();
+rhythm_action(used_up);
+}
+// A failed action that was for something about to reach you.
+bool ap_danger_fail(const string&in kind)
+{
+if (kind == "lane") return ap_lane_danger(current_lane, true);
+return kind == "jump" or kind == "duck" or kind == "key" or kind == "hand" or kind == "climb" or kind == "repair" or kind == "fire" or kind == "swing";
+}
+// The first rescue it carries and can use: a hand glider, then a trampoline. True if one was used.
+bool ap_rescue()
+{
+if (item_count("hand_glider") > 0 and is_grounded() and !flying and ap_does("rescue"))
+{
+if (use_glider())
+{
+item_used("hand_glider");
+ap_item_done(true);
+return true;
+}
+}
+if (item_count("trampoline") > 0 and !flying and ap_does("rescue"))
+{
+if (use_trampoline_item())
+{
+give_item("trampoline", -1);
+ap_item_done(true);
+return true;
+}
+}
+return false;
+}
+/* A blow of ap_hard_blow or more at full strength within ap_hard_time ms, each kind judged by its own damage in
+tuning.nvgt, so a retuned blow joins or leaves by itself, within the given ms (the shield's ap_hard_time unless asked): today a fake wall (50), a door (70), a mine (60) and a barrier
+in your lane (80), while a vehicle's ram and an aircraft's landing (40 each) are taken on health. */
+const int ap_hard_blow = 50;
+bool ap_hard_hitter_ahead(int within = ap_hard_time)
+{
+if (wall_damage >= ap_hard_blow) for (uint i = 0; i < walls.length(); i++) if (@walls[i] != null and wall_standing(walls[i]) and ap_soon(walls[i].x, within)) return true;
+if (door_damage >= ap_hard_blow) for (uint i = 0; i < doors.length(); i++) if (@doors[i] != null and door_standing(doors[i]) and ap_soon(doors[i].x, within)) return true;
+if (mine_damage >= ap_hard_blow) for (uint i = 0; i < mines.length(); i++) if (@mines[i] != null and !mines[i].spent and ap_soon(mines[i].x, within)) return true;
+if (barrier_damage >= ap_hard_blow) for (uint i = 0; i < barriers.length(); i++) if (@barriers[i] != null and !barriers[i].spent and barriers[i].lane == current_lane and ap_soon(barriers[i].x, within)) return true;
+if (vehicle_ram_damage >= ap_hard_blow) for (uint i = 0; i < vehicles.length(); i++) if (@vehicles[i] != null and vehicle_active(vehicles[i]) and vehicles[i].lane == current_lane and ap_soon(vehicles[i].meet_x, within)) return true;
+if (aircraft_crash_damage >= ap_hard_blow) for (uint i = 0; i < aircrafts.length(); i++) if (@aircrafts[i] != null and aircrafts[i].phase == aircraft_landing and aircrafts[i].lane == current_lane and aircrafts[i].phase_end - runtimer.elapsed <= within) return true;
+return false;
+}
+bool ap_soon(double x, int within)
+{
+return x - me.x >= 1 and ap_time_to(x) <= within;
 }
 // True while your own gameplay keys work: whenever the autopilot isn't playing.
 bool you_play()
