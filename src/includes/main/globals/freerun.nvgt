@@ -23,7 +23,7 @@ string free_death_mode = "normal"; // "normal", "no" or "practice" deaths; norma
 bool free_hints = false;
 bool free_heartbeat_on = true; // modify heartbeat: heard or silent (heartbeat_check(), heartbeat.nvgt)
 int free_lives = starting_lives; // the lives a practice death gives back (modify player lives sets them)
-int free_level = -1; // modify difficulty: an index into difficulty_names, or -1 for no difficulty (scaling_level(), difficulty.nvgt)
+int free_level = -1; // modify player difficulty: an index into difficulty_names, or -1 for no difficulty (scaling_level(), difficulty.nvgt)
 int free_spacing = 2; // modify spacing: an index into free_spacing_names and the tuning arrays, normal to start
 const string[] free_spacing_names = {"very close", "close", "normal", "far", "very far"};
 string free_console_focus = ""; // the console line you last chose, by its id, since which lines show changes as you start running or draw a gun
@@ -83,6 +83,7 @@ free_speed = start_step_time;
 free_death_mode = "normal";
 free_hints = false;
 free_heartbeat_on = true;
+reset_autopilot(); // manual and none (autopilot.nvgt)
 free_lives = starting_lives;
 free_spacing = 2; // normal
 free_health = player_hp;
@@ -192,7 +193,7 @@ free run counts nothing. From the console it says what it's currently set to and
 bool choose_free_difficulty(bool console = false)
 {
 setupmenu();
-m.intro_text = console ? "Choose a difficulty. Currently set to " + free_level_name() + "." : "Choose a difficulty for your free run.";
+m.intro_text = console ? "Choose your player difficulty. Currently set to " + free_level_name() + "." : "Choose a difficulty for your free run.";
 m.add_item("none", "none");
 for (uint i = 0; i < difficulty_names.length(); i++) m.add_item(difficulty_names[i], "" + i);
 m.add_item("back", "back");
@@ -209,10 +210,10 @@ int top = run_top_step_time();
 if (free_speed_mode == "normal" and step_time < top)
 {
 step_time = top;
-speak_buffer("Difficulty set to " + free_level_name() + ", and your speed slowed to " + tenths_text(int(round(10000.0 / top, 0))) + " steps a second.", "misc");
+speak_buffer("Player difficulty set to " + free_level_name() + ", and your speed slowed to " + tenths_text(int(round(10000.0 / top, 0))) + " steps a second.", "misc");
 return;
 }
-speak_buffer("Difficulty set to " + free_level_name() + ".", "misc"); // "Difficulty set to none."
+speak_buffer("Player difficulty set to " + free_level_name() + ".", "misc"); // "Player difficulty set to none."
 }
 /* A mid-run environment choice: held in one, it moves you there at once ("You've entered ..."), or says you'll stay;
 random, switching resumes, and it says so. */
@@ -298,12 +299,14 @@ string[] free_setup_lines()
 string[] lines;
 lines.insert_last(stat_line("belt", free_moving ? "running" : "standing still"));
 lines.insert_last(stat_line("running speed", free_speed_text()));
-lines.insert_last(stat_line("difficulty", free_level_name()));
+lines.insert_last(stat_line("player difficulty", free_level_name()));
 lines.insert_last(stat_line("spacing", free_spacing_names[free_spacing]));
 lines.insert_last(stat_line("death mode", free_death_mode + " deaths"));
 lines.insert_last(stat_line("footsteps", footsteps_on ? "heard" : "silent"));
 lines.insert_last(stat_line("heartbeat", free_heartbeat_on ? "heard" : "silent"));
 lines.insert_last(stat_line("step mode", step_mode_name())); // steps.nvgt
+lines.insert_last(stat_line("autopilot mode", autopilot_mode_name())); // autopilot.nvgt
+if (autopilot_on) lines.insert_last(stat_line("autopilot difficulty", autopilot_level_names[autopilot_level])); // only under auto control, as its console line
 lines.insert_last(stat_line("practice hints", free_hints ? "spoken" : "silent")); // as the menu names them
 lines.insert_last(stat_line("environment", (debug_env == "" ? "random, now " : "") + current_env.replace("_", " ", true)));
 if (sliding) // a slide being ridden, with its whole seconds left; nothing about slides otherwise
@@ -375,6 +378,33 @@ if (mres < 0 or m.selected_item_id == "back") return false;
 rhythmic_steps = m.selected_item_id == "rhythmic";
 reset_rhythm();
 speak_buffer(rhythmic_steps ? "You now take rhythmic steps." : "You now take classic steps.", "misc");
+return true;
+}
+// Modify autopilot mode: manual control, you play, or auto control, the autopilot does (autopilot.nvgt), standing or running. True once chosen.
+bool free_autopilot_menu()
+{
+setupmenu();
+m.intro_text = "Choose your autopilot mode. Currently set to " + autopilot_mode_name() + ".";
+m.add_item("manual control", "manual");
+m.add_item("auto control", "auto");
+m.add_item("back", "back");
+int mres = m.run(autopilot_on ? 1 : 0, false, true);
+if (mres < 0 or m.selected_item_id == "back") return false;
+autopilot_on = m.selected_item_id == "auto";
+speak_buffer(autopilot_on ? "You now have auto control." : "You now have manual control.", "misc");
+return true;
+}
+// Modify autopilot difficulty: how often it makes mistakes, none to chaos (autopilot.nvgt). True once chosen.
+bool free_autopilot_level_menu()
+{
+setupmenu();
+m.intro_text = "Choose your autopilot difficulty. Currently set to " + autopilot_level_names[autopilot_level] + ".";
+for (uint i = 0; i < autopilot_level_names.length(); i++) m.add_item(autopilot_level_names[i], "" + i);
+m.add_item("back", "back");
+int mres = m.run(autopilot_level, false, true);
+if (mres < 0 or m.selected_item_id == "back") return false;
+autopilot_level = int(parse_int(m.selected_item_id));
+speak_buffer("Your autopilot difficulty is now " + autopilot_level_names[autopilot_level] + ".", "misc");
 return true;
 }
 // Modify practice hints: silent or spoken; turning them on starts every kind's count fresh. True once one is chosen.
@@ -494,11 +524,13 @@ m.add_item("clear specials", "clear_specials");
 if (is_gun(current_weapon)) m.add_item("modify ammo limits", "unlimited"); // the drawn gun's limited or unlimited rounds
 if (is_gun(current_weapon) and !free_reserve_unlimited[current_weapon]) m.add_item("modify ammo reserves", "ammo"); // only with a gun drawn, and hidden while it has unlimited rounds
 }
+if (autopilot_on) m.add_item("modify autopilot difficulty", "autopilot_level"); // only under auto control, standing or running (autopilot.nvgt)
+m.add_item("modify autopilot mode", "autopilot");
 m.add_item("modify death mode", "death");
-m.add_item("modify difficulty", "difficulty"); // standing or running
 if (env_names().length() > 1) m.add_item("modify environment", "env"); // nothing to choose with only one
 m.add_item("modify footsteps", "footsteps"); // standing or running
 m.add_item("modify heartbeat", "heartbeat"); // standing or running
+m.add_item("modify player difficulty", "difficulty"); // the run's own difficulty, standing or running, apart from the autopilot's
 if (free_moving)
 {
 m.add_item("modify player gold", "gold"); // this run's own gold coins
@@ -531,8 +563,10 @@ done = true;
 }
 else if (id == "clear_belt")
 {
+bool autopilot_changed = autopilot_on or autopilot_level != 0;
 free_clear_belt();
-speak_buffer("The belt has been cleared.", "misc");
+reset_autopilot(); // manual and none again, as a new free run starts (autopilot.nvgt)
+speak_buffer(autopilot_changed ? "The belt has been cleared, and you have manual control again, with the autopilot's difficulty back on none." : "The belt has been cleared.", "misc");
 done = true;
 }
 else if (id == "add_items") done = free_add("item"); // freebelt.nvgt
@@ -550,6 +584,8 @@ else if (id == "gold") done = free_set_gold();
 else if (id == "health") done = free_set_health();
 else if (id == "lives") done = free_set_lives();
 else if (id == "shield") done = free_set_shield();
+else if (id == "autopilot") done = free_autopilot_menu();
+else if (id == "autopilot_level") done = free_autopilot_level_menu();
 else if (id == "death") done = free_death_menu();
 else if (id == "difficulty")
 {

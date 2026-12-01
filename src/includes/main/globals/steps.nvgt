@@ -119,8 +119,8 @@ nothing and everything starts fresh. */
 void rhythm_check()
 {
 if (!rhythmic_steps) return;
-bool left = controls.action_triggered("foot_left");
-bool right = controls.action_triggered("foot_right");
+bool left = you_play() and controls.action_triggered("foot_left"); // the autopilot steps itself (autopilot.nvgt)
+bool right = you_play() and controls.action_triggered("foot_right");
 if (rhythm_paused())
 {
 reset_rhythm();

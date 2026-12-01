@@ -1,0 +1,31 @@
+/* The autopilot: plays a free or debug run for you, everything your hands and feet do, while you listen. Switched on with
+the free run console's modify autopilot mode (freerun.nvgt) or the debug options (menu.nvgt), manual and none for every
+new run of either, and manual and none again after clear belt. autopilot_level is its difficulty, an index into
+autopilot_level_names: none never makes a mistake; the others fail more often as the belt speeds up. While it's on,
+your own gameplay keys do nothing (you_play()): jumping, crouching, the lanes, your feet, your hands, fire, reload,
+drawing weapons and the inventory keys, keyboard and joystick alike; the readouts, the volumes, pause, quit, F1, F2, the
+console, the shop and the speech buffers still work. Free and debug runs count nothing, so neither does the autopilot. */
+bool autopilot_on = false;
+int autopilot_level = 0;
+const string[] autopilot_level_names = {"none", "easy", "medium", "hard", "insane", "chaos"};
+// Manual and none: every new free or debug run, leaving one (play_game()), and clear belt.
+void reset_autopilot()
+{
+autopilot_on = false;
+autopilot_level = 0;
+}
+// True while the autopilot is playing this run: only ever a free or debug run, never one that counts.
+bool autopilot_active()
+{
+return autopilot_on and run_difficulty < 0 and !practice_run;
+}
+// The mode as the console names it: "manual control" or "auto control", never on and off.
+string autopilot_mode_name()
+{
+return autopilot_on ? "auto control" : "manual control";
+}
+// True while your own gameplay keys work: whenever the autopilot isn't playing.
+bool you_play()
+{
+return !autopilot_active();
+}

@@ -245,7 +245,7 @@ else play_game();
 /* Play game. It opens the mode menu: endless and timed runs go on to the steps menu (choose_steps()), then the difficulty menu (choose_difficulty()), and play
 the real game (the level's speed and floor, everything spawning, starting_lives, and the run ends when lives run out);
 practice run goes on to the practice menus (choose_practice()); free run to its setup (choose_free_setup()); and debug
-run, from source only, goes on to the debug options in this order: the environment, spawn, speed, steps, footsteps, heartbeat, then
+run, from source only, goes on to the debug options in this order: the environment, spawn, speed, steps, the autopilot, footsteps, heartbeat, then
 whether lives can run out. Escape steps back one menu silently: from the mode menu to the game menu, and from each
 debug option to the one before. They're all nested menus, so nothing says "canceled". A debug run of "all" starts with
 starting_lives, and any single-type choice with debug_lives. */
@@ -256,7 +256,7 @@ string only_type = "all";
 bool practicing = false;
 int level = -1; // the endless or timed run's difficulty, or -1
 int stage = 0;
-while (stage < 8)
+while (stage < 9)
 {
 if (stage == 0)
 {
@@ -268,6 +268,7 @@ free_run = false; // and a free run (freerun.nvgt)
 level = -1; // likewise the difficulty, which only endless and timed runs have
 debug_env = ""; // and the debug environment choice, which only a debug run has (environments.nvgt)
 rhythmic_steps = false; // and rhythmic steps, which practice runs never take (steps.nvgt)
+reset_autopilot(); // and the autopilot, manual and none (autopilot.nvgt)
 if (mode == "practice")
 {
 // Escaping the obstacle menu stays on the mode menu (stage 0); otherwise straight to the run.
@@ -283,7 +284,7 @@ only_type = practice_spawn_id(practice_type);
 can_run_out = 0;
 steps = 1;
 beats = 1;
-stage = 8;
+stage = 9;
 }
 else if (mode == "free")
 {
@@ -296,7 +297,7 @@ only_type = "free"; // only what you add from the console (freebelt.nvgt)
 can_run_out = 1;
 steps = 1;
 beats = 1;
-stage = 8;
+stage = 9;
 }
 else if (mode == "endless" or mode == "timed")
 {
@@ -320,7 +321,7 @@ only_type = "all";
 can_run_out = 1;
 steps = 1;
 beats = 1;
-stage = 8;
+stage = 9;
 }
 else stage = 1;
 }
@@ -360,18 +361,30 @@ stage = 5;
 }
 else if (stage == 5)
 {
-steps = choose_footsteps();
-stage = steps < 0 ? 4 : 6;
+// Then the autopilot, and its difficulty if it's to play (autopilot.nvgt).
+int pilot = choose_debug_autopilot();
+if (pilot < 0) stage = 4;
+else
+{
+autopilot_on = pilot > 0;
+autopilot_level = pilot > 0 ? pilot - 1 : 0;
+stage = 6;
+}
 }
 else if (stage == 6)
 {
+steps = choose_footsteps();
+stage = steps < 0 ? 5 : 7;
+}
+else if (stage == 7)
+{
 beats = choose_heartbeat();
-stage = beats < 0 ? 5 : 7;
+stage = beats < 0 ? 6 : 8;
 }
 else
 {
 can_run_out = choose_lives_can_end();
-stage = can_run_out < 0 ? 6 : 8;
+stage = can_run_out < 0 ? 7 : 9;
 }
 }
 footsteps_on = steps == 1;
@@ -406,6 +419,7 @@ while (restart_run_requested);
 timed_run = false; // back at the game menu, no run is timed
 free_run = false; // or free
 rhythmic_steps = false; // or rhythmic
+reset_autopilot(); // and no autopilot (autopilot.nvgt)
 }
 /* Restart game: starts a fresh copy of the game and closes this one. Compiled, it runs
 sdr.exe, the name nvgt -c gives sdr.nvgt's build; from source, the pinned engine's nvgtw.exe on
@@ -701,7 +715,31 @@ void add_spawn_choice(string[]@ labels, dictionary@ ids, const string&in label, 
 labels.insert_last(label);
 ids.set(label, id);
 }
-/* DEBUG OPTION: whether you hear your footsteps while running, asked after the steps and before the heartbeat question. No silences every
+/* DEBUG OPTION: the autopilot (autopilot.nvgt), after the steps: "Do you want the autopilot to play?", Yes then No,
+starting on No, and on Yes its difficulty, starting on none; escape on the difficulty goes back to the question.
+Returns -1 if escaped, 0 for No, or 1 plus the difficulty's index for Yes. A compiled release always answers No. */
+int choose_debug_autopilot()
+{
+if (SCRIPT_COMPILED) return 0;
+while (true)
+{
+setupmenu();
+m.intro_text = "Do you want the autopilot to play?";
+m.add_item("Yes", "yes");
+m.add_item("No", "no");
+int mres = m.run(1, false, true);
+if (mres < 0) return -1; // silent: escape just steps back to the steps question
+if (m.selected_item_id == "no") return 0;
+setupmenu();
+m.intro_text = "Choose the autopilot's difficulty.";
+for (uint i = 0; i < autopilot_level_names.length(); i++) m.add_item(autopilot_level_names[i], "" + i);
+mres = m.run(0, false, true);
+if (mres < 0) continue; // back to the question
+return 1 + int(parse_int(m.selected_item_id));
+}
+return -1;
+}
+/* DEBUG OPTION: whether you hear your footsteps while running, asked after the autopilot and before the heartbeat question. No silences every
 footstep, so only the belt's sounds are left; landings still play. It only appears when running from source; a
 compiled release always answers Yes. Returns 1 for Yes, 0 for No, or -1 if escaped. */
 int choose_footsteps()
@@ -712,7 +750,7 @@ m.intro_text = "Do you want to hear your footsteps while running?";
 m.add_item("Yes", "yes");
 m.add_item("No", "no");
 int mres = m.run();
-if (mres < 0) return -1; // silent: escape just steps back to the steps question
+if (mres < 0) return -1; // silent: escape just steps back to the autopilot question
 return m.selected_item_id == "yes" ? 1 : 0;
 }
 /* DEBUG OPTION: whether you hear your heartbeat while running, asked after the footsteps. It only appears when running

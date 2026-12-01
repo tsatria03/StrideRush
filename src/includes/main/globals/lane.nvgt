@@ -19,6 +19,7 @@ current_lane = lane_middle;
 // Runs every frame from run_input(): Left/Q and Right/E. The lane you're in is in the pause menu's session statuses.
 void lane_input()
 {
+if (!you_play()) return; // the autopilot changes lanes itself (autopilot.nvgt)
 if (repairing) return; // at a floor breaker's edge the lane keys do nothing
 if (climbing)
 {

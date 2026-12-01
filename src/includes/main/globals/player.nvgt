@@ -34,7 +34,7 @@ return ducked;
 }
 void jump_check()
 {
-if (controls.action_triggered("jump") and is_grounded() and !door_moving and !sliding and !climbing and !repairing) start_jump(); // no jumping while a door carries you
+if (you_play() and controls.action_triggered("jump") and is_grounded() and !door_moving and !sliding and !climbing and !repairing) start_jump(); // no jumping while a door carries you
 // A good trampoline's flight (jump_state 3) is timed by the clock, not by jump ticks (trampoline.nvgt).
 if (jump_state == 3)
 {
@@ -81,7 +81,7 @@ capsule_landing();
 potion_landing();
 teleporter_landing();
 glider_landing();
-if (controls.action_down("duck") and can_duck()) start_duck(); // still holding it from the air
+if (you_play() and controls.action_down("duck") and can_duck()) start_duck(); // still holding it from the air
 }
 /* The player's own land sound together with the land clip of the tile under them. A force field's throw and a teleport
 pass false, so only the tile is heard. */
@@ -110,12 +110,12 @@ duckcooldowntimer.restart();
 }
 void duck_check()
 {
-if (ducked and (controls.action_released("duck") or ducktimer.elapsed >= current_duck_time())) // Long Crouch and Stiff Knees change this
+if (ducked and ((you_play() and controls.action_released("duck")) or ducktimer.elapsed >= current_duck_time())) // Long Crouch and Stiff Knees change this
 {
 stop_duck();
 return;
 }
-if (controls.action_pressed("duck") and can_duck()) start_duck();
+if (you_play() and controls.action_pressed("duck") and can_duck()) start_duck(); // your crouch key does nothing while the autopilot plays (autopilot.nvgt)
 }
 // "duck*" rather than "*duck*", which would also match unduck.ogg.
 void start_duck()
