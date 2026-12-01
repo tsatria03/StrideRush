@@ -3,6 +3,7 @@ import os
 import sys
 import shutil
 import configparser
+import json
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 REPO_DIR = os.path.abspath(os.path.join(SCRIPT_DIR, ".."))
@@ -395,7 +396,10 @@ def run_release(skip_compile, skip_package, skip_release, skip_website, skip_emp
                 else:
                     print(f"  Tag already points to HEAD, so it will not move.")
             if existing_release:
-                print(f"  GitHub release {tag} will be deleted and recreated with new assets.")
+                if release_is_draft(tag):
+                    print(f"  GitHub release {tag} is a DRAFT, and will be deleted and recreated with new assets.")
+                else:
+                    print(f"  GitHub release {tag} will be deleted and recreated with new assets.")
             print()
             if interactive:
                 if not ask("Continue with the release?"):
@@ -505,6 +509,10 @@ def run_release(skip_compile, skip_package, skip_release, skip_website, skip_emp
             print("Release cancelled.\n")
             return
 
+    # A draft is private: only people with write access see it, and its files can't be downloaded until it's published.
+    draft = interactive and ask("Do you want to make this a draft?")
+    print()
+
     print(f"Tagging latest commit as {tag}...")
     run_cmd(["git", "tag", "-f", tag], cwd=REPO_DIR)
     run_cmd(["git", "push", "origin", "-f", tag], cwd=REPO_DIR)
@@ -512,10 +520,18 @@ def run_release(skip_compile, skip_package, skip_release, skip_website, skip_emp
     print("\nDeleting existing release if it exists...")
     subprocess.run([GH, "release", "delete", tag, "--yes"], cwd=REPO_DIR, stderr=subprocess.DEVNULL)
 
-    print(f"\nCreating GitHub release {title} with tag {tag}...\n")
+    print(f"\nCreating GitHub {'draft ' if draft else ''}release {title} with tag {tag}...\n")
     cmd = [GH, "release", "create", tag] + assets + ["--title", title, "--notes", ""]
+    if draft:
+        cmd.append("--draft")
     if not run_cmd(cmd, cwd=REPO_DIR):
         print("ERROR: GitHub release creation failed.")
+        return
+
+    if draft:
+        # The website tells the game's updater about a new version, whose files a draft doesn't serve yet.
+        print("\nDraft created. Publish it with 'Publish a draft release' when you're ready.")
+        print("Skipping website update for a draft.\n")
         return
 
     print("\nRelease complete.\n")
@@ -525,6 +541,60 @@ def run_release(skip_compile, skip_package, skip_release, skip_website, skip_emp
         return
 
     do_website_update(version, tag, skip_website)
+
+def release_is_draft(tag):
+    out = subprocess.run([GH, "release", "view", tag, "--json", "isDraft", "-q", ".isDraft"], cwd=REPO_DIR, capture_output=True, text=True).stdout.strip()
+    return out == "true"
+
+def tag_version(tag):
+    # V3.30 -> 3.3, the version.txt form the website and title use.
+    return tag[1:-1] if tag.startswith("V") and tag.endswith("0") and len(tag) > 2 else tag.lstrip("V")
+
+def version_key(version):
+    try:
+        return tuple(int(p) for p in version.split("."))
+    except ValueError:
+        return (0,)
+
+def do_publish_draft():
+    result = subprocess.run([GH, "release", "list", "--limit", "100", "--json", "tagName,name,isDraft"], cwd=REPO_DIR, capture_output=True, text=True)
+    if result.returncode != 0:
+        print("ERROR: Could not list the GitHub releases.")
+        return
+    releases = json.loads(result.stdout or "[]")
+    drafts = [r for r in releases if r.get("isDraft")]
+    if not drafts:
+        print("There are no draft releases.")
+        return
+    drafts.sort(key=lambda r: version_key(tag_version(r["tagName"])))
+    print("Draft releases:")
+    print()
+    for i, r in enumerate(drafts, 1):
+        print(f" {i}. {r['name'] or r['tagName']} ({r['tagName']})")
+    print(f" {len(drafts) + 1}. Cancel")
+    print()
+    choice = input("Choose a draft to publish: ").strip()
+    if not choice.isdigit() or not 1 <= int(choice) <= len(drafts):
+        print("Cancelled.")
+        return
+    picked = drafts[int(choice) - 1]
+    tag = picked["tagName"]
+    version = tag_version(tag)
+    print()
+    if not ask(f"Publish {picked['name'] or tag} to everyone?"):
+        print("Cancelled.")
+        return
+    # An older version published after a newer one isn't marked latest, so GitHub's latest stays the newest.
+    newest = max((version_key(tag_version(r["tagName"])) for r in releases if not r.get("isDraft")), default=(0,))
+    cmd = [GH, "release", "edit", tag, "--draft=false"]
+    if version_key(version) < newest:
+        cmd.append("--latest=false")
+    print()
+    if not run_cmd(cmd, cwd=REPO_DIR):
+        print("ERROR: Publishing the draft failed.")
+        return
+    print(f"\nPublished {picked['name'] or tag}.\n")
+    do_website_update(version, tag, SKIP)
 
 # ── Main menu ─────────────────────────────────────────────────────────────────
 
@@ -547,8 +617,9 @@ def menu():
         print(" 8. Package only")
         print(" 9. Release only")
         print(" 10. Website only")
+        print(" 11. Publish a draft release")
         print(" ---")
-        print(" 11. Exit")
+        print(" 12. Exit")
         print("========================")
         choice = input("Choose an option: ").strip()
         print()
@@ -573,9 +644,11 @@ def menu():
         elif choice == "10":
             run_release(SILENT_SKIP, SILENT_SKIP, SILENT_SKIP, DO, SILENT_SKIP)
         elif choice == "11":
+            do_publish_draft()
+        elif choice == "12":
             sys.exit(0)
         else:
-            print("Invalid choice. Please enter 1-11.")
+            print("Invalid choice. Please enter 1-12.")
 
 if __name__ == "__main__":
     args = sys.argv[1:]

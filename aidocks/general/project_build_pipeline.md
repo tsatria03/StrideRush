@@ -7,6 +7,7 @@ metadata:
 
 The dev copied SimpleFighter's build tools into build/ on 2026-11-01.
 - tools.py: the commit tools menu plus compile, package (password 7z), gh release and website stages.
+- Draft releases (dev, 2026-12-01: "I wish there was a way to make a private release in the build tools."): the release stage (Full release and Release only, interactive) asks "Do you want to make this a draft?"; a draft is created with gh's --draft and skips the website update, since the website's version is what the game's updater announces and a draft's files can't be downloaded. Replacing an existing release warns when it's a draft. Menu 11, "Publish a draft release" (Exit moved to 12), lists the drafts oldest version first, confirms, runs gh release edit --draft=false (with --latest=false when a newer version is already published, so GitHub's latest stays the newest), then offers the website update. Non-interactive runs (the five-flag command line) never make drafts. The dev tested publishing and drafting by hand the same day ("My manual releasing tests passed"), leaving V3.20 a draft again.
 - tools.bat runs it with Python 3.12.
 - tools.ini holds the game name, password, nvgt_file and site paths.
 - site_updater.ps1 does a regex version bump in the site HTML.

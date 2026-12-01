@@ -11,4 +11,4 @@ The fix proposed: when either powerup starts or ends on rhythmic steps, clear_rh
 
 **Why:** 3.3's last two changelog entries are reserved for the autopilot, so this player-facing fix has no room there. The dev: "Do not fix it untill I tag 3.3."
 
-**How to apply:** don't touch it before V3.30 is tagged. Once it is, raise it again; it opens 3.4 with a "Fixed a bug where..." entry. Related: [[project_publish_3_2_after_3_3]], [[feedback_changelog_rules]].
+**How to apply:** don't touch it before V3.30 is tagged. Once it is, raise it again; it opens 3.4 with a "Fixed a bug where..." entry. Related: [[feedback_changelog_rules]].

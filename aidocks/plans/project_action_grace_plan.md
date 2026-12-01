@@ -19,7 +19,7 @@ After 3.2 ([[project_manual_step_mode_plan]]), the dev: "I found several major d
 
 Q1. Give a useful action the fresh-start grace: a lane change that moves you, a hand that picks up, opens, unlocks, switches off, grabs or scares; a free action's grace not renewed until you step; or lengthen the missed beat for everyone (1.5 to 3 beats)?
 Dev: "I wonder if this also effects firing/switching weapons as well?" Claude: yes; proposed two kinds. Real actions, renewing each time since they end on their own: a hand that picks up an item, opens or unlocks a door, switches off a force field, grabs a ladder or scares an animal; a weapon hit that lands (a wall, a door, a vehicle, an aircraft, an insect, a pack); an item from the inventory used up. Free actions, one grace until a step: a lane change that moves you, a swing or shot that hits nothing, drawing a weapon, reloading, moving through the inventory. Jumping and crouching already pause stepping.
-Dev: "Before we go any further, I still did not make a 3.2 release yet, so I need to do that first." (A private draft followed, [[project_publish_3_2_after_3_3]].)
+Dev: "Before we go any further, I still did not make a 3.2 release yet, so I need to do that first." (A private draft followed.)
 A1 (dev): "for the action grace thing, commit the previous changes first, then you can build it for 3.3."
 
 ## Built (2026-11-30)
