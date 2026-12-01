@@ -38,6 +38,7 @@ give_debug_shield(); // after clear_inventory(), so the debug shield isn't wiped
 reset_spawner();
 reset_heartbeat(); // a fresh heart, its first beat on the run's first frame
 reset_rhythm(true); // no foot yet, and nothing from the last run's drag (steps.nvgt)
+ap_picks.delete_all(); // the autopilot's picked cues start fresh, since positions start over (autopilot.nvgt)
 update_listeners();
 }
 /* Normally start_step_time, starting_lives, every obstacle type, and a run that ends when lives run out; the source-only
@@ -50,6 +51,7 @@ practice_run = practice;
 set_run_difficulty(difficulty); // before reset_run(), whose reset_spawner() places the first obstacle with the level's floor
 set_spawn_only(only_type); // before reset_run(), whose reset_spawner() picks the first obstacle; splits an item's debug lane choice off
 step_time = starting_step_time; // the new run's speed, which has_joined() reads in pick_start_env(); reset_run() sets it too
+run_start_step_time = starting_step_time; // for the debug speed keys' reset
 pick_start_env(); // after practice_run and the difficulty are set, and before anything spawns or plays (environments.nvgt)
 lives_can_end = can_run_out;
 reset_run(starting_step_time, starting_life_count);
@@ -338,6 +340,68 @@ speeduptimer.restart();
 int top = practice_run ? practice_rising_top : run_top_step_time(); // the level's top speed, so insane stops at 75 (difficulty.nvgt)
 if (step_time > top) step_time = int(max(top, step_time - speedup_amount)); // a debug start already past a rhythmic top stays there
 }
+/* DEBUG OPTION: in a debug run from source, dash slows the belt and equals speeds it up, 10 ms a step at a time and
+repeating while held, from
+start_step_time down to min_step_time, so a test can change speed without starting over. Fixed keys, read straight
+from the keyboard, not keyboard.ini, and nothing in a compiled release or any other run. The belt still speeds up on
+its own afterwards, from the new speed. Backspace puts it back to the speed the run started at. */
+int run_start_step_time = start_step_time; // the speed this run started at (start_run())
+/* Anything already on the belt, and the next spawn, were placed for the old speed: slowing down leaves them far too many
+tiles off, a long wait. So once the speed has settled (debug_speed_settle ms with no speed key), the belt is cleared and
+spawning starts again from you at the new speed, as a run's start does; only on the ground and not riding a door,
+ladder, floor breaker's edge, slide or flight, so nothing is cut off mid-way. */
+const int debug_speed_settle = 500;
+bool debug_speed_pending = false;
+timer debug_speed_timer;
+void debug_rebuild_belt()
+{
+if (!debug_speed_pending or debug_speed_timer.elapsed < debug_speed_settle) return;
+if (!is_grounded() or door_moving or climbing or repairing or sliding) return;
+debug_speed_pending = false;
+clear_run_objects();
+reset_pairs(); // combo.nvgt
+next_door_mark = ((step_time - 1) / door_section_ms) * door_section_ms; // the real door marks and keys from this speed, as reset_spawner()
+next_key_door = next_door_mark;
+set_key_mark();
+key_before_door = true;
+choose_next_obstacle();
+next_spawn_x = me.x + spawn_distance() + next_countdown + floor_tiles(run_min_floor_time); // quietly: the speed line already said what changed
+}
+void debug_speed_changed()
+{
+debug_speed_pending = true;
+debug_speed_timer.restart();
+}
+/* DEBUG OPTION: the speed keys, read each frame from run_input(); marked so the language template leaves their lines out
+(build/lang_template.py skips the body after this comment). */
+void debug_speed_keys()
+{
+if (SCRIPT_COMPILED or run_difficulty >= 0 or practice_run or free_run) return;
+debug_rebuild_belt();
+if (key_pressed(KEY_BACK))
+{
+// Backspace: back to the speed the run started at.
+step_time = run_start_step_time;
+speeduptimer.restart();
+debug_speed_changed();
+speak_buffer("Speed reset to " + step_time + " milliseconds per step.", "status");
+return;
+}
+bool slower = key_repeating(KEY_MINUS), faster = key_repeating(KEY_EQUALS); // each read once a frame
+if (!slower and !faster) return;
+int t = step_time + (slower ? 10 : -10);
+if (t > start_step_time) t = start_step_time;
+if (t < min_step_time) t = min_step_time;
+if (t == step_time)
+{
+speak_buffer(slower ? "That's the slowest debug speed." : "That's the fastest debug speed.", "status");
+return;
+}
+step_time = t;
+speeduptimer.restart(); // its next speed-up a full period from now
+debug_speed_changed();
+speak_buffer("Speed set to " + t + " milliseconds per step.", "status");
+}
 void run_input()
 {
 if (joystick_check(true)) return; // unplugging the joystick pauses the run (joystick.nvgt)
@@ -347,6 +411,7 @@ if (controls.action_triggered("quit_run"))
 quit_run_prompt();
 return;
 }
+debug_speed_keys(); // a debug run's own speed keys, from source only
 if (controls.action_triggered("pause"))
 {
 pause_menu();

@@ -32,9 +32,57 @@ change on a ledge). Each action goes through ap_does(), where its mistakes will 
 void autopilot_update()
 {
 if (!autopilot_active() or !running or free_standing()) return;
+ap_forget_passed();
 ap_hands();
 ap_jump_and_duck();
 ap_lanes();
+}
+/* Varied timing: as a person reacts on a different countdown cue each time, the autopilot picks, once for each thing the
+first time it looks, the tile it acts on (ap_cue()) or how long before arrival (ap_lead()), at random within that thing's
+own window, kept in ap_picks by kind and position. A late pick still acts in time: anything that has to happen before a
+thing arrives also happens once it's ap_late ms away, whatever was picked, so no speed can make it miss. */
+dictionary ap_picks;
+const int ap_late = 250;
+timer ap_forget_timer;
+// A tile from first to last, picked once for this thing.
+double ap_cue(const string&in kind, double x, double first, double last)
+{
+string key = kind + ":" + x;
+double pick = 0;
+if (ap_picks.get(key, pick)) return pick;
+int a = int(first), b = int(last);
+if (b < a) b = a;
+pick = random(a, b);
+ap_picks.set(key, pick);
+return pick;
+}
+// Milliseconds before arrival, from lo to hi, picked once for this thing.
+double ap_lead(const string&in kind, double x, int lo, int hi)
+{
+string key = "lead " + kind + ":" + x;
+double pick = 0;
+if (ap_picks.get(key, pick)) return pick;
+pick = random(lo, hi < lo ? lo : hi);
+ap_picks.set(key, pick);
+return pick;
+}
+// True once a thing at x has reached its picked cue, or is too close to wait any longer.
+bool ap_cue_due(const string&in kind, double x, double first, double last)
+{
+return me.x >= ap_cue(kind, x, first, last) or ap_time_to(x) <= ap_late;
+}
+// Every couple of seconds, the picks for things long behind you go, so the list never grows.
+void ap_forget_passed()
+{
+if (ap_forget_timer.elapsed < 2000) return;
+ap_forget_timer.restart();
+string[]@ keys = ap_picks.get_keys();
+for (uint i = 0; i < keys.length(); i++)
+{
+int colon = keys[i].find_first(":"); // kinds never hold a colon
+if (colon < 0) continue;
+if (parse_double(keys[i].substr(colon + 1)) < me.x - 20) ap_picks.delete(keys[i]);
+}
 }
 // Whether an action the autopilot tries happens: always, until its mistakes are built.
 bool ap_does()
@@ -51,50 +99,58 @@ bool ap_can_jump()
 {
 return is_grounded() and !door_moving and !sliding and !climbing and !repairing;
 }
-/* Jumps and crouches. A crouch for a projectile or an insect once it's at most ap_duck_lead ms away or a tile off, so a
-crouch still running from before or its cooldown can't make it miss; a jump on the tile before a hazard, spike, mine
-or flight powerup, which always clears it, since a jump outlasts a step at any speed. */
-const int ap_duck_lead = 600;
+/* Jumps and crouches, each at a moment picked for it. A crouch for a projectile from 150 to 1100 ms before it arrives,
+for an insect 150 to 500 (a later crouch leaves longer to hit it while it hovers), so it's still crouched when it
+arrives; a jump from 30 ms to ap_jump_lead_max before arrival, which a jump always clears, since it lasts longer than
+that in the air. Either way, once a thing is ap_late ms away it happens anyway. */
+const int ap_jump_lead_max = 850;
 void ap_jump_and_duck()
 {
 bool want_duck = false;
 for (uint i = 0; i < projectiles.length(); i++)
 {
 if (@projectiles[i] == null or projectiles[i].spent) continue;
-double d = projectiles[i].meet_x - me.x;
-if (d >= 1 and (d == 1 or ap_time_to(projectiles[i].meet_x) <= ap_duck_lead)) want_duck = true;
+double t = ap_time_to(projectiles[i].meet_x);
+if (projectiles[i].meet_x - me.x >= 1 and (t <= ap_lead("projectile", projectiles[i].meet_x, 150, 1100) or t <= ap_late)) want_duck = true;
 }
 for (uint i = 0; i < insects.length(); i++)
 {
 if (@insects[i] == null or insects[i].spent or insects[i].hovering) continue;
-double d = insects[i].meet_x - me.x;
-if (d >= 1 and (d == 1 or ap_time_to(insects[i].meet_x) <= ap_duck_lead)) want_duck = true;
+double t = ap_time_to(insects[i].meet_x);
+if (insects[i].meet_x - me.x >= 1 and (t <= ap_lead("insect", insects[i].meet_x, 150, 500) or t <= ap_late)) want_duck = true;
 }
 if (want_duck and !is_ducked() and can_duck() and ap_does()) start_duck();
 if (!ap_can_jump()) return;
 bool want_jump = false;
 for (uint i = 0; i < hazards.length(); i++)
 {
-if (@hazards[i] != null and hazards[i].x - me.x == 1) want_jump = true;
+if (@hazards[i] != null and ap_jump_due("hazard", hazards[i].x)) want_jump = true;
 }
 for (uint i = 0; i < spikes.length(); i++)
 {
-if (@spikes[i] != null and spikes[i].x - me.x == 1) want_jump = true;
+if (@spikes[i] != null and ap_jump_due("spike", spikes[i].x)) want_jump = true;
 }
 for (uint i = 0; i < mines.length(); i++)
 {
-if (@mines[i] != null and !mines[i].spent and mines[i].x - me.x == 1) want_jump = true;
+if (@mines[i] != null and !mines[i].spent and ap_jump_due("mine", mines[i].x)) want_jump = true;
 }
 for (uint i = 0; i < powerups.length(); i++)
 {
-if (@powerups[i] != null and !powerups[i].spent and powerups[i].flight and powerups[i].x - me.x == 1) want_jump = true;
+if (@powerups[i] != null and !powerups[i].spent and powerups[i].flight and ap_jump_due("powerup", powerups[i].x)) want_jump = true;
 }
 if (want_jump and ap_does()) start_jump();
+}
+// A jump for the thing at x is due: still ahead, and within its picked moment before arrival, or ap_late.
+bool ap_jump_due(const string&in kind, double x)
+{
+if (x - me.x < 1) return false;
+double t = ap_time_to(x);
+return t <= ap_lead(kind, x, 30, ap_jump_lead_max) or t <= ap_late;
 }
 // An item's hand window: its own lane, from hand_window_start() up to the tile before it (spawner.nvgt).
 bool ap_item_ready(double x, int lane, double cs, bool spent)
 {
-return !spent and lane == current_lane and me.x >= hand_window_start(x, cs) and x - me.x >= 1;
+return !spent and lane == current_lane and me.x >= hand_window_start(x, cs) and x - me.x >= 1 and ap_cue_due("item " + lane, x, hand_window_start(x, cs), x - 1);
 }
 // An item in your lane that a hand can pick up now.
 bool ap_item_in_reach()
@@ -129,6 +185,7 @@ void ap_seek(double x, int lane, bool spent, double &inout best, int &inout best
 {
 double ahead = x - me.x;
 if (spent or ahead < 1 or ahead > ap_item_seek or ahead >= best) return;
+if (me.x < ap_cue("seek " + lane, x, x - ap_item_seek, x - 2)) return; // over to it at a picked tile
 best = ahead;
 best_lane = lane;
 }
@@ -166,7 +223,7 @@ bool door_in_window = @next != null and me.x >= hand_window_start(next.x, next.c
 if (@next != null and next.real and next.locked)
 {
 string held = first_key_item();
-if (held != "" and next.x - me.x <= key_reach() and ap_does() and use_key(held))
+if (held != "" and next.x - me.x <= key_reach() and (me.x >= ap_cue("key", next.x, next.x - key_reach(), next.x - 2) or ap_time_to(next.x) <= ap_late * 2) and ap_does() and use_key(held))
 {
 item_used(held);
 ap_hand_timer.restart();
@@ -174,21 +231,22 @@ return;
 }
 }
 bool press = false;
-if (door_in_window) press = next.real and !next.locked; // a fake or locked door is left alone
+if (door_in_window) press = next.real and !next.locked and ap_cue_due("door", next.x, hand_window_start(next.x, next.countdown_start), next.x - 1); // a fake or locked door is left alone
 else
 {
 for (uint i = 0; i < ladders.length(); i++)
 {
 ladder@ l = ladders[i];
-if (@l != null and !l.spent and !l.grabbed and me.x >= hand_window_start(l.x, l.countdown_start) and l.x - me.x >= 1) press = true;
+if (@l != null and !l.spent and !l.grabbed and me.x >= hand_window_start(l.x, l.countdown_start) and l.x - me.x >= 1 and ap_cue_due("ladder", l.x, hand_window_start(l.x, l.countdown_start), l.x - 1)) press = true;
 }
 for (uint i = 0; i < floor_breakers.length(); i++)
 {
 floor_breaker@ f = floor_breakers[i];
-if (@f != null and !f.spent and !f.opened and me.x >= hand_window_start(f.x, f.countdown_start) and f.x - me.x >= 1) press = true;
+if (@f != null and !f.spent and !f.opened and me.x >= hand_window_start(f.x, f.countdown_start) and f.x - me.x >= 1 and ap_cue_due("floor", f.x, hand_window_start(f.x, f.countdown_start), f.x - 1)) press = true;
 }
 forcefield@ field = forcefield_in_reach();
-if (@field != null or ap_item_in_reach()) press = true;
+if (@field != null and ap_cue_due("field", field.x, hand_window_start(field.x, field.countdown_start), field.x - 1)) press = true;
+if (ap_item_in_reach()) press = true;
 }
 if (press)
 {
@@ -208,7 +266,7 @@ bool ap_animal_in_reach()
 for (uint i = 0; i < animals.length(); i++)
 {
 animal@ a = animals[i];
-if (@a != null and !a.spent and me.x >= hand_window_start(a.x, a.countdown_start) and a.x - me.x >= 1) return true;
+if (@a != null and !a.spent and me.x >= hand_window_start(a.x, a.countdown_start) and a.x - me.x >= 1 and ap_cue_due("animal", a.x, hand_window_start(a.x, a.countdown_start), a.x - 1)) return true;
 }
 return false;
 }
@@ -230,18 +288,27 @@ lane when every lane on the way is clear. Never on the ground on a ledge, which 
 floor breaker's edge, carried by a door or dragged. */
 const int ap_lane_gap = 120;
 timer ap_lane_timer;
+/* Reaching the left or right lane, it presses once more that way, as a person often does, so the bump tells you it got
+there: ap_bump_dir is that way, pressed on its next lane turn unless it has to move again first. */
+int ap_bump_dir = 0;
+/* Back to the middle lane when nothing calls it elsewhere, a moment after its last move (ap_return_wait, picked at
+random from ap_return_min to ap_return_max each time), as long as the middle and the lane between are clear. */
+const int ap_return_min = 400;
+const int ap_return_max = 1200;
+int ap_return_wait = ap_return_min;
 void ap_lanes()
 {
 if (door_moving or climbing or repairing or rhythm_footing_lost()) return;
 if (ap_lane_timer.elapsed < ap_lane_gap) return;
 if (is_grounded() and on_ledge(me.x)) return;
 int target = current_lane;
-if (ap_lane_danger(current_lane))
+if (ap_lane_danger(current_lane, true))
 {
-int[] tries = {current_lane - 1, current_lane + 1, current_lane - 2, current_lane + 2};
+int side = random(0, 1) == 0 ? -1 : 1; // left or right first, at random, so with both clear it doesn't always go the same way
+int[] tries = {current_lane + side, current_lane - side, current_lane + side * 2, current_lane - side * 2};
 for (uint i = 0; i < tries.length(); i++)
 {
-if (tries[i] < lane_left or tries[i] > lane_right or ap_lane_danger(tries[i])) continue;
+if (tries[i] < lane_left or tries[i] > lane_right or ap_lane_danger(tries[i], false)) continue;
 target = tries[i];
 break;
 }
@@ -255,28 +322,47 @@ bool clear = true;
 int step = item_lane > current_lane ? 1 : -1;
 for (int l = current_lane + step; l != item_lane + step; l += step)
 {
-if (ap_lane_danger(l)) clear = false;
+if (ap_lane_danger(l, false)) clear = false;
 }
 if (clear) target = item_lane;
 }
+else if (current_lane != lane_middle and ap_bump_dir == 0 and ap_lane_timer.elapsed >= ap_return_wait and !ap_lane_danger(lane_middle, false)) target = lane_middle; // home to the middle
 }
-if (target == current_lane) return;
-if (ap_does()) move_lane(target > current_lane ? 1 : -1);
+if (target == current_lane)
+{
+if (ap_bump_dir != 0)
+{
+move_lane(ap_bump_dir); // past the edge: only the bump
+ap_bump_dir = 0;
 ap_lane_timer.restart();
 }
-// Will something in this lane hit you soon, wherever you are?
-bool ap_lane_danger(int lane)
+return;
+}
+ap_bump_dir = 0;
+ap_return_wait = random(ap_return_min, ap_return_max); // the next return to the middle waits a fresh moment
+int dir = target > current_lane ? 1 : -1;
+if (ap_does())
+{
+move_lane(dir);
+if (current_lane == lane_left or current_lane == lane_right) ap_bump_dir = dir; // at an edge now: the bump comes next
+}
+ap_lane_timer.restart();
+}
+/* Will something in this lane hit you soon, wherever you are? For your own lane (cued), a barrier or worn pad only once
+its picked tile comes (6 or 4 tiles off down to the tile before), or within ap_late * 2 ms, time for two lane moves;
+for a lane you might move into, as soon as it's that close, so you never step in front of one. */
+bool ap_lane_danger(int lane, bool cued)
 {
 double now = runtimer.elapsed;
 for (uint i = 0; i < barriers.length(); i++)
 {
 barrier@ b = barriers[i];
-if (@b != null and !b.spent and b.lane == lane and b.x - me.x >= 1 and b.x - me.x <= 6) return true;
+if (@b != null and !b.spent and b.lane == lane and b.x - me.x >= 1 and b.x - me.x <= 6 and (!cued or me.x >= ap_cue("barrier " + lane, b.x, b.x - 6, b.x - 1) or ap_time_to(b.x) <= ap_late * 2)) return true;
 }
 for (uint i = 0; i < trampolines.length(); i++)
 {
 trampoline@ t = trampolines[i];
-if (@t != null and !t.spent and t.worn and t.lane == lane and t.x - me.x >= 1 and t.x - me.x <= 4) return true;
+if (@t != null and !t.spent and t.worn and t.lane == lane and t.x - me.x >= 1 and t.x - me.x <= 4 and (!cued or me.x >= ap_cue("pad " + lane, t.x, t.x - 4, t.x - 1) or ap_time_to(t.x) <= ap_late * 2)) return true;
 }
 for (uint i = 0; i < winds.length(); i++)
 {
