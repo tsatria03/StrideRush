@@ -6,7 +6,7 @@ open something of their own (reset, the sound device, the voice, the key screens
 rebuilds the window afterwards, so the unsaved ticks are carried in locals across the rebuild. */
 void settingsmenu(bool ingame = false)
 {
-bool new_ask = ask_quit_on_escape, new_wrap = menuwrap, new_letter = first_letter, new_position = speak_menu_position, new_scroll = side_scrolling, new_fade = fademode == 1, new_behind = behind_pitch, new_hrtf = hrtf, new_loop = loop_previews, new_variants = variant_descriptions, new_updates = auto_check_updates, new_death_results = show_death_results, new_death_copy = show_death_copy_export, new_practice_retry = show_practice_retry, new_vibration = joystick_vibration, new_mute_audio = mute_audio_unfocused, new_mute_speech = mute_speech_unfocused, new_gives = item_give_sounds;
+bool new_ask = ask_quit_on_escape, new_wrap = menuwrap, new_letter = first_letter, new_position = speak_menu_position, new_scroll = side_scrolling, new_fade = fademode == 1, new_behind = behind_pitch, new_hrtf = hrtf, new_loop = loop_previews, new_variants = variant_descriptions, new_clear = show_clear_options, new_copy = show_copy_options, new_export = show_export_options, new_updates = auto_check_updates, new_death_results = show_death_results, new_death_copy = show_death_copy_export, new_practice_retry = show_practice_retry, new_vibration = joystick_vibration, new_mute_audio = mute_audio_unfocused, new_mute_speech = mute_speech_unfocused, new_gives = item_give_sounds;
 // The volume sliders, in dB from min_volume to 0, shown as 0 to 100 percent.
 int new_amb_vol = ambience_volume, new_char_vol = character_volume, new_step_vol = footstep_volume, new_mus_vol = music_volume, new_heart_vol = heartbeat_volume, new_menu_vol = menumusvolume, new_master_vol = master_volume;
 int new_gender = character_gender, new_health_fmt = health_format, new_shield_fmt = shield_format; // the readout formats (lives.nvgt's format_readout())
@@ -109,6 +109,13 @@ setform.assign_to_tab(scroll_box, tabs, tab_menu);
 // The learn sounds menu's labels, after side scrolling.
 int variants_box = setform.create_checkbox("Enable variant descriptions in the learn sounds menu", new_variants);
 setform.assign_to_tab(variants_box, tabs, tab_menu);
+// After the enable boxes, the three that show or hide the game and statistics menus' clear, copy and export items.
+int clear_box = setform.create_checkbox("Show clear options in menus", new_clear);
+setform.assign_to_tab(clear_box, tabs, tab_menu);
+int copy_box = setform.create_checkbox("Show copy options in menus", new_copy);
+setform.assign_to_tab(copy_box, tabs, tab_menu);
+int export_box = setform.create_checkbox("Show export options in menus", new_export);
+setform.assign_to_tab(export_box, tabs, tab_menu);
 if (!ingame)
 {
 /* The Sound tab: HRTF, volume fading, the learn sounds menu's looping, muting when the game isn't in focus, and the
@@ -175,6 +182,9 @@ new_gives = setform.is_checked(gives_box);
 if (hrtf_box != -1) new_hrtf = setform.is_checked(hrtf_box);
 if (loop_box != -1) new_loop = setform.is_checked(loop_box);
 new_variants = setform.is_checked(variants_box);
+new_clear = setform.is_checked(clear_box);
+new_copy = setform.is_checked(copy_box);
+new_export = setform.is_checked(export_box);
 if (updates_box != -1) new_updates = setform.is_checked(updates_box);
 new_death_results = setform.is_checked(death_results_box);
 new_death_copy = setform.is_checked(death_copy_box);
@@ -217,6 +227,9 @@ if (!ingame) mute_audio_unfocused = new_mute_audio;
 mute_speech_unfocused = new_mute_speech;
 if (!ingame) loop_previews = new_loop;
 variant_descriptions = new_variants;
+show_clear_options = new_clear;
+show_copy_options = new_copy;
+show_export_options = new_export;
 if (!ingame) auto_check_updates = new_updates;
 show_death_results = new_death_results;
 show_death_copy_export = new_death_copy;
@@ -261,6 +274,9 @@ new_gives = item_give_sounds;
 new_hrtf = hrtf;
 new_loop = loop_previews;
 new_variants = variant_descriptions;
+new_clear = show_clear_options;
+new_copy = show_copy_options;
+new_export = show_export_options;
 new_updates = auto_check_updates;
 new_death_results = show_death_results;
 new_death_copy = show_death_copy_export;
@@ -367,6 +383,9 @@ hrtf = true;
 sound_global_hrtf = hrtf;
 loop_previews = false;
 variant_descriptions = false;
+show_clear_options = true;
+show_copy_options = true;
+show_export_options = true;
 auto_check_updates = false; // off by default
 for (uint i = 0; i < buffers.length(); i++) buffers[i].muted = false; // every buffer unmuted, saved below
 use_sr = true;

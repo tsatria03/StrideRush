@@ -69,6 +69,9 @@ if(st.d.exists("variant_descriptions"))
 {
 variant_descriptions=st.read_bool("variant_descriptions");
 }
+if(st.d.exists("show_clear_options")) show_clear_options=st.read_bool("show_clear_options");
+if(st.d.exists("show_copy_options")) show_copy_options=st.read_bool("show_copy_options");
+if(st.d.exists("show_export_options")) show_export_options=st.read_bool("show_export_options");
 if(st.d.exists("auto_check_updates"))
 {
 auto_check_updates=st.read_bool("auto_check_updates");
@@ -341,6 +344,9 @@ st.add("behind_pitch",behind_pitch);
 st.add("item_give_sounds",item_give_sounds);
 st.add("loop_previews",loop_previews);
 st.add("variant_descriptions",variant_descriptions);
+st.add("show_clear_options",show_clear_options);
+st.add("show_copy_options",show_copy_options);
+st.add("show_export_options",show_export_options);
 st.add("auto_check_updates",auto_check_updates);
 st.add("ask_quit_on_escape",ask_quit_on_escape);
 st.add("show_death_results",show_death_results);

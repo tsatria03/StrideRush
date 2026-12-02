@@ -233,9 +233,10 @@ m.add_item("play game", "play");
 m.add_item("learn sounds", "learn"); // learn_sounds_menu.nvgt
 m.add_item("view game achievements", "achievements"); // achievements_menu.nvgt
 m.add_item("view game statistics", "stats"); // stats_menu.nvgt
-m.add_item("clear game progresses", "clearall"); // the three "all progress" items, always shown (achievements_menu.nvgt)
-m.add_item("copy all game progresses to clipboard", "copyall");
-m.add_item("export all game progresses to file", "exportall");
+// The three "all progress" items (achievements_menu.nvgt), each unless the Menu tab hides it.
+if (show_clear_options) m.add_item("clear game progresses", "clearall");
+if (show_copy_options) m.add_item("copy all game progresses to clipboard", "copyall");
+if (show_export_options) m.add_item("export all game progresses to file", "exportall");
 m.add_item("back", "back");
 // The intro names the menu's parts in the menu's order.
 m.intro_text="Game menu. You can start a new game session, learn about important sounds, view achievements, or check your stats here.";

@@ -12,9 +12,9 @@ m.intro_text = "Statistics menu. You can view the stats from your last endless r
 m.add_item("achievement statistics", "achievements"); // first
 m.add_item("session statistics", "session");
 m.add_item("lifetime statistics", "lifetime");
-m.add_item("clear game statistics", "clear");
-m.add_item("copy all game statistics to clipboard", "copy");
-m.add_item("export all game statistics to file", "export");
+if (show_clear_options) m.add_item("clear game statistics", "clear"); // each unless the Menu tab hides it
+if (show_copy_options) m.add_item("copy all game statistics to clipboard", "copy");
+if (show_export_options) m.add_item("export all game statistics to file", "export");
 m.add_item("back", "back");
 int mres = m.run(focus, false, focus >= 0);
 if (mres < 0 or m.selected_item_id == "back") return;
