@@ -6,8 +6,12 @@ setupmenu(true);
 m.add_item("documentation menu", "docks");
 m.add_item("game menu", "game");
 m.add_item("settings menu", "settings");
+// Both left out while the game checks at every start: change game version only serves check for updates (globals/updater.nvgt).
+if (!auto_check_updates)
+{
 m.add_item("Change game version. Currently set to " + version, "version");
-m.add_item("check for updates", "updates"); // globals/updater.nvgt
+m.add_item("check for updates", "updates");
+}
 m.add_item("test speakers", "speakers");
 m.add_item("restart game", "rx");
 m.add_item("exit game", "ex");
