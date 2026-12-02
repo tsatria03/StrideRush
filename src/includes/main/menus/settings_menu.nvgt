@@ -51,15 +51,15 @@ reset_btn = setform.create_button("&Reset settings");
 setform.assign_to_tab(reset_btn, tabs, tab_general);
 }
 // The Game tab: the volume sliders first (ambience, character, footsteps, heartbeat, music), then the checkboxes.
-int amb_vol_slider = setform.create_slider("Game ambience volume,", new_amb_vol + 100, 0, 100, "percent", 1);
+int amb_vol_slider = setform.create_slider("Ambience volume,", new_amb_vol + 100, 0, 100, "percent", 1);
 setform.assign_to_tab(amb_vol_slider, tabs, tab_game);
-int char_vol_slider = setform.create_slider("Game character volume,", new_char_vol + 100, 0, 100, "percent", 1);
+int char_vol_slider = setform.create_slider("Character volume,", new_char_vol + 100, 0, 100, "percent", 1);
 setform.assign_to_tab(char_vol_slider, tabs, tab_game);
-int step_vol_slider = setform.create_slider("Game footsteps volume,", new_step_vol + 100, 0, 100, "percent", 1);
+int step_vol_slider = setform.create_slider("Footsteps volume,", new_step_vol + 100, 0, 100, "percent", 1);
 setform.assign_to_tab(step_vol_slider, tabs, tab_game);
-int heart_vol_slider = setform.create_slider("Game heartbeat volume,", new_heart_vol + 100, 0, 100, "percent", 1);
+int heart_vol_slider = setform.create_slider("Heartbeat volume,", new_heart_vol + 100, 0, 100, "percent", 1);
 setform.assign_to_tab(heart_vol_slider, tabs, tab_game);
-int mus_vol_slider = setform.create_slider("Game music volume,", new_mus_vol + 100, 0, 100, "percent", 1);
+int mus_vol_slider = setform.create_slider("Music volume,", new_mus_vol + 100, 0, 100, "percent", 1);
 setform.assign_to_tab(mus_vol_slider, tabs, tab_game);
 // After the sliders, the character gender list, then the two readout format lists, each choice with an example; then the checkboxes.
 int gender_list = setform.create_list("Character gender", 2);

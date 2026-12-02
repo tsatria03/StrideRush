@@ -40,7 +40,7 @@ return env_root(current_env) + "platforms/" + current_surface + "/";
 false only from the source-only debug footsteps option or a free run's footsteps setting, and silences only the ground:
 a ledge's steps play regardless. */
 bool footsteps_on = true;
-/* The step sounds' volume in dB, -100 to 0: the Game tab's "Game footsteps volume," slider, saved in settings.srf. Only
+/* The step sounds' volume in dB, -100 to 0: the Game tab's "Footsteps volume," slider, saved in settings.srf. Only
 the ground's steps use it; a ledge's steps, landings and falls stay at full volume. */
 int footstep_volume = 0;
 void play_step()

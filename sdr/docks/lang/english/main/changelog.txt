@@ -1,5 +1,6 @@
 New in 3.4.
-Added a game character volume slider to the game tab of the settings menu, for your character's own sounds, such as jumping, landing, swinging, getting hit and dying.
+Made it so the game tab's volume sliders in the settings menu no longer start with game, such as music volume, while the menu music now starts at full volume, 100 percent, when you first play or reset your settings.
+Added a character volume slider to the game tab of the settings menu, for your character's own sounds, such as jumping, landing, swinging, getting hit and dying.
 Made it so the free run console's give powerup list is now split into a bad tab and a good tab.
 Made it so choosing combinations in the free run console's add obstacles now splits the pairs into a normal tab and a reverse tab, each ending with random.
 Made it so the free run console's add obstacles list is now split into tabs, creatures, structures, transports, traps and various, each starting with all, instead of one long list.
