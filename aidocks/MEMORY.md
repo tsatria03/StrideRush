@@ -95,7 +95,7 @@ The [[name]] links across these memories resolve to aidocks/general/<name>.md or
 - [Presets need a driving need](general/feedback_presets_need_driving_need.md) — no presets or type abstractions without a real pain point
 
 ## Plans
-- [Free run console tabs plan](plans/project_free_console_tabs_plan.md) — SETTLED (2026-12-01, 3.4's 3rd and 4th entries, 3 sections, 1 BUILT): the free run console and its give, set and take items in tabs like the player shop's; Q&A log
+- [Free run console tabs plan](plans/project_free_console_tabs_plan.md) — COMPLETE (2026-12-01, 3.4's 3rd and 4th entries, 3 sections): the free run console and its give, set and take items in tabs like the player shop's; Q&A log
 - [Debug setup plan](plans/project_debug_setup_plan.md) — COMPLETE (2026-12-01, 2 sections): the debug run's nine questions as one debug setup form (preffs/debug.srf, no or normal deaths), after SimpleFighter's arena setup; no docks; Q&A log
 - [Autopilot plan](plans/project_autopilot_plan.md) — COMPLETE (2026-12-01, 3.3's 9th and 10th entries, 7 sections): the game playing a run for you, modify autopilot mode (manual control or auto control) and difficulty (none to chaos, rising with speed) in the free run console and as debug options; Q&A log
 - [Rhythmic practice plan](plans/project_rhythm_practice_plan.md) — COMPLETE (2026-11-30, 3.3's 8th entry, 2 sections): rhythmic steps, empty and rhythmic steps, obstacles, last in practice; Q&A log

@@ -1,4 +1,6 @@
 New in 3.4.
+Made it so give items, set items and take items in the free run console now group the items into tabs, items, helpers, powerups, specials and various, each starting with all, instead of one long list.
+Made it so the free run console now groups its choices into tabs, like the player shop, with general first, then autopilot, belt, player and settings, instead of one long list.
 Fixed a bug where with rhythmic steps, Slow Motion or Rush Hour starting or wearing off near top speed could trip you or make you scuff, since you now start fresh whenever either one changes the belt's pace.
 Made it so the free run console now lists all obstacles, all items, all specials and all keys first in its menus, before each kind.
 New in 3.3.

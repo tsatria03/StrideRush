@@ -1,6 +1,6 @@
 ---
 name: project_free_console_tabs_plan
-description: SETTLED (2026-12-01, for 3.4's 3rd and 4th entries, 3 sections, 1 and 2 BUILT): the free run console's long list split into tabs like the player shop's; Q&A log
+description: COMPLETE (2026-12-01, 3.4's 3rd and 4th entries, 3 sections): the free run console's long list split into tabs like the player shop's; Q&A log
 metadata:
   type: project
 ---
@@ -71,3 +71,5 @@ Section 2 BUILT (2026-12-01, on 1f61852): freerun.nvgt. free_item_menu(intro, id
 - Test 1 passed (give items: five tabs, all in helpers, reopening on its tab and line, escape back).
 - Test 2 passed (set items: all in various set gold packs and every key color, keys alone still opening the colors).
 - Test 3 passed (take items: only carried tabs with counts, all in helpers emptying the tab, a single take as before). All of section 2's tests passed (2026-12-01).
+
+Section 3 DONE (2026-12-01, on 405b173): free_runs.txt's console paragraphs rewritten as a set-off list of the five tabs, each saying when it and each of its choices is there, then the alphabetical order, escape closing it, and reopening on the last tab and choice (general when that tab isn't there, and for a new run or replay); its modify player inventory line describes give, set and take items' tabs (items, helpers, powerups, specials, various), all first in each, keys by color with all keys first, take showing only carried tabs, escape back to the inventory menu. The changelog's 3.4 3rd and 4th entries, the items one on top, as worded in Q4; 3.4 at 4 of 10. Docks, so no test steps. PLAN COMPLETE.
