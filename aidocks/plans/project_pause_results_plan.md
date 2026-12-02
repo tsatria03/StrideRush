@@ -1,6 +1,6 @@
 ---
 name: project_pause_results_plan
-description: OPEN (2026-12-02, for 3.6): the pause menu's results items grouped under a view results menu, the copy and export settings covering them; Q&A log
+description: COMPLETE (2026-12-02, 3.6's 8th and 9th entries, 3 sections): the pause menu's results items grouped under a view results menu, the copy and export settings covering them; Q&A log
 metadata:
   type: project
 ---
@@ -40,3 +40,4 @@ Section 1 BUILT (2026-12-02, on 0c60446): pause_menu.nvgt: view session results,
 - The dev checked the menus: "Much better. My menu tests passed." Section 1 COMPLETE (2026-12-02).
 Section 2 BUILT (2026-12-02): pause_results_menu() adds copy and export only under show_copy_options and show_export_options; with both hidden, view session results calls view_session_results() directly. F2 mid-run has the Menu tab, so a change there shows the next time view session results is chosen.
 - The dev's tests of section 2 passed. Section 2 COMPLETE (2026-12-02). Then the statuses intro, from "Session statuses." to "Session statuses menu. You can check where you stand in this run right now here, from your health, lives and shield to your lane, speed and heart rate."
+Section 3 BUILT (2026-12-02, on 0beaeb0): readme's pause menu paragraph (view session results after resume run, its results menu, straight to the stats with copy and export hidden) and Menu tab line (the pause menu's session results covered too); statistics.txt's copy and export line (session statistics in the pause menu, session results after a death); the changelog's 8th (the results menu, wording updated to the built names: "a results menu of their own, opened with view session results right after resume run") and 9th on top. Docks, no tests. 3.6 at 9 of 10. PLAN COMPLETE (2026-12-02).

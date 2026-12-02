@@ -1,4 +1,6 @@
 New in 3.6.
+Made it so the settings to show copy and export options in menus now cover the pause menu's session results too.
+Made it so the pause menu's session results, along with copying and exporting them, are now in a results menu of their own, opened with view session results right after resume run, the way the statistics menu holds its own.
 Added settings to the menu tab to show or hide the clear, copy and export options in the game menu and the statistics menu, all on by default.
 Made it so the main menu now leaves out check for updates and change game version while the game checks for updates each time it starts.
 Made it so menus now wrap around at either end and let you jump to an item by its first letter by default, for new players and after you reset your settings.
