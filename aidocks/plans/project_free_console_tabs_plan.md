@@ -42,3 +42,11 @@ The dev asked for every tab, hidden ones too; Claude listed them (below). A2 (de
 
 1. The tabs in free_console() (form_menu add_tab(), add_item_to_tab(), set_active_tab_silent(), selected_tab).
 2. The docks: free_runs.txt's console described tab by tab, saying when each tab and item appears; the changelog's 3.4 3rd entry: "Made it so the free run console now groups its choices into tabs, like the player shop, with general first, then autopilot, belt, player and settings, instead of one long list."
+
+## Build log
+
+Section 1 BUILT (2026-12-01, on 64b6f25): free_console() (freerun.nvgt) builds each tab's lines with free_tab_item(labels, ids, label, id), in the settled order and conditions, then adds the tabs with m.add_tab() written out one by one (general, autopilot, belt only with lines, player only with lines, settings) and free_add_tab() putting each tab's lines in with add_item_to_tab(); m.tab_caption "Category", as the shop's (already in the language files). No back item: escape leaves. It reopens on free_console_tab (the tab's name, new, reset with free_console_focus for a new free run or a replay) and that tab's free_console_focus line (m.set_active_tab_silent(), run(focus, focus < 0, focus >= 0): the tab's name spoken when there's no last line in it, else just the line); a tab not shown now falls back to general. build/lang_template.py reads free_tab_item()'s third argument (CALLS), so the console lines stay in the template; it gained general, player and settings (autopilot and belt were already there), the rest only reordered; english.lng synced.
+- Test 1a passed (standing still: general, autopilot and settings, no back items, escape closes).
+- Test 1b passed (running: all five tabs with their lines).
+- Test 2a passed (reopens on the last tab and line).
+- Test 2b passed (after clear belt, back on general with its name spoken). All of section 1's tests passed (2026-12-01).

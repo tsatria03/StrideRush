@@ -38,6 +38,7 @@ CALLS = {
     "create_checkbox": 0, "create_button": 0, "create_list": 0, "create_slider": 0, "create_input_box": 0,
     "create_status_bar": 0, "create_tab_panel": 0, "insert_last": 0,
     "stat_line": 0, "add_count_line": 3,  # a statistic's label, spoken as "label, value" (the general "*, *" line)
+    "free_tab_item": 2,  # a free run console line, added to its tab later (freerun.nvgt)
 }
 # Lines no single call shows, tried by the game only after every closer line: a statistic, "label, value".
 GENERAL_LINES = ["*, *"]

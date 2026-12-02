@@ -27,6 +27,7 @@ int free_level = -1; // modify player difficulty: an index into difficulty_names
 int free_spacing = 2; // modify spacing: an index into free_spacing_names and the tuning arrays, normal to start
 const string[] free_spacing_names = {"very close", "close", "normal", "far", "very far"};
 string free_console_focus = ""; // the console line you last chose, by its id, since which lines show changes as you start running or draw a gun
+string free_console_tab = ""; // the console tab you last chose it on, by name, since the belt and player tabs only show while running
 
 /* The last mode to open: with rhythmic hard, once medium rhythmic endless runs have their difficulty_unlock_runs counted
 runs, so every other mode is open first. free_kept_open keeps it for a save that had it under the old rule, 5 counted
@@ -96,6 +97,7 @@ free_reserve_unlimited[i] = false; // a normal run's reserve, not practice's unl
 free_reserve_set[i] = gun_start_reserve;
 }
 free_console_focus = "";
+free_console_tab = "";
 free_clear_queue(); // a new setup starts with nothing coming (freebelt.nvgt)
 free_kind_focus.delete_all(); // and the add lists start at their tops
 free_give_focus = -1; // and give items' list
@@ -108,6 +110,7 @@ void free_prepare_replay()
 {
 free_moving = false;
 free_console_focus = "";
+free_console_tab = "";
 free_refill_queue(); // freebelt.nvgt
 }
 // The step time a free run starts at: the fixed speed, or 2 steps a second for rising and normal.
@@ -508,6 +511,19 @@ running_one = true;
 if (!running_one) lines.insert_last(stat_line("powerups", "none"));
 }
 string free_console_note = ""; // a line to say before the console's intro the next time it opens, such as an empty add list
+// One console line for a tab's list, its label and id kept in order.
+void free_tab_item(string[]@ labels, string[]@ ids, const string&in label, const string&in id)
+{
+labels.insert_last(label);
+ids.insert_last(id);
+}
+// A console tab, already added to the menu as tab, gets its lines, and its name and ids are noted for finding your place.
+void free_add_tab(int tab, const string&in name, string[]@ labels, string[]@ ids, string[]@ tab_names, string[][]@ tab_ids)
+{
+for (uint i = 0; i < labels.length(); i++) m.add_item_to_tab(tab, labels[i], ids[i]);
+tab_names.insert_last(name);
+tab_ids.insert_last(ids);
+}
 void free_console()
 {
 pause_game();
@@ -517,45 +533,61 @@ setupmenu();
 m.intro_text = free_moving ? "Free run console. You're running." : "Free run console. You're standing still.";
 if (free_console_note != "") m.intro_text = free_console_note + " " + m.intro_text; // news from the last choice, heard before the intro
 free_console_note = "";
+/* The tabs, as the player shop's: general first, then autopilot, belt, player and settings, each alphabetical inside and
+shown only when it has something in it, so standing still has general, autopilot and settings. No back items: escape
+leaves. */
+string[] general_labels, general_ids, pilot_labels, pilot_ids, belt_labels, belt_ids, player_labels, player_ids, settings_labels, settings_ids;
+if (free_moving) free_tab_item(general_labels, general_ids, "clear belt", "clear_belt");
+if (!free_moving) free_tab_item(general_labels, general_ids, "start running", "start");
+free_tab_item(general_labels, general_ids, "view current setup", "view");
+if (autopilot_on) free_tab_item(pilot_labels, pilot_ids, "modify autopilot difficulty", "autopilot_level"); // only under auto control (autopilot.nvgt)
+free_tab_item(pilot_labels, pilot_ids, "modify autopilot mode", "autopilot");
 if (free_moving)
 {
-m.add_item("add items", "add_items");
-m.add_item("add obstacles", "add_obstacles");
-m.add_item("add specials", "add_specials"); // powerups and slides
-m.add_item("clear belt", "clear_belt");
-m.add_item("clear items", "clear_items");
-m.add_item("clear obstacles", "clear_obstacles");
-m.add_item("clear specials", "clear_specials");
-if (is_gun(current_weapon)) m.add_item("modify ammo limits", "unlimited"); // the drawn gun's limited or unlimited rounds
-if (is_gun(current_weapon) and !free_reserve_unlimited[current_weapon]) m.add_item("modify ammo reserves", "ammo"); // only with a gun drawn, and hidden while it has unlimited rounds
+free_tab_item(belt_labels, belt_ids, "add items", "add_items");
+free_tab_item(belt_labels, belt_ids, "add obstacles", "add_obstacles");
+free_tab_item(belt_labels, belt_ids, "add specials", "add_specials"); // powerups and slides
+free_tab_item(belt_labels, belt_ids, "clear items", "clear_items");
+free_tab_item(belt_labels, belt_ids, "clear obstacles", "clear_obstacles");
+free_tab_item(belt_labels, belt_ids, "clear specials", "clear_specials");
+if (is_gun(current_weapon)) free_tab_item(player_labels, player_ids, "modify ammo limits", "unlimited"); // the drawn gun's limited or unlimited rounds
+if (is_gun(current_weapon) and !free_reserve_unlimited[current_weapon]) free_tab_item(player_labels, player_ids, "modify ammo reserves", "ammo"); // hidden while it has unlimited rounds
+free_tab_item(player_labels, player_ids, "modify player gold", "gold"); // this run's own gold coins
+free_tab_item(player_labels, player_ids, "modify player health", "health");
+free_tab_item(player_labels, player_ids, "modify player inventory", "inventory"); // give, set and take items
+free_tab_item(player_labels, player_ids, "modify player lives", "lives");
+free_tab_item(player_labels, player_ids, "modify player specials", "specials"); // give powerup and give slide
+free_tab_item(player_labels, player_ids, "modify player stats", "stats"); // attack, defence, max health, max shield strength and shield defence
+if (shield_in_use) free_tab_item(player_labels, player_ids, "modify shield strength", "shield"); // a shield that's on, or one you've taken off
 }
-if (autopilot_on) m.add_item("modify autopilot difficulty", "autopilot_level"); // only under auto control, standing or running (autopilot.nvgt)
-m.add_item("modify autopilot mode", "autopilot");
-m.add_item("modify death mode", "death");
-if (env_names().length() > 1) m.add_item("modify environment", "env"); // nothing to choose with only one
-m.add_item("modify footsteps", "footsteps"); // standing or running
-m.add_item("modify heartbeat", "heartbeat"); // standing or running
-m.add_item("modify player difficulty", "difficulty"); // the run's own difficulty, standing or running, apart from the autopilot's
-if (free_moving)
-{
-m.add_item("modify player gold", "gold"); // this run's own gold coins
-m.add_item("modify player health", "health");
-m.add_item("modify player inventory", "inventory"); // give, set and take items
-m.add_item("modify player lives", "lives");
-m.add_item("modify player specials", "specials"); // give powerup and give slide
-m.add_item("modify player stats", "stats"); // attack, defence, max health, max shield strength and shield defence
-}
-m.add_item("modify practice hints", "hints");
-m.add_item("modify running speed", "speed");
-if (free_moving and shield_in_use) m.add_item("modify shield strength", "shield"); // a shield that's on, or one you've taken off
-m.add_item("modify spacing", "spacing"); // standing or running
-m.add_item("modify step mode", "steps"); // standing or running
-if (!free_moving) m.add_item("start running", "start");
-m.add_item("view current setup", "view");
-m.add_item("back", "back");
-int focus = free_console_focus == "" ? -1 : m.get_item_index(free_console_focus); // where you last were, or the first item if that line isn't there now
-int mres = m.run(focus, false, focus >= 0);
-if (mres < 0 or m.selected_item_id == "back") break;
+free_tab_item(settings_labels, settings_ids, "modify death mode", "death");
+if (env_names().length() > 1) free_tab_item(settings_labels, settings_ids, "modify environment", "env"); // nothing to choose with only one
+free_tab_item(settings_labels, settings_ids, "modify footsteps", "footsteps");
+free_tab_item(settings_labels, settings_ids, "modify heartbeat", "heartbeat");
+free_tab_item(settings_labels, settings_ids, "modify player difficulty", "difficulty"); // the run's own difficulty, apart from the autopilot's
+free_tab_item(settings_labels, settings_ids, "modify practice hints", "hints");
+free_tab_item(settings_labels, settings_ids, "modify running speed", "speed");
+free_tab_item(settings_labels, settings_ids, "modify spacing", "spacing");
+free_tab_item(settings_labels, settings_ids, "modify step mode", "steps");
+m.tab_caption = "Category"; // as the player shop's, already in the language files
+// Written out one by one, so the language template finds the names.
+string[] tab_names;
+string[][] tab_ids;
+free_add_tab(m.add_tab("general"), "general", general_labels, general_ids, tab_names, tab_ids);
+free_add_tab(m.add_tab("autopilot"), "autopilot", pilot_labels, pilot_ids, tab_names, tab_ids);
+if (belt_ids.length() > 0) free_add_tab(m.add_tab("belt"), "belt", belt_labels, belt_ids, tab_names, tab_ids);
+if (player_ids.length() > 0) free_add_tab(m.add_tab("player"), "player", player_labels, player_ids, tab_names, tab_ids);
+free_add_tab(m.add_tab("settings"), "settings", settings_labels, settings_ids, tab_names, tab_ids);
+// Where you last were: that tab (or general if it isn't shown now), and that line in it (or its first).
+int tab_at = tab_names.find(free_console_tab);
+if (tab_at < 0) tab_at = 0;
+if (tab_at > 0) m.set_active_tab_silent(tab_at);
+int focus = free_console_focus == "" ? -1 : tab_ids[tab_at].find(free_console_focus);
+int mres = m.run(focus, focus < 0, focus >= 0); // a new tab or line: the tab's name; your last line: just that line
+if (mres < 0) break; // escape leaves, as the player shop does
+int chosen_tab = m.selected_tab;
+if (chosen_tab < 0 or chosen_tab >= int(tab_names.length())) chosen_tab = 0;
+free_console_tab = tab_names[chosen_tab];
 free_console_focus = m.selected_item_id;
 string id = m.selected_item_id;
 // Every change closes the console and says what it did in the misc buffer; only view current setup and backing out of a menu stay in it.
