@@ -89,8 +89,8 @@ return ladder_rung_min_times[level];
 double ladder_rung_time()
 {
 int level = scaling_level();
-if (level < 0) return ladder_rung_times[0];
-return ladder_rung_times[level];
+if (level < 0) return ladder_rung_max_times[0];
+return ladder_rung_max_times[level];
 }
 // A ladder needs its own theme and a walls theme for its real wall, in the current environment.
 bool ladders_ready()

@@ -54,10 +54,9 @@ mode_int(f, "winds", "wind_beat_time", wind_beat_time, 50, 10000);
 mode_int(f, "winds", "wind_damage", wind_damage, 0, 10000);
 // [ladders]
 mode_ints_pair(f, "ladders", "ladder_rungs_min", "ladder_rungs_max", ladder_rungs_min, ladder_rungs_max, 1, 100);
-mode_doubles(f, "ladders", "ladder_rung_times", ladder_rung_times, 100, 10000);
+mode_doubles_pair(f, "ladders", "ladder_rung_min_times", "ladder_rung_max_times", ladder_rung_min_times, ladder_rung_max_times, 0, 10000);
 mode_int(f, "ladders", "ladder_break_damage", ladder_break_damage, 0, 10000);
 mode_int(f, "ladders", "ladder_fall_damage", ladder_fall_damage, 0, 10000);
-mode_doubles(f, "ladders", "ladder_rung_min_times", ladder_rung_min_times, 0, 5000);
 mode_bool(f, "ladders", "ladder_grab_run_up", ladder_grab_run_up);
 mode_int(f, "ladders", "ladder_wall_gap", ladder_wall_gap, 1, 50);
 // [floor_breakers]
@@ -374,6 +373,18 @@ int[] new_highs = highs;
 double[] v;
 if (mode_list(f, section, min_key, lows.length(), lo, hi, true, v)) for (uint i = 0; i < v.length(); i++) new_lows[i] = int(v[i]);
 if (mode_list(f, section, max_key, highs.length(), lo, hi, true, v)) for (uint i = 0; i < v.length(); i++) new_highs[i] = int(v[i]);
+for (uint i = 0; i < new_lows.length() and i < new_highs.length(); i++) if (new_lows[i] > new_highs[i]) return;
+lows = new_lows;
+highs = new_highs;
+}
+// The same for two lists of decimal mins and maxes, by level.
+void mode_doubles_pair(ini@ f, const string&in section, const string&in min_key, const string&in max_key, double[]@ lows, double[]@ highs, double lo, double hi)
+{
+double[] new_lows = lows;
+double[] new_highs = highs;
+double[] v;
+if (mode_list(f, section, min_key, lows.length(), lo, hi, false, v)) for (uint i = 0; i < v.length(); i++) new_lows[i] = v[i];
+if (mode_list(f, section, max_key, highs.length(), lo, hi, false, v)) for (uint i = 0; i < v.length(); i++) new_highs[i] = v[i];
 for (uint i = 0; i < new_lows.length() and i < new_highs.length(); i++) if (new_lows[i] > new_highs[i]) return;
 lows = new_lows;
 highs = new_highs;

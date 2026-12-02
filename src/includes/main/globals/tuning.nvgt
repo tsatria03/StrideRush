@@ -92,11 +92,11 @@ double wind_speed_factor = 1.5;
 int wind_beat_time = 750;
 int wind_damage = 5;
 /* Ladders: each ladder has a random ladder_rungs_min to ladder_rungs_max rungs, the first taken as you step on; each must
-come within ladder_rung_times of the last (practice and debug use easy's); a collapse costs ladder_break_damage and a
+come within ladder_rung_max_times of the last (practice and debug use easy's); a collapse costs ladder_break_damage and a
 fall ladder_fall_damage, then the real wall's crash wall_damage. */
 int[] ladder_rungs_min = {6, 7, 8, 9, 10};
 int[] ladder_rungs_max = {8, 9, 10, 11, 12};
-double[] ladder_rung_times = {2000, 1750, 1500, 1250, 1000};
+double[] ladder_rung_max_times = {2000, 1750, 1500, 1250, 1000};
 int ladder_break_damage = 60;
 int ladder_fall_damage = 40;
 // The least time between rungs: sooner is rushing it, and you fall off.
