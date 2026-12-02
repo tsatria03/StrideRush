@@ -1,6 +1,6 @@
 ---
 name: project_free_list_tabs_plan
-description: SETTLED (2026-12-01, for 3.4's 5th to 7th entries, 4 sections): tabs for the free run console's last long lists, add obstacles, the combination choice and give powerup; Q&A log
+description: COMPLETE (2026-12-01, 3.4's 5th to 7th entries, 4 sections): tabs for the free run console's last long lists, add obstacles, the combination choice and give powerup; Q&A log
 metadata:
   type: project
 ---
@@ -61,3 +61,5 @@ Section 2 BUILT (2026-12-01, on 1227c21): the combination choice in free_add() (
 
 Section 3 BUILT (2026-12-01, on 9ed8c3b): free_give_powerup() (freerun.nvgt) has tabs bad and good (each pair's even name good, odd bad), each sorted alphabetically, the shield pair only with a shield worn as before; "Category" caption; no back item, escape steps back to modify player specials; it reopens on the last tab and line (free_powerup_tab, free_powerup_line, reset with a new free run setup, starting on bad). Language: bad, good; english.lng synced.
 - Test 1 passed (bad and good tabs, alphabetical, Rapid Fire started, reopening on its tab and line, escape back). All of section 3's tests passed (2026-12-01).
+
+Section 4 DONE (2026-12-01, on f6a0de7): free_runs.txt: add items and specials list all first; a new line for add obstacles' tabs and what each holds, all a random kind of its tab, escape back, reopening; the lane line names all items and all in the transports or traps tab; combinations' normal and reverse tabs, each ending with random; the clear lists' tab all lines; give powerup's bad and good tabs, alphabetical. The changelog's 3.4 5th to 7th entries, newest on top (powerups, combinations with "each ending with random" as changed in section 2, obstacles); 3.4 at 7 of 10. PLAN COMPLETE.
