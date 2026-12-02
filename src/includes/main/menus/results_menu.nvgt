@@ -1,21 +1,21 @@
 /* Session results, built once: the session's stat lines, from session_stat_lines(), in a menu, never a dialog, since
-there are about 50 of them. Endless runs only. The pause menu's view, copy and export items read the run so far
-(live); after_death_menu() follows a run's end. */
+there are about 50 of them. Endless runs only. The pause menu's view session results reads the run so far (live);
+after_death_menu()'s reads the run's end (open_session_results(), pause_menu.nvgt). */
 void view_session_results()
 {
 show_stat_lines("Session results menu. You can see the stats from your current run so far.", session_stat_lines(true));
 }
-/* After a run ends by a death (or, in a timed run, at the finish line or time's up): in an endless run, the results menu
-with the run's final lines (end_run_stats() has measured them), then back or escape brings the question menu: copy,
-export, replay run and return to game menu. A timed run shows its own results instead. Copy and export reopen it on the
-same item; escape says "canceled" and returns to the game menu. A run with nothing counted skips the results and has
-only replay run and return to game menu. True to replay the run with the same choices. */
+/* After a run ends by a death (or, in a timed run, at the finish line or time's up): in an endless run, the run's final
+lines first if the Game tab says so (end_run_stats() has measured them), then the question menu: view session results
+(the pause menu's results menu) if they didn't come up, or else copy and export (each unless the Menu tab hides it),
+then replay run and return to game menu. A timed or rhythmic run shows
+its own results instead. Each of those reopens it on the same item; escape says "canceled" and returns to the
+game menu. A run with nothing counted has only replay run and return to game menu. True to replay the run with the same
+choices. */
 bool after_death_menu()
 {
 bool endless = run_difficulty >= 0 and !timed_run and !rhythmic_steps; // timed runs and rhythmic steps have their own results instead
-/* The Game tab's two death settings, each on by default: one skips the results menu, the other leaves copy and export
-out of the question menu, as a run with nothing counted always does. */
-bool copy_shown = endless and show_death_copy_export;
+// The Game tab's "Show session results after dying" brings the results up by themselves first.
 bool results_shown = endless and show_death_results;
 if (results_shown) show_stat_lines("You have died. Here are your current results for this session.", session_stat_lines());
 // A timed run's own results, under the same setting: how it ended, its clock, the level's best.
@@ -28,14 +28,22 @@ int focus = -1;
 while (true)
 {
 setupmenu();
-m.intro_text = copy_shown ? "What would you like to do now? You can copy or export your session results, replay the current run, or return to the game menu." : "What would you like to do now? You can replay the current run, or return to the game menu.";
-// Without the results menu first, say how the run ended, only as it first opens, not again after a copy or export.
+/* In an endless run: view session results while the results didn't come up first; once they did, copy and export in its
+place, each unless the Menu tab hides it. Each intro a whole sentence for translation. */
+bool view_shown = endless and !results_shown;
+bool copy_shown = endless and results_shown and show_copy_options;
+bool export_shown = endless and results_shown and show_export_options;
+if (view_shown) m.intro_text = "What would you like to do now? You can view your session results, replay the current run, or return to the game menu.";
+else if (copy_shown and export_shown) m.intro_text = "What would you like to do now? You can copy or export your session statistics, replay the current run, or return to the game menu.";
+else if (copy_shown) m.intro_text = "What would you like to do now? You can copy your session statistics, replay the current run, or return to the game menu.";
+else if (export_shown) m.intro_text = "What would you like to do now? You can export your session statistics, replay the current run, or return to the game menu.";
+else m.intro_text = "What would you like to do now? You can replay the current run, or return to the game menu.";
+// Without the results first, say how the run ended, only as it first opens, not again after any choice that comes back here.
 if (!results_shown and !timed_results and !rhythm_results and focus < 0) m.intro_text = (timed_run ? timed_end_line() : "You have died.") + " " + m.intro_text; // a timed run: the finish line, time's up, or a death (timerun.nvgt)
-if (copy_shown)
-{
-m.add_item("copy session results to clipboard", "copy");
-m.add_item("export session results to file", "export");
-}
+// View session results first, the pause menu's results menu with the run's final stats (pause_menu.nvgt); or copy and export.
+if (view_shown) m.add_item("view session results", "results");
+if (copy_shown) m.add_item("copy session statistics to clipboard", "copy");
+if (export_shown) m.add_item("export session statistics to file", "export");
 m.add_item("replay run", "replay");
 m.add_item("return to game menu", "return");
 int mres = m.run(focus, false, focus >= 0);
@@ -48,8 +56,9 @@ string choice = m.selected_item_id;
 if (choice == "replay") return true;
 if (choice == "return") return false;
 focus = mres;
-if (choice == "copy") copy_session_results(false);
-else export_session_results(false);
+if (choice == "results") open_session_results(false);
+else if (choice == "copy") copy_session_results(false);
+else if (choice == "export") export_session_results(false);
 }
 return false;
 }
@@ -65,9 +74,7 @@ void copy_session_results(bool live)
 {
 clipboard_copy_text(session_results_text(live));
 temp.play_stationary(get_pack_sound("main/ui/other/*copied*"), false);
-// The pause menu (live) calls them session statistics, the after death menu session results.
-if (live) dlgmessage_return("Your session statistics have been copied to your clipboard.");
-else dlgmessage_return("Your session results have been copied to your clipboard.");
+dlgmessage_return("Your session statistics have been copied to your clipboard.");
 }
 /* Into APPDATA_DIR's stats folder as player_results.txt, beside player_statistics.txt and player_progresses.txt,
 replacing any older copy. */
@@ -78,13 +85,11 @@ if (!directory_exists(folder)) directory_create(folder);
 file f;
 if (!f.open(folder + "/player_results.txt", "wb"))
 {
-if (live) dlgmessage_return("Unable to export the session statistics.");
-else dlgmessage_return("Unable to export the session results.");
+dlgmessage_return("Unable to export the session statistics.");
 return;
 }
 f.write(session_results_text(live));
 f.close();
 temp.play_stationary(get_pack_sound("main/ui/other/*export*"), false);
-if (live) dlgmessage_return("Your session statistics have been exported to stats/player_results.txt.");
-else dlgmessage_return("Your session results have been exported to stats/player_results.txt.");
+dlgmessage_return("Your session statistics have been exported to stats/player_results.txt.");
 }

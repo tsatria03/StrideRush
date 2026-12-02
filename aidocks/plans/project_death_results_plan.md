@@ -26,3 +26,9 @@ Claude suggested two 10th entries (2026-12-02): view session results in the deat
 
 Q1 (Claude, 2026-12-02). The 10th entry: "Made it so the menu after a run ends now has view session results, which shows that run's results, and in endless runs lets you copy or export them, while the setting to show copy and export options after dying is gone, since the menu tab's copy and export settings now cover it." Recommended: as written.
 A1 (dev): "Agreed." PLAN SETTLED (2026-12-02). Menus, so no test steps; the dev checks them.
+
+## Build log
+
+Section 1 BUILT (2026-12-02, on 7388293): show_death_copy_export removed (dec.nvgt, savefuncts.nvgt, the Game tab, reset settings). pause_menu.nvgt: pause_results_menu() became results_menu(bool live) (intro by live: so far, or from the run you just played), with open_session_results(live) (both copy and export hidden: straight to the stats) and show_session_statistics(live) (live: view_session_results(); else the final stats, "Session statistics menu. You can see the stats from the run you just played."); copy and export keep live for the content. results_menu.nvgt: after_death_menu() in a classic endless run: view session results first, then replay run and return to game menu, its intro naming them; the confirmations all say session statistics now. Language: 3 added, 6 removed (the old copy items, intro, confirmations and the Game tab label).
+- The dev: view session results should only show when the results didn't come up by themselves; with "Show session results after dying" on, copy and export take its place (each unless the Menu tab hides it). Built: view_shown, copy_shown, export_shown in after_death_menu(), copy session statistics to clipboard and export session statistics to file (final stats), an intro for each case as a whole sentence.
+- The dev checked it: "Much better. passed." Section 1 COMPLETE (2026-12-02).
