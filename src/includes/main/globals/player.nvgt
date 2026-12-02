@@ -136,7 +136,7 @@ string voice_folder()
 return character_gender == 1 ? "main/misc/player/gender/female/" : "main/misc/player/gender/male/";
 }
 /* One of the character's own sounds, from the gender folder: death, hit, land, rise or swing, at character_volume, in
-dB from min_volume to 0, set only by the Game tab's "Character volume," slider. */
+dB from min_volume to 0, set only by the Volume tab's "Game character volume," slider. */
 int character_volume = 0;
 int play_voice(const string&in clip)
 {
