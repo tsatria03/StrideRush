@@ -1,6 +1,6 @@
 ---
 name: project_death_results_plan
-description: OPEN (2026-12-02, for 3.6's 10th entry): view session results in the menu after a run ends, like the pause menu's results menu, and the Game tab's after-death copy and export setting folded into the Menu tab's; Q&A log
+description: COMPLETE (2026-12-02, 3.6's 10th entry, 3 sections): view session results in the menu after a run ends, like the pause menu's results menu, and the Game tab's after-death copy and export setting folded into the Menu tab's; Q&A log
 metadata:
   type: project
 ---
@@ -34,3 +34,4 @@ Section 1 BUILT (2026-12-02, on 7388293): show_death_copy_export removed (dec.nv
 - The dev checked it: "Much better. passed." Section 1 COMPLETE (2026-12-02).
 Section 2 BUILT (2026-12-02): after_death_menu() offers view session results in a classic timed run or a counted rhythmic run whose results didn't come up first, opening timed_result_lines() ("Here are your results for this timed run.") or rhythm_result_lines() ("Here are your results for this rhythmic run."), back to the menu on it; with their results shown first, nothing in its place.
 - The dev tested it by hand: passed. Section 2 COMPLETE (2026-12-02).
+Section 3 BUILT (2026-12-02): readme.txt (the death paragraph, the Game tab's death settings line, the Menu tab line), endless_runs.txt, timed_runs.txt, rhythmic_steps.txt, statistics.txt; the changelog's 10th; 3.6's 1st entry trimmed of the removed copy and export setting. 3.6 FULL. PLAN COMPLETE (2026-12-02).

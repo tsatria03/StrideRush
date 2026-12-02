@@ -1,4 +1,5 @@
 New in 3.6.
+Made it so the menu after a run ends now has view session results, which shows that run's results, and in endless runs lets you copy or export them, while the setting to show copy and export options after dying is gone, since the menu tab's copy and export settings now cover it.
 Made it so the settings to show copy and export options in menus now cover the pause menu's session results too.
 Made it so the pause menu's session results, along with copying and exporting them, are now in a results menu of their own, opened with view session results right after resume run, the way the statistics menu holds its own.
 Added settings to the menu tab to show or hide the clear, copy and export options in the game menu and the statistics menu, all on by default.
@@ -7,7 +8,7 @@ Made it so menus now wrap around at either end and let you jump to an item by it
 Made it so the game now goes silent and stops speaking while you're in another window by default, for new players and after you reset your settings.
 Made it so the learn sounds menu no longer loops the sounds you play or tells you when a sound has several versions by default, for new players and after you reset your settings.
 Made it so modes.ini is now written again with the game's own values whenever it's missing when the game starts, so deleting it gives you a fresh copy to edit.
-Made it so the settings to show your session results after you die, the copy and export options in the menu that follows, and the retry options after a practice death are now off by default, for new players and after you reset your settings.
+Made it so the settings to show your session results after you die and the retry options after a practice death are now off by default, for new players and after you reset your settings.
 New in 3.5.
 Added a game values document under game in the documentation menu, explaining every section and value of modes.ini, from what each one does in the game to its range and what happens when a value is missing or out of range.
 Added a modes.ini file to the game's data/config/game folder, holding the game's own values, such as speeds, damage, spawn chances and prices, which you can change at your own risk, while any value you remove goes back to the game's own.
