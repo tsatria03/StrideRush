@@ -21,7 +21,7 @@ When an endless run ends in a death, your results for the run come up straight a
 The game's folders.
 
 The game keeps its files in three folders, each split into a main part, for the game as a whole, and a game part, for what you meet in a run.
-The data folder holds your settings files in its config folder: data/config/main has keyboard.ini and joystick.ini, your key and joystick bindings, and data/config/game has the achievements. Its lang folder holds the game's languages, which the translations document explains.
+The data folder holds your settings files in its config folder: data/config/main has keyboard.ini and joystick.ini, your key and joystick bindings, and data/config/game has the achievements and modes.ini, the game's own values, which you can change at your own risk, as the game values document explains. Its lang folder holds the game's languages, which the translations document explains.
 The docks folder holds these documents in a folder for each language, such as docks/lang/english: its main folder has the quick start, readme, changelog, todo list, credits and translations, and its game folder has a document for each part of the game.
 The sounds folder holds every sound: sounds/main has the game's own events, your own sounds and the menus, and sounds/game has the environments, weapons and items. The customizing sounds document explains how to change them or add your own.
 
