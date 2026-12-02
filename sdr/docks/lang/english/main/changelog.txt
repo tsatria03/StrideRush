@@ -1,4 +1,5 @@
 New in 3.6.
+Made it so modes.ini is now written again with the game's own values whenever it's missing when the game starts, so deleting it gives you a fresh copy to edit.
 Made it so the settings to show your session results after you die, the copy and export options in the menu that follows, and the retry options after a practice death are now off by default, for new players and after you reset your settings.
 New in 3.5.
 Added a game values document under game in the documentation menu, explaining every section and value of modes.ini, from what each one does in the game to its range and what happens when a value is missing or out of range.

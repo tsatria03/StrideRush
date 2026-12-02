@@ -5,7 +5,7 @@ The numbers behind how every part of Stride Rush plays, from the belt's speed an
 How the file works.
 
 Each value is one line, its name, an equals sign and its number, under its section's name in brackets, such as [belt] with min_step_time=50 below it. A list is numbers separated by commas, in the order its line below gives. Times are in milliseconds, 1000 to a second, and a tile is one step of the belt.
-The game reads the file when it starts, so restart it after a change. A line it can't use is ignored and the game's own value is used instead: one that isn't a plain number, one outside its range, a list with the wrong count of numbers, or a smallest and largest pair with the smallest above the largest. Delete a line, or the whole file, to get the game's own values back.
+The game reads the file when it starts, so restart it after a change. A line it can't use is ignored and the game's own value is used instead: one that isn't a plain number, one outside its range, a list with the wrong count of numbers, or a smallest and largest pair with the smallest above the largest. Delete a line to get the game's own value for it back, or delete the whole file, and the game writes it again with all its own values the next time it starts. That fresh file is the same as the one the game comes with, so any changes of your own go with the old one: to keep a setup you like, copy modes.ini somewhere safe first, and put it back whenever you want it again. If only one line is wrong, there's no need to delete the whole file, since a line the game can't use is already ignored: fix or delete just that line, and the rest of your changes stay.
 The sections below follow the file's order, and each value's line gives what it does and its range.
 
 Belt.
