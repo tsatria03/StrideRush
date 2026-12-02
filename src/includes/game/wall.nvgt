@@ -50,15 +50,15 @@ return;
 walls.insert_last(w);
 }
 /* A new wall's or fake door's hp: a center that climbs from min_hp at start_step_time to max_hp at min_step_time as the
-run speeds up, then a random spread of wall_hp_spread percent either side, kept within min_hp to max_hp. Walls pass
+run speeds up, then a random spread of hp_spread percent either side, kept within min_hp to max_hp. Walls pass
 wall_min_hp and wall_max_hp, doors their tougher door_min_hp and door_max_hp. */
 int wall_spawn_hp(int min_hp, int max_hp)
 {
 double progress = double(start_step_time - step_time) / (start_step_time - min_step_time);
 progress = max(0, min(1, progress));
 double center = min_hp + progress * (max_hp - min_hp);
-int low = int(max(min_hp, center * (100 - wall_hp_spread) / 100));
-int high = int(min(max_hp, center * (100 + wall_hp_spread) / 100));
+int low = int(max(min_hp, center * (100 - hp_spread) / 100));
+int high = int(min(max_hp, center * (100 + hp_spread) / 100));
 // Then the level's share: 60 percent on easy up to the full toughness on chaos, the same ladder as damage, never below 1.
 int hp = random(low, high) * level_percent() / 100;
 return hp < 1 ? 1 : hp;

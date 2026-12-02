@@ -100,7 +100,7 @@ int ladder_break_damage = 60;
 int ladder_fall_damage = 40;
 // The least time between rungs: sooner is rushing it, and you fall off.
 double[] ladder_rung_min_times = {200, 250, 300, 350, 400};
-bool ladder_grab_runup = true; // true: after a grab you run on to the ladder before climbing; false: the climb starts at the grab
+bool ladder_grab_run_up = true; // true: after a grab you run on to the ladder before climbing; false: the climb starts at the grab
 int ladder_wall_gap = 5; // steps from a ladder to its real wall
 // Floor breakers: a random floor_pieces_min to floor_pieces_max pieces to rebuild.
 int[] floor_pieces_min = {3, 4, 5, 6, 7};
@@ -241,12 +241,12 @@ at one of these pitches, never near 100, so it always sounds off. */
 int door_section_ms = 50;
 int[] fake_door_pitches = {80, 90, 110, 120};
 /* Wall hp scales with speed: its center runs from wall_min_hp at start_step_time (500 ms) up to wall_max_hp at
-min_step_time (50 ms), and each wall rolls a random hp within wall_hp_spread percent either side of that center, never
+min_step_time (50 ms), and each wall rolls a random hp within hp_spread percent either side of that center, never
 below wall_min_hp or above wall_max_hp. So 50 to 60 at the start, about 200 to 300 at 300 ms, and 400 to 500 at top
 speed. */
 int wall_min_hp = 50;
 int wall_max_hp = 500;
-int wall_hp_spread = 20;
+int hp_spread = 20;
 /* Fake doors scale the same way with their own, tougher range: 100 to 120 at the start, about 400 to 600 at 300 ms, 800
 to 1000 at top speed. */
 int door_min_hp = 100;
@@ -334,7 +334,7 @@ int powerup_air_percent = 50; // the percent of powerups that come in the air, t
 int powerup_time = 15000;
 int powerup_speed_ms = 50;
 double moon_jump_factor = 1.5;
-double short_hop_factor = 2.0 / 3.0;
+double short_hop_factor = 0.67; // about two thirds
 double long_crouch_factor = 2.0;
 double stiff_knees_factor = 0.5;
 double powerup_fire_faster = 0.5;

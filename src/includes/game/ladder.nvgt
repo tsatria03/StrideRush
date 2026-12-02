@@ -5,7 +5,7 @@ game/environments/<env>/traps/ladders/general/<theme>: spawn as it's placed, loo
 at random as you take hold, step1 to step5 as you climb, collapse if it collapses, fall if you fall off, land as you come
 down past the wall. Its countdown is the layered traps/ladders/countdown set, ending on the step before the ladder, where
 the grab window closes; it stops once grabbed.
-- Getting on: a hand press in a key's window (hand_window_start()) grabs it. With ladder_grab_runup you run on to its
+- Getting on: a hand press in a key's window (hand_window_start()) grabs it. With ladder_grab_run_up you run on to its
   tile, where the belt holds you (step_check() waits while climbing) and a step sound plays, the first rung.
 - Climbing: the rest of its rungs (a random height by level, ladder_rungs_min to ladder_rungs_max, so you listen for the
   top instead of counting), each a press of the other hand from the last, a step sound per rung, at your own pace, but no
@@ -139,9 +139,9 @@ if (@target == null or l.x < target.x) @target = l;
 if (@target == null) return false;
 target.grabbed = true;
 ladderpool.play_stationary(get_pack_sound(ladder_folder(target) + "*grab*"), false); // grab1 or grab2 at random, whichever hand
-/* Without the run-up (ladder_grab_runup false), the climb starts at the grab, wherever you are in the window, and the
+/* Without the run-up (ladder_grab_run_up false), the climb starts at the grab, wherever you are in the window, and the
 ladder's tile no longer matters. With it, you run on to its tile first (ladder_check()). */
-if (!ladder_grab_runup)
+if (!ladder_grab_run_up)
 {
 target.spent = true;
 stop_ladder_loop(target);

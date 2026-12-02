@@ -35,7 +35,7 @@ mode_ints(f, "difficulty", "difficulty_start_times", difficulty_start_times, 10,
 mode_ints_pair(f, "difficulty", "difficulty_min_floor_times", "difficulty_max_floor_times", difficulty_min_floor_times, difficulty_max_floor_times, 0, 60000);
 mode_ints(f, "difficulty", "difficulty_damage_percents", difficulty_damage_percents, 0, 1000);
 mode_ints(f, "difficulty", "difficulty_item_percents", difficulty_item_percents, 0, 100);
-mode_int(f, "difficulty", "barrier_weight", barrier_weight, 0, 20);
+mode_int(f, "difficulty", "hp_spread", hp_spread, 0, 100);
 mode_ints(f, "difficulty", "difficulty_combo_percents", difficulty_combo_percents, 0, 100);
 mode_ints(f, "difficulty", "difficulty_top_step_times", difficulty_top_step_times, 10, 2000);
 mode_int(f, "difficulty", "difficulty_unlock_runs", difficulty_unlock_runs, 0, 1000);
@@ -58,7 +58,7 @@ mode_doubles(f, "ladders", "ladder_rung_times", ladder_rung_times, 100, 10000);
 mode_int(f, "ladders", "ladder_break_damage", ladder_break_damage, 0, 10000);
 mode_int(f, "ladders", "ladder_fall_damage", ladder_fall_damage, 0, 10000);
 mode_doubles(f, "ladders", "ladder_rung_min_times", ladder_rung_min_times, 0, 5000);
-mode_bool(f, "ladders", "ladder_grab_runup", ladder_grab_runup);
+mode_bool(f, "ladders", "ladder_grab_run_up", ladder_grab_run_up);
 mode_int(f, "ladders", "ladder_wall_gap", ladder_wall_gap, 1, 50);
 // [floor_breakers]
 mode_ints_pair(f, "floor_breakers", "floor_pieces_min", "floor_pieces_max", floor_pieces_min, floor_pieces_max, 1, 100);
@@ -119,10 +119,6 @@ mode_ints(f, "timed_runs", "timed_hit_seconds", timed_hit_seconds, 0, 3600);
 mode_int(f, "timed_runs", "timed_unlock_runs", timed_unlock_runs, 0, 1000);
 mode_ints(f, "timed_runs", "timed_warn_seconds", timed_warn_seconds, 1, 3600);
 mode_int(f, "timed_runs", "timed_warn_rearm_seconds", timed_warn_rearm_seconds, 1, 3600);
-// [spikes_and_mines]
-mode_int_pair(f, "spikes_and_mines", "spike_swing_min", "spike_swing_max", spike_swing_min, spike_swing_max, 100, 10000);
-mode_int(f, "spikes_and_mines", "mine_arm_lead_time", mine_arm_lead_time, 0, 10000);
-mode_int(f, "spikes_and_mines", "mine_arm_lead_min_tiles", mine_arm_lead_min_tiles, 0, 20);
 // [lives]
 mode_int(f, "lives", "starting_lives", starting_lives, 1, 1000);
 mode_int_pair(f, "lives", "life_capsule_min_lives", "life_capsule_max_lives", life_capsule_min_lives, life_capsule_max_lives, 1, 100);
@@ -135,28 +131,36 @@ mode_int(f, "practice", "practice_rising_period", practice_rising_period, 100, 6
 mode_int(f, "practice", "practice_rising_top", practice_rising_top, 10, 2000);
 mode_int(f, "practice", "practice_lives", practice_lives, 1, 1000);
 mode_int(f, "practice", "practice_shields", practice_shields, 0, 100);
-// [damage]
-mode_int(f, "damage", "spike_damage", spike_damage, 0, 10000);
-mode_int(f, "damage", "mine_damage", mine_damage, 0, 10000);
-mode_int(f, "damage", "forcefield_damage", forcefield_damage, 0, 10000);
-mode_int(f, "damage", "projectile_damage", projectile_damage, 0, 10000);
-mode_int(f, "damage", "wall_damage", wall_damage, 0, 10000);
-mode_int(f, "damage", "door_damage", door_damage, 0, 10000);
-mode_int(f, "damage", "barrier_damage", barrier_damage, 0, 10000);
-mode_int(f, "damage", "animal_damage", animal_damage, 0, 10000);
-// [doors_and_walls]
-mode_int(f, "doors_and_walls", "door_section_ms", door_section_ms, 10, 500);
-mode_int_pair(f, "doors_and_walls", "wall_min_hp", "wall_max_hp", wall_min_hp, wall_max_hp, 1, 1000000);
-mode_int(f, "doors_and_walls", "wall_hp_spread", wall_hp_spread, 0, 100);
-mode_int_pair(f, "doors_and_walls", "door_min_hp", "door_max_hp", door_min_hp, door_max_hp, 1, 1000000);
-// [obstacles]
-mode_int(f, "obstacles", "projectile_speed_factor", projectile_speed_factor, 1, 10);
-mode_int(f, "obstacles", "forcefield_knockback_tiles", forcefield_knockback_tiles, 0, 50);
-mode_int(f, "obstacles", "switch_min_time", switch_min_time, 0, 10000);
-mode_int(f, "obstacles", "barrier_pair_percent", barrier_pair_percent, 0, 100);
-mode_int(f, "obstacles", "item_pair_percent", item_pair_percent, 0, 100);
-mode_int(f, "obstacles", "clap_window", clap_window, 10, 2000);
-mode_int_pair(f, "obstacles", "teleport_min_time", "teleport_max_time", teleport_min_time, teleport_max_time, 100, 60000);
+// [spikes]
+mode_int_pair(f, "spikes", "spike_swing_min", "spike_swing_max", spike_swing_min, spike_swing_max, 100, 10000);
+mode_int(f, "spikes", "spike_damage", spike_damage, 0, 10000);
+// [mines]
+mode_int(f, "mines", "mine_arm_lead_time", mine_arm_lead_time, 0, 10000);
+mode_int(f, "mines", "mine_arm_lead_min_tiles", mine_arm_lead_min_tiles, 0, 20);
+mode_int(f, "mines", "mine_damage", mine_damage, 0, 10000);
+// [doors]
+mode_int(f, "doors", "door_section_ms", door_section_ms, 10, 500);
+mode_int_pair(f, "doors", "door_min_hp", "door_max_hp", door_min_hp, door_max_hp, 1, 1000000);
+mode_int(f, "doors", "door_damage", door_damage, 0, 10000);
+mode_int(f, "doors", "key_reach_time", key_reach_time, 100, 60000);
+// [walls]
+mode_int_pair(f, "walls", "wall_min_hp", "wall_max_hp", wall_min_hp, wall_max_hp, 1, 1000000);
+mode_int(f, "walls", "wall_damage", wall_damage, 0, 10000);
+// [projectiles]
+mode_int(f, "projectiles", "projectile_speed_factor", projectile_speed_factor, 1, 10);
+mode_int(f, "projectiles", "projectile_damage", projectile_damage, 0, 10000);
+// [force_fields]
+mode_int(f, "force_fields", "forcefield_knockback_tiles", forcefield_knockback_tiles, 0, 50);
+mode_int(f, "force_fields", "switch_min_time", switch_min_time, 0, 10000);
+mode_int(f, "force_fields", "forcefield_damage", forcefield_damage, 0, 10000);
+// [barriers]
+mode_int(f, "barriers", "barrier_weight", barrier_weight, 0, 20);
+mode_int(f, "barriers", "barrier_pair_percent", barrier_pair_percent, 0, 100);
+mode_int(f, "barriers", "barrier_damage", barrier_damage, 0, 10000);
+// [animals]
+mode_int(f, "animals", "animal_damage", animal_damage, 0, 10000);
+// [hands]
+mode_int(f, "hands", "clap_window", clap_window, 10, 2000);
 // [insects]
 mode_int(f, "insects", "insect_dive_time", insect_dive_time, 100, 10000);
 mode_double(f, "insects", "insect_rush_time", insect_rush_time, 50, 10000);
@@ -172,7 +176,6 @@ mode_ints(f, "weapons", "melee_recovery_times", melee_recovery_times, 0, 10000);
 mode_int(f, "weapons", "pistol_fire_gap", pistol_fire_gap, 10, 10000);
 mode_int(f, "weapons", "machine_gun_fire_gap", machine_gun_fire_gap, 10, 10000);
 mode_ints(f, "weapons", "weapon_reach_times", weapon_reach_times, 100, 60000);
-mode_int(f, "weapons", "key_reach_time", key_reach_time, 100, 60000);
 mode_int(f, "weapons", "bullet_tile_time", bullet_tile_time, 5, 1000);
 mode_int(f, "weapons", "gun_max_reserve", gun_max_reserve, 0, 100000);
 // [items]
@@ -181,6 +184,8 @@ mode_int_pair(f, "items", "ammo_pack_min", "ammo_pack_max", ammo_pack_min, ammo_
 mode_int(f, "items", "gold_pack_chance", gold_pack_chance, 1, 1000);
 mode_ints_pair(f, "items", "gold_pack_min_coins", "gold_pack_max_coins", gold_pack_min_coins, gold_pack_max_coins, 0, 10000000);
 mode_int(f, "items", "gold_pack_start_percent", gold_pack_start_percent, 0, 100);
+mode_int(f, "items", "item_pair_percent", item_pair_percent, 0, 100);
+mode_int_pair(f, "items", "teleport_min_time", "teleport_max_time", teleport_min_time, teleport_max_time, 100, 60000);
 mode_int(f, "items", "shield_chance", shield_chance, 1, 1000);
 mode_int(f, "items", "shield_hp", shield_hp, 1, 100000);
 mode_int(f, "items", "life_capsule_chance", life_capsule_chance, 1, 1000);
