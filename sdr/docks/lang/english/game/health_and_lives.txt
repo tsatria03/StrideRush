@@ -25,6 +25,6 @@ The damage you take counts toward damage taken in your statistics, and each life
 
 Health and lives in practice and free runs.
 
-A practice run starts you with 1 life and full health. When a hit would take your last life, or you fall into a hazard or a floor breaker, you die just as you would in a real run, but the run doesn't end: after the death message and its retry options, unless you've turned those off, you're set down just past what caught you, with full health and your life back.
+A practice run starts you with 1 life and full health. When a hit would take your last life, or you fall into a hazard or a floor breaker, you die just as you would in a real run, but the run doesn't end: after the death message, and its retry options if you've turned those on, you're set down just past what caught you, with full health and your life back.
 
 In a free run, modify player health sets your full health, and modify player lives sets your lives, each with give, set and take. Modify death mode chooses what happens when you die: no deaths, where your last life is never lost and your health just refills, normal deaths, where the run ends, or practice deaths, as in a practice run.

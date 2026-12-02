@@ -25,7 +25,7 @@ You only have weapons when practicing insects, fake walls, mixed walls, fake doo
 Dying in practice.
 
 Hits take your health as they do in a real run, and when one would take your last life, or you fall into a hazard or a floor breaker, you die just as you would in a real run, but the run doesn't end. You hear yourself die, and a message tells you what caught you and how to get past it.
-After you press enter, choose retry practice to be set down just past what caught you, with full health, your life and your shield back, or return to game menu to stop, which escape does too. If you'd rather skip that choice, turn off show retry options after a practice death in the game tab of the settings menu, and pressing enter sets you down just past what caught you straight away.
+Pressing enter sets you down just past what caught you, with full health, your life and your shield back. If you'd rather choose each time, turn on show retry options after a practice death in the game tab of the settings menu, and after you press enter, choose retry practice to be set down past it, or return to game menu to stop, which escape does too.
 Quit from the pause menu or with escape when you're done, or restart to begin the same practice again.
 
 Practice hints.

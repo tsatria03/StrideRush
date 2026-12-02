@@ -21,8 +21,8 @@ Press P for the pause menu, where you can resume, restart or quit the run, view 
 
 When a run ends.
 
-When an endless run ends in a death, your results for the run come up straight away, starting with the difficulty and your death outcome, which tells you what killed you. Pressing escape or back then asks what you'd like to do now: copy or export your results, replay the run on the same difficulty, or return to the game menu. Copying or exporting brings you back to the same question, so you can do both before you choose.
-The game tab of the settings menu can turn off the results, so the question comes straight after you die, starting with "You have died", and can leave copy and export out of the question.
+When an endless run ends in a death, you're asked what you'd like to do now, starting with "You have died": replay the run on the same difficulty, or return to the game menu.
+The game tab of the settings menu can turn on your results for the run, which then come up straight away, starting with the difficulty and your death outcome, which tells you what killed you, and pressing escape or back then brings the question. It can also add copy and export to the question, and copying or exporting brings you back to the same question, so you can do both before you choose.
 
 What counts.
 
