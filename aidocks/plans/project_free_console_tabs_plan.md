@@ -1,6 +1,6 @@
 ---
 name: project_free_console_tabs_plan
-description: SETTLED (2026-12-01, for 3.4's 3rd entry, 2 sections): the free run console's long list split into tabs like the player shop's; Q&A log
+description: SETTLED (2026-12-01, for 3.4's 3rd and 4th entries, 3 sections, 1 BUILT): the free run console's long list split into tabs like the player shop's; Q&A log
 metadata:
   type: project
 ---
@@ -50,3 +50,19 @@ Section 1 BUILT (2026-12-01, on 64b6f25): free_console() (freerun.nvgt) builds e
 - Test 1b passed (running: all five tabs with their lines).
 - Test 2a passed (reopens on the last tab and line).
 - Test 2b passed (after clear belt, back on general with its name spoken). All of section 1's tests passed (2026-12-01).
+
+Plan changed after section 1 (dev, 2026-12-01, committed as db9887f): "In the give/set/take items, all of the items appear as one long list. They should also be split into tabs as well. Recall that these are the same items the shop displays in tabs. Do that for section 2. Move the docks to section 3. This hole thing will need 2 change log entries. 1 for the main console, and one for the items." Facts: give and set list free_inventory_ids() (free_item_ids, the belt's items: ammo packs, gold packs, hand gliders, hand teleporters, health potions, keys, life capsules, steel shields; then free_bought_ids: the shop's eleven helpers, nine powerups tab things and two specials), all items first, then back; take lists only what you carry, with counts.
+
+Q3 (Claude, 2026-12-01). The item tabs, the shop's order without character: items (the eight belt items, gold packs and keys included though the shop doesn't sell them), helpers, powerups, specials; each alphabetical, each opening with its own all line (all items, all helpers, all powerups, all specials), giving or setting that many of each in the tab; no back items, escape steps back to the inventory menu; take items shows only the tabs holding something you carry, each line with its count, and its all line takes every one in that tab; each reopens on the tab and line you last chose. The old all items for everything goes, so emptying the whole inventory is four steps. Recommended: as described.
+The dev: "for the unsold items, add a misc tab for gold packs and keys." So the items tab holds only the six the shop sells (ammo packs, hand gliders, hand teleporters, health potions, life capsules, steel shields), and a misc tab, last, holds gold packs and keys (all misc first, keys through the color menu). The all lines' question still open.
+The dev: "rename the misc tab to say various". The fifth tab is various (gold packs and keys; its all line "all various" to be worded with the all lines).
+After Claude explained the all lines, the dev: "the tabs should not have the all prefix" (tab names never did), then: "What about this? Let's take the items tab for example. in that tab, the first option is called all, followed by the individual items in it." A3: every tab's first line is simply "all", acting on every kind in that tab (that many of each given or set; in take items every one in that tab taken), then its kinds alphabetically; no line for the whole inventory at once.
+
+Q4 (Claude, 2026-12-01). To settle the changed plan: section 2 the item tabs (items, helpers, powerups, specials, various; each opening with all; give and set showing every tab, take only the tabs you carry something in, with counts; no back items, escape back to the inventory menu; each reopening on its last tab and line); section 3 the docks: free_runs.txt's console and inventory by tab, saying when each tab and line appears; the changelog's 3.4 3rd and 4th entries: "Made it so the free run console now groups its choices into tabs, like the player shop, with general first, then autopilot, belt, player and settings, instead of one long list." and "Made it so give items, set items and take items in the free run console now group the items into tabs, items, helpers, powerups, specials and various, each starting with all, instead of one long list." Recommended: as worded.
+The dev asked whether all in the various tab gives every key color: yes, gold packs and every key color, as all items did; set the same; take every gold pack and key. A4 (dev): "Yes."
+
+## Sections, revised (PLAN SETTLED again 2026-12-01)
+
+1. The console tabs (BUILT, db9887f).
+2. The item tabs in give, set and take items: items (ammo packs, hand gliders, hand teleporters, health potions, life capsules, steel shields), helpers, powerups, specials, various (gold packs, keys), each first line all; give and set every tab, take only the tabs you carry something in, with counts; no back items, escape back to the inventory menu; each reopening on its last tab and line.
+3. The docks: free_runs.txt's console and inventory by tab, when each tab and line appears; 3.4's 3rd and 4th entries as worded in Q4.
