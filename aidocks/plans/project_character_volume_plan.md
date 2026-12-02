@@ -1,6 +1,6 @@
 ---
 name: project_character_volume_plan
-description: SETTLED (2026-12-01, for 3.4's 8th entry, 1 section): a game tab volume slider for the character's own sounds, the gender folder's; Q&A log
+description: COMPLETE (2026-12-01, 3.4's 8th entry, 1 section): a game tab volume slider for the character's own sounds, the gender folder's; Q&A log
 metadata:
   type: project
 ---
@@ -22,3 +22,8 @@ A1 (dev): "Yes. that works. I don't think this needs a second section since the 
 ## Section (PLAN SETTLED 2026-12-01)
 
 1. The slider, every gender folder clip played at character_volume, and the docks: the settings docs' game tab line and 3.4's 8th entry as worded in Q1.
+
+## Build log
+
+Section 1 BUILT (2026-12-01, on 523f891): player.nvgt's character_volume (dB, 0 full) and play_voice(clip), playing the gender folder's clip through p.play_stationary_extended() at it; all 24 p.play_stationary(get_pack_sound(voice_folder() + "*clip*"), false) calls (hits in every obstacle, steps.nvgt's stumble and trip, the rise, the land, the swing, the deaths in endrun.nvgt and floor_breaker.nvgt) now play_voice(); the practice death's two dlgplay() deaths pass character_volume through dlgplay()'s new start_volume (dlgplayer.nvgt). Settings (settings_menu.nvgt): "Game character volume," second in the Game tab, new_char_vol carried across rebuilds, reset re-read, apply_volume_settings() gained it, reset_settings() sets 0; savefuncts.nvgt reads and writes character_volume. Docks: the readme's Game tab line (your character's own sounds, jumps, landings, swings, hits and deaths) and the 100 percent defaults; 3.4's 8th entry, 3.4 at 8 of 10.
+- The dev tested it: "the volume test passed." PLAN COMPLETE (2026-12-01).
