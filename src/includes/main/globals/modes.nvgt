@@ -11,7 +11,7 @@ ini f;
 if (f.load(modes_path))
 {
 // [belt]
-mode_int_pair(f, "belt", "min_step_time", "start_step_time", min_step_time, start_step_time, 10, 2000);
+mode_int_pair(f, "belt", "min_step_time", "max_step_time", min_step_time, max_step_time, 10, 2000);
 mode_int(f, "belt", "speedup_period", speedup_period, 100, 600000);
 mode_int(f, "belt", "speedup_amount", speedup_amount, 0, 500);
 // [jumping]
@@ -261,13 +261,13 @@ modes_after();
 // The globals that copied a value before main() ran, set again from what was loaded.
 void modes_after()
 {
-step_time = start_step_time;
-run_start_step_time = start_step_time;
+step_time = max_step_time;
+run_start_step_time = max_step_time;
 lives = starting_lives;
 player_health = player_hp;
 run_min_floor_time = min_floor_time;
 run_max_floor_time = max_floor_time;
-free_speed = start_step_time;
+free_speed = max_step_time;
 free_lives = starting_lives;
 free_health = player_hp;
 free_shield_full = shield_hp;

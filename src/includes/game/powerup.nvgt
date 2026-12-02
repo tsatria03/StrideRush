@@ -68,14 +68,14 @@ return false;
 }
 /* The effects. Each helper turns a normal value into the one the running powerups give.
 The step interval you actually run at: Slow Motion and Rush Hour shift the normal speed (step_time, which keeps speeding
-up underneath and still sets the door marks) by powerup_speed_ms, never slower than start_step_time or faster than
+up underneath and still sets the door marks) by powerup_speed_ms, never slower than max_step_time or faster than
 min_step_time. */
 int current_step_time()
 {
 int t = step_time;
 if (powerup_active("Slow Motion")) t += powerup_speed_ms;
 else if (powerup_active("Rush Hour")) t -= powerup_speed_ms;
-t = int(max(min_step_time, min(start_step_time, t)));
+t = int(max(min_step_time, min(max_step_time, t)));
 if (sliding) t = int(t / slide_speed_factor); // a slide speeds you up by slide_speed_factor, powerups included
 return int(max(min_step_time, t));
 }
@@ -243,7 +243,7 @@ if (kind == powerup_kind_shield and !shield_worn)
 speak_buffer("You need to wear a shield to use a Sturdy Shield token.", "items");
 return false;
 }
-if (kind == powerup_kind_speed and step_time >= start_step_time)
+if (kind == powerup_kind_speed and step_time >= max_step_time)
 {
 speak_buffer("The belt can't go any slower.", "items");
 return false;
@@ -278,7 +278,7 @@ for (uint i = 0; i < powerup_names.length(); i += 2)
 {
 int kind = powerup_name_kinds[i];
 if (!shield_worn and kind == powerup_kind_shield) continue;
-if (step_time >= start_step_time and kind == powerup_kind_speed) continue;
+if (step_time >= max_step_time and kind == powerup_kind_speed) continue;
 if (!gold_packs_allowed() and kind == powerup_kind_gold) continue;
 choices.insert_last(i);
 }

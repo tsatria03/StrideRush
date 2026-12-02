@@ -15,7 +15,7 @@ through learn_sound_name()'s swaps, and nothing about where the sound is used. N
 plays one at random. Inside a list: Enter plays, moving away stops it, Space pauses or resumes, Shift+Page Up and Page
 Down set the preview volume, and the menu's own sounds are silent. The last item picked in each menu is remembered until
 the game closes. The two settings (dec.nvgt): loop_previews repeats a preview, variant_descriptions adds the variants
-note. Countdowns play a step every start_step_time from the list's own loop, so you can keep moving while one plays. */
+note. Countdowns play a step every max_step_time from the list's own loop, so you can keep moving while one plays. */
 int learn_volume = 0; // the preview volume in decibels, 0 full; back to 0 whenever you leave a list
 // Each menu's last picked item, by its path such as "learn/environments/default/traps", until the game closes.
 string[] learn_focus_paths;
@@ -113,13 +113,13 @@ s.play();
 layers.insert_last(s);
 }
 }
-// Runs every pass of the list's loop: the next step once start_step_time has passed, and a looping countdown's restart.
+// Runs every pass of the list's loop: the next step once max_step_time has passed, and a looping countdown's restart.
 void update()
 {
 if (@countdown == null or paused) return;
 if (step + 1 < countdown.steps.length())
 {
-if (clock.elapsed < start_step_time) return;
+if (clock.elapsed < max_step_time) return;
 step++;
 clock.restart();
 play_step();
@@ -127,10 +127,10 @@ return;
 }
 if (!loop_previews)
 {
-if (clock.elapsed >= start_step_time) @countdown = null; // its last cue plays out on its own
+if (clock.elapsed >= max_step_time) @countdown = null; // its last cue plays out on its own
 return;
 }
-if (clock.elapsed < start_step_time + learn_countdown_gap) return;
+if (clock.elapsed < max_step_time + learn_countdown_gap) return;
 step = 0;
 clock.restart();
 play_step();

@@ -4,7 +4,7 @@ the main menu without stacking menu calls. */
 /* The player: me.x is the distance along the belt in tiles and me.y the jump height (0 is the ground); the lane stays in
 current_lane (lane.nvgt). The engine's vector holds floats. */
 vector me;
-int step_time = start_step_time;
+int step_time = max_step_time;
 int lives = starting_lives;
 bool running = false;
 /* A practice run: one obstacle at a chosen speed. Set by start_run() before reset_run(), so give_debug_shield() and the
@@ -15,7 +15,7 @@ sound_pool muspool, ambpool;
 int musslot = -1, ambslot = -1;
 int music_volume = music_start_volume, ambience_volume = ambience_start_volume;
 
-void reset_run(int starting_step_time = start_step_time, int starting_life_count = starting_lives)
+void reset_run(int starting_step_time = max_step_time, int starting_life_count = starting_lives)
 {
 me.x = 0;
 step_time = starting_step_time;
@@ -41,11 +41,11 @@ reset_rhythm(true); // no foot yet, and nothing from the last run's drag (steps.
 ap_picks.delete_all(); // the autopilot's picked cues start fresh, since positions start over (autopilot.nvgt)
 update_listeners();
 }
-/* Normally start_step_time, starting_lives, every obstacle type, and a run that ends when lives run out; the source-only
+/* Normally max_step_time, starting_lives, every obstacle type, and a run that ends when lives run out; the source-only
 debug options can start faster, with more lives, with only one obstacle type, or with lives that never run out; a
 practice run is a single type at a chosen speed. difficulty is the endless or timed run's level (an index into
 difficulty_names), or -1 for debug, practice and free runs. */
-void start_run(int starting_step_time = start_step_time, int starting_life_count = starting_lives, string only_type = "all", bool can_run_out = true, bool practice = false, int difficulty = -1)
+void start_run(int starting_step_time = max_step_time, int starting_life_count = starting_lives, string only_type = "all", bool can_run_out = true, bool practice = false, int difficulty = -1)
 {
 practice_run = practice;
 set_run_difficulty(difficulty); // before reset_run(), whose reset_spawner() places the first obstacle with the level's floor
@@ -342,10 +342,10 @@ if (step_time > top) step_time = int(max(top, step_time - speedup_amount)); // a
 }
 /* DEBUG OPTION: in a debug run from source, dash slows the belt and equals speeds it up, 10 ms a step at a time and
 repeating while held, from
-start_step_time down to min_step_time, so a test can change speed without starting over. Fixed keys, read straight
+max_step_time down to min_step_time, so a test can change speed without starting over. Fixed keys, read straight
 from the keyboard, not keyboard.ini, and nothing in a compiled release or any other run. The belt still speeds up on
 its own afterwards, from the new speed. Backspace puts it back to the speed the run started at. */
-int run_start_step_time = start_step_time; // the speed this run started at (start_run())
+int run_start_step_time = max_step_time; // the speed this run started at (start_run())
 /* Anything already on the belt, and the next spawn, were placed for the old speed: slowing down leaves them far too many
 tiles off, a long wait. So once the speed has settled (debug_speed_settle ms with no speed key), the belt is cleared and
 spawning starts again from you at the new speed, as a run's start does; only on the ground and not riding a door,
@@ -393,7 +393,7 @@ bool slower = key_repeating(KEY_MINUS), faster = key_repeating(KEY_EQUALS); // e
 if (!slower and !faster) return;
 int change = (key_down(KEY_LSHIFT) or key_down(KEY_RSHIFT)) ? debug_speed_big_step : debug_speed_step; // shift held: debug_speed_big_step ms a press
 int t = step_time + (slower ? change : -change);
-if (t > start_step_time) t = start_step_time;
+if (t > max_step_time) t = max_step_time;
 if (t < min_step_time) t = min_step_time;
 if (t == step_time) return; // at either end, silently
 step_time = t;

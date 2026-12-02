@@ -18,7 +18,7 @@ off). Its own difficulty (free_level) only scales it, through scaling_level() (d
 bool free_run = false; // the mode's runs, set by play_game() and kept through replays
 bool free_moving = false; // start running sets it, clear belt clears it
 string free_speed_mode = "fixed"; // "fixed", "rising" or "normal"
-int free_speed = start_step_time; // the fixed speed's step time
+int free_speed = max_step_time; // the fixed speed's step time
 string free_death_mode = "normal"; // "normal", "no" or "practice" deaths; normal to start
 bool free_hints = false;
 bool free_heartbeat_on = true; // modify heartbeat: heard or silent (heartbeat_check(), heartbeat.nvgt)
@@ -82,7 +82,7 @@ void reset_free_settings()
 free_moving = false;
 free_level = -1; // no difficulty
 free_speed_mode = "fixed";
-free_speed = start_step_time;
+free_speed = max_step_time;
 free_death_mode = "normal";
 free_hints = false;
 free_heartbeat_on = true;
@@ -122,7 +122,7 @@ free_refill_queue(); // freebelt.nvgt
 // The step time a free run starts at: the fixed speed, or 2 steps a second for rising and normal.
 int free_start_step_time()
 {
-return free_speed_mode == "fixed" ? free_speed : start_step_time;
+return free_speed_mode == "fixed" ? free_speed : max_step_time;
 }
 /* The running speed menu, at setup and in the console: the fixed speeds (as practice offers them), normal, rising, back.
 From the console it says what it's currently set to and opens on it. True once one is chosen. */
@@ -133,7 +133,7 @@ m.intro_text = "Choose your running speed, in steps a second.";
 if (console) m.intro_text += " Currently set to " + (free_speed_mode == "fixed" ? tenths_text(int(round(10000.0 / free_speed, 0))) + " steps a second" : free_speed_mode) + ".";
 int current = -1;
 int index = 0;
-for (int t = start_step_time; t >= 100; t -= 100)
+for (int t = max_step_time; t >= 100; t -= 100)
 {
 m.add_item(tenths_text(int(round(10000.0 / t, 0))), "" + t);
 if (free_speed_mode == "fixed" and t == free_speed) current = index;

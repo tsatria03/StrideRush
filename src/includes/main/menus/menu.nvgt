@@ -255,7 +255,7 @@ nothing says "canceled". A debug run of "all" starts with
 starting_lives, and any single-type choice with debug_lives. */
 void play_game()
 {
-int speed = start_step_time, can_run_out = 1, steps = 1, beats = 1;
+int speed = max_step_time, can_run_out = 1, steps = 1, beats = 1;
 string only_type = "all";
 bool practicing = false;
 int level = -1; // the endless or timed run's difficulty, or -1
@@ -511,7 +511,7 @@ int last_practice_choice = -1; // the last obstacle picked, focused next time un
 bool choose_practice(string &out practice_type, int &out practice_speed)
 {
 practice_type = "";
-practice_speed = start_step_time;
+practice_speed = max_step_time;
 int focus = last_practice_choice;
 while (true)
 {
@@ -543,7 +543,7 @@ last_practice_choice = choice;
 practice_type = m.selected_item_id;
 setupmenu();
 m.intro_text = "Choose a speed, in steps a second."; // so the bare numbers make sense
-for (int t = start_step_time; t >= 100; t -= 100)
+for (int t = max_step_time; t >= 100; t -= 100)
 {
 m.add_item(tenths_text(int(round(10000.0 / t, 0))), "" + t); // steps a second as bare numbers, 2, 2.5, 3.3, 5, 10
 }
@@ -552,7 +552,7 @@ m.add_item("back", "back");
 mres = m.run();
 if (mres < 0 or m.selected_item_id == "back") continue; // back to the obstacles
 practice_rising = m.selected_item_id == "rising";
-practice_speed = practice_rising ? start_step_time : int(parse_int(m.selected_item_id)); // rising starts at 2 steps a second
+practice_speed = practice_rising ? max_step_time : int(parse_int(m.selected_item_id)); // rising starts at 2 steps a second
 return true;
 }
 return false;
@@ -695,7 +695,7 @@ env_ids.insert_last("random");
 string[] spawn_labels, spawn_ids;
 debug_spawn_choices(spawn_labels, spawn_ids);
 string[] speed_labels, speed_ids;
-for (int t = start_step_time; t >= min_step_time; t -= debug_speed_menu_step)
+for (int t = max_step_time; t >= min_step_time; t -= debug_speed_menu_step)
 {
 speed_labels.insert_last(t + " ms");
 speed_ids.insert_last("" + t);
