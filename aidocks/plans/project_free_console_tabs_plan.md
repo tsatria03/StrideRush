@@ -1,6 +1,6 @@
 ---
 name: project_free_console_tabs_plan
-description: SETTLED (2026-12-01, for 3.4's 3rd and 4th entries, 3 sections, 1 BUILT): the free run console's long list split into tabs like the player shop's; Q&A log
+description: SETTLED (2026-12-01, for 3.4's 3rd and 4th entries, 3 sections, 1 and 2 BUILT): the free run console's long list split into tabs like the player shop's; Q&A log
 metadata:
   type: project
 ---
@@ -66,3 +66,8 @@ The dev asked whether all in the various tab gives every key color: yes, gold pa
 1. The console tabs (BUILT, db9887f).
 2. The item tabs in give, set and take items: items (ammo packs, hand gliders, hand teleporters, health potions, life capsules, steel shields), helpers, powerups, specials, various (gold packs, keys), each first line all; give and set every tab, take only the tabs you carry something in, with counts; no back items, escape back to the inventory menu; each reopening on its last tab and line.
 3. The docks: free_runs.txt's console and inventory by tab, when each tab and line appears; 3.4's 3rd and 4th entries as worded in Q4.
+
+Section 2 BUILT (2026-12-01, on 1f61852): freerun.nvgt. free_item_menu(intro, ids, labels, carried, saved_tab, saved_line, tab_out) builds the item tabs, shared by free_give_items(), free_set_items() and free_take_items(): ids sorted into tabs by free_item_tab() (add items ids: gold_packs and keys various, free_item_ids items, helper helpers, token or power_crystals powerups, the rest specials) or, for take, free_carried_tab() (inventory items: gold_pack and keys various, shop_item_ids items, and so on); tabs added in order by free_add_item_tab() with their names written out (items, helpers, powerups, specials, various), give and set every tab, take only tabs holding something; each tab's first line all (id "all"), then its kinds; m.tab_caption "Category"; no back items, escape returns "" (back to the inventory menu). Each menu reopens on its own tab and line (free_give_tab and free_give_line, free_set_*, free_take_*), reset with a new free run setup, replacing free_give_focus and free_set_focus. All in a tab: give and set that many of each kind in it (every key color), take every one in it; lines "N of each helper given.", "You now have N of each powerup.", "All specials taken." (free_item_tab_singular() and free_item_tab_plural(), various as "various item(s)"). build/lang_template.py also reads free_item_menu()'s first argument, keeping the three intros; the template gained the tab names, all, various item(s) and the wildcard lines, dropping all items and the item-only lines; english.lng synced.
+- Test 1 passed (give items: five tabs, all in helpers, reopening on its tab and line, escape back).
+- Test 2 passed (set items: all in various set gold packs and every key color, keys alone still opening the colors).
+- Test 3 passed (take items: only carried tabs with counts, all in helpers emptying the tab, a single take as before). All of section 2's tests passed (2026-12-01).

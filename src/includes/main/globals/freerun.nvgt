@@ -100,9 +100,13 @@ free_console_focus = "";
 free_console_tab = "";
 free_clear_queue(); // a new setup starts with nothing coming (freebelt.nvgt)
 free_kind_focus.delete_all(); // and the add lists start at their tops
-free_give_focus = -1; // and give items' list
+free_give_tab = 0; // and give, set and take items' tabs, on items (free_item_menu())
+free_give_line = "";
+free_set_tab = 0;
+free_set_line = "";
+free_take_tab = 0;
+free_take_line = "";
 free_key_focus = -1;
-free_set_focus = -1; // and set items' list
 }
 /* A replay or restart: the same free run again, standing still at the start, with the same speed,
 environment, death mode, hints and continuous rules, and every batch back at its full count (free_refill_queue()). */
@@ -837,10 +841,100 @@ weapon_reserve[w] = now;
 speak_buffer("Your " + gun + " now has " + (now == 1 ? "1 round" : now + " rounds") + " in reserve.", "misc");
 return true;
 }
-/* Give items: any number of an item kind, or of each with all items, straight into your inventory, to try what it does
-without picking it up. A key comes in a random color each, as one on
-the belt would. The list remembers its place for the run. */
-int free_give_focus = -1;
+/* The item tabs that give, set and take items share, as the player shop's without its character tab: items (the six the
+shop sells), helpers, powerups, specials, then various (gold packs and keys, which it doesn't), each starting with all,
+then its kinds alphabetically. No back items: escape returns "" and steps back to the inventory menu. Each menu reopens
+on the tab and line you last chose there, kept below for the run. */
+int free_give_tab = 0, free_set_tab = 0, free_take_tab = 0;
+string free_give_line = "", free_set_line = "", free_take_line = "";
+// Which item tab an add items id (give and set) belongs to: 0 items, 1 helpers, 2 powerups, 3 specials, 4 various.
+int free_item_tab(const string&in id)
+{
+if (id == "gold_packs" or id == "keys") return 4;
+if (free_item_ids.find(id) >= 0) return 0;
+if (id.find("helper") >= 0) return 1;
+if (id.find("token") >= 0 or id == "power_crystals") return 2;
+return 3;
+}
+// The same for an inventory item you carry (take), such as "health_potion" or "red_key".
+int free_carried_tab(const string&in item)
+{
+if (item == "gold_pack" or is_key_item(item)) return 4;
+if (shop_item_ids.find(item) >= 0) return 0;
+if (item.find("helper") >= 0) return 1;
+if (item.find("token") >= 0 or item == "power_crystal") return 2;
+return 3;
+}
+// What a tab's things are called after all: "5 of each helper given." and "All helpers taken."
+string free_item_tab_singular(int tab)
+{
+if (tab == 1) return "helper";
+if (tab == 2) return "powerup";
+if (tab == 3) return "special";
+if (tab == 4) return "various item";
+return "item";
+}
+string free_item_tab_plural(int tab)
+{
+if (tab == 1) return "helpers";
+if (tab == 2) return "powerups";
+if (tab == 3) return "specials";
+if (tab == 4) return "various items";
+return "items";
+}
+// A tab by its number, its name written out so the language template finds it.
+int free_add_item_tab(int tab)
+{
+if (tab == 1) return m.add_tab("helpers");
+if (tab == 2) return m.add_tab("powerups");
+if (tab == 3) return m.add_tab("specials");
+if (tab == 4) return m.add_tab("various");
+return m.add_tab("items");
+}
+/* The item tabs for ids (shown by labels): every tab for give and set, only the ones with something for take (carried),
+each opening with all. Opens on saved_tab's saved_line where it can; returns the chosen id, "all", or "" on escape, with
+tab_out the chosen tab's number. */
+string free_item_menu(const string&in intro, const string[]@ ids, const string[]@ labels, bool carried, int &inout saved_tab, string &inout saved_line, int &out tab_out)
+{
+string[][] tab_ids(5);
+string[][] tab_labels(5);
+for (uint i = 0; i < ids.length(); i++)
+{
+int t = carried ? free_carried_tab(ids[i]) : free_item_tab(ids[i]);
+tab_ids[t].insert_last(ids[i]);
+tab_labels[t].insert_last(labels[i]);
+}
+setupmenu();
+m.intro_text = intro;
+m.tab_caption = "Category"; // as the player shop's
+int[] shown;
+for (int t = 0; t < 5; t++)
+{
+if (carried and tab_ids[t].length() == 0) continue;
+int tab = free_add_item_tab(t);
+m.add_item_to_tab(tab, "all", "all");
+for (uint i = 0; i < tab_ids[t].length(); i++) m.add_item_to_tab(tab, tab_labels[t][i], tab_ids[t][i]);
+shown.insert_last(t);
+}
+int at = shown.find(saved_tab);
+if (at < 0) at = 0;
+if (at > 0) m.set_active_tab_silent(at);
+int focus = -1;
+if (saved_line == "all") focus = 0;
+else if (saved_line != "")
+{
+int found = tab_ids[shown[at]].find(saved_line);
+if (found >= 0) focus = found + 1; // after all
+}
+int mres = m.run(focus, focus < 0, focus >= 0);
+if (mres < 0) return "";
+int chosen = m.selected_tab;
+if (chosen < 0 or chosen >= int(shown.length())) chosen = 0;
+tab_out = shown[chosen];
+saved_tab = tab_out;
+saved_line = m.selected_item_id;
+return m.selected_item_id;
+}
 // One item kind (an add items id) into the inventory, amount of them.
 void free_give_kind(const string&in type, int amount)
 {
@@ -869,20 +963,16 @@ if (mres < 0 or m.selected_item_id == "back") return "";
 free_key_focus = mres;
 return m.selected_item_id;
 }
-/* Give items: the kind (or all items; for keys a color or all keys), "How many?", then into your inventory. True once
-given, with a line in misc. All items and all keys give that many of every key color. */
+/* Give items: the item tabs (free_item_menu()), then for keys a color or all keys, "How many?", then into your
+inventory. True once given, with a line in misc. A tab's all gives that many of every kind in it, every key color too. */
 bool free_give_items()
 {
-setupmenu();
-m.intro_text = "Choose the item you'd like to be given.";
 string[] ids = free_inventory_ids();
-m.add_item("all items", "all"); // first
-for (uint i = 0; i < ids.length(); i++) m.add_item(free_inventory_name(ids[i]), ids[i]);
-m.add_item("back", "back");
-int mres = m.run(free_give_focus, false, free_give_focus >= 0);
-if (mres < 0 or m.selected_item_id == "back") return false;
-free_give_focus = mres;
-string type = m.selected_item_id;
+string[] labels;
+for (uint i = 0; i < ids.length(); i++) labels.insert_last(free_inventory_name(ids[i]));
+int tab = -1;
+string type = free_item_menu("Choose the item you'd like to be given.", ids, labels, false, free_give_tab, free_give_line, tab);
+if (type == "") return false; // escape: back to the inventory menu
 string key = "";
 if (type == "keys")
 {
@@ -897,8 +987,8 @@ return false;
 }
 if (type == "all")
 {
-for (uint i = 0; i < ids.length(); i++) free_give_kind(ids[i], n);
-speak_buffer(n + " of each item given.", "misc");
+for (uint i = 0; i < ids.length(); i++) if (free_item_tab(ids[i]) == tab) free_give_kind(ids[i], n);
+speak_buffer(n + " of each " + free_item_tab_singular(tab) + " given.", "misc");
 return true;
 }
 if (key != "" and key != "keys")
@@ -913,9 +1003,9 @@ if (type == "keys") speak_buffer(n + " of each key given.", "misc");
 else speak_buffer(n + " " + free_inventory_name(type, n) + " given.", "misc");
 return true;
 }
-/* Take items: all items first, then only what's in your inventory, each with its count ("health potion,
-3"), then back; "How many?" 1 to 1000, more than you have taking them all; all items empties the
-inventory. True once taken, with a line in misc. An empty inventory just says so. */
+/* Take items: the item tabs holding something you carry (free_item_menu()), each line with its count ("health potion,
+3"); "How many?" 1 to 1000, more than you have taking them all; a tab's all takes every one in it, every key too. True
+once taken, with a line in misc. An empty inventory just says so. */
 bool free_take_items()
 {
 string[] keys = inventory_keys();
@@ -924,18 +1014,15 @@ if (keys.length() == 0)
 dlgmessage_return("Your inventory is empty."); // a dialog, so the inventory menu reopening doesn't cut it off
 return false;
 }
-setupmenu();
-m.intro_text = "Choose the item you'd like to take.";
-m.add_item("all items", "all"); // first
-for (uint i = 0; i < keys.length(); i++) m.add_item(item_display_name(keys[i]) + ", " + item_count(keys[i]), keys[i]);
-m.add_item("back", "back");
-int mres = m.run();
-if (mres < 0 or m.selected_item_id == "back") return false;
-string item = m.selected_item_id;
+string[] labels;
+for (uint i = 0; i < keys.length(); i++) labels.insert_last(item_display_name(keys[i]) + ", " + item_count(keys[i]));
+int tab = -1;
+string item = free_item_menu("Choose the item you'd like to take.", keys, labels, true, free_take_tab, free_take_line, tab);
+if (item == "") return false; // escape: back to the inventory menu
 if (item == "all")
 {
-clear_inventory();
-speak_buffer("All items taken.", "misc");
+for (uint i = 0; i < keys.length(); i++) if (free_carried_tab(keys[i]) == tab) give_item(keys[i], -item_count(keys[i]));
+speak_buffer("All " + free_item_tab_plural(tab) + " taken.", "misc");
 return true;
 }
 int n = free_ask_number("Take items", "How many?", 1, 1000);
@@ -988,9 +1075,9 @@ free_reserve_unlimited[w] = m.selected_item_id == "unlimited";
 speak_buffer(free_reserve_unlimited[w] ? "Your " + gun + " now has unlimited rounds." : "Your " + gun + " no longer has unlimited rounds.", "misc");
 return true;
 }
-/* Set items: every item kind (not only what you carry), all items, back, keys through the color menu; "How many do you want?" 0 to 1000, then exactly that many, 0 removing it. All items
-(and all keys) set every kind, every key color, so 0 empties the inventory. True once set, with a line in misc. */
-int free_set_focus = -1;
+/* Set items: the item tabs, every item kind (not only what you carry), keys through the color menu; "How many do you
+want?" 0 to 1000, then exactly that many, 0 removing it. A tab's all (and all keys) sets every kind in it, every key
+color, so 0 empties that tab. True once set, with a line in misc. */
 // Exactly amount of an inventory item, by give_item()'s difference.
 void free_set_item(const string&in item, int amount)
 {
@@ -1009,16 +1096,12 @@ free_set_item(type.substr(0, type.length() - 1), amount); // "health_potions" is
 }
 bool free_set_items()
 {
-setupmenu();
-m.intro_text = "Choose the item you'd like to set.";
 string[] ids = free_inventory_ids();
-m.add_item("all items", "all"); // first
-for (uint i = 0; i < ids.length(); i++) m.add_item(free_inventory_name(ids[i]), ids[i]);
-m.add_item("back", "back");
-int mres = m.run(free_set_focus, false, free_set_focus >= 0);
-if (mres < 0 or m.selected_item_id == "back") return false;
-free_set_focus = mres;
-string type = m.selected_item_id;
+string[] labels;
+for (uint i = 0; i < ids.length(); i++) labels.insert_last(free_inventory_name(ids[i]));
+int tab = -1;
+string type = free_item_menu("Choose the item you'd like to set.", ids, labels, false, free_set_tab, free_set_line, tab);
+if (type == "") return false; // escape: back to the inventory menu
 string key = "";
 if (type == "keys")
 {
@@ -1033,8 +1116,8 @@ return false;
 }
 if (type == "all")
 {
-for (uint i = 0; i < ids.length(); i++) free_set_kind(ids[i], n);
-speak_buffer("You now have " + n + " of each item.", "misc");
+for (uint i = 0; i < ids.length(); i++) if (free_item_tab(ids[i]) == tab) free_set_kind(ids[i], n);
+speak_buffer("You now have " + n + " of each " + free_item_tab_singular(tab) + ".", "misc");
 return true;
 }
 if (key != "" and key != "keys")
