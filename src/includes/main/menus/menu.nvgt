@@ -138,7 +138,9 @@ if(file_exists(docks_dir+"main/"+all_files[i])) files.insert_last(all_files[i]);
 }
 if(files.length()==0)
 {
+m.fade_music(); // only for the dialog
 dlgmessage_return("There are no documents yet.");
+m.play_music(); // and back again once the dialog closes
 return;
 }
 setupmenu(true);
@@ -164,7 +166,9 @@ while(true)
 string[] topics=find_files(docks_dir+"game/*.txt");
 if(topics.length()==0)
 {
+m.fade_music(); // only for the dialog
 dlgmessage_return("There are no documents yet.");
+m.play_music();
 return;
 }
 topics.sort_ascending();
