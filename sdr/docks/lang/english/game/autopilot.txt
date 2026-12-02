@@ -59,4 +59,4 @@ Chaos, from 1 in 10 up to 1 in 2.
 
 After a mistake, it hesitates over that kind of action for a moment, as a person does after a fumble. At slow speeds that rarely matters, but at top speed it often means a hit.
 With rhythmic steps, its steps go wrong at a fifth of those chances, in the ways yours can: a missed beat it catches, a stall that lets it be dragged, or a rush that trips it. While it's dragged, it sometimes flounders, too slow or frozen, and either snaps out of it just in time or falls off the back of the belt.
-Its difficulty is separate from the run's own, which you choose with modify player difficulty.
+Its difficulty is separate from the run's own, which you choose with modify running difficulty.

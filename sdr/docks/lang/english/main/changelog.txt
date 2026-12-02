@@ -1,3 +1,5 @@
+New in 3.5.
+Made it so the free run console's modify player difficulty is now called modify running difficulty, along with what it tells you and its line in view current setup.
 New in 3.4.
 Made it so every volume slider in the settings menu now sits in a volume tab of its own, from the game ambience and character volumes to the menu music and master volumes.
 Made it so the menu music now starts at full volume, 100 percent, when you first play or reset your settings.

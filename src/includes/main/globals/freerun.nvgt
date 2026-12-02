@@ -23,7 +23,7 @@ string free_death_mode = "normal"; // "normal", "no" or "practice" deaths; norma
 bool free_hints = false;
 bool free_heartbeat_on = true; // modify heartbeat: heard or silent (heartbeat_check(), heartbeat.nvgt)
 int free_lives = starting_lives; // the lives a practice death gives back (modify player lives sets them)
-int free_level = -1; // modify player difficulty: an index into difficulty_names, or -1 for no difficulty (scaling_level(), difficulty.nvgt)
+int free_level = -1; // modify running difficulty: an index into difficulty_names, or -1 for no difficulty (scaling_level(), difficulty.nvgt)
 int free_spacing = 2; // modify spacing: an index into free_spacing_names and the tuning arrays, normal to start
 const string[] free_spacing_names = {"very close", "close", "normal", "far", "very far"};
 string free_console_focus = ""; // the console line you last chose, by its id, since which lines show changes as you start running or draw a gun
@@ -204,7 +204,7 @@ free run counts nothing. From the console it says what it's currently set to and
 bool choose_free_difficulty(bool console = false)
 {
 setupmenu();
-m.intro_text = console ? "Choose your player difficulty. Currently set to " + free_level_name() + "." : "Choose a difficulty for your free run.";
+m.intro_text = console ? "Choose your running difficulty. Currently set to " + free_level_name() + "." : "Choose a difficulty for your free run.";
 m.add_item("none", "none");
 for (uint i = 0; i < difficulty_names.length(); i++) m.add_item(difficulty_names[i], "" + i);
 m.add_item("back", "back");
@@ -221,10 +221,10 @@ int top = run_top_step_time();
 if (free_speed_mode == "normal" and step_time < top)
 {
 step_time = top;
-speak_buffer("Player difficulty set to " + free_level_name() + ", and your speed slowed to " + tenths_text(int(round(10000.0 / top, 0))) + " steps a second.", "misc");
+speak_buffer("Running difficulty set to " + free_level_name() + ", and your speed slowed to " + tenths_text(int(round(10000.0 / top, 0))) + " steps a second.", "misc");
 return;
 }
-speak_buffer("Player difficulty set to " + free_level_name() + ".", "misc"); // "Player difficulty set to none."
+speak_buffer("Running difficulty set to " + free_level_name() + ".", "misc"); // "Running difficulty set to none."
 }
 /* A mid-run environment choice: held in one, it moves you there at once ("You've entered ..."), or says you'll stay;
 random, switching resumes, and it says so. */
@@ -310,7 +310,7 @@ string[] free_setup_lines()
 string[] lines;
 lines.insert_last(stat_line("belt", free_moving ? "running" : "standing still"));
 lines.insert_last(stat_line("running speed", free_speed_text()));
-lines.insert_last(stat_line("player difficulty", free_level_name()));
+lines.insert_last(stat_line("running difficulty", free_level_name()));
 lines.insert_last(stat_line("spacing", free_spacing_names[free_spacing]));
 lines.insert_last(stat_line("death mode", free_death_mode + " deaths"));
 lines.insert_last(stat_line("footsteps", footsteps_on ? "heard" : "silent"));
@@ -593,7 +593,7 @@ free_tab_item(settings_labels, settings_ids, "modify death mode", "death");
 if (env_names().length() > 1) free_tab_item(settings_labels, settings_ids, "modify environment", "env"); // nothing to choose with only one
 free_tab_item(settings_labels, settings_ids, "modify footsteps", "footsteps");
 free_tab_item(settings_labels, settings_ids, "modify heartbeat", "heartbeat");
-free_tab_item(settings_labels, settings_ids, "modify player difficulty", "difficulty"); // the run's own difficulty, apart from the autopilot's
+free_tab_item(settings_labels, settings_ids, "modify running difficulty", "difficulty"); // the run's own difficulty, apart from the autopilot's
 free_tab_item(settings_labels, settings_ids, "modify practice hints", "hints");
 free_tab_item(settings_labels, settings_ids, "modify running speed", "speed");
 free_tab_item(settings_labels, settings_ids, "modify spacing", "spacing");
