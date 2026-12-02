@@ -158,7 +158,7 @@ swing_weapon = w;
 swing_windup = int(current_fire_gap(melee_swing_times[w]));
 firetimer.restart();
 p.play_stationary(get_pack_sound(weapon_folder(w) + "*fire*"), false);
-p.play_stationary(get_pack_sound(voice_folder() + "*swing*"), false); // the character gender's swing1-3 (player.nvgt)
+play_voice("swing"); // the character gender's swing1-3 (player.nvgt)
 stat_add("melee_swings");
 rhythm_action(false);
 }

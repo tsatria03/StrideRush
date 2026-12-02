@@ -789,6 +789,7 @@ Language=Language
 Enable checking for game updates at startup=Enable checking for game updates at startup
 Reset settings=Reset settings
 Game ambience volume,=Game ambience volume,
+Game character volume,=Game character volume,
 Game footsteps volume,=Game footsteps volume,
 Game heartbeat volume,=Game heartbeat volume,
 Game music volume,=Game music volume,

@@ -122,7 +122,7 @@ end_run_hit();
 return;
 }
 windpool.play_2d(hit_clip, 0, me.x, 0, w.meet_x, false);
-if (blow != blow_shielded) p.play_stationary(get_pack_sound(voice_folder() + "*hit*"), false);
+if (blow != blow_shielded) play_voice("hit");
 if (!braced)
 {
 wind_shove(shove_dir(w));

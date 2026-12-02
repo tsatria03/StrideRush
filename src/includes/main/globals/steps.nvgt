@@ -395,7 +395,7 @@ hit_fall_played = true; // the death plays over it, with no second fall after (e
 end_run_hit();
 return;
 }
-if (blow != blow_shielded) p.play_stationary(get_pack_sound(voice_folder() + "*hit*"), false);
+if (blow != blow_shielded) play_voice("hit");
 }
 /* A stumble (the same foot twice) or a trip (stepping far too fast): on a hazard's or floor breaker's ledge you drop in
 (ledge_slip(), hazard.nvgt); otherwise the ground's trip and rhythm_trip_percents of your full health for the level, a worn shield
@@ -415,7 +415,7 @@ if (blow == blow_fatal)
 end_run_hit();
 return true;
 }
-if (blow != blow_shielded) p.play_stationary(get_pack_sound(voice_folder() + "*hit*"), false);
+if (blow != blow_shielded) play_voice("hit");
 trip_length = rhythm_clip_length(slot);
 return false;
 }

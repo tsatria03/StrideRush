@@ -151,7 +151,7 @@ end_run_hit();
 return;
 }
 insectpool.play_2d(hit_clip, 0, me.x, 0, me.x, false);
-if (blow != blow_shielded) p.play_stationary(get_pack_sound(voice_folder() + "*hit*"), false);
+if (blow != blow_shielded) play_voice("hit");
 }
 /* Called from a clap (empty_hand_sound() in forcefield.nvgt): a clap doesn't scare an insect, it sets it off. The nearest
 unspent insect within the hands' reach (the window a clap scares an animal from) rushes at you, in half the time it would

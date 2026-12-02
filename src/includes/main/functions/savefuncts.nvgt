@@ -28,6 +28,10 @@ if(st.d.exists("footstep_volume"))
 {
 footstep_volume=st.read_int("footstep_volume");
 }
+if(st.d.exists("character_volume"))
+{
+character_volume=st.read_int("character_volume");
+}
 sound_master_volume = master_volume; // set at every launch
 if(st.d.exists("menuwrap"))
 {
@@ -316,6 +320,7 @@ st.add("ambience_volume",ambience_volume);
 st.add("master_volume",master_volume);
 st.add("heartbeat_volume",heartbeat_volume);
 st.add("footstep_volume",footstep_volume);
+st.add("character_volume",character_volume);
 st.add("menuwrap",menuwrap);
 st.add("first_letter",first_letter);
 st.add("side_scrolling",side_scrolling);

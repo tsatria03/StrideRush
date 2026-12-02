@@ -64,7 +64,7 @@ duckcooldowntimer.restart();
 jump_state = 1;
 jumptimer.restart();
 p.play_stationary(get_pack_sound("main/misc/player/global/*jump*"), false);
-p.play_stationary(get_pack_sound(voice_folder() + "*rise*"), false);
+play_voice("rise");
 }
 // Landing from a jump: the landing sounds, and a Down still held starts a crouch.
 void player_land()
@@ -87,7 +87,7 @@ if (you_play() and controls.action_down("duck") and can_duck()) start_duck(); //
 pass false, so only the tile is heard. */
 void play_landing(bool with_player_sound = true)
 {
-if (with_player_sound) p.play_stationary(get_pack_sound(voice_folder() + "*land*"), false);
+if (with_player_sound) play_voice("land");
 string folder = tile_folder(me.x); // a ledge's own land, or the surface's (surface.nvgt)
 if (folder != "") p.play_stationary(get_pack_sound(folder + "*land*"), false);
 }
@@ -134,4 +134,11 @@ p.play_stationary(get_pack_sound("main/misc/player/global/unduck*"), false);
 string voice_folder()
 {
 return character_gender == 1 ? "main/misc/player/gender/female/" : "main/misc/player/gender/male/";
+}
+/* One of the character's own sounds, from the gender folder: death, hit, land, rise or swing, at character_volume, in
+dB from min_volume to 0, set only by the Game tab's "Game character volume," slider. */
+int character_volume = 0;
+int play_voice(const string&in clip)
+{
+return p.play_stationary_extended(get_pack_sound(voice_folder() + "*" + clip + "*"), false, 0, 0, character_volume, 100, false);
 }

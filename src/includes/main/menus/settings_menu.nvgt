@@ -8,7 +8,7 @@ void settingsmenu(bool ingame = false)
 {
 bool new_ask = ask_quit_on_escape, new_wrap = menuwrap, new_letter = first_letter, new_position = speak_menu_position, new_scroll = side_scrolling, new_fade = fademode == 1, new_behind = behind_pitch, new_hrtf = hrtf, new_loop = loop_previews, new_variants = variant_descriptions, new_updates = auto_check_updates, new_death_results = show_death_results, new_death_copy = show_death_copy_export, new_practice_retry = show_practice_retry, new_vibration = joystick_vibration, new_mute_audio = mute_audio_unfocused, new_mute_speech = mute_speech_unfocused, new_gives = item_give_sounds;
 // The volume sliders, in dB from min_volume to 0, shown as 0 to 100 percent.
-int new_amb_vol = ambience_volume, new_step_vol = footstep_volume, new_mus_vol = music_volume, new_heart_vol = heartbeat_volume, new_menu_vol = menumusvolume, new_master_vol = master_volume;
+int new_amb_vol = ambience_volume, new_char_vol = character_volume, new_step_vol = footstep_volume, new_mus_vol = music_volume, new_heart_vol = heartbeat_volume, new_menu_vol = menumusvolume, new_master_vol = master_volume;
 int new_gender = character_gender, new_health_fmt = health_format, new_shield_fmt = shield_format; // the readout formats (lives.nvgt's format_readout())
 string new_language = language; // the General tab's Language list (translation.nvgt)
 int tab_shown = 0; // opens on the first tab: General from the main menu, Game from F2
@@ -50,9 +50,11 @@ setform.assign_to_tab(updates_box, tabs, tab_general);
 reset_btn = setform.create_button("&Reset settings");
 setform.assign_to_tab(reset_btn, tabs, tab_general);
 }
-// The Game tab: the volume sliders first (ambience, footsteps, heartbeat, music), then the checkboxes.
+// The Game tab: the volume sliders first (ambience, character, footsteps, heartbeat, music), then the checkboxes.
 int amb_vol_slider = setform.create_slider("Game ambience volume,", new_amb_vol + 100, 0, 100, "percent", 1);
 setform.assign_to_tab(amb_vol_slider, tabs, tab_game);
+int char_vol_slider = setform.create_slider("Game character volume,", new_char_vol + 100, 0, 100, "percent", 1);
+setform.assign_to_tab(char_vol_slider, tabs, tab_game);
 int step_vol_slider = setform.create_slider("Game footsteps volume,", new_step_vol + 100, 0, 100, "percent", 1);
 setform.assign_to_tab(step_vol_slider, tabs, tab_game);
 int heart_vol_slider = setform.create_slider("Game heartbeat volume,", new_heart_vol + 100, 0, 100, "percent", 1);
@@ -175,6 +177,7 @@ if (health_fmt_now >= 0) new_health_fmt = health_fmt_now;
 int shield_fmt_now = setform.get_list_position(shield_fmt_list);
 if (shield_fmt_now >= 0) new_shield_fmt = shield_fmt_now;
 new_amb_vol = int(setform.get_slider(amb_vol_slider)) - 100;
+new_char_vol = int(setform.get_slider(char_vol_slider)) - 100;
 new_mus_vol = int(setform.get_slider(mus_vol_slider)) - 100;
 new_heart_vol = int(setform.get_slider(heart_vol_slider)) - 100;
 new_step_vol = int(setform.get_slider(step_vol_slider)) - 100;
@@ -212,7 +215,7 @@ if (!ingame) joystick_vibration = new_vibration;
 character_gender = new_gender;
 health_format = new_health_fmt;
 shield_format = new_shield_fmt;
-apply_volume_settings(new_amb_vol, new_mus_vol, new_heart_vol, new_menu_vol, new_master_vol, new_step_vol); // volumes change only on save
+apply_volume_settings(new_amb_vol, new_mus_vol, new_heart_vol, new_menu_vol, new_master_vol, new_step_vol, new_char_vol); // volumes change only on save
 behind_pitch = new_behind;
 apply_behind_pitch();
 item_give_sounds = new_gives;
@@ -258,6 +261,7 @@ new_health_fmt = health_format;
 new_shield_fmt = shield_format;
 new_language = language;
 new_amb_vol = ambience_volume;
+new_char_vol = character_volume;
 new_mus_vol = music_volume;
 new_heart_vol = heartbeat_volume;
 new_step_vol = footstep_volume;
@@ -326,6 +330,7 @@ music_volume = music_start_volume;
 ambience_volume = ambience_start_volume;
 heartbeat_volume = 0;
 footstep_volume = 0;
+character_volume = 0;
 master_volume = 0;
 sound_master_volume = master_volume;
 menuwrap = false;
@@ -385,12 +390,14 @@ writepreffs();
 dlg("Sound device set to " + soundcard + ".");
 }
 /* Save settings's volumes, each in dB from min_volume to 0: the run's ambience and music, heard at once if a run is
-playing them (F2 mid-run), the heartbeat from its next beat, the footsteps from the next step, the menu music, and the
-master through the engine's sound_master_volume. writepreffs() after it saves them with the rest. */
-void apply_volume_settings(int amb, int mus, int heart, int menu, int master, int step)
+playing them (F2 mid-run), the heartbeat from its next beat, the footsteps from the next step, the character's sounds
+from the next one, the menu music, and the master through the engine's sound_master_volume. writepreffs() after it
+saves them with the rest. */
+void apply_volume_settings(int amb, int mus, int heart, int menu, int master, int step, int voice)
 {
 heartbeat_volume = heart; // the next beat plays at it
 footstep_volume = step; // and the next step
+character_volume = voice; // and the character's next sound (play_voice(), player.nvgt)
 ambience_volume = amb;
 if (ambslot > -1) ambpool.update_sound_start_values(ambslot, 0, ambience_volume, 100);
 music_volume = mus;
