@@ -9,7 +9,7 @@ After a section is built, walk the dev through testing it one step at a time. Ea
 
 **Why:** the dev asked for this on 2026-11-01 after getting an 11-step Section 1 checklist in one message. They test by screen reader while the game is running, and a long list is hard to follow between the game and the chat. Their CookieCraze project has the same rule.
 
-Never put a test step in a build summary (dev, 2026-11-02). End the summary by asking whether they're ready for the test steps, and give Test 1 only after they say yes. The dev was handed a test inside the summary for the spike and mine countdowns and asked for this.
+Never put a test step in a build summary (dev, 2026-11-02). Not even a one-line description of the test beside "Are you ready?": the dev tests straight from whatever the summary shows and then reports it passed (2026-12-01, 3.5's trip lock: "it passed since you already showed it in the message."). If a step slips into a summary anyway, take their pass as the result. End the summary by asking whether they're ready for the test steps, and give Test 1 only after they say yes. The dev was handed a test inside the summary for the spike and mine countdowns and asked for this.
 
 **How to apply:**
 - A build or fix turn ends with the summary, "Files changed:", the relaunch note, then "Are you ready for the test steps?" No test steps in that turn. Say how many tests there are in that question, such as "There are 4. Are you ready for the test steps?" (dev, 2026-11-29: "Please tell me how many test steps there are from now on").

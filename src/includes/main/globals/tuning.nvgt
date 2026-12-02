@@ -165,7 +165,7 @@ const int rhythm_fall_time = 4000;
 const int rhythm_fall_min = 8;
 const int[] rhythm_fall_percents = {20, 40, 60, 80, 100};
 const int[] rhythm_trip_percents = {2, 4, 6, 8, 10};
-const int rhythm_trip_lock = 2000;
+const int rhythm_trip_lock = 1000;
 const int rhythm_trip_guard = 5000;
 /* The schedule: on easy to insane, each of these types and items joins the mix once the belt reaches its step time, in
 the same order as schedule_types. Anything not listed is in from the start: hazards, spikes and mines, health potions,

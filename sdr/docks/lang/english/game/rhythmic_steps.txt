@@ -24,7 +24,7 @@ After about 4 seconds of dragging without a good step, you fall off the back of 
 Stumbles and trips.
 
 Stepping with the same foot twice is a stumble, and stepping far too fast is a trip. Either one plays the ground's trip and takes some of your full health: 2 percent on easy, 4 on medium, 6 on hard, 8 on insane and 10 on chaos, a worn shield taking it as any blow.
-A stumble starts a drag straight away, after the trip sound, and pressing that foot again does nothing until you step with the other one. A trip locks only your feet for 2 seconds, while everything else still works, since the belt keeps carrying you, then you start fresh, and rushing again in the next few seconds only costs you your footsteps, not another trip.
+A stumble starts a drag straight away, after the trip sound, and pressing that foot again does nothing until you step with the other one. A trip locks only your feet for 1 second, while everything else still works, since the belt keeps carrying you, then you start fresh, and rushing again in the next few seconds only costs you your footsteps, not another trip.
 On a ledge before a hazard or a floor breaker, a stumble or a trip drops you into it, as switching lanes there does.
 
 Speeds and unlocks.
