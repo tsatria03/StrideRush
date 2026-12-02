@@ -20,6 +20,9 @@ bool[] trigger_released(2, false);
 silently; only changes after that are spoken. */
 void start_joystick()
 {
+/* First, before anything here can fail: every menu, form and dialog's per-frame checks, focus muting among them, run
+through this hook, which returns early with no joystick, so a missing or broken joystick.ini leaves them working. */
+@form_frame_hook = joystick_menu_frame;
 string jpath = joystick_ini_path;
 if (!file_exists(jpath))
 {
@@ -36,7 +39,6 @@ sdl_set_hint("SDL_JOYSTICK_HIDAPI_PS5_RUMBLE", "1"); // a PlayStation 5 controll
 @joy = joystick();
 controls.set_joystick(joy);
 @controls.extra_button = stick_button;
-@form_frame_hook = joystick_menu_frame;
 joy_announced = joy.active;
 joy_check_timer.restart();
 }

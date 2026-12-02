@@ -1,4 +1,5 @@
 New in 3.5.
+Fixed a bug where without a working joystick.ini file, muting the audio when the game is not in focus only worked during a run, so the menus could stay silent after you came back to the game.
 Made it so the achievements menu now tells you there are no achievements yet when it has none to show, such as when the achievements file is missing, instead of showing an empty list.
 Made it so the menu music now fades out while the documentation menu tells you there are no documents yet.
 Made it so a trip with rhythmic steps now locks your feet for 1 second instead of 2.
