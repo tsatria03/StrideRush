@@ -106,6 +106,8 @@ free_set_tab = 0;
 free_set_line = "";
 free_take_tab = 0;
 free_take_line = "";
+free_powerup_tab = ""; // and give powerup's, on bad
+free_powerup_line = "";
 free_key_focus = -1;
 }
 /* A replay or restart: the same free run again, standing still at the start, with the same speed,
@@ -481,21 +483,44 @@ if (free_give_powerup()) return true;
 }
 return false;
 }
-/* Give powerup: "Choose a powerup to start." with the 16 in their pairs, good first (the shield pair only
-with a shield worn, as on the belt; a free run always brings gold packs, so the gold pair is always there), then back. The chosen one starts as a collected one does, powerget and its name in
-the powerups buffer, for powerup_time, replacing its kind (apply_powerup(), powerup.nvgt), but counts no statistic. */
+/* Give powerup: "Choose a powerup to start." in two tabs, as the player shop's, bad then good (each pair's second is the
+bad one), each alphabetical (the shield pair only with a shield worn, as on the belt; a free run always brings gold
+packs, so the gold pair is always there). No back item: escape steps back to modify player specials. It reopens on the
+tab and line last chosen. The chosen one starts as a collected one does, powerget and its name in the powerups buffer,
+for powerup_time, replacing its kind (apply_powerup(), powerup.nvgt), but counts no statistic. */
+string free_powerup_tab = "";
+string free_powerup_line = "";
 bool free_give_powerup()
 {
 setupmenu();
 m.intro_text = "Choose a powerup to start.";
+m.tab_caption = "Category";
+int bad_tab = m.add_tab("bad");
+int good_tab = m.add_tab("good");
+string[][] tab_names(2);
 for (uint i = 0; i < powerup_names.length(); i++)
 {
 if (!shield_worn and powerup_name_kinds[i] == powerup_kind_shield) continue;
-m.add_item(powerup_names[i], "" + i);
+tab_names[i % 2 == 0 ? 1 : 0].insert_last(powerup_names[i]); // even the good, odd the bad
 }
-m.add_item("back", "back");
-int mres = m.run();
-if (mres < 0 or m.selected_item_id == "back") return false;
+string[][] tab_ids(2);
+for (uint t = 0; t < 2; t++)
+{
+tab_names[t].sort_ascending();
+for (uint j = 0; j < tab_names[t].length(); j++)
+{
+string id = "" + powerup_names.find(tab_names[t][j]);
+m.add_item_to_tab(t == 0 ? bad_tab : good_tab, tab_names[t][j], id);
+tab_ids[t].insert_last(id);
+}
+}
+int at = free_powerup_tab == "good" ? 1 : 0;
+if (at > 0) m.set_active_tab_silent(at);
+int focus = tab_ids[at].find(free_powerup_line);
+int mres = m.run(focus, focus < 0, focus >= 0);
+if (mres < 0) return false; // escape: back to modify player specials
+free_powerup_tab = m.selected_tab == 1 ? "good" : "bad";
+free_powerup_line = m.selected_item_id;
 string get_path = get_pack_sound(powerup_folder + "*powerget*");
 if (get_path != "") p.play_stationary(get_path, false);
 apply_powerup(int(parse_int(m.selected_item_id)));
