@@ -5,7 +5,7 @@ metadata:
   type: project
 ---
 
-Moved out of CLAUDE.md on 2026-11-10 (dev: "claude.md seems pritty long ... I highly recommend splitting them into aido memmories to keep it shorter"; keep CLAUDE.md under 10,000 characters). When a version closes, add its section here at the top, and keep CLAUDE.md's "Current state" to the latest release, the next version and the open plans.
+Moved out of CLAUDE.md on 2026-11-10 (dev: "claude.md seems pritty long ... I highly recommend splitting them into aido memmories to keep it shorter"; keep CLAUDE.md under 10,000 characters). When a version's block is full, add its section here at the top (its entries and plans, never its tag or commit: the dev makes and keeps the tags from 3.6 on, [[feedback_no_release_records]]), and keep CLAUDE.md's "Current state" to the latest release, the next version and the open plans.
 
 Version numbering: minor versions hold 10 changelog entries, majors (x.0) 20; after x.9 comes (x+1).0, never x.10 ([[feedback_changelog_rules]]). Tags are V<major>.<minor>0 (V1.90, V2.00).
 

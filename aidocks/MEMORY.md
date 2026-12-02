@@ -62,10 +62,10 @@ The [[name]] links across these memories resolve to aidocks/general/<name>.md or
 - [List modified files](general/feedback_list_modified_files.md) — end editing turns with a condensed "Files changed:" (files grouped by reason with counts, not one line each), the git change count since the last commit, and a relaunch note
 - [Don't run or build the game](general/feedback_dont_run_or_build_the_game.md) — never launch or compile; the dev verifies
 - [Verify code while fixing](general/feedback_verify_code_while_fixing.md) — locate by symbol, confirm the finding, flag adjacent bugs
-- [No release records](general/feedback_no_release_records.md) — record version tags and their commits (2026-11-27), never GitHub releases; read git tags and build/version.txt for the current version
+- [No release records](general/feedback_no_release_records.md) — never record tags or GitHub releases (from 2026-12-02; tags noted through 3.5 stay as history); read build/version.txt and git tags for the current version
 - [Check git log](general/feedback_check_git_log_for_commits.md) — always check the latest commit before each section and at the start of every coding message (2026-11-28); the dev commits between turns; never commit unless asked; never split commits unless the dev says so (2026-11-30)
-- [Tag full versions](general/feedback_tag_full_versions.md) — when a changelog block reaches its last entry, ask "Shall I tag it?"; on yes, record the version, commit, tag and push (dev, 2026-11-28)
-- [Push tagged commits](general/feedback_push_tagged_commits.md) — Claude may push, or force push a moved tag, but only for tagged commits; never force push a branch (dev, 2026-11-28)
+- [Tag full versions](general/feedback_tag_full_versions.md) — the dev makes every tag (from 2026-12-02); Claude never tags, only says a full block is ready and adds its version history section, tag-free
+- [Push tagged commits](general/feedback_push_tagged_commits.md) — Claude doesn't push anymore (2026-12-02, tagging went to the dev); never force push
 - [Stage commits before big changes](general/feedback_stage_commits_before_big_changes.md) — flag a commit break point before a risky stage; before a big commit, say how many changes git shows and what they are
 - [CLAUDE.md length](general/feedback_claudemd_length.md) — lean dispatcher under 10,000 chars (40,000 until 2026-11-10); detail goes in aidocks
 - [Commit messages from the changelog](general/feedback_commit_messages_from_changelog.md) — the dev uses a feature's changelog entry as its commit message; suggest it when flagging a commit point; don't rewrite old commits unless asked

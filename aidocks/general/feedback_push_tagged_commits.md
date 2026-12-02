@@ -1,12 +1,12 @@
 ---
 name: feedback_push_tagged_commits
-description: Claude may push, and force push a moved tag, but only for tagged commits; everything else waits for the dev to push
+description: Claude doesn't push anymore (from 2026-12-02, the dev makes every tag); the dev pushes; never force push
 metadata:
   type: feedback
 ---
 
-Claude may push to GitHub, normally or with force, but only for tagged commits: pushing main up to a tagged commit, and force pushing a version tag after moving it.
+Claude doesn't push to GitHub. The only pushes it was allowed, main up to a tagged commit and a moved tag, went with tagging, which the dev now does themselves ([[feedback_tag_full_versions]]).
 
-**Why:** the dev (2026-11-28), after V3.00 was moved onto the memory commit and GitHub still had the old tag: "You are allowed to force push and or normal push, but only for tagged commits." Before this, the dev did every push.
+**Why:** the dev (2026-12-02): "I'll make all of the tags from now on." The earlier permission (2026-11-28: "You are allowed to force push and or normal push, but only for tagged commits.") came with Claude tagging.
 
-**How to apply:** push only up to the tagged commit (git push origin <tagged commit>:refs/heads/main), never untagged commits after it, and force push only the tag itself (git push --force origin V<x.y>0). Never force push a branch. Untagged work stays local for the dev to push. Commits still need the dev's ask ([[feedback_check_git_log_for_commits]]); tags are recorded in [[project_version_history]] ([[feedback_no_release_records]]).
+**How to apply:** commit only when asked, and leave every push to the dev. Never force push anything. If the dev asks for a push outright, that one push is fine.
