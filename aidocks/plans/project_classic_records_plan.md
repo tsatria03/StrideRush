@@ -1,6 +1,6 @@
 ---
 name: project_classic_records_plan
-description: OPEN (2026-12-01, for 3.5): classic endless records by level (best per level in lifetime statistics, as rhythmic endless keeps); Q&A log
+description: COMPLETE (2026-12-01, 3.5's 6th entry, 1 section): classic endless records by level (best per level in lifetime statistics, as rhythmic endless keeps); Q&A log
 metadata:
   type: project
 ---
@@ -37,3 +37,8 @@ A3 (dev): "yes". The session results end with the level's best distance, marked 
 - Docks: statistics.txt (the lifetime list and the session results). Changelog: "Added your best distance on each difficulty level to your classic endless records in lifetime statistics, and to the end of your session results, marked as a new record when a run sets it."
 - Language: template.lng regenerated, english.lng synced.
 - Tests: gameplay statistics, so test steps (endless runs short ones to set and not set a record).
+
+## Build log
+
+Section 1 BUILT (2026-12-01, on 0b9a0af): stats.nvgt classic_best[] and session_new_best, set in end_run_stats() from me.x, cleared by clear_session_stats() (the mark) and clear_lifetime_stats() (the bests); savefuncts.nvgt classic_best_<level> and session_new_best; stats_menu.nvgt five "<level> best distance" lines after the run counts, and session_stat_lines()'s last "best distance" line (not live). statistics.txt, 3.5's 6th entry; language synced (1 new line).
+- Tests: 1a (a quit run, session statistics end "best distance, N steps, a new record"), 1b (a shorter run, no mark, the best kept) and 2 (lifetime statistics, five best distance lines after the run counts) PASSED. PLAN COMPLETE (2026-12-01).

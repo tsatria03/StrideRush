@@ -94,6 +94,9 @@ lines.insert_last(stat_line("difficulty", last_run_difficulty));
 if (!live) lines.insert_last(stat_line("death outcome", end_cause_text(session_end_cause)));
 add_running_lines(lines, stats, false);
 add_obstacle_and_hit_lines(lines, stats, false);
+// Last, the level's best distance, marked when this run set it; not mid-run, before the run has ended.
+int level = difficulty_names.find(last_run_difficulty);
+if (!live and level >= 0) lines.insert_last(stat_line("best distance", rhythm_steps_text(classic_best[level], true) + (session_new_best ? ", a new record" : "")));
 return lines;
 }
 /* A copy of the session so far, with the three stats end_run_stats() only measures at the end filled in live, as
@@ -118,6 +121,8 @@ for (uint i = 0; i < difficulty_names.length(); i++)
 {
 lines.insert_last(stat_line("total " + difficulty_names[i] + " runs", thousands_text(stat_value(lifetime_stats, "runs_" + difficulty_names[i]))));
 }
+// Then each level's best distance (stats.nvgt's classic_best).
+for (uint i = 0; i < difficulty_names.length(); i++) lines.insert_last(stat_line(difficulty_names[i] + " best distance", rhythm_steps_text(classic_best[i], true)));
 add_running_lines(lines, lifetime_stats, true);
 add_obstacle_and_hit_lines(lines, lifetime_stats, true);
 // Then the timed run records, level by level (timerun.nvgt).

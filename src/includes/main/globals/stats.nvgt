@@ -20,6 +20,11 @@ string last_played_date = "", last_played_time = ""; // when the last endless ru
 /* What ended the run: last_caught is the obstacle whose blow came last (stat_caught()), run_end_cause what
 ended this run ("hazards", an obstacle type, or "" for a quit or restart), and session_end_cause the last run's, saved. */
 string last_caught = "", run_end_cause = "", session_end_cause = "";
+/* Classic endless records: each level's best distance in steps (0 for none yet), from end_run_stats(), so only counted
+runs; session_new_best marks the last run as having set its level's best, for its results. Saved in saves/game.srf as
+classic_best_<level> and session_new_best. */
+int[] classic_best = {0, 0, 0, 0, 0};
+bool session_new_best = false;
 // Which kind caught you, where a type has kinds: "real" or "fake" for doors, "bird" or "dog" for animals, for the practice death dialog.
 string last_caught_kind = "";
 
@@ -79,6 +84,8 @@ void end_run_stats()
 {
 if (!stats_counting) return;
 session_stats.set("steps", int64(me.x));
+session_new_best = int(me.x) > classic_best[run_difficulty]; // the level's best distance (any ending, as every stat here)
+if (session_new_best) classic_best[run_difficulty] = int(me.x);
 session_stats.set("time_running", int64(runtimer.elapsed)); // runtimer pauses with the game, so paused time isn't counted
 // The top speed in tenths of a step a second (C's measure); step_time only ever gets faster, so its last value is the top.
 session_stats.set("top_speed", int64(round(10000.0 / step_time, 0)));
@@ -109,12 +116,14 @@ session_stats.delete_all();
 has_session = false;
 last_run_difficulty = "";
 session_end_cause = "";
+session_new_best = false;
 }
 // Every total, the runs per difficulty and the last played date and time; the difficulty unlocks are separate.
 void clear_lifetime_stats()
 {
 lifetime_stats.delete_all();
 best_runs.delete_all(); // the best runs go with the lifetime
+for (uint i = 0; i < classic_best.length(); i++) classic_best[i] = 0; // and the classic endless records
 clear_timed_records(); // and the timed run records, listed with it; the timed level unlocks stay (timerun.nvgt)
 clear_rhythm_records(); // and the rhythmic records; their unlocks stay too (steprecords.nvgt)
 last_played_date = "";

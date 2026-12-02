@@ -910,6 +910,7 @@ last played date=last played date
 last played time=last played time
 total runs played=total runs played
 total * runs=total $1 runs
+* best distance=$1 best distance
 total *=total $1
 steps ran=steps ran
 top speed=top speed

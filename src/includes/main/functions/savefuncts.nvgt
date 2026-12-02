@@ -207,6 +207,12 @@ if (gs.d.exists("last_run_difficulty")) last_run_difficulty = gs.read_string("la
 if (gs.d.exists("last_played_date")) last_played_date = gs.read_string("last_played_date");
 if (gs.d.exists("last_played_time")) last_played_time = gs.read_string("last_played_time");
 if (gs.d.exists("session_end_cause")) session_end_cause = gs.read_string("session_end_cause");
+// The classic endless records (stats.nvgt): each level's best distance, and whether the last run set its level's.
+for (uint i = 0; i < difficulty_names.length(); i++)
+{
+if (gs.d.exists("classic_best_" + difficulty_names[i])) classic_best[i] = gs.read_int("classic_best_" + difficulty_names[i]);
+}
+if (gs.d.exists("session_new_best")) session_new_best = gs.read_bool("session_new_best");
 // The achievements (achievements.nvgt, loaded first): each earned id as "ach_<id>", and each best run as "best_<stat>".
 for (uint i = 0; i < achievements.length(); i++)
 {
@@ -285,6 +291,8 @@ gs.add("last_run_difficulty", last_run_difficulty);
 gs.add("last_played_date", last_played_date);
 gs.add("last_played_time", last_played_time);
 gs.add("session_end_cause", session_end_cause);
+for (uint i = 0; i < difficulty_names.length(); i++) gs.add("classic_best_" + difficulty_names[i], classic_best[i]);
+gs.add("session_new_best", session_new_best);
 for (uint i = 0; i < achievements.length(); i++)
 {
 gs.add("ach_" + achievements[i].id, achievement_earned(achievements[i])); // false too, so clearing all progress takes it off the save

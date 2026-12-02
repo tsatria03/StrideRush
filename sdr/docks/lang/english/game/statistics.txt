@@ -5,7 +5,7 @@ View game statistics, in the game menu, keeps track of how you play. Only endles
 The statistics menu.
 
 Achievement statistics comes first, with how many achievements you've unlocked and how far you've got with each, as described under achievements.
-Session statistics shows your last endless run, starting with its difficulty and its death outcome, which names the obstacle that killed you, or says none if you quit or restarted. Lifetime statistics adds up every endless run you've played, starting with when you last played and how many runs you've played on each difficulty.
+Session statistics shows your last endless run, starting with its difficulty and its death outcome, which names the obstacle that killed you, or says none if you quit or restarted. Session statistics ends with your best distance on that run's difficulty, marked as a new record when that run set it. Lifetime statistics adds up every endless run you've played, starting with when you last played, how many runs you've played on each difficulty, and your best distance on each difficulty.
 Each stat is a short label and its value, such as "steps ran, 87", or "total steps ran, 4,000" in the lifetime list.
 
 What's counted.
