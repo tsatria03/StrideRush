@@ -1,4 +1,5 @@
 New in 3.6.
+Made it so menus now wrap around at either end and let you jump to an item by its first letter by default, for new players and after you reset your settings.
 Made it so the game now goes silent and stops speaking while you're in another window by default, for new players and after you reset your settings.
 Made it so the learn sounds menu no longer loops the sounds you play or tells you when a sound has several versions by default, for new players and after you reset your settings.
 Made it so modes.ini is now written again with the game's own values whenever it's missing when the game starts, so deleting it gives you a fresh copy to edit.

@@ -10,8 +10,8 @@ bool up_and_down=true;
 bool left_and_right=false;
 bool home_and_end=false;
 
-bool menuwrap=false;
-bool first_letter=false;
+bool menuwrap=true; // on by default
+bool first_letter=true; // on by default
 bool side_scrolling=false;
 bool speak_menu_position=false;
 
