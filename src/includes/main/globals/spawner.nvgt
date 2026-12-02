@@ -56,7 +56,7 @@ if (type == "combinations" and free_pair_next >= 0)
 next_combo_first = combo_pair_first(free_pair_next);
 next_combo_second = combo_pair_second(free_pair_next);
 }
-else if (type == "combinations" and !choose_combo()) type = "";
+else if (type == "combinations" and !choose_combo(free_pair_next == free_pair_random_normal ? 1 : (free_pair_next == free_pair_random_reverse ? 2 : 0))) type = ""; // random, in one order or either
 return type;
 }
 /* Practice's own choices (doors, mixed obstacles, trampolines), otherwise one obstacle type from available_obstacles():

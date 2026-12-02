@@ -19,8 +19,12 @@ int hp = 0; // a set health for breakable kinds, or 0
 int lane = free_lane_random; // a lane kind's lane: random, your lane, or lane_left to lane_right
 int pair = -1; // combinations: a chosen pair's number (combo_pair_first(), combo.nvgt), or -1 for random pairs
 }
-// The chosen pair of the combinations being placed, or -1 for a random one; set beside free_hp_next.
+/* The chosen pair of the combinations being placed (combo_pair_first(), combo.nvgt: even numbers the normal order, odd the
+reverse), or a random one: -1 in either order, free_pair_random_normal or free_pair_random_reverse in one; set beside
+free_hp_next. */
 int free_pair_next = -1;
+const int free_pair_random_normal = -2;
+const int free_pair_random_reverse = -3;
 // A pair's spoken name from the obstacle singulars, first part first, such as "force field, fake wall".
 string free_pair_name(int pair)
 {
@@ -32,6 +36,8 @@ return first + ", " + second;
 string free_entry_name(const string&in type, const string&in group, int pair, int amount = 2)
 {
 string name = free_kind_name(type, group, amount);
+if (pair == free_pair_random_normal) return "normal " + name; // "5 normal combinations added."
+if (pair == free_pair_random_reverse) return "reverse " + name;
 return pair >= 0 ? free_pair_name(pair) + " " + name : name;
 }
 /* The lane an entry's barriers, items, vehicles, aircrafts and trampolines come in (free_lane_kinds): random as usual, your lane
@@ -484,21 +490,39 @@ if (type == "") return false;
 int pair = -1;
 if (type == "combinations")
 {
-/* Which pair: those this environment can make, each then its reverse, then random combinations, then back. Back
-and escape both cancel, as the add flow's other questions do. */
+/* Which pair, in two tabs as the player shop's: normal, each pair in its first order, and reverse, each turned round;
+each with the pairs this environment can make, then random, a random pair in that order, last. No back item:
+escape cancels, as the add flow's other questions do. It reopens on the tab and line last chosen. */
 setupmenu();
 m.intro_text = "Choose the combination.";
+m.tab_caption = "Category";
+string[][] tab_ids(2);
+int normal_tab = m.add_tab("normal");
+int reverse_tab = m.add_tab("reverse");
 for (int i = 0; i < combo_pair_count(); i++)
 {
-if (combo_pair_ready(i)) m.add_item(free_pair_name(i), "" + i);
+if (!combo_pair_ready(i)) continue;
+int t = i % 2; // even the normal order, odd the reverse
+m.add_item_to_tab(t == 0 ? normal_tab : reverse_tab, free_pair_name(i), "" + i);
+tab_ids[t].insert_last("" + i);
 }
-m.add_item("random combinations", "-1");
-m.add_item("back", "back");
-if (m.run() < 0 or m.selected_item_id == "back")
+m.add_item_to_tab(normal_tab, "random", "" + free_pair_random_normal); // last in each tab
+m.add_item_to_tab(reverse_tab, "random", "" + free_pair_random_reverse);
+tab_ids[0].insert_last("" + free_pair_random_normal);
+tab_ids[1].insert_last("" + free_pair_random_reverse);
+string last_tab = "", last = "";
+free_kind_focus.get("combination tab", last_tab);
+free_kind_focus.get("combination", last);
+int at = last_tab == "reverse" ? 1 : 0;
+if (at > 0) m.set_active_tab_silent(at);
+int focus = tab_ids[at].find(last);
+if (m.run(focus, focus < 0, focus >= 0) < 0)
 {
 speak("canceled");
 return false;
 }
+free_kind_focus.set("combination tab", m.selected_tab == 1 ? "reverse" : "normal");
+free_kind_focus.set("combination", m.selected_item_id);
 pair = int(parse_int(m.selected_item_id));
 }
 int count = free_ask_number("Add " + what, "How many?", 1, 1000);

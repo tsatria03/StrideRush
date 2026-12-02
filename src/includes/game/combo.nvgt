@@ -88,12 +88,13 @@ bool combo_pair_ready(int pair)
 return combo_part_ready(combo_pair_first(pair)) and combo_part_ready(combo_pair_second(pair));
 }
 /* Picks a pair the run can have now into next_combo_first and next_combo_second, from the first-order pairs, the reversed
-ones, or both (a normal run). False when none is ready. */
-bool choose_combo()
+ones, or both (a normal run). only narrows it, for a free run's random pick in one order (freebelt.nvgt): 1 the first
+order (normal) only, 2 the reversed only. False when none is ready. */
+bool choose_combo(int only = 0)
 {
 string[] firsts, seconds;
-bool forward = spawn_only != "combinations_reverse";
-bool reverse = spawn_only != "combinations";
+bool forward = spawn_only != "combinations_reverse" and only != 2;
+bool reverse = spawn_only != "combinations" and only != 1;
 for (uint i = 0; i < combo_firsts.length(); i++)
 {
 if (!combo_part_ready(combo_firsts[i]) or !combo_part_ready(combo_seconds[i])) continue;
