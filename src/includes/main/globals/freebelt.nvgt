@@ -3,14 +3,15 @@ specials (powerups and slides, which are neither). spawn_only "free" sends the s
 choose_free_run()) at each spawn: a real door's key's door first, then the queue's front
 batch, then a weighted pick among the continuous rules, else nothing. Batches arrive in the order added, at the usual
 spacing for your speed; a continuous kind keeps coming, its count its share against the other continuous kinds. "all" is
-a random kind of its group each time. Fake walls, fake doors, insects, vehicles and aircrafts can carry a set health (free_hp_next, read by
+a random kind of its group each time, and an obstacle tab's all ("all_traps" and so on, free_obstacle_tab()) a random
+kind of that tab. Fake walls, fake doors, insects, vehicles and aircrafts can carry a set health (free_hp_next, read by
 their spawn functions), or 0 for the normal health for your speed; barriers, items, vehicles, aircrafts and trampolines a chosen
 lane (free_lane_next, read through free_placed_lane()); combinations a chosen pair (free_pair_next, read by
 choose_free_run()), waiting until the environment can make it. A real door comes as its key, then the door. Clearing
 a kind takes its batches and rule, and its things on the belt; clear belt takes everything (free_clear_belt()). */
 class free_entry
 {
-string type; // a kind's id, or "all"
+string type; // a kind's id, "all", or an obstacle tab's all such as "all_traps"
 string group; // "obstacle", "item" or "special"
 int count; // a batch: how many are left; a continuous rule: its share
 int full = 0; // a batch's count as added, for a replay
@@ -62,8 +63,35 @@ return lane == free_lane_random ? "" : ", in " + free_lane_text(lane);
 // Does an add of this kind (or all of a group) bring something that sits in a lane?
 bool free_has_lane(const string&in type, const string&in group)
 {
-if (type != "all") return free_lane_kinds.find(type) >= 0;
-return group == "obstacle" or group == "item";
+if (type == "all") return group == "obstacle" or group == "item";
+string tab = free_all_tab(type);
+if (tab != "")
+{
+for (uint i = 0; i < free_lane_kinds.length(); i++) if (free_obstacle_tab(free_lane_kinds[i]) == tab) return true;
+return false;
+}
+return free_lane_kinds.find(type) >= 0;
+}
+/* Add obstacles' tabs (free_choose_kind()), alphabetical: creatures, structures, transports, traps, then various last.
+Each obstacle's tab by its id. */
+string free_obstacle_tab(const string&in id)
+{
+if (id == "animals" or id == "insects") return "creatures";
+if (id == "fake_doors" or id == "walls" or id == "real_doors" or id == "ladders") return "structures";
+if (id == "aircrafts" or id == "vehicles") return "transports";
+if (id == "combinations") return "various";
+if (free_obstacle_ids.find(id) >= 0) return "traps";
+return "";
+}
+// The tab of an obstacle tab's all ("all_traps" is traps), or "" for anything else.
+string free_all_tab(const string&in type)
+{
+return type.length() > 4 and type.substr(0, 4) == "all_" ? type.substr(4) : "";
+}
+// All of a group, or all of an obstacle tab: a random kind each time.
+bool free_is_all(const string&in type)
+{
+return type == "all" or free_all_tab(type) != "";
 }
 free_entry@[] free_queue; // the batches, front first
 free_entry@[] free_batches; // every batch added since the belt was last cleared, at its full count, for a replay
@@ -135,9 +163,20 @@ return type == "walls" or type == "fake_doors" or type == "vehicles" or type == 
 string free_kind_name(const string&in type, const string&in group, int amount = 2)
 {
 if (type == "all") return amount == 1 ? group : free_group_name(group);
+string tab = free_all_tab(type);
+if (tab != "") return free_tab_things(tab, amount);
 int i = free_ids(group).find(type);
 if (i < 0) return type.replace("_", " ", true);
 return free_names(group, amount == 1)[i];
+}
+// An obstacle tab's things as said in confirmations and view current setup: "5 traps added", "1 creature added".
+string free_tab_things(const string&in tab, int amount)
+{
+if (tab == "creatures") return amount == 1 ? "creature" : "creatures";
+if (tab == "structures") return amount == 1 ? "structure" : "structures";
+if (tab == "transports") return amount == 1 ? "transport" : "transports";
+if (tab == "traps") return amount == 1 ? "trap" : "traps";
+return amount == 1 ? "various obstacle" : "various obstacles";
 }
 // Can this environment bring this kind now?
 bool free_kind_available(const string&in type, const string&in group)
@@ -151,13 +190,15 @@ if (type == "real_doors") return doors_available() and keys_available();
 if (type == "fake_doors") return doors_available();
 return get_pack_sound_folders(type_folder(type) + "*").length() > 0;
 }
-// "all": a random kind of the group this environment has.
-string free_pick_all(const string&in group)
+// "all": a random kind of the group this environment has, or of one obstacle tab ("all_traps").
+string free_pick_all(const string&in group, const string&in type = "all")
 {
+string tab = free_all_tab(type);
 string[] kinds;
 string[] ids = free_ids(group);
 for (uint i = 0; i < ids.length(); i++)
 {
+if (tab != "" and free_obstacle_tab(ids[i]) != tab) continue;
 if (free_kind_available(ids[i], group)) kinds.insert_last(ids[i]);
 }
 return kinds.length() > 0 ? kinds[random(0, kinds.length() - 1)] : "";
@@ -169,7 +210,7 @@ string free_entry_type(free_entry@ e)
 free_hp_next = e.hp;
 free_lane_next = e.lane;
 free_pair_next = e.pair;
-string type = e.type == "all" ? free_pick_all(e.group) : e.type;
+string type = free_is_all(e.type) ? free_pick_all(e.group, e.type) : e.type;
 if (type != "" and !free_kind_available(type, e.group)) type = "";
 if (type == "combinations" and e.pair >= 0 and !combo_pair_ready(e.pair)) type = ""; // a chosen pair waits for an environment that can make it
 return type;
@@ -297,7 +338,7 @@ else if (type == "hand_teleporters") destroy_all_teleporters();
 else if (type == "powerups") destroy_all_powerups();
 else if (type == "slides") reset_slides();
 }
-// Clears one kind (or "all") of a group: its batches, its rule, and its things on the belt.
+// Clears one kind (or "all", or an obstacle tab's all) of a group: its batches, its rule, and its things on the belt.
 void free_clear_kind(const string&in type, const string&in group)
 {
 for (int i = int(free_queue.length()) - 1; i >= 0; i--)
@@ -315,9 +356,9 @@ if (free_rules[i].group == group and (type == "all" or free_rules[i].type == typ
 string[] ids = free_ids(group);
 for (uint i = 0; i < ids.length(); i++)
 {
-if (type == "all" or ids[i] == type) free_destroy_kind(ids[i]);
+if (type == "all" or ids[i] == type or (free_all_tab(type) != "" and free_obstacle_tab(ids[i]) == free_all_tab(type))) free_destroy_kind(ids[i]); // a tab's all takes that tab's kinds off the belt
 }
-if (group == "obstacle" and (type == "all" or type == "real_doors")) free_door_next = false;
+if (group == "obstacle" and (type == "all" or type == "real_doors" or type == "all_structures")) free_door_next = false;
 next_type = ""; // the waiting pick might have been one of them
 next_countdown = 0;
 }
@@ -339,10 +380,12 @@ return -1;
 }
 /* A group's kind menu: all of the group first, then every kind this environment has, alphabetical, then back. "" if backed out,
 or with "This environment has no obstacles." (or items, specials) when it has none. Each group's list remembers the kind
-you last picked, by name, for the run, since the lists are long and change with the environment. */
-dictionary free_kind_focus; // group -> the id last picked in its add list
+you last picked, by name, for the run, since the lists are long and change with the environment. Obstacles come in
+tabs instead (free_choose_obstacle()). */
+dictionary free_kind_focus; // group -> the id last picked in its add list; "obstacle tab" -> its tab
 string free_choose_kind(const string&in group)
 {
+if (group == "obstacle") return free_choose_obstacle();
 string[] ids;
 string[] all_ids = free_ids(group);
 for (uint i = 0; i < all_ids.length(); i++)
@@ -367,6 +410,69 @@ int mres = m.run(focus, false, focus >= 0);
 if (mres < 0 or m.selected_item_id == "back") return "";
 free_kind_focus.set(group, m.selected_item_id);
 return m.selected_item_id;
+}
+/* Add obstacles' tabs, as the player shop's: creatures, structures, transports, traps, then various, each only when this
+environment has something in it, each starting with all (a random kind of that tab, "all_traps" and so on), then its
+kinds alphabetically. No back item: escape steps back to the console. It reopens on the tab and line last chosen. */
+string free_choose_obstacle()
+{
+string[] tab_names = {"creatures", "structures", "transports", "traps", "various"};
+string[][] tab_ids(tab_names.length());
+string[] ids = free_ids("obstacle");
+for (uint i = 0; i < ids.length(); i++)
+{
+if (!free_kind_available(ids[i], "obstacle")) continue;
+int t = tab_names.find(free_obstacle_tab(ids[i]));
+if (t >= 0) tab_ids[t].insert_last(ids[i]);
+}
+setupmenu();
+m.intro_text = "Choose the obstacle you'd like to add.";
+m.tab_caption = "Category"; // as the player shop's
+string[] shown;
+string[][] shown_ids;
+for (uint t = 0; t < tab_names.length(); t++)
+{
+if (tab_ids[t].length() == 0) continue;
+int tab = free_add_obstacle_tab(tab_names[t]);
+m.add_item_to_tab(tab, "all", "all_" + tab_names[t]);
+for (uint i = 0; i < tab_ids[t].length(); i++) m.add_item_to_tab(tab, free_kind_name(tab_ids[t][i], "obstacle"), tab_ids[t][i]);
+shown.insert_last(tab_names[t]);
+shown_ids.insert_last(tab_ids[t]);
+}
+if (shown.length() == 0)
+{
+free_console_note = "This environment has no obstacles."; // said with the console's intro, which would cut it off (freerun.nvgt)
+return "";
+}
+string last_tab = "", last = "";
+free_kind_focus.get("obstacle tab", last_tab);
+free_kind_focus.get("obstacle", last);
+int at = shown.find(last_tab);
+if (at < 0) at = 0;
+if (at > 0) m.set_active_tab_silent(at);
+int focus = -1;
+if (last == "all_" + shown[at]) focus = 0;
+else
+{
+int found = shown_ids[at].find(last);
+if (found >= 0) focus = found + 1; // after all
+}
+int mres = m.run(focus, focus < 0, focus >= 0);
+if (mres < 0) return "";
+int chosen = m.selected_tab;
+if (chosen < 0 or chosen >= int(shown.length())) chosen = 0;
+free_kind_focus.set("obstacle tab", shown[chosen]);
+free_kind_focus.set("obstacle", m.selected_item_id);
+return m.selected_item_id;
+}
+// An obstacle tab by its name, written out so the language template finds it.
+int free_add_obstacle_tab(const string&in name)
+{
+if (name == "creatures") return m.add_tab("creatures");
+if (name == "structures") return m.add_tab("structures");
+if (name == "transports") return m.add_tab("transports");
+if (name == "traps") return m.add_tab("traps");
+return m.add_tab("various");
 }
 /* Add obstacles, add items or add specials: the kind, "How many?", for a breakable obstacle its health, for a lane kind
 (or all obstacles or items) its lane, then whether they spawn continuously. True once added, with a line in the misc buffer; false if backed out or canceled. */
@@ -447,7 +553,7 @@ if (m.selected_item_id == "yes")
 {
 free_rules.insert_last(e);
 string kept_lane = where == "" ? "" : (hp > 0 ? ", " : " ") + where; // "keep coming in your lane", or after the health
-if (type == "all") speak_buffer("Every kind of " + group + " will now keep coming" + health + kept_lane + ".", "misc");
+if (type == "all") speak_buffer("Every kind of " + group + " will now keep coming" + health + kept_lane + ".", "misc"); // a tab's all: "Traps will now keep coming."
 else speak_buffer(learn_upper_first(free_entry_name(type, group, pair)) + " will now keep coming" + health + kept_lane + ".", "misc");
 return true;
 }
@@ -458,10 +564,22 @@ free_batches.insert_last(kept);
 speak_buffer(count + " " + free_entry_name(type, group, pair, count) + " added" + health + (where == "" ? "" : ", " + where) + ".", "misc");
 return true;
 }
-// A group's kinds coming, queued or continuous, each once, in the kind list's order.
+// A group's kinds coming, queued or continuous, each once: an obstacle tab's all first ("all_traps"), in tab order, then the kinds in the kind list's order.
 string[] free_kinds_coming(const string&in group)
 {
 string[] kinds;
+if (group == "obstacle")
+{
+string[] tabs = {"creatures", "structures", "transports", "traps", "various"};
+for (uint t = 0; t < tabs.length(); t++)
+{
+string all_tab = "all_" + tabs[t];
+bool found = false;
+for (uint q = 0; q < free_queue.length() and !found; q++) found = free_queue[q].group == group and free_queue[q].type == all_tab;
+for (uint q = 0; q < free_rules.length() and !found; q++) found = free_rules[q].group == group and free_rules[q].type == all_tab;
+if (found) kinds.insert_last(all_tab);
+}
+}
 string[] ids = free_ids(group);
 for (uint i = 0; i < ids.length(); i++)
 {
@@ -542,19 +660,19 @@ for (uint i = 0; i < free_rules.length(); i++)
 {
 free_entry@ e = free_rules[i];
 int percent = int(round(100.0 * e.count / total, 0));
-string name = e.type == "all" ? "every kind of " + e.group : free_entry_name(e.type, e.group, e.pair);
+string name = e.type == "all" ? "every kind of " + e.group : free_entry_name(e.type, e.group, e.pair); // a tab's all: "traps"
 lines.insert_last(stat_line("continuous", name + ", " + percent + " percent of the mix" + (e.hp > 0 ? ", " + e.hp + " health each" : "") + free_lane_line(e.lane)));
 }
 if (free_queue.length() == 0 and free_rules.length() == 0) lines.insert_last(stat_line("coming", "nothing"));
 }
 /* No deaths: the hazard or floor breaker that caught you comes again. A continuous kind (or a
-continuous all obstacles) keeps coming anyway; otherwise one more of it goes to the front of the queue, next to come.
+continuous all obstacles, or all of its tab) keeps coming anyway; otherwise one more of it goes to the front of the queue, next to come.
 It isn't added to free_batches, so a replay brings back only what you added. */
 void free_requeue(const string&in type)
 {
 for (uint i = 0; i < free_rules.length(); i++)
 {
-if (free_rules[i].type == type or (free_rules[i].type == "all" and free_rules[i].group == "obstacle")) return;
+if (free_rules[i].type == type or (free_rules[i].group == "obstacle" and (free_rules[i].type == "all" or free_all_tab(free_rules[i].type) == free_obstacle_tab(type)))) return;
 }
 free_entry e;
 e.type = type;
