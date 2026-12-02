@@ -38,3 +38,5 @@ Section 1 BUILT (2026-12-02, on 0c60446): pause_menu.nvgt: view session results,
 - Then the confirmations: copy_session_results() and export_session_results() (results_menu.nvgt) say "session statistics" when live (the pause menu), "session results" after a death, whole sentences each.
 - Then: the results menu's intro begins "Results menu.", and view session results comes before view session statuses: resume run, view session results, view session statuses, restart run, quit run.
 - The dev checked the menus: "Much better. My menu tests passed." Section 1 COMPLETE (2026-12-02).
+Section 2 BUILT (2026-12-02): pause_results_menu() adds copy and export only under show_copy_options and show_export_options; with both hidden, view session results calls view_session_results() directly. F2 mid-run has the Menu tab, so a change there shows the next time view session results is chosen.
+- The dev's tests of section 2 passed. Section 2 COMPLETE (2026-12-02). Then the statuses intro, from "Session statuses." to "Session statuses menu. You can check where you stand in this run right now here, from your health, lives and shield to your lane, speed and heart rate."
