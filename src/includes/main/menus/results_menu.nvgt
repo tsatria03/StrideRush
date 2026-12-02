@@ -28,9 +28,12 @@ int focus = -1;
 while (true)
 {
 setupmenu();
-/* In an endless run: view session results while the results didn't come up first; once they did, copy and export in its
-place, each unless the Menu tab hides it. Each intro a whole sentence for translation. */
-bool view_shown = endless and !results_shown;
+/* View session results while the run's results didn't come up first; once they did, in an endless run, copy and export
+in its place, each unless the Menu tab hides it (timed and rhythmic results have neither). Each intro a whole sentence
+for translation. */
+bool timed_classic = timed_run and !rhythmic_steps; // and in a timed or rhythmic run, view session results for its own results, when they didn't come up first
+bool rhythm_counted = rhythmic_steps and run_difficulty >= 0;
+bool view_shown = (endless and !results_shown) or (timed_classic and !timed_results) or (rhythm_counted and !rhythm_results);
 bool copy_shown = endless and results_shown and show_copy_options;
 bool export_shown = endless and results_shown and show_export_options;
 if (view_shown) m.intro_text = "What would you like to do now? You can view your session results, replay the current run, or return to the game menu.";
@@ -56,7 +59,12 @@ string choice = m.selected_item_id;
 if (choice == "replay") return true;
 if (choice == "return") return false;
 focus = mres;
-if (choice == "results") open_session_results(false);
+if (choice == "results")
+{
+if (endless) open_session_results(false);
+else if (timed_classic) show_stat_lines("Here are your results for this timed run.", timed_result_lines());
+else show_stat_lines("Here are your results for this rhythmic run.", rhythm_result_lines());
+}
 else if (choice == "copy") copy_session_results(false);
 else if (choice == "export") export_session_results(false);
 }

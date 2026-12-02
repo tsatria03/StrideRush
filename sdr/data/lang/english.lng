@@ -789,6 +789,8 @@ What would you like to do now? You can export your session statistics, replay th
 What would you like to do now? You can replay the current run, or return to the game menu.=What would you like to do now? You can replay the current run, or return to the game menu.
 You have died. *=You have died. $1
 replay run=replay run
+Here are your results for this timed run.=Here are your results for this timed run.
+Here are your results for this rhythmic run.=Here are your results for this rhythmic run.
 Session results:=Session results:
 Your session statistics have been copied to your clipboard.=Your session statistics have been copied to your clipboard.
 Unable to export the session statistics.=Unable to export the session statistics.
