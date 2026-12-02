@@ -69,7 +69,7 @@ string choice = mres < 0 ? "" : m.selected_item_id;
 // Session statuses: the status readouts as lines, then back to the pause menu on that item, still paused (no copy or export).
 if (choice == "statuses")
 {
-show_stat_lines("Session statuses.", session_status_lines());
+show_stat_lines("Session statuses menu. You can check where you stand in this run right now, from your health, lives and shield to your lane, speed and heart rate.", session_status_lines());
 continue;
 }
 // View session results comes back to the pause menu on it, still paused.
@@ -107,7 +107,7 @@ int focus = -1;
 while (true)
 {
 setupmenu();
-m.intro_text = "Results menu. You can view your session statistics so far, or copy or export them here.";
+m.intro_text = "Results menu. You can view your session statistics so far, or copy or export them.";
 m.add_item("session statistics", "view");
 if (show_copy_options) m.add_item("copy session statistics to clipboard", "copy"); // each unless the Menu tab hides it
 if (show_export_options) m.add_item("export session statistics to file", "export");

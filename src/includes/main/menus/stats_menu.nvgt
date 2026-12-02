@@ -8,7 +8,7 @@ int focus = -1;
 while (true)
 {
 setupmenu();
-m.intro_text = "Statistics menu. You can view the stats from your last endless run, or your totals across all of them here.";
+m.intro_text = "Statistics menu. You can view the stats from your last endless run, or your totals across all of them.";
 m.add_item("achievement statistics", "achievements"); // first
 m.add_item("session statistics", "session");
 m.add_item("lifetime statistics", "lifetime");
@@ -19,12 +19,12 @@ m.add_item("back", "back");
 int mres = m.run(focus, false, focus >= 0);
 if (mres < 0 or m.selected_item_id == "back") return;
 focus = mres;
-if (m.selected_item_id == "achievements") show_stat_lines("Achievement statistics menu. You can see your progress on every achievement here.", achievement_stat_lines());
+if (m.selected_item_id == "achievements") show_stat_lines("Achievement statistics menu. You can see your progress on every achievement.", achievement_stat_lines());
 else if (m.selected_item_id == "clear") clear_stats_menu();
 else if (m.selected_item_id == "copy") copy_all_stats();
 else if (m.selected_item_id == "export") export_all_stats();
-else if (m.selected_item_id == "session") show_stat_lines("Session statistics menu. You can see the stats from your last endless run here.", session_stat_lines());
-else show_stat_lines("Lifetime statistics menu. You can see your total stats across all of your endless runs here, then your timed run records.", lifetime_stat_lines());
+else if (m.selected_item_id == "session") show_stat_lines("Session statistics menu. You can see the stats from your last endless run.", session_stat_lines());
+else show_stat_lines("Lifetime statistics menu. You can see your total stats across all of your endless runs, then your timed run records.", lifetime_stat_lines());
 }
 }
 /* The pause menu's session statuses: what the status keys say, and your lane, as "label, value" lines like the

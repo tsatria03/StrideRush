@@ -3,7 +3,7 @@ there are about 50 of them. Endless runs only. The pause menu's view, copy and e
 (live); after_death_menu() follows a run's end. */
 void view_session_results()
 {
-show_stat_lines("Session results menu. You can see the stats from your current run so far here.", session_stat_lines(true));
+show_stat_lines("Session results menu. You can see the stats from your current run so far.", session_stat_lines(true));
 }
 /* After a run ends by a death (or, in a timed run, at the finish line or time's up): in an endless run, the results menu
 with the run's final lines (end_run_stats() has measured them), then back or escape brings the question menu: copy,
