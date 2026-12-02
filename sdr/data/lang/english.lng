@@ -763,20 +763,26 @@ Choose a speed, in steps a second.=Choose a speed, in steps a second.
 Pause menu.=Pause menu.
 * Pause menu.=$1 Pause menu.
 resume run=resume run
+view session results=view session results
 view session statuses=view session statuses
 restart run=restart run
-view session results=view session results
-copy session results to clipboard=copy session results to clipboard
-export session results to file=export session results to file
 quit run=quit run
+Results menu. You can view your session statistics so far, or copy or export them here.=Results menu. You can view your session statistics so far, or copy or export them here.
+session statistics=session statistics
+copy session statistics to clipboard=copy session statistics to clipboard
+export session statistics to file=export session statistics to file
 
 // Session results
 What would you like to do now? You can copy or export your session results, replay the current run, or return to the game menu.=What would you like to do now? You can copy or export your session results, replay the current run, or return to the game menu.
 What would you like to do now? You can replay the current run, or return to the game menu.=What would you like to do now? You can replay the current run, or return to the game menu.
 You have died. *=You have died. $1
+copy session results to clipboard=copy session results to clipboard
+export session results to file=export session results to file
 replay run=replay run
 Session results:=Session results:
+Your session statistics have been copied to your clipboard.=Your session statistics have been copied to your clipboard.
 Your session results have been copied to your clipboard.=Your session results have been copied to your clipboard.
+Unable to export the session statistics.=Unable to export the session statistics.
 Unable to export the session results.=Unable to export the session results.
 
 // Settings menu
@@ -890,7 +896,6 @@ Buy all * for *=Buy all $1 for $2
 // Statistics menu
 Statistics menu. You can view the stats from your last endless run, or your totals across all of them here.=Statistics menu. You can view the stats from your last endless run, or your totals across all of them here.
 achievement statistics=achievement statistics
-session statistics=session statistics
 lifetime statistics=lifetime statistics
 clear game statistics=clear game statistics
 copy all game statistics to clipboard=copy all game statistics to clipboard

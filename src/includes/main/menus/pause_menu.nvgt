@@ -58,15 +58,10 @@ while (true)
 setupmenu();
 m.intro_text = lead == "" ? "Pause menu." : lead + " Pause menu.";
 m.add_item("resume run", "resume");
+// The session results, with copying and exporting them, in a menu of their own, only while stats count (a classic endless run).
+if (stats_counting) m.add_item("view session results", "results");
 m.add_item("view session statuses", "statuses"); // every kind of run, the status readouts in one list
 m.add_item("restart run", "restart");
-// Session results, only while stats count (an endless run); the other runs count nothing.
-if (stats_counting)
-{
-m.add_item("view session results", "view");
-m.add_item("copy session results to clipboard", "copy");
-m.add_item("export session results to file", "export");
-}
 m.add_item("quit run", "quit");
 int mres = m.run(focus, false, true);
 focus = mres;
@@ -77,12 +72,10 @@ if (choice == "statuses")
 show_stat_lines("Session statuses.", session_status_lines());
 continue;
 }
-// The results items come back to the pause menu on the item chosen, still paused.
-if (choice == "view" or choice == "copy" or choice == "export")
+// View session results comes back to the pause menu on it, still paused.
+if (choice == "results")
 {
-if (choice == "view") view_session_results();
-else if (choice == "copy") copy_session_results(true);
-else export_session_results(true);
+pause_results_menu();
 continue;
 }
 // Escape resumes, the same as choosing resume run.
@@ -102,6 +95,28 @@ if (choice == "quit" and confirm_leave_run(leave_run_question("quit")))
 leave_paused_run(false);
 return;
 }
+}
+}
+/* The pause menu's view session results, like the statistics menu: session statistics (the run so far), copy and export, then back,
+reopening on the item chosen; back or escape steps back to the pause menu silently. */
+void pause_results_menu()
+{
+int focus = -1;
+while (true)
+{
+setupmenu();
+m.intro_text = "Results menu. You can view your session statistics so far, or copy or export them here.";
+m.add_item("session statistics", "view");
+m.add_item("copy session statistics to clipboard", "copy");
+m.add_item("export session statistics to file", "export");
+m.add_item("back", "back");
+int mres = m.run(focus, false, focus >= 0);
+if (mres < 0 or m.selected_item_id == "back") return;
+focus = mres;
+string choice = m.selected_item_id;
+if (choice == "view") view_session_results();
+else if (choice == "copy") copy_session_results(true);
+else export_session_results(true);
 }
 }
 /* The quit and restart questions: a run with a difficulty warns that its session goes; a practice, debug or free run,

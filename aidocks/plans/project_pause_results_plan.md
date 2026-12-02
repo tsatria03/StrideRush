@@ -30,3 +30,11 @@ The dev: "Oh good idea. Both sections 1 and 2 can be merged."
 Q2 (Claude, 2026-12-02). With both copy and export hidden, view results would hold only session results and back: keep the small menu anyway, or have view results open the results list directly. Recommended: open the list directly, as a menu of one choice is an extra step for nothing.
 A2 (dev): "Show the results if both of the buttons are hidden like you said." With copy and export both hidden, view results opens the results list directly. PLAN SETTLED (2026-12-02).
 The dev asked whether timed runs have results: only at their end (timed and rhythmic runs both, under "Show session results after dying"), never in the pause menu, as only classic endless runs count statistics. The dev: "We do not need the pause results for the other modes." view results stays classic endless only.
+
+## Build log
+
+Section 1 BUILT (2026-12-02, on 0c60446): pause_menu.nvgt: view session results, copy and export replaced by one view results item (stats_counting only), after view session statuses; new pause_results_menu(): "Results menu. You can view your session results so far, or copy or export them here.", session results, copy session results to clipboard, export session results to file, back, reopening on the item chosen. Language: 3 lines added (view results, session results, the intro), view session results dropped.
+- The dev's names: the pause item stays "view session results"; its menu's intro "Session results menu. You can view your session statistics so far, or copy or export them here."; inside, "session statistics", "copy session statistics to clipboard", "export session statistics to file", back. Language synced.
+- Then the confirmations: copy_session_results() and export_session_results() (results_menu.nvgt) say "session statistics" when live (the pause menu), "session results" after a death, whole sentences each.
+- Then: the results menu's intro begins "Results menu.", and view session results comes before view session statuses: resume run, view session results, view session statuses, restart run, quit run.
+- The dev checked the menus: "Much better. My menu tests passed." Section 1 COMPLETE (2026-12-02).
