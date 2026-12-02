@@ -365,8 +365,8 @@ apply_behind_pitch();
 item_give_sounds = true;
 hrtf = true;
 sound_global_hrtf = hrtf;
-loop_previews = true;
-variant_descriptions = true;
+loop_previews = false;
+variant_descriptions = false;
 auto_check_updates = false; // off by default
 for (uint i = 0; i < buffers.length(); i++) buffers[i].muted = false; // every buffer unmuted, saved below
 use_sr = true;

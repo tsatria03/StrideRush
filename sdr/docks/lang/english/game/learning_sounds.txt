@@ -19,7 +19,7 @@ A countdown plays its five cues at the starting speed, and you can keep moving t
 
 Learn sounds settings.
 
-Two settings change learn sounds. Enable variant descriptions in the learn sounds menu, in the menu tab of the settings menu, tells you when a sound has several versions as you move through the list. Enable looping of previewed sounds, in the sound tab, loops a sound you play, so it keeps going until you stop it.
+Two settings change learn sounds. Enable variant descriptions in the learn sounds menu, in the menu tab of the settings menu, off by default, tells you when a sound has several versions as you move through the list. Enable looping of previewed sounds, in the sound tab, off by default, loops a sound you play, so it keeps going until you stop it.
 
 Sounds you add.
 
