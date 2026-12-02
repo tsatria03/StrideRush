@@ -350,7 +350,6 @@ int run_start_step_time = start_step_time; // the speed this run started at (sta
 tiles off, a long wait. So once the speed has settled (debug_speed_settle ms with no speed key), the belt is cleared and
 spawning starts again from you at the new speed, as a run's start does; only on the ground and not riding a door,
 ladder, floor breaker's edge, slide or flight, so nothing is cut off mid-way. */
-const int debug_speed_settle = 500;
 bool debug_speed_pending = false;
 timer debug_speed_timer;
 void debug_rebuild_belt()
@@ -392,7 +391,7 @@ return;
 }
 bool slower = key_repeating(KEY_MINUS), faster = key_repeating(KEY_EQUALS); // each read once a frame
 if (!slower and !faster) return;
-int change = (key_down(KEY_LSHIFT) or key_down(KEY_RSHIFT)) ? 50 : 10; // shift held: 50 ms a press
+int change = (key_down(KEY_LSHIFT) or key_down(KEY_RSHIFT)) ? debug_speed_big_step : debug_speed_step; // shift held: debug_speed_big_step ms a press
 int t = step_time + (slower ? change : -change);
 if (t > start_step_time) t = start_step_time;
 if (t < min_step_time) t = min_step_time;

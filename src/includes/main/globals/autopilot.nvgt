@@ -46,7 +46,6 @@ first time it looks, the tile it acts on (ap_cue()) or how long before arrival (
 own window, kept in ap_picks by kind and position. A late pick still acts in time: anything that has to happen before a
 thing arrives also happens once it's ap_late ms away, whatever was picked, so no speed can make it miss. */
 dictionary ap_picks;
-const int ap_late = 250;
 timer ap_forget_timer;
 // A tile from first to last, picked once for this thing.
 double ap_cue(const string&in kind, double x, double first, double last)
@@ -78,14 +77,14 @@ return me.x >= ap_cue(kind, x, first, last) or ap_time_to(x) <= ap_late;
 // Every couple of seconds, the picks for things long behind you go, so the list never grows.
 void ap_forget_passed()
 {
-if (ap_forget_timer.elapsed < 2000) return;
+if (ap_forget_timer.elapsed < ap_forget_time) return;
 ap_forget_timer.restart();
 string[]@ keys = ap_picks.get_keys();
 for (uint i = 0; i < keys.length(); i++)
 {
 int colon = keys[i].find_first(":"); // kinds never hold a colon
 if (colon < 0) continue;
-if (parse_double(keys[i].substr(colon + 1)) < me.x - 20) ap_picks.delete(keys[i]);
+if (parse_double(keys[i].substr(colon + 1)) < me.x - ap_forget_tiles) ap_picks.delete(keys[i]);
 }
 }
 /* Mistakes. On none it never fails; on the other levels each action it tries fails (simply doesn't happen) at a chance
@@ -94,16 +93,11 @@ medium 2 to 10, hard 4 to 20, insane 6 to 30, chaos 10 to 50. A failed action le
 action for ap_fumble_min to ap_fumble_max ms, as a person does after a fumble, so a mistake costs something however
 often the action is tried; at speed that hesitation is many tiles. A step only misses its own beat (hesitate false),
 at ap_step_share of the chance, since steps come far more often than anything else (20 a second at the top). */
-const int[] ap_fail_low = {0, 1, 2, 4, 6, 10};
-const int[] ap_fail_high = {0, 5, 10, 20, 30, 50};
-const int ap_fumble_min = 300;
-const int ap_fumble_max = 700;
-const double ap_step_share = 0.2;
 double ap_fail_chance()
 {
 if (autopilot_level <= 0 or autopilot_level >= int(ap_fail_low.length())) return 0;
 double per_second = 1000.0 / current_step_time();
-double along = (per_second - 2) / 18;
+double along = (per_second - ap_fail_slow) / (ap_fail_fast - ap_fail_slow);
 if (along < 0) along = 0;
 if (along > 1) along = 1;
 return ap_fail_low[autopilot_level] + (ap_fail_high[autopilot_level] - ap_fail_low[autopilot_level]) * along;
@@ -133,7 +127,6 @@ return is_grounded() and !door_moving and !sliding and !climbing and !repairing;
 for an insect 150 to 500 (a later crouch leaves longer to hit it while it hovers), so it's still crouched when it
 arrives; a jump from 30 ms to ap_jump_lead_max before arrival, which a jump always clears, since it lasts longer than
 that in the air. Either way, once a thing is ap_late ms away it happens anyway. */
-const int ap_jump_lead_max = 850;
 void ap_jump_and_duck()
 {
 bool want_duck = false;
@@ -141,13 +134,13 @@ for (uint i = 0; i < projectiles.length(); i++)
 {
 if (@projectiles[i] == null or projectiles[i].spent) continue;
 double t = ap_time_to(projectiles[i].meet_x);
-if (projectiles[i].meet_x - me.x >= 1 and (t <= ap_lead("projectile", projectiles[i].meet_x, 150, 1100) or t <= ap_late)) want_duck = true;
+if (projectiles[i].meet_x - me.x >= 1 and (t <= ap_lead("projectile", projectiles[i].meet_x, ap_duck_lead_min, ap_duck_lead_max) or t <= ap_late)) want_duck = true;
 }
 for (uint i = 0; i < insects.length(); i++)
 {
 if (@insects[i] == null or insects[i].spent or insects[i].hovering) continue;
 double t = ap_time_to(insects[i].meet_x);
-if (insects[i].meet_x - me.x >= 1 and (t <= ap_lead("insect", insects[i].meet_x, 150, 500) or t <= ap_late)) want_duck = true;
+if (insects[i].meet_x - me.x >= 1 and (t <= ap_lead("insect", insects[i].meet_x, ap_insect_lead_min, ap_insect_lead_max) or t <= ap_late)) want_duck = true;
 }
 if (want_duck and !is_ducked() and can_duck() and ap_does("duck")) start_duck();
 if (!ap_can_jump()) return;
@@ -182,7 +175,7 @@ bool ap_jump_due(const string&in kind, double x)
 {
 if (x - me.x < 1) return false;
 double t = ap_time_to(x);
-return t <= ap_lead(kind, x, 30, ap_jump_lead_max) or t <= ap_late;
+return t <= ap_lead(kind, x, ap_jump_lead_min, ap_jump_lead_max) or t <= ap_late;
 }
 // An item's hand window: its own lane, from hand_window_start() up to the tile before it (spawner.nvgt).
 bool ap_item_ready(double x, int lane, double cs, bool spent)
@@ -203,7 +196,6 @@ for (uint i = 0; i < gliders.length(); i++) if (@gliders[i] != null and ap_item_
 return false;
 }
 // The lane of the nearest item still to come within ap_item_seek tiles, or -1: the autopilot steps over to collect it.
-const int ap_item_seek = 6;
 int ap_item_lane()
 {
 double best = 1000000;
@@ -232,8 +224,6 @@ ladder, opening a floor breaker's corridor, a force field's switch, unlocking a 
 picking up an item in your lane, and clapping an animal away, but never with an insect about, which a clap provokes.
 A fake door, or a real one it has no key for, is never touched, since a hand on it would only jam or be denied, and
 while one is in reach it picks nothing up either, since the door would take the press. */
-const int ap_hand_gap = 100;
-const int ap_hand_pace = 100;
 timer ap_hand_timer;
 void ap_hands()
 {
@@ -324,15 +314,12 @@ aircraft's lane as it's about to touch down, and a shot about to land, unless it
 first (ap_vehicle_breaks_first()). Otherwise into the lane of a vehicle or aircraft it fights, to line up with it,
 or over to collect an item in another lane, when every lane on the way is clear. Never on the ground on a ledge, which would drop you in, nor on a ladder, at a
 floor breaker's edge, carried by a door or dragged. */
-const int ap_lane_gap = 120;
 timer ap_lane_timer;
 /* Reaching the left or right lane, it presses once more that way, as a person often does, so the bump tells you it got
 there: ap_bump_dir is that way, pressed on its next lane turn unless it has to move again first. */
 int ap_bump_dir = 0;
 /* Back to the middle lane when nothing calls it elsewhere, a moment after its last move (ap_return_wait, picked at
 random from ap_return_min to ap_return_max each time), as long as the middle and the lane between are clear. */
-const int ap_return_min = 400;
-const int ap_return_max = 1200;
 int ap_return_wait = ap_return_min;
 void ap_lanes()
 {
@@ -457,12 +444,12 @@ double now = runtimer.elapsed;
 for (uint i = 0; i < barriers.length(); i++)
 {
 barrier@ b = barriers[i];
-if (@b != null and !b.spent and b.lane == lane and b.x - me.x >= 1 and b.x - me.x <= 6 and (!cued or me.x >= ap_cue("barrier " + lane, b.x, b.x - 6, b.x - 1) or ap_time_to(b.x) <= ap_late * 2)) return true;
+if (@b != null and !b.spent and b.lane == lane and b.x - me.x >= 1 and b.x - me.x <= ap_barrier_tiles and (!cued or me.x >= ap_cue("barrier " + lane, b.x, b.x - ap_barrier_tiles, b.x - 1) or ap_time_to(b.x) <= ap_late * 2)) return true;
 }
 for (uint i = 0; i < trampolines.length(); i++)
 {
 trampoline@ t = trampolines[i];
-if (@t != null and !t.spent and t.worn and t.lane == lane and t.x - me.x >= 1 and t.x - me.x <= 4 and (!cued or me.x >= ap_cue("pad " + lane, t.x, t.x - 4, t.x - 1) or ap_time_to(t.x) <= ap_late * 2)) return true;
+if (@t != null and !t.spent and t.worn and t.lane == lane and t.x - me.x >= 1 and t.x - me.x <= ap_pad_tiles and (!cued or me.x >= ap_cue("pad " + lane, t.x, t.x - ap_pad_tiles, t.x - 1) or ap_time_to(t.x) <= ap_late * 2)) return true;
 }
 for (uint i = 0; i < winds.length(); i++)
 {
@@ -479,17 +466,17 @@ for (uint i = 0; i < vehicle_shots.length(); i++)
 vehicle_shot@ s = vehicle_shots[i];
 if (@s == null or s.lane != lane) continue;
 double lands = (s.x - vehicle_player_pos()) / (1.0 / vehicle_shot_tile_time + 1.0 / current_step_time()); // as it and you close in
-if (lands <= 400 and !ap_vehicle_breaks_first(s.owner, lands)) return true;
+if (lands <= ap_shot_dodge_time and !ap_vehicle_breaks_first(s.owner, lands)) return true;
 }
 for (uint i = 0; i < aircrafts.length(); i++)
 {
 aircraft@ h = aircrafts[i];
-if (@h != null and h.phase == aircraft_landing and h.lane == lane and now >= h.phase_end - 750 + 30) return true; // after its last drift
+if (@h != null and h.phase == aircraft_landing and h.lane == lane and now >= h.phase_end - aircraft_land_beat + ap_land_margin) return true; // after its last drift
 }
 for (uint i = 0; i < aircraft_shots.length(); i++)
 {
 aircraft_shot@ s = aircraft_shots[i];
-if (@s != null and s.lane == lane and s.lands_at - now <= 400 and !ap_aircraft_breaks_first(s.owner, s.lands_at - now)) return true;
+if (@s != null and s.lane == lane and s.lands_at - now <= ap_shot_dodge_time and !ap_aircraft_breaks_first(s.owner, s.lands_at - now)) return true;
 }
 return false;
 }
@@ -518,8 +505,6 @@ double deadline = 0; // ms left to break it
 double cs = 0; // where its countdown starts
 int hp = 1;
 }
-const double ap_fight_margin = 0.8;
-const double ap_air_share = 0.75; // the share of an aircraft's time you spend in the air, jumping again and again
 void ap_weapons()
 {
 if (practice_weapons_off() or current_weapon < 0) return;
@@ -697,7 +682,6 @@ return other;
 /* The drawn weapon while it's one it uses and good enough; else, with the most to spare in each group: a melee weapon
 that breaks it in time in at most ap_melee_hits hits, so anything tougher goes to the gun; then a gun that breaks it;
 then a melee weapon that breaks it in time in more hits, when the gun can't; else whichever does the most. */
-const int ap_melee_hits = 3;
 bool ap_melee_job(int w, ap_target@ t)
 {
 int per_hit = weapon_hit_damage(w);
@@ -797,7 +781,6 @@ double ap_gun_gap(int w)
 return ap_fire_gap(w, weapon_names[w] == "machine_gun" ? machine_gun_fire_gap : pistol_fire_gap);
 }
 // How long a reload takes: the last one heard (reload_length, weapons.nvgt), or ap_reload_guess before the first.
-const int ap_reload_guess = 1500;
 double ap_reload_time()
 {
 return reload_length > 0 ? reload_length : ap_reload_guess;
@@ -833,7 +816,6 @@ return !spent and lane == current_lane and x - me.x >= 1 and x - me.x < ahead;
 }
 /* A draw, never cutting off a swing on its way, and at most one every ap_draw_gap ms, so it never switches away and
 straight back (a reload between fights, then a target), unless it's urgent: the drawn weapon can't finish the target. */
-const int ap_draw_gap = 1500;
 timer ap_draw_timer;
 void ap_draw(int w, bool urgent)
 {
@@ -892,12 +874,6 @@ too slow, steps ap_flounder_pace percent of a beat apart, slower than the pace w
 (over 150) that the pace starts fresh and a step counts. Then, if it hasn't fallen, it snaps out and steps in time again:
 at speed the good pairs come quickly, so it often wins its place back just short of the fall; at slow speeds there's
 seldom time left. */
-const int ap_step_jitter = 8;
-const int ap_rush_steps = 4;
-const int ap_rush_pace = 60;
-const int ap_flounder_min = 50;
-const int ap_flounder_max = 150; // about half of flounders fall
-const int ap_flounder_pace = 140;
 void ap_steps()
 {
 if (!rhythmic_steps) return;
@@ -922,7 +898,7 @@ int beat = current_step_time();
 double due = -1;
 if (!ap_picks.get("step due", due))
 {
-due = rhythm_last_step_at >= 0 ? rhythm_last_step_at + beat : now + beat * random(50, 150) / 100.0;
+due = rhythm_last_step_at >= 0 ? rhythm_last_step_at + beat : now + beat * random(ap_first_step_min, ap_first_step_max) / 100.0;
 ap_picks.set("step due", due);
 }
 int foot = rhythm_last_foot == 0 ? (random(0, 1) == 0 ? -1 : 1) : -rhythm_last_foot;
@@ -970,13 +946,13 @@ if (ap_does("step", false)) take_rhythm_step(foot);
 else
 {
 int stumble = random(1, 10);
-if (stumble >= 9)
+if (stumble > 10 - ap_rush_tenths)
 {
 take_rhythm_step(foot); // a rush begins with this step, too soon after it the next ones
 ap_picks.set("rush left", double(ap_rush_steps - 1));
 next = now + beat * ap_rush_pace / 100.0;
 }
-else if (stumble >= 6) ap_picks.set("stalling", 1.0); // a stall, until the drag begins
+else if (stumble > 10 - ap_rush_tenths - ap_stall_tenths) ap_picks.set("stalling", 1.0); // a stall, until the drag begins
 // otherwise a missed beat: no step this time
 }
 ap_picks.set("step due", next);
@@ -996,11 +972,6 @@ weapons' (ap_ammo()). The rest, most urgent first:
 - A life capsule on your last life. A health potion below half health, back up to half; and with a heavy obstacle
   coming (ap_hard_hitter_ahead() within ap_heal_time ms), up to full health, as far as its potions and the time allow.
 - Gold packs as soon as they're carried. */
-const int ap_item_gap = 400;
-const int ap_rescue_window = 400;
-const int ap_hard_time = 2000;
-const int ap_heal_time = 5000;
-const int ap_shield_hold = 1500;
 timer ap_item_timer;
 void ap_items()
 {
@@ -1097,7 +1068,6 @@ return false;
 /* A blow of ap_hard_blow or more at full strength within ap_hard_time ms, each kind judged by its own damage in
 tuning.nvgt, so a retuned blow joins or leaves by itself, within the given ms (the shield's ap_hard_time unless asked): today a fake wall (50), a door (70), a mine (60) and a barrier
 in your lane (80), while a vehicle's ram and an aircraft's landing (40 each) are taken on health. */
-const int ap_hard_blow = 50;
 bool ap_hard_hitter_ahead(int within = ap_hard_time)
 {
 if (wall_damage >= ap_hard_blow) for (uint i = 0; i < walls.length(); i++) if (@walls[i] != null and wall_standing(walls[i]) and ap_soon(walls[i].x, within)) return true;

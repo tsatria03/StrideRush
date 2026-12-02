@@ -64,7 +64,7 @@ s.ride_ms = random(slide_min_time, slide_max_time);
 string[] themes = get_pack_sound_folders(trap_folder(current_env, "slides") + "*");
 s.theme = themes.length() > 0 ? themes[random(0, themes.length() - 1)] : "";
 s.env = current_env;
-int tiles = int(ceil(double(s.ride_ms) / (current_step_time() / 2.0)));
+int tiles = int(ceil(double(s.ride_ms) / (current_step_time() / slide_speed_factor)));
 s.land_from = x + tiles;
 s.land_to = s.land_from + countdown_steps() + floor_tiles(run_min_floor_time);
 return s;

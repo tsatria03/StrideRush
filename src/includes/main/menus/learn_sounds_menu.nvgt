@@ -16,7 +16,6 @@ plays one at random. Inside a list: Enter plays, moving away stops it, Space pau
 Down set the preview volume, and the menu's own sounds are silent. The last item picked in each menu is remembered until
 the game closes. The two settings (dec.nvgt): loop_previews repeats a preview, variant_descriptions adds the variants
 note. Countdowns play a step every start_step_time from the list's own loop, so you can keep moving while one plays. */
-const int learn_countdown_gap = 1000; // a looping countdown's pause before it starts again
 int learn_volume = 0; // the preview volume in decibels, 0 full; back to 0 whenever you leave a list
 // Each menu's last picked item, by its path such as "learn/environments/default/traps", until the game closes.
 string[] learn_focus_paths;

@@ -61,7 +61,7 @@ run_end_cause = last_caught; // the statistics: the obstacle whose blow was fata
 joystick_rumble(rumble_death); // after the practice branch, which rumbles in practice_death()
 string tile = tile_folder(me.x); // the ground you died on: a ledge's own fall, or the surface's (surface.nvgt)
 silence_run();
-dlgplay(get_pack_sound(voice_folder() + "*death*"), true, true, 30, character_volume);
+dlgplay(get_pack_sound(voice_folder() + "*death*"), true, true, death_voice_fade, character_volume);
 wait_for_pool(p);
 if (tile != "" and !fall_played) dlgplay(get_pack_sound(tile + "*fall*"));
 finish_run();
@@ -151,7 +151,7 @@ if (death_voice) play_voice("death"); // a floor breaker slip's voice, with its 
 if (fall_clip != "") dlgplay(fall_clip);
 else
 {
-dlgplay(get_pack_sound(voice_folder() + "*death*"), true, true, 30, character_volume);
+dlgplay(get_pack_sound(voice_folder() + "*death*"), true, true, death_voice_fade, character_volume);
 wait_for_pool(p); // the blow's hit, if it's still going
 }
 /* No deaths, in a free run or a debug run: only the fall, then set down past it, with no dying line and no retry menu;

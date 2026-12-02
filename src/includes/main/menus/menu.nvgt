@@ -695,7 +695,7 @@ env_ids.insert_last("random");
 string[] spawn_labels, spawn_ids;
 debug_spawn_choices(spawn_labels, spawn_ids);
 string[] speed_labels, speed_ids;
-for (int t = start_step_time; t >= min_step_time; t -= 50)
+for (int t = start_step_time; t >= min_step_time; t -= debug_speed_menu_step)
 {
 speed_labels.insert_last(t + " ms");
 speed_ids.insert_last("" + t);

@@ -525,7 +525,7 @@ free_kind_focus.set("combination tab", m.selected_tab == 1 ? "reverse" : "normal
 free_kind_focus.set("combination", m.selected_item_id);
 pair = int(parse_int(m.selected_item_id));
 }
-int count = free_ask_number("Add " + what, "How many?", 1, 1000);
+int count = free_ask_number("Add " + what, "How many?", 1, free_max_amount);
 if (count < 0)
 {
 speak("canceled");
@@ -534,7 +534,7 @@ return false;
 int hp = 0;
 if (group == "obstacle" and free_breakable(type))
 {
-hp = free_ask_number("Add " + what, "How much health should each one have? Leave it empty for the normal health for your speed.", 1, 2000, true); // 2000, an aircraft's top health
+hp = free_ask_number("Add " + what, "How much health should each one have? Leave it empty for the normal health for your speed.", 1, free_max_hp, true); // free_max_hp, an aircraft's top health
 if (hp < 0) hp = 0; // an empty answer and escape both mean the normal health
 }
 int lane = free_lane_random;

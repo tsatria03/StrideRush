@@ -12,7 +12,7 @@ fade_volume_pool(all_pools);
 }
 }
 // Every playing sound's pitch drops by amount every time ms, down to minpitch (the engine's floor is 5).
-void fade_pitch_pool(sound_pool@[] handles, double time=20, double minpitch=20, double amount=2)
+void fade_pitch_pool(sound_pool@[] handles, double time=leave_fade_pitch_time, double minpitch=leave_fade_pitch_min, double amount=leave_fade_pitch_amount)
 {
 bool all_faded = false;
 while(!all_faded)
@@ -44,7 +44,7 @@ handles[h].destroy_all();
 }
 }
 // Every playing sound's volume drops by time dB every 5 ms, until it has dropped to minvol.
-void fade_volume_pool(sound_pool@[] handles, double time=0.25, double minvol=-50)
+void fade_volume_pool(sound_pool@[] handles, double time=leave_fade_volume_step, double minvol=leave_fade_volume_min)
 {
 for(double current=0; current>minvol; current-=time)
 {

@@ -714,7 +714,7 @@ if (mres < 0 or m.selected_item_id == "back") return "";
 return m.selected_item_id;
 }
 // The amount to give or take, 1 to high: "How much health do you want to give?" Below 0 if escaped.
-int free_change_amount(const string&in title, const string&in how, const string&in what, const string&in way, int high = 1000)
+int free_change_amount(const string&in title, const string&in how, const string&in what, const string&in way, int high = free_max_amount)
 {
 return free_ask_number(title, how + " " + what + " do you want to " + way + "?", 1, high);
 }
@@ -724,7 +724,7 @@ bool free_set_gold()
 {
 string way = free_change_choice("Choose how you'd like to change your gold coins. You currently have " + coins_text(run_coins) + ".", "gold coins");
 if (way == "") return false;
-int n = way == "set" ? free_ask_number("Modify player gold", "How many gold coins do you want?", 0, 1000000) : free_change_amount("Modify player gold", "How many", "gold coins", way, 1000000);
+int n = way == "set" ? free_ask_number("Modify player gold", "How many gold coins do you want?", 0, free_max_gold) : free_change_amount("Modify player gold", "How many", "gold coins", way, free_max_gold);
 if (n < 0)
 {
 speak("canceled");
@@ -742,7 +742,7 @@ bool free_set_health()
 {
 string way = free_change_choice("Choose how you'd like to change your health. You currently have " + player_health + " of " + max_health() + " health.", "health");
 if (way == "") return false;
-int n = way == "set" ? free_ask_number("Modify player health", "How much health do you want?", 1, 2000) : free_change_amount("Modify player health", "How much", "health", way, 2000);
+int n = way == "set" ? free_ask_number("Modify player health", "How much health do you want?", 1, free_max_hp) : free_change_amount("Modify player health", "How much", "health", way, free_max_hp);
 if (n < 0)
 {
 speak("canceled");
@@ -767,14 +767,14 @@ bool free_set_lives()
 {
 string way = free_change_choice("Choose how you'd like to change your lives. You currently have " + (lives == 1 ? "1 life." : lives + " lives."), "lives");
 if (way == "") return false;
-int n = way == "set" ? free_ask_number("Modify player lives", "How many lives do you want?", 1, 1000) : free_change_amount("Modify player lives", "How many", "lives", way); // up to 1000
+int n = way == "set" ? free_ask_number("Modify player lives", "How many lives do you want?", 1, free_max_amount) : free_change_amount("Modify player lives", "How many", "lives", way); // up to 1000
 if (n < 0)
 {
 speak("canceled");
 return false;
 }
 int now = way == "set" ? n : (way == "give" ? lives + n : lives - n);
-if (now > 1000) now = 1000;
+if (now > free_max_amount) now = free_max_amount;
 if (now < 1) now = 1; // take stops at 1 life
 free_lives = now;
 lives = now;
@@ -786,7 +786,7 @@ bool free_set_shield()
 {
 string way = free_change_choice("Choose how you'd like to change your shield's strength. Your shield currently has " + shield_hp_left + " of " + shield_full() + " strength.", "shield strength");
 if (way == "") return false;
-int n = way == "set" ? free_ask_number("Modify shield strength", "How strong should your shield be?", 1, 2000) : free_change_amount("Modify shield strength", "How much", "strength", way, 2000);
+int n = way == "set" ? free_ask_number("Modify shield strength", "How strong should your shield be?", 1, free_max_hp) : free_change_amount("Modify shield strength", "How much", "strength", way, free_max_hp);
 if (n < 0)
 {
 speak("canceled");
@@ -830,7 +830,7 @@ string name = item_display_name(item);
 string way = free_change_choice("Choose how you'd like to change your " + name + ". You currently have " + stat_points_text(item) + ".", name);
 if (way == "") return false;
 string title = "Modify " + name;
-int n = way == "set" ? free_ask_number(title, "How many " + name + " points do you want?", 0, 1000) : free_change_amount(title, "How many", name + " points", way);
+int n = way == "set" ? free_ask_number(title, "How many " + name + " points do you want?", 0, free_max_amount) : free_change_amount(title, "How many", name + " points", way);
 if (n < 0)
 {
 speak("canceled");
@@ -852,14 +852,14 @@ int w = current_weapon;
 string gun = weapon_display_name(w);
 string way = free_change_choice("Choose your " + gun + "'s reserve. You currently have " + (weapon_reserve[w] == 1 ? "1 round" : weapon_reserve[w] + " rounds") + " in reserve.", "rounds");
 if (way == "") return false;
-int n = way == "set" ? free_ask_number("Modify ammo reserves", "How many rounds do you want in reserve?", 0, 1000) : free_change_amount("Modify ammo reserves", "How many", "rounds", way);
+int n = way == "set" ? free_ask_number("Modify ammo reserves", "How many rounds do you want in reserve?", 0, free_max_amount) : free_change_amount("Modify ammo reserves", "How many", "rounds", way);
 if (n < 0)
 {
 speak("canceled");
 return false;
 }
 int now = way == "set" ? n : (way == "give" ? weapon_reserve[w] + n : weapon_reserve[w] - n);
-if (now > 1000) now = 1000;
+if (now > free_max_amount) now = free_max_amount;
 if (now < 0) now = 0; // take stops at an empty reserve
 if (way == "set") free_reserve_set[w] = now;
 weapon_reserve[w] = now;
@@ -1004,7 +1004,7 @@ if (type == "keys")
 key = free_choose_key();
 if (key == "") return false; // back out of the colors to the console
 }
-int n = free_ask_number("Give items", "How many?", 1, 1000);
+int n = free_ask_number("Give items", "How many?", 1, free_max_amount);
 if (n < 0)
 {
 speak("canceled");
@@ -1050,7 +1050,7 @@ for (uint i = 0; i < keys.length(); i++) if (free_carried_tab(keys[i]) == tab) g
 speak_buffer("All " + free_item_tab_plural(tab) + " taken.", "misc");
 return true;
 }
-int n = free_ask_number("Take items", "How many?", 1, 1000);
+int n = free_ask_number("Take items", "How many?", 1, free_max_amount);
 if (n < 0)
 {
 speak("canceled");
@@ -1133,7 +1133,7 @@ if (type == "keys")
 key = free_choose_key("Choose the key you'd like to set.");
 if (key == "") return false; // back out of the colors to the console
 }
-int n = free_ask_number("Set items", "How many do you want?", 0, 1000);
+int n = free_ask_number("Set items", "How many do you want?", 0, free_max_amount);
 if (n < 0)
 {
 speak("canceled");

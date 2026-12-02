@@ -76,7 +76,7 @@ int t = step_time;
 if (powerup_active("Slow Motion")) t += powerup_speed_ms;
 else if (powerup_active("Rush Hour")) t -= powerup_speed_ms;
 t = int(max(min_step_time, min(start_step_time, t)));
-if (sliding) t /= 2; // a slide doubles your current speed, powerups included
+if (sliding) t = int(t / slide_speed_factor); // a slide speeds you up by slide_speed_factor, powerups included
 return int(max(min_step_time, t));
 }
 // A jump's time per height: Moon Jump makes jumps longer, Short Hop shorter.
@@ -127,7 +127,7 @@ void spawn_powerup(double px, int countdown)
 {
 powerup pu;
 pu.x = px;
-pu.flight = random(0, 1) == 1 and !slide_covers(px); // no air powerups along a slide, where you can't jump
+pu.flight = random(1, 100) <= powerup_air_percent and !slide_covers(px); // no air powerups along a slide, where you can't jump
 play_powerup_sound(pu); // the first one-shot at once, then on its kind's timer
 for (uint i = 0; i < powerups.length(); i++)
 {

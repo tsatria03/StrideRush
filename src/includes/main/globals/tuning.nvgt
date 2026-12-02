@@ -43,6 +43,12 @@ const int min_floor_tiles = 2;
 min_floor_tiles), close, normal (the floor above), far and very far. */
 const int[] free_spacing_min_times = {0, 500, 1000, 3000, 6000};
 const int[] free_spacing_max_times = {0, 2000, 4000, 6000, 10000};
+/* A free run console's number limits: free_max_hp for your health and shield strength and an added obstacle's health
+(an aircraft's top), free_max_gold for your gold coins, and free_max_amount for everything else (counts, items, lives
+and ammo reserves). */
+const int free_max_hp = 2000;
+const int free_max_gold = 1000000;
+const int free_max_amount = 1000;
 /* Difficulty, one entry per level in difficulty_names' order: the starting step time (the speed-up is the same for
 everyone), and the floor between obstacles, which stays fixed all run. Chaos's floor is the min_floor_time to
 max_floor_time above, which debug and practice runs keep. */
@@ -75,6 +81,7 @@ slide_min_time to slide_max_time. */
 const int slide_chance = 6;
 const int slide_min_time = 2000;
 const int slide_max_time = 4000;
+const double slide_speed_factor = 2; // how much faster the belt carries you while you slide (current_step_time())
 /* Winds: a wind closes in wind_speed_factor times as fast as a still obstacle (moving toward you at half the belt's
 speed), moves one lane toward yours every wind_beat_time ms, and does wind_damage. */
 const double wind_speed_factor = 1.5;
@@ -209,6 +216,7 @@ const int life_capsule_min_lives = 1; // a life capsule gives a random min to ma
 const int life_capsule_max_lives = 2;
 const int debug_lives = 2; // source-only debug runs of a single type start with these; "all" uses starting_lives
 const int practice_rhythm_steps = 50; // good steps in rhythmic steps, empty that open rhythmic steps, obstacles
+const int rhythm_cheer_steps = 5; // rhythmic steps, empty cheers you on every this many good steps
 const int practice_unlock_count = 5; // clean passes of a practice obstacle that open the next one; hazards open endless run too
 const int practice_hint_limit = 5; // hints per kind in each practice run, and the practiced choice's things before the closing line
 const int practice_unlock_hold = 3000; // a hint this soon after an unlock line waits its turn instead of cutting it off (ms, on runtimer)
@@ -319,6 +327,7 @@ Sticky Trigger by powerup_fire_slower; Sturdy Shield and Tough Hide scale damage
 powerup_damage_less, Brittle Shield and Soft Hide by powerup_damage_more; Golden Touch and Leaky Purse scale
 what an opened gold pack pays by powerup_gold_more and powerup_gold_less. */
 const int powerup_chance = 10;
+const int powerup_air_percent = 50; // the percent of powerups that come in the air, to jump into, the rest on the ground
 const int powerup_time = 15000;
 const int powerup_speed_ms = 50;
 const double moon_jump_factor = 1.5;
@@ -427,3 +436,94 @@ each 0 to 65535, for rumble_times ms. */
 const int[] rumble_low = {8000, 20000, 40000, 65535};
 const int[] rumble_high = {16000, 30000, 50000, 65535};
 const int[] rumble_times = {120, 250, 500, 900};
+
+/* The autopilot (autopilot.nvgt, where each value's use is explained beside its code). Timing: ap_late ms before a
+thing arrives it acts whatever it picked; it forgets its picks every ap_forget_time ms for things ap_forget_tiles behind
+you. Mistakes: by autopilot difficulty (none to chaos), ap_fail_low percent at ap_fail_slow steps a second rising to
+ap_fail_high at ap_fail_fast, a fumble's hesitation ap_fumble_min to ap_fumble_max ms, steps at ap_step_share of it. */
+const int ap_late = 250;
+const int ap_forget_time = 2000;
+const int ap_forget_tiles = 20;
+const int[] ap_fail_low = {0, 1, 2, 4, 6, 10};
+const int[] ap_fail_high = {0, 5, 10, 20, 30, 50};
+const int ap_fail_slow = 2;
+const int ap_fail_fast = 20;
+const int ap_fumble_min = 300;
+const int ap_fumble_max = 700;
+const double ap_step_share = 0.2;
+// When it ducks and jumps, ms before arrival: a projectile ap_duck_lead_min to ap_duck_lead_max, an insect ap_insect_lead_min to ap_insect_lead_max, a jump ap_jump_lead_min to ap_jump_lead_max.
+const int ap_duck_lead_min = 150;
+const int ap_duck_lead_max = 1100;
+const int ap_insect_lead_min = 150;
+const int ap_insect_lead_max = 500;
+const int ap_jump_lead_min = 30;
+const int ap_jump_lead_max = 850;
+// Items in another lane within ap_item_seek tiles; hands at most every ap_hand_gap ms, climbing and repairing ap_hand_pace ms past the fastest allowed.
+const int ap_item_seek = 6;
+const int ap_hand_gap = 100;
+const int ap_hand_pace = 100;
+/* Lanes: a move at most every ap_lane_gap ms, back to the middle ap_return_min to ap_return_max ms after the last; a
+barrier ap_barrier_tiles and a worn pad ap_pad_tiles ahead in its lane are dodged; a shot landing within
+ap_shot_dodge_time ms is dodged; an aircraft's landing lane is left ap_land_margin ms after its last drift. */
+const int ap_lane_gap = 120;
+const int ap_return_min = 400;
+const int ap_return_max = 1200;
+const int ap_barrier_tiles = 6;
+const int ap_pad_tiles = 4;
+const int ap_shot_dodge_time = 400;
+const int ap_land_margin = 30;
+/* Fights: it counts on ap_fight_margin of the time left; an aircraft is in reach ap_air_share of its time; a melee weapon
+only if it breaks the target in ap_melee_hits hits; a reload guessed at ap_reload_guess ms before the first is heard; a
+weapon drawn at most every ap_draw_gap ms. */
+const double ap_fight_margin = 0.8;
+const double ap_air_share = 0.75; // the share of an aircraft's time you spend in the air, jumping again and again
+const int ap_melee_hits = 3;
+const int ap_reload_guess = 1500;
+const int ap_draw_gap = 1500;
+/* Rhythmic steps: each gap up to ap_step_jitter percent off the beat, the first ap_first_step_min to ap_first_step_max
+percent of one; a missed step is a rush ap_rush_tenths times in ten (ap_rush_steps steps at ap_rush_pace percent of the
+beat), a stall ap_stall_tenths times in ten, else a missed beat; a flounder lasts ap_flounder_min to ap_flounder_max
+percent of the drag's time, slow steps ap_flounder_pace percent of a beat apart. */
+const int ap_step_jitter = 8;
+const int ap_first_step_min = 50;
+const int ap_first_step_max = 150;
+const int ap_rush_tenths = 2;
+const int ap_stall_tenths = 3;
+const int ap_rush_steps = 4;
+const int ap_rush_pace = 60;
+const int ap_flounder_min = 50;
+const int ap_flounder_max = 150; // about half of flounders fall
+const int ap_flounder_pace = 140;
+/* Items: one use every ap_item_gap ms; a rescue within ap_rescue_window ms of a failed move; a blow of ap_hard_blow or
+more within ap_hard_time ms calls for the shield, off again after ap_shield_hold ms with none within ap_heal_time ms,
+which is also how soon a heavy blow sends potions toward full health. */
+const int ap_item_gap = 400;
+const int ap_rescue_window = 400;
+const int ap_hard_time = 2000;
+const int ap_heal_time = 5000;
+const int ap_shield_hold = 1500;
+const int ap_hard_blow = 50;
+
+/* Sound and menu values, not game rules: every pool's falloff step and the pitch drop for what's behind you
+(decpool.nvgt), the share of belt_fade_ms the belt's falloff is tuned to, the inventory's pan from one end to the
+other, the death voice's fade, the fades as you leave a run (fadepool.nvgt: the pitch drops by leave_fade_pitch_amount
+every leave_fade_pitch_time ms down to leave_fade_pitch_min, or the volume by leave_fade_volume_step dB every 5 ms
+down to leave_fade_volume_min), and a looping countdown's pause in learn sounds. */
+const float pool_volume_step = 2.5;
+const int behind_pitch_drop = 5;
+const double belt_fade_share = 0.8;
+const int inventory_pan_width = 25;
+const int death_voice_fade = 30;
+const double leave_fade_pitch_time = 20;
+const double leave_fade_pitch_min = 20;
+const double leave_fade_pitch_amount = 2;
+const double leave_fade_volume_step = 0.25;
+const double leave_fade_volume_min = -50;
+const int learn_countdown_gap = 1000; // a looping countdown's pause before it starts again
+
+/* DEBUG OPTION values, source only: the speed keys' steps (dash and equals, shift for the big step), the debug speed
+menu's steps, and how long the speed must settle before the belt is rebuilt. */
+const int debug_speed_step = 10;
+const int debug_speed_big_step = 50;
+const int debug_speed_menu_step = 50;
+const int debug_speed_settle = 500;
