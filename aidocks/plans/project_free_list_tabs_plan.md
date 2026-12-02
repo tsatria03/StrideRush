@@ -1,0 +1,48 @@
+---
+name: project_free_list_tabs_plan
+description: SETTLED (2026-12-01, for 3.4's 5th to 7th entries, 4 sections): tabs for the free run console's last long lists, add obstacles, the combination choice and give powerup; Q&A log
+metadata:
+  type: project
+---
+
+# Free run list tabs plan
+
+After the console tabs ([[project_free_console_tabs_plan]], complete), the dev (2026-12-01): "Does any other console option have a long list?" Claude found three over 10 lines: add obstacles (all obstacles plus up to 18 kinds), the combination choice inside it (9 pairs in both orders, 18, plus random combinations) and give powerup in modify player specials (16, 14 without a shield). Started on 1794791, 3.4 at 4 of 10.
+
+## Q&A log
+
+- Combinations: Claude said a tab per first obstacle wouldn't work (about a dozen tabs of one or two lines); the only grouping that holds is by order, as the debug choices have it ("combinations", "combinations, reversed", "combinations, mixed"; [[project_combined_obstacles_plan]]: the first order is each pair as first designed). Naming: forward offered; the dev asked about ascending and descending (Claude: those mean sorted order, not a pair's direction); then "I like reverse, but I want a different name for forward", asking whether combinations were forward first (both orders in real runs from 2.0; the first order was the plain debug choice). A1 (dev): "I'll do normal and reverse." Two tabs, normal and reverse, each starting with random combinations for that order, then its pairs.
+- Give powerup: A2 (dev): "for powerups, good and bad could work." Two tabs, good and bad, 8 each (the shield pair only while you wear a shield).
+- Add obstacles: the dev: "For obsticals, I'm not sure what to name the tabs".
+
+Q3 (Claude, 2026-12-01). Add obstacles' tabs, two ways: by what each is (recommended): traps (barriers, floor breakers, force fields, hazards, mines, projectiles, spikes, trampolines, winds), walls and doors (fake doors, fake walls, real doors, real walls), creatures (animals, insects), transports (aircrafts, vehicles), combinations (on its own); or by how you get past: jumping, crouching, hands, weapons, lanes, combinations. Each tab starting with all for that tab. Recommended: by what each is, since a player looks for an obstacle by its name, not by how it's passed.
+The dev asked how they're organized in the sounds folder: environments/<env>/traps (barriers, floor breakers, force fields, hazards, mines, projectiles, spikes, walls, winds, npc with animals and insects), transitions (doors real and fake, ladders, trampolines, slides, switches), transports (aircrafts, vehicles); Claude corrected its earlier mention of construction and creatures folders, and set out both groupings again. A3 (dev): "a specials tab should store this. Combinations". So add obstacles' tabs are traps (barriers, floor breakers, force fields, hazards, mines, projectiles, spikes, trampolines, winds), walls and doors (fake doors, fake walls, real doors, real walls), creatures (animals, insects), transports (aircrafts, vehicles), specials (combinations), each starting with all.
+
+Q4 (Claude, 2026-12-01). To settle: section 1 the three lists in tabs (add obstacles as above; the combination choice in normal and reverse, each starting with random combinations; give powerup in good and bad; each reopening on its last tab and line, escape back as now); section 2 the docks: free_runs.txt's add obstacles, combination and give powerup lines, and 3.4's 5th entry: "Made it so the free run console's add obstacles, combinations and give powerup lists are now split into tabs, such as traps, walls and doors, creatures, transports and specials for obstacles, normal and reverse for combinations, and good and bad for powerups." Recommended: as worded.
+The dev: "what about misc instead? For walls and doors, I need a better name for that. one worded". The combinations tab is misc; a one-word name for walls and doors to be chosen.
+Claude offered structures, barricades, blockades, gateways, obstructions, recommending structures. A4 (dev): "I like that. structures". Add obstacles' tabs: traps, structures, creatures, transports, misc.
+
+Q5 (Claude, 2026-12-01). To settle, as Q4 with the new names: section 1 the three lists in tabs; section 2 the docks and 3.4's 5th entry: "Made it so the free run console's add obstacles, combinations and give powerup lists are now split into tabs, such as traps, structures, creatures, transports and misc for obstacles, normal and reverse for combinations, and good and bad for powerups." Recommended: as worded.
+The dev: "the tabs should be alphabetized". Add obstacles: creatures, misc, structures, transports, traps; combinations: normal, reverse; give powerup: bad, good. The 5th entry's lists follow the same order.
+A5 (dev): "Last one. Rename misc to various, and put it at the botum." So add obstacles: creatures, structures, transports, traps, then various (combinations) last, as the item tabs' various is.
+
+## Settled design (2026-12-01)
+
+- Add obstacles: tabs creatures (animals, insects), structures (fake doors, fake walls, real doors, real walls), transports (aircrafts, vehicles), traps (barriers, floor breakers, force fields, hazards, mines, projectiles, spikes, trampolines, winds), various (combinations); each starting with all for that tab, then its kinds alphabetically; only the kinds the environment has, a tab with none left out.
+- The combination choice: tabs normal (each pair in its first order) and reverse, each starting with random combinations for that order, then its pairs.
+- Give powerup: tabs bad and good (alphabetical), the shield pair only while you wear a shield.
+- Each reopens on its last tab and line; escape steps back as it does now.
+
+## Sections (PLAN SETTLED 2026-12-01)
+
+1. The three lists in tabs.
+2. The docks: free_runs.txt's add obstacles, combination and give powerup lines; 3.4's 5th entry: "Made it so the free run console's add obstacles, combinations and give powerup lists are now split into tabs, such as creatures, structures, transports, traps and various for obstacles, normal and reverse for combinations, and bad and good for powerups."
+The dev: "I recommend 3 change log entries because I need to test each tab individually." Q6 (Claude, 2026-12-01): four sections, one per list then the docks: 1. add obstacles' tabs; 2. the combination choice's tabs; 3. give powerup's tabs; 4. the docks, free_runs.txt and three 3.4 entries (5th to 7th), oldest first: "Made it so the free run console's add obstacles list is now split into tabs, creatures, structures, transports, traps and various, each starting with all, instead of one long list.", "Made it so choosing combinations in the free run console's add obstacles now splits the pairs into a normal tab and a reverse tab, each starting with random combinations.", "Made it so the free run console's give powerup list is now split into a bad tab and a good tab." Recommended: as worded.
+A6 (dev): "yes".
+
+## Sections, revised (PLAN SETTLED again 2026-12-01)
+
+1. Add obstacles' tabs.
+2. The combination choice's tabs.
+3. Give powerup's tabs.
+4. The docks: free_runs.txt and 3.4's 5th to 7th entries as worded in Q6.
