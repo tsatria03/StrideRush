@@ -1,6 +1,6 @@
 ---
 name: project_modes_ini_plan
-description: OPEN (2026-12-01): a data-driven tuner, data/config/game/modes.ini overriding tuning.nvgt's values with the code's defaults as fallback (CaveDefender's modes.ini as reference); section 1 first gathers every safely modifiable value outside tuning.nvgt into it; Q&A log
+description: COMPLETE (2026-12-01, 3.5's 9th and 10th entries, 4 sections): a data-driven tuner, data/config/game/modes.ini overriding tuning.nvgt's values with the code's defaults as fallback (CaveDefender's modes.ini as reference); section 1 first gathers every safely modifiable value outside tuning.nvgt into it; Q&A log
 metadata:
   type: project
 ---
@@ -100,3 +100,7 @@ The dev hand-sorted some sections alphabetically and asked for it to be fixed: e
 The dev: "I meant 0.65." short_hop_factor is 0.65 in tuning.nvgt and the file (Short Hop jumps about 2.5 percent shorter than the old two thirds). Then asked why min_step_time has no max.
 The dev: min_step_time "seemed misleading because for every other value I see a max". Claude recommended a rename; the dev: "Yes." start_step_time renamed max_step_time across src (41 uses; free_start_step_time() and run_start_step_time keep their own names), a min and max pair in [belt]. Older docks naming start_step_time are history and left as they are.
 - Tests after the sort, Short Hop and the rename: 1a (a free run at normal speed, session statuses: speed, 2 steps a second) and 1b (Short Hop at 0.65: "slightly shorter, but not 2 short, witch is good") PASSED. Section 3 COMPLETE again (2026-12-01).
+
+Section 4 BUILT (2026-12-01): sdr/docks/lang/english/game/game_values.txt, 390 lines in the game document format: the intro (what modes.ini holds, at your own risk, nothing stops a changed game counting), how the file works (lines, sections, lists, milliseconds and tiles, read at startup, ignored lines, deleting for the defaults), then all 34 sections in the file's order, each a heading, a paragraph explaining the section in detail, and its values sorted as the file sorts them, one line each (or one line for a smallest and largest pair) saying what it does, its list order and its range. The readme's folders line names modes.ini and the game values document; the changelog's 9th (modes.ini) and 10th (the document, on top); the language template picked up "game values". Docks, no test steps. 3.5 FULL at 10 of 10. PLAN COMPLETE (2026-12-01).
+The dev (after section 4): lines removed opening each section ("In the [winds] section."); then ladder_rung_min_times had no max: ladder_rung_times renamed ladder_rung_max_times (ladder.nvgt, tuning.nvgt), the two a pair of decimal lists through a new mode_doubles_pair() (each level's min not above its max, 0 to 10,000), side by side in [ladders] and on one line in game_values.txt. The other lone min and max names are single limits with no partner (min_gap_tiles, min_floor_tiles, free_max_hp, free_max_gold, free_max_amount, rhythm_fall_min, mine_arm_lead_min_tiles, switch_min_time, gun_max_reserve).
+- Test: a debug run of real walls, ladders climbed with ladder_rung_max_times, collapse and rushing as before, PASSED.
