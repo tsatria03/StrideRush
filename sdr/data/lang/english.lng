@@ -651,9 +651,12 @@ You have * out of * rounds loaded, and unlimited rounds in reserve.=You have $1 
 You have * out of * rounds loaded, and * rounds in reserve.=You have $1 out of $2 rounds loaded, and $3 rounds in reserve.
 
 // Achievements menu
+There are no achievements yet.=There are no achievements yet.
 Achievements menu. * of * unlocked in total.=Achievements menu. $1 of $2 unlocked in total.
 session achievements=session achievements
 lifetime achievements=lifetime achievements
+There are no session achievements yet.=There are no session achievements yet.
+There are no lifetime achievements yet.=There are no lifetime achievements yet.
 *, locked=$1, locked
 Session achievements. * of * unlocked.=Session achievements. $1 of $2 unlocked.
 Lifetime achievements. * of * unlocked.=Lifetime achievements. $1 of $2 unlocked.
