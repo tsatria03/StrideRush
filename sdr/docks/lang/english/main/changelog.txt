@@ -1,4 +1,5 @@
 New in 3.5.
+Made it so the readme's getting started section is now a quick start document of its own, under main in the documentation menu, right before the readme.
 Made the achievements for slides, items caught on slides and trampoline flights in one run easier to earn, along with the bigger ones for items caught on slides and trampoline flights over all your runs, since slides and trampolines come far less often than when they were added.
 Added your best distance on each difficulty level to your classic endless records in lifetime statistics, and to the end of your session results, marked as a new record when a run sets it.
 Fixed a bug where without a working joystick.ini file, muting the audio when the game is not in focus only worked during a run, so the menus could stay silent after you came back to the game.

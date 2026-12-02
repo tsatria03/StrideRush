@@ -1,0 +1,16 @@
+Quick start.
+
+From the main menu, choose game menu, then play game, then practice run, and pick hazards, the only obstacle open at first, where nothing can end your run. Once you've jumped over 5 hazards, endless run opens, so go back to play game, choose endless run and classic steps, and pick easy, the only difficulty open at first. Learn sounds, in the game menu, lets you hear every obstacle's countdown before you meet it in a run.
+The belt carries you forward on its own, so you never press a key to move ahead. Listen in front of you: every obstacle plays a five-cue countdown as it comes, and on easy you have time to act on the last few cues.
+Press space, the up arrow or W to jump over hazards, spikes and mines, and hold the down arrow or S to crouch under projectiles.
+Press Z and C, or Q and E, to switch lanes out of a barrier's way.
+Press A for your left hand and D for your right, to switch off force fields, pick up items and open doors, and press both together to clap animals away.
+Press control or F to swing or fire your weapon at fake walls and fake doors, and the number keys to choose a different weapon.
+Press shift plus tab and tab, or I and O, to move through your inventory, and enter or U to use an item. Before each real door, pick up its key, then use it to unlock the door.
+In an endless run, open gold packs for gold coins, press Y to hear how many you have, and press slash or F8 to spend them in the player shop.
+Press P to pause, or escape to quit the run.
+You can also play with a joystick or game controller, in every menu and in a run.
+
+The keyboard and joystick document, under game in the documentation menu, lists every key and button, including the ones you can pick up later, such as the readouts and the volume keys. Every obstacle, item, mode and feature is explained in detail in its own document there too.
+
+The readme, right after this document in the documentation menu, covers the rest of the game as a whole: how to play, the menus, the game's folders, updates and every setting.
