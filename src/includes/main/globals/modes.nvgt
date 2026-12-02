@@ -1,0 +1,386 @@
+/* modes.ini: the game's own values, from data/config/game/modes.ini, over tuning.nvgt's defaults. load_modes() runs first
+thing in main(): every game value in tuning.nvgt that isn't const can be set there, by its own name in its [section],
+a list as comma-separated numbers in its order. A value is taken only when it's a plain number within its safe range
+(the last two numbers of each call below), a list only with exactly its count of numbers, each in range, and a min and
+max pair only when the min isn't above the max; anything else, a missing line or a missing file keeps tuning.nvgt's
+value, silently. Nothing here gates progress: a changed game counts like any other. */
+const string modes_path = "data/config/game/modes.ini";
+void load_modes()
+{
+ini f;
+if (f.load(modes_path))
+{
+// [belt]
+mode_int_pair(f, "belt", "min_step_time", "start_step_time", min_step_time, start_step_time, 10, 2000);
+mode_int(f, "belt", "speedup_period", speedup_period, 100, 600000);
+mode_int(f, "belt", "speedup_amount", speedup_amount, 0, 500);
+// [jumping]
+mode_int(f, "jumping", "jump_height", jump_height, 1, 50);
+mode_int(f, "jumping", "jump_tick", jump_tick, 10, 1000);
+mode_int(f, "jumping", "duck_time", duck_time, 100, 10000);
+mode_int(f, "jumping", "duck_cooldown", duck_cooldown, 0, 10000);
+// [spacing]
+mode_int(f, "spacing", "spawn_ahead_time", spawn_ahead_time, 500, 20000);
+mode_int(f, "spacing", "min_gap_tiles", min_gap_tiles, 1, 100);
+mode_int(f, "spacing", "ledge_after_tiles", ledge_after_tiles, 1, 20);
+mode_int_pair(f, "spacing", "min_floor_time", "max_floor_time", min_floor_time, max_floor_time, 0, 60000);
+mode_int(f, "spacing", "min_floor_tiles", min_floor_tiles, 1, 100);
+// [free_run]
+mode_ints_pair(f, "free_run", "free_spacing_min_times", "free_spacing_max_times", free_spacing_min_times, free_spacing_max_times, 0, 60000);
+mode_int(f, "free_run", "free_max_hp", free_max_hp, 1, 9999999);
+mode_int(f, "free_run", "free_max_gold", free_max_gold, 1, 9999999);
+mode_int(f, "free_run", "free_max_amount", free_max_amount, 1, 9999999);
+// [difficulty]
+mode_ints(f, "difficulty", "difficulty_start_times", difficulty_start_times, 10, 2000);
+mode_ints_pair(f, "difficulty", "difficulty_min_floor_times", "difficulty_max_floor_times", difficulty_min_floor_times, difficulty_max_floor_times, 0, 60000);
+mode_ints(f, "difficulty", "difficulty_damage_percents", difficulty_damage_percents, 0, 1000);
+mode_ints(f, "difficulty", "difficulty_item_percents", difficulty_item_percents, 0, 100);
+mode_int(f, "difficulty", "barrier_weight", barrier_weight, 0, 20);
+mode_ints(f, "difficulty", "difficulty_combo_percents", difficulty_combo_percents, 0, 100);
+mode_ints(f, "difficulty", "difficulty_top_step_times", difficulty_top_step_times, 10, 2000);
+mode_int(f, "difficulty", "difficulty_unlock_runs", difficulty_unlock_runs, 0, 1000);
+// [combinations]
+mode_int(f, "combinations", "combo_gap_jump", combo_gap_jump, 0, 10000);
+mode_int(f, "combinations", "combo_gap_crouch", combo_gap_crouch, 0, 10000);
+mode_int(f, "combinations", "combo_gap_quick", combo_gap_quick, 0, 10000);
+mode_int(f, "combinations", "combo_gap_hands", combo_gap_hands, 0, 10000);
+// [slides]
+mode_int(f, "slides", "slide_chance", slide_chance, 1, 1000);
+mode_int_pair(f, "slides", "slide_min_time", "slide_max_time", slide_min_time, slide_max_time, 100, 60000);
+mode_double(f, "slides", "slide_speed_factor", slide_speed_factor, 1, 10);
+// [winds]
+mode_double(f, "winds", "wind_speed_factor", wind_speed_factor, 0.5, 10);
+mode_int(f, "winds", "wind_beat_time", wind_beat_time, 50, 10000);
+mode_int(f, "winds", "wind_damage", wind_damage, 0, 10000);
+// [ladders]
+mode_ints_pair(f, "ladders", "ladder_rungs_min", "ladder_rungs_max", ladder_rungs_min, ladder_rungs_max, 1, 100);
+mode_doubles(f, "ladders", "ladder_rung_times", ladder_rung_times, 100, 10000);
+mode_int(f, "ladders", "ladder_break_damage", ladder_break_damage, 0, 10000);
+mode_int(f, "ladders", "ladder_fall_damage", ladder_fall_damage, 0, 10000);
+mode_doubles(f, "ladders", "ladder_rung_min_times", ladder_rung_min_times, 0, 5000);
+mode_bool(f, "ladders", "ladder_grab_runup", ladder_grab_runup);
+mode_int(f, "ladders", "ladder_wall_gap", ladder_wall_gap, 1, 50);
+// [floor_breakers]
+mode_ints_pair(f, "floor_breakers", "floor_pieces_min", "floor_pieces_max", floor_pieces_min, floor_pieces_max, 1, 100);
+// [vehicles]
+mode_double(f, "vehicles", "vehicle_speed_factor", vehicle_speed_factor, 0.5, 10);
+mode_int(f, "vehicles", "vehicle_beat_time", vehicle_beat_time, 50, 10000);
+mode_int(f, "vehicles", "vehicle_burst_shots", vehicle_burst_shots, 0, 100);
+mode_int(f, "vehicles", "vehicle_shot_gap", vehicle_shot_gap, 10, 5000);
+mode_int(f, "vehicles", "vehicle_aim_delay", vehicle_aim_delay, 0, 10000);
+mode_int(f, "vehicles", "vehicle_burst_pause", vehicle_burst_pause, 0, 60000);
+mode_int(f, "vehicles", "vehicle_shot_tile_time", vehicle_shot_tile_time, 5, 1000);
+mode_int(f, "vehicles", "vehicle_shot_damage", vehicle_shot_damage, 0, 10000);
+mode_int(f, "vehicles", "vehicle_ram_damage", vehicle_ram_damage, 0, 10000);
+mode_double(f, "vehicles", "vehicle_ram_range", vehicle_ram_range, 0, 20);
+mode_int_pair(f, "vehicles", "vehicle_min_hp", "vehicle_max_hp", vehicle_min_hp, vehicle_max_hp, 1, 1000000);
+// [aircrafts]
+mode_double(f, "aircrafts", "aircraft_speed_factor", aircraft_speed_factor, 0.5, 10);
+mode_int(f, "aircrafts", "aircraft_hover_time", aircraft_hover_time, 500, 60000);
+mode_int(f, "aircrafts", "aircraft_hover_beat", aircraft_hover_beat, 50, 10000);
+mode_int(f, "aircrafts", "aircraft_first_burst", aircraft_first_burst, 0, 60000);
+mode_int(f, "aircrafts", "aircraft_burst_shots", aircraft_burst_shots, 0, 100);
+mode_int(f, "aircrafts", "aircraft_burst_gap", aircraft_burst_gap, 10, 5000);
+mode_int(f, "aircrafts", "aircraft_burst_pause", aircraft_burst_pause, 0, 60000);
+mode_int(f, "aircrafts", "aircraft_shot_delay", aircraft_shot_delay, 50, 10000);
+mode_int(f, "aircrafts", "aircraft_shot_damage", aircraft_shot_damage, 0, 10000);
+mode_int(f, "aircrafts", "aircraft_land_time", aircraft_land_time, 500, 60000);
+mode_int(f, "aircrafts", "aircraft_land_beat", aircraft_land_beat, 50, 10000);
+mode_int(f, "aircrafts", "aircraft_crash_damage", aircraft_crash_damage, 0, 10000);
+mode_int_pair(f, "aircrafts", "aircraft_min_hp", "aircraft_max_hp", aircraft_min_hp, aircraft_max_hp, 1, 1000000);
+// [trampolines]
+mode_int(f, "trampolines", "trampoline_chance", trampoline_chance, 1, 1000);
+mode_int(f, "trampolines", "trampoline_worn_percent", trampoline_worn_percent, 0, 100);
+mode_int(f, "trampolines", "trampoline_belt_percent", trampoline_belt_percent, 0, 100);
+mode_int(f, "trampolines", "trampoline_air_time", trampoline_air_time, 500, 20000);
+// [rhythmic_steps]
+mode_ints(f, "rhythmic_steps", "rhythm_top_step_times", rhythm_top_step_times, 10, 2000);
+mode_int(f, "rhythmic_steps", "rhythm_pace_steps", rhythm_pace_steps, 2, 20);
+mode_int(f, "rhythmic_steps", "rhythm_pace_window", rhythm_pace_window, 1, 100);
+mode_int(f, "rhythmic_steps", "rhythm_miss_percent", rhythm_miss_percent, 100, 1000);
+mode_int(f, "rhythmic_steps", "rhythm_start_beats", rhythm_start_beats, 1, 20);
+mode_int_pair(f, "rhythmic_steps", "rhythm_min_pairs", "rhythm_max_pairs", rhythm_min_pairs, rhythm_max_pairs, 1, 50);
+mode_int(f, "rhythmic_steps", "rhythm_fall_time", rhythm_fall_time, 500, 60000);
+mode_int(f, "rhythmic_steps", "rhythm_fall_min", rhythm_fall_min, 1, 100);
+mode_ints(f, "rhythmic_steps", "rhythm_fall_percents", rhythm_fall_percents, 0, 100);
+mode_ints(f, "rhythmic_steps", "rhythm_trip_percents", rhythm_trip_percents, 0, 100);
+mode_int(f, "rhythmic_steps", "rhythm_trip_lock", rhythm_trip_lock, 0, 10000);
+mode_int(f, "rhythmic_steps", "rhythm_trip_guard", rhythm_trip_guard, 0, 60000);
+mode_int(f, "rhythmic_steps", "rhythm_cheer_steps", rhythm_cheer_steps, 1, 1000);
+// [schedule]
+mode_ints(f, "schedule", "schedule_join_times", schedule_join_times, 10, 2000);
+// [timed_runs]
+mode_ints(f, "timed_runs", "timed_start_seconds", timed_start_seconds, 1, 3600);
+mode_ints(f, "timed_runs", "timed_finish_seconds", timed_finish_seconds, 1, 36000);
+mode_ints(f, "timed_runs", "timed_pass_seconds", timed_pass_seconds, 0, 3600);
+mode_ints(f, "timed_runs", "timed_item_seconds", timed_item_seconds, 0, 3600);
+mode_ints(f, "timed_runs", "timed_break_seconds", timed_break_seconds, 0, 3600);
+mode_ints(f, "timed_runs", "timed_hit_seconds", timed_hit_seconds, 0, 3600);
+mode_int(f, "timed_runs", "timed_unlock_runs", timed_unlock_runs, 0, 1000);
+mode_ints(f, "timed_runs", "timed_warn_seconds", timed_warn_seconds, 1, 3600);
+mode_int(f, "timed_runs", "timed_warn_rearm_seconds", timed_warn_rearm_seconds, 1, 3600);
+// [spikes_and_mines]
+mode_int_pair(f, "spikes_and_mines", "spike_swing_min", "spike_swing_max", spike_swing_min, spike_swing_max, 100, 10000);
+mode_int(f, "spikes_and_mines", "mine_arm_lead_time", mine_arm_lead_time, 0, 10000);
+mode_int(f, "spikes_and_mines", "mine_arm_lead_min_tiles", mine_arm_lead_min_tiles, 0, 20);
+// [lives]
+mode_int(f, "lives", "starting_lives", starting_lives, 1, 1000);
+mode_int_pair(f, "lives", "life_capsule_min_lives", "life_capsule_max_lives", life_capsule_min_lives, life_capsule_max_lives, 1, 100);
+mode_int(f, "lives", "player_hp", player_hp, 1, 100000);
+// [practice]
+mode_int(f, "practice", "practice_rhythm_steps", practice_rhythm_steps, 1, 10000);
+mode_int(f, "practice", "practice_unlock_count", practice_unlock_count, 1, 1000);
+mode_int(f, "practice", "practice_hint_limit", practice_hint_limit, 0, 100);
+mode_int(f, "practice", "practice_rising_period", practice_rising_period, 100, 600000);
+mode_int(f, "practice", "practice_rising_top", practice_rising_top, 10, 2000);
+mode_int(f, "practice", "practice_lives", practice_lives, 1, 1000);
+mode_int(f, "practice", "practice_shields", practice_shields, 0, 100);
+// [damage]
+mode_int(f, "damage", "spike_damage", spike_damage, 0, 10000);
+mode_int(f, "damage", "mine_damage", mine_damage, 0, 10000);
+mode_int(f, "damage", "forcefield_damage", forcefield_damage, 0, 10000);
+mode_int(f, "damage", "projectile_damage", projectile_damage, 0, 10000);
+mode_int(f, "damage", "wall_damage", wall_damage, 0, 10000);
+mode_int(f, "damage", "door_damage", door_damage, 0, 10000);
+mode_int(f, "damage", "barrier_damage", barrier_damage, 0, 10000);
+mode_int(f, "damage", "animal_damage", animal_damage, 0, 10000);
+// [doors_and_walls]
+mode_int(f, "doors_and_walls", "door_section_ms", door_section_ms, 10, 500);
+mode_int_pair(f, "doors_and_walls", "wall_min_hp", "wall_max_hp", wall_min_hp, wall_max_hp, 1, 1000000);
+mode_int(f, "doors_and_walls", "wall_hp_spread", wall_hp_spread, 0, 100);
+mode_int_pair(f, "doors_and_walls", "door_min_hp", "door_max_hp", door_min_hp, door_max_hp, 1, 1000000);
+// [obstacles]
+mode_int(f, "obstacles", "projectile_speed_factor", projectile_speed_factor, 1, 10);
+mode_int(f, "obstacles", "forcefield_knockback_tiles", forcefield_knockback_tiles, 0, 50);
+mode_int(f, "obstacles", "switch_min_time", switch_min_time, 0, 10000);
+mode_int(f, "obstacles", "barrier_pair_percent", barrier_pair_percent, 0, 100);
+mode_int(f, "obstacles", "item_pair_percent", item_pair_percent, 0, 100);
+mode_int(f, "obstacles", "clap_window", clap_window, 10, 2000);
+mode_int_pair(f, "obstacles", "teleport_min_time", "teleport_max_time", teleport_min_time, teleport_max_time, 100, 60000);
+// [insects]
+mode_int(f, "insects", "insect_dive_time", insect_dive_time, 100, 10000);
+mode_double(f, "insects", "insect_rush_time", insect_rush_time, 50, 10000);
+mode_double(f, "insects", "insect_speed_factor", insect_speed_factor, 0.5, 10);
+mode_int(f, "insects", "insect_damage", insect_damage, 0, 10000);
+mode_int_pair(f, "insects", "insect_min_hp", "insect_max_hp", insect_min_hp, insect_max_hp, 1, 1000000);
+// [weapons]
+mode_int(f, "weapons", "weapon_damage_multiplier", weapon_damage_multiplier, 0, 1000);
+mode_int(f, "weapons", "gun_start_loaded", gun_start_loaded, 0, 10000);
+mode_int(f, "weapons", "gun_start_reserve", gun_start_reserve, 0, 100000);
+mode_ints(f, "weapons", "melee_swing_times", melee_swing_times, 0, 10000);
+mode_ints(f, "weapons", "melee_recovery_times", melee_recovery_times, 0, 10000);
+mode_int(f, "weapons", "pistol_fire_gap", pistol_fire_gap, 10, 10000);
+mode_int(f, "weapons", "machine_gun_fire_gap", machine_gun_fire_gap, 10, 10000);
+mode_ints(f, "weapons", "weapon_reach_times", weapon_reach_times, 100, 60000);
+mode_int(f, "weapons", "key_reach_time", key_reach_time, 100, 60000);
+mode_int(f, "weapons", "bullet_tile_time", bullet_tile_time, 5, 1000);
+mode_int(f, "weapons", "gun_max_reserve", gun_max_reserve, 0, 100000);
+// [items]
+mode_int(f, "items", "ammo_pack_chance", ammo_pack_chance, 1, 1000);
+mode_int_pair(f, "items", "ammo_pack_min", "ammo_pack_max", ammo_pack_min, ammo_pack_max, 1, 10000);
+mode_int(f, "items", "gold_pack_chance", gold_pack_chance, 1, 1000);
+mode_ints_pair(f, "items", "gold_pack_min_coins", "gold_pack_max_coins", gold_pack_min_coins, gold_pack_max_coins, 0, 10000000);
+mode_int(f, "items", "gold_pack_start_percent", gold_pack_start_percent, 0, 100);
+mode_int(f, "items", "shield_chance", shield_chance, 1, 1000);
+mode_int(f, "items", "shield_hp", shield_hp, 1, 100000);
+mode_int(f, "items", "life_capsule_chance", life_capsule_chance, 1, 1000);
+mode_int(f, "items", "teleporter_chance", teleporter_chance, 1, 1000);
+mode_int(f, "items", "glider_chance", glider_chance, 1, 1000);
+mode_int(f, "items", "health_potion_chance", health_potion_chance, 1, 1000);
+mode_int_pair(f, "items", "health_potion_min_percent", "health_potion_max_percent", health_potion_min_percent, health_potion_max_percent, 0, 100);
+// [shop]
+mode_ints(f, "shop", "shop_character_prices", shop_character_prices, 0, 100000000);
+mode_ints(f, "shop", "shop_item_prices", shop_item_prices, 0, 100000000);
+mode_ints(f, "shop", "shop_helper_prices", shop_helper_prices, 0, 100000000);
+mode_ints(f, "shop", "shop_powerup_prices", shop_powerup_prices, 0, 100000000);
+mode_ints(f, "shop", "shop_special_prices", shop_special_prices, 0, 100000000);
+// [powerups]
+mode_int(f, "powerups", "powerup_chance", powerup_chance, 1, 1000);
+mode_int(f, "powerups", "powerup_air_percent", powerup_air_percent, 0, 100);
+mode_int(f, "powerups", "powerup_time", powerup_time, 1000, 600000);
+mode_int(f, "powerups", "powerup_speed_ms", powerup_speed_ms, 0, 500);
+mode_double(f, "powerups", "moon_jump_factor", moon_jump_factor, 0.1, 10);
+mode_double(f, "powerups", "short_hop_factor", short_hop_factor, 0.1, 10);
+mode_double(f, "powerups", "long_crouch_factor", long_crouch_factor, 0.1, 10);
+mode_double(f, "powerups", "stiff_knees_factor", stiff_knees_factor, 0.1, 10);
+mode_double(f, "powerups", "powerup_fire_faster", powerup_fire_faster, 0.1, 10);
+mode_double(f, "powerups", "powerup_fire_slower", powerup_fire_slower, 0.1, 10);
+mode_double(f, "powerups", "powerup_damage_less", powerup_damage_less, 0, 10);
+mode_double(f, "powerups", "powerup_damage_more", powerup_damage_more, 0, 10);
+mode_double(f, "powerups", "powerup_gold_more", powerup_gold_more, 0, 10);
+mode_double(f, "powerups", "powerup_gold_less", powerup_gold_less, 0, 10);
+// [environments]
+mode_int_pair(f, "environments", "env_switch_min_time", "env_switch_max_time", env_switch_min_time, env_switch_max_time, 10000, 3600000);
+// [autopilot]
+mode_int(f, "autopilot", "ap_late", ap_late, 0, 5000);
+mode_int(f, "autopilot", "ap_forget_time", ap_forget_time, 100, 60000);
+mode_int(f, "autopilot", "ap_forget_tiles", ap_forget_tiles, 1, 1000);
+mode_ints(f, "autopilot", "ap_fail_low", ap_fail_low, 0, 100);
+mode_ints(f, "autopilot", "ap_fail_high", ap_fail_high, 0, 100);
+mode_int_pair(f, "autopilot", "ap_fail_slow", "ap_fail_fast", ap_fail_slow, ap_fail_fast, 1, 100, true);
+mode_int_pair(f, "autopilot", "ap_fumble_min", "ap_fumble_max", ap_fumble_min, ap_fumble_max, 0, 10000);
+mode_double(f, "autopilot", "ap_step_share", ap_step_share, 0, 1);
+mode_int_pair(f, "autopilot", "ap_duck_lead_min", "ap_duck_lead_max", ap_duck_lead_min, ap_duck_lead_max, 0, 10000);
+mode_int_pair(f, "autopilot", "ap_insect_lead_min", "ap_insect_lead_max", ap_insect_lead_min, ap_insect_lead_max, 0, 10000);
+mode_int_pair(f, "autopilot", "ap_jump_lead_min", "ap_jump_lead_max", ap_jump_lead_min, ap_jump_lead_max, 0, 10000);
+mode_int(f, "autopilot", "ap_item_seek", ap_item_seek, 0, 50);
+mode_int(f, "autopilot", "ap_hand_gap", ap_hand_gap, 10, 5000);
+mode_int(f, "autopilot", "ap_hand_pace", ap_hand_pace, 0, 5000);
+mode_int(f, "autopilot", "ap_lane_gap", ap_lane_gap, 10, 5000);
+mode_int_pair(f, "autopilot", "ap_return_min", "ap_return_max", ap_return_min, ap_return_max, 0, 60000);
+mode_int(f, "autopilot", "ap_barrier_tiles", ap_barrier_tiles, 1, 50);
+mode_int(f, "autopilot", "ap_pad_tiles", ap_pad_tiles, 1, 50);
+mode_int(f, "autopilot", "ap_shot_dodge_time", ap_shot_dodge_time, 0, 5000);
+mode_int(f, "autopilot", "ap_land_margin", ap_land_margin, 0, 5000);
+mode_double(f, "autopilot", "ap_fight_margin", ap_fight_margin, 0.1, 1);
+mode_double(f, "autopilot", "ap_air_share", ap_air_share, 0.1, 1);
+mode_int(f, "autopilot", "ap_melee_hits", ap_melee_hits, 1, 100);
+mode_int(f, "autopilot", "ap_reload_guess", ap_reload_guess, 100, 10000);
+mode_int(f, "autopilot", "ap_draw_gap", ap_draw_gap, 0, 10000);
+mode_int(f, "autopilot", "ap_step_jitter", ap_step_jitter, 0, 50);
+mode_int_pair(f, "autopilot", "ap_first_step_min", "ap_first_step_max", ap_first_step_min, ap_first_step_max, 1, 500);
+mode_tenths(f, "autopilot", "ap_rush_tenths", "ap_stall_tenths", ap_rush_tenths, ap_stall_tenths);
+mode_int(f, "autopilot", "ap_rush_steps", ap_rush_steps, 1, 20);
+mode_int(f, "autopilot", "ap_rush_pace", ap_rush_pace, 10, 100);
+mode_int_pair(f, "autopilot", "ap_flounder_min", "ap_flounder_max", ap_flounder_min, ap_flounder_max, 0, 1000);
+mode_int(f, "autopilot", "ap_flounder_pace", ap_flounder_pace, 100, 1000);
+mode_int(f, "autopilot", "ap_item_gap", ap_item_gap, 10, 10000);
+mode_int(f, "autopilot", "ap_rescue_window", ap_rescue_window, 0, 10000);
+mode_int(f, "autopilot", "ap_hard_time", ap_hard_time, 0, 60000);
+mode_int(f, "autopilot", "ap_heal_time", ap_heal_time, 0, 60000);
+mode_int(f, "autopilot", "ap_shield_hold", ap_shield_hold, 0, 60000);
+mode_int(f, "autopilot", "ap_hard_blow", ap_hard_blow, 0, 10000);
+}
+modes_after();
+}
+// The globals that copied a value before main() ran, set again from what was loaded.
+void modes_after()
+{
+step_time = start_step_time;
+run_start_step_time = start_step_time;
+lives = starting_lives;
+player_health = player_hp;
+run_min_floor_time = min_floor_time;
+run_max_floor_time = max_floor_time;
+free_speed = start_step_time;
+free_lives = starting_lives;
+free_health = player_hp;
+free_shield_full = shield_hp;
+for (uint i = 0; i < free_reserve_set.length(); i++) free_reserve_set[i] = gun_start_reserve;
+ap_return_wait = ap_return_min;
+}
+/* A plain number: digits with an optional leading minus and, unless whole, one decimal point; nothing else, so a typo
+never reads as 0. */
+bool mode_parse(const string&in raw, double &out value, bool whole)
+{
+value = 0;
+string s = raw.trim_whitespace();
+uint start = s.length() > 0 and s.substr(0, 1) == "-" ? 1 : 0;
+bool dot = false;
+uint digits = 0;
+for (uint i = start; i < s.length(); i++)
+{
+string c = s.substr(i, 1);
+if (c == ".")
+{
+if (dot or whole) return false;
+dot = true;
+continue;
+}
+if (c < "0" or c > "9") return false;
+digits += 1;
+}
+if (digits == 0) return false;
+value = parse_double(s);
+return true;
+}
+// One value's line, read and checked: true with it in value only when it's there, a plain number, and within lo to hi.
+bool mode_read(ini@ f, const string&in section, const string&in key, double &out value, double lo, double hi, bool whole)
+{
+value = 0;
+if (!f.key_exists(section, key)) return false;
+double v = 0;
+if (!mode_parse(f.get_string(section, key), v, whole) or v < lo or v > hi) return false;
+value = v;
+return true;
+}
+// A list's line: true with its numbers only when it has exactly count of them, each a plain number within lo to hi.
+bool mode_list(ini@ f, const string&in section, const string&in key, uint count, double lo, double hi, bool whole, double[]@ values)
+{
+values.resize(0);
+if (!f.key_exists(section, key)) return false;
+string[]@ parts = f.get_string_list(section, key);
+if (parts.length() != count) return false;
+for (uint i = 0; i < parts.length(); i++)
+{
+double v = 0;
+if (!mode_parse(parts[i], v, whole) or v < lo or v > hi) return false;
+values.insert_last(v);
+}
+return true;
+}
+void mode_int(ini@ f, const string&in section, const string&in key, int &inout value, int lo, int hi)
+{
+double v = 0;
+if (mode_read(f, section, key, v, lo, hi, true)) value = int(v);
+}
+void mode_double(ini@ f, const string&in section, const string&in key, double &inout value, double lo, double hi)
+{
+double v = 0;
+if (mode_read(f, section, key, v, lo, hi, false)) value = v;
+}
+// true or false, any case.
+void mode_bool(ini@ f, const string&in section, const string&in key, bool &inout value)
+{
+if (!f.key_exists(section, key)) return;
+string s = f.get_string(section, key).trim_whitespace().lower();
+if (s == "true") value = true;
+else if (s == "false") value = false;
+}
+void mode_ints(ini@ f, const string&in section, const string&in key, int[]@ values, int lo, int hi)
+{
+double[] v;
+if (!mode_list(f, section, key, values.length(), lo, hi, true, v)) return;
+for (uint i = 0; i < v.length(); i++) values[i] = int(v[i]);
+}
+void mode_doubles(ini@ f, const string&in section, const string&in key, double[]@ values, double lo, double hi)
+{
+double[] v;
+if (!mode_list(f, section, key, values.length(), lo, hi, false, v)) return;
+for (uint i = 0; i < v.length(); i++) values[i] = v[i];
+}
+/* A min and max pair: each read as a value, then both kept only if the min isn't above the max (strict: below it), so a
+random(min, max) or a range never turns inside out. */
+void mode_int_pair(ini@ f, const string&in section, const string&in min_key, const string&in max_key, int &inout low, int &inout high, int lo, int hi, bool strict = false)
+{
+int new_low = low, new_high = high;
+double v = 0;
+if (mode_read(f, section, min_key, v, lo, hi, true)) new_low = int(v);
+if (mode_read(f, section, max_key, v, lo, hi, true)) new_high = int(v);
+if (new_low > new_high or (strict and new_low == new_high)) return;
+low = new_low;
+high = new_high;
+}
+// Two lists of mins and maxes, by level: both kept only if no min is above its max.
+void mode_ints_pair(ini@ f, const string&in section, const string&in min_key, const string&in max_key, int[]@ lows, int[]@ highs, int lo, int hi)
+{
+int[] new_lows = lows;
+int[] new_highs = highs;
+double[] v;
+if (mode_list(f, section, min_key, lows.length(), lo, hi, true, v)) for (uint i = 0; i < v.length(); i++) new_lows[i] = int(v[i]);
+if (mode_list(f, section, max_key, highs.length(), lo, hi, true, v)) for (uint i = 0; i < v.length(); i++) new_highs[i] = int(v[i]);
+for (uint i = 0; i < new_lows.length() and i < new_highs.length(); i++) if (new_lows[i] > new_highs[i]) return;
+lows = new_lows;
+highs = new_highs;
+}
+// The autopilot's stumble split, times in ten: both kept only if they add up to 10 or less.
+void mode_tenths(ini@ f, const string&in section, const string&in first_key, const string&in second_key, int &inout first, int &inout second)
+{
+int new_first = first, new_second = second;
+double v = 0;
+if (mode_read(f, section, first_key, v, 0, 10, true)) new_first = int(v);
+if (mode_read(f, section, second_key, v, 0, 10, true)) new_second = int(v);
+if (new_first + new_second > 10) return;
+first = new_first;
+second = new_second;
+}

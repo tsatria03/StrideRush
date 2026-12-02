@@ -19,6 +19,7 @@ return false;
 
 void main()
 {
+load_modes(); // the game's values from data/config/game/modes.ini, before anything reads them (modes.nvgt)
 // The settings load first, so the chosen sound device is set before any sound plays.
 if (!directory_exists(APPDATA_DIR + "preffs")) directory_create(APPDATA_DIR + "preffs");
 readpreffs();
