@@ -18,12 +18,17 @@ speedup_period: milliseconds of running between each speed-up, from 100 to 600,0
 
 Jumping.
 
-Your jumps and crouches. A jump rises one height every jump_tick and falls back the same way, so with the game's own values you're in the air about a second. Moon Jump and Short Hop, under powerups, stretch or shorten that time, and Long Crouch and Stiff Knees do the same to a crouch.
+Your jumps. A jump rises one height every jump_tick and falls back the same way, so with the game's own values you're in the air about a second. Moon Jump and Short Hop, under powerups, stretch or shorten that time.
+
+jump_height: how many heights a jump rises, from 1 to 50.
+jump_tick: milliseconds for each height up and down, so a jump lasts about jump_height times two of these, from 10 to 1000.
+
+Ducking.
+
+Your crouches, held with the crouch key until duck_time runs out, then blocked for duck_cooldown so the key can't be mashed. Long Crouch and Stiff Knees, under powerups, stretch or shorten a crouch.
 
 duck_cooldown: milliseconds after standing up before you can crouch again, from 0 to 10,000.
 duck_time: milliseconds a crouch lasts at most, even with the key held, from 100 to 10,000.
-jump_height: how many heights a jump rises, from 1 to 50.
-jump_tick: milliseconds for each height up and down, so a jump lasts about jump_height times two of these, from 10 to 1000.
 
 Spacing.
 
@@ -146,7 +151,6 @@ Rhythmic steps.
 
 Rhythmic steps, where you take every step yourself in time with the belt. Step too fast and you stumble or trip, miss a beat and you're dragged back, and dragged too far, you fall off the belt.
 
-rhythm_cheer_steps: rhythmic practice cheers you on every this many good steps, from 1 to 1000.
 rhythm_fall_min: the fewest beats before you fall off, from 1 to 100.
 rhythm_fall_percents: the percent of your full health a fall costs, five numbers, easy, medium, hard, insane and chaos, each from 0 to 100.
 rhythm_fall_time: milliseconds worth of beats you can be dragged back before you fall off, from 500 to 60,000.
@@ -190,7 +194,7 @@ starting_lives: lives every run starts with, from 1 to 1000.
 
 Practice.
 
-Practice runs, where you drill one obstacle at a time, and the counts that open the next ones.
+Practice runs, where you drill one obstacle at a time, the counts that open the next ones, and how often rhythmic practice cheers you on.
 
 practice_hint_limit: spoken hints for each kind in a practice run, and how many must pass before the closing line, from 0 to 100.
 practice_lives: lives a practice run starts with and gets back after each death, from 1 to 1000.
@@ -199,6 +203,7 @@ practice_rising_period: milliseconds between each speed-up in a rising practice 
 practice_rising_top: milliseconds between steps where a rising practice run stops speeding up, from 10 to 2000.
 practice_shields: steel shields a practice run starts with, from 0 to 100.
 practice_unlock_count: clean passes of a practice obstacle that open the next one, from 1 to 1000.
+rhythm_cheer_steps: rhythmic practice cheers you on every this many good steps, from 1 to 1000.
 
 Spikes.
 

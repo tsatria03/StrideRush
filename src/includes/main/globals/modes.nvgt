@@ -21,10 +21,11 @@ mode_int_pair(f, "belt", "min_step_time", "max_step_time", min_step_time, max_st
 mode_int(f, "belt", "speedup_amount", speedup_amount, 0, 500);
 mode_int(f, "belt", "speedup_period", speedup_period, 100, 600000);
 // [jumping]
-mode_int(f, "jumping", "duck_cooldown", duck_cooldown, 0, 10000);
-mode_int(f, "jumping", "duck_time", duck_time, 100, 10000);
 mode_int(f, "jumping", "jump_height", jump_height, 1, 50);
 mode_int(f, "jumping", "jump_tick", jump_tick, 10, 1000);
+// [ducking]
+mode_int(f, "ducking", "duck_cooldown", duck_cooldown, 0, 10000);
+mode_int(f, "ducking", "duck_time", duck_time, 100, 10000);
 // [spacing]
 mode_int(f, "spacing", "ledge_after_tiles", ledge_after_tiles, 1, 20);
 mode_int(f, "spacing", "min_floor_tiles", min_floor_tiles, 1, 100);
@@ -99,7 +100,6 @@ mode_int(f, "trampolines", "trampoline_belt_percent", trampoline_belt_percent, 0
 mode_int(f, "trampolines", "trampoline_chance", trampoline_chance, 1, 1000);
 mode_int(f, "trampolines", "trampoline_worn_percent", trampoline_worn_percent, 0, 100);
 // [rhythmic_steps]
-mode_int(f, "rhythmic_steps", "rhythm_cheer_steps", rhythm_cheer_steps, 1, 1000);
 mode_int(f, "rhythmic_steps", "rhythm_fall_min", rhythm_fall_min, 1, 100);
 mode_ints(f, "rhythmic_steps", "rhythm_fall_percents", rhythm_fall_percents, 0, 100);
 mode_int(f, "rhythmic_steps", "rhythm_fall_time", rhythm_fall_time, 500, 60000);
@@ -136,6 +136,7 @@ mode_int(f, "practice", "practice_rising_period", practice_rising_period, 100, 6
 mode_int(f, "practice", "practice_rising_top", practice_rising_top, 10, 2000);
 mode_int(f, "practice", "practice_shields", practice_shields, 0, 100);
 mode_int(f, "practice", "practice_unlock_count", practice_unlock_count, 1, 1000);
+mode_int(f, "practice", "rhythm_cheer_steps", rhythm_cheer_steps, 1, 1000);
 // [spikes]
 mode_int(f, "spikes", "spike_damage", spike_damage, 0, 10000);
 mode_int_pair(f, "spikes", "spike_swing_min", "spike_swing_max", spike_swing_min, spike_swing_max, 100, 10000);

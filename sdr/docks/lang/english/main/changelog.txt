@@ -1,3 +1,5 @@
+New in 3.7.
+Made it so modes.ini now has a ducking section of its own, holding the crouch values that used to sit under jumping, and the rhythmic practice cheer now sits under practice instead of rhythmic steps, so if you changed any of these, move it to its new section.
 New in 3.6.
 Made it so the menu after a run ends now has view session results, which shows that run's results, and in endless runs lets you copy or export them, while the setting to show copy and export options after dying is gone, since the menu tab's copy and export settings now cover it.
 Made it so the settings to show copy and export options in menus now cover the pause menu's session results too.
