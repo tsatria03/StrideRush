@@ -96,7 +96,7 @@ The [[name]] links across these memories resolve to aidocks/general/<name>.md or
 - [Presets need a driving need](general/feedback_presets_need_driving_need.md) — no presets or type abstractions without a real pain point
 
 ## Plans
-- [Three settings plan](plans/project_three_settings_plan.md) — SETTLED (2026-12-02, 4 sections, 3.7's 7th to 9th entries): stop rewriting a missing modes.ini (General), item pickup speech (Game, after ToyMania), a silent pause out of focus; one section each; Q&A log
+- [Three settings plan](plans/project_three_settings_plan.md) — COMPLETE (2026-12-02, 4 sections, 3.7's 7th to 9th entries): stop rewriting a missing modes.ini (General), item pickup speech (Game, after ToyMania), a silent pause out of focus; one section each; Q&A log
 - [Defaults section plan](plans/project_defaults_section_plan.md) — COMPLETE (2026-12-02, 3.7's 2nd to 6th entries, 5 sections): [player], [inventory], [specials], [powerup_tokens] and [helpers] (count:switch, steel_shields too) first in modes.ini, for what a run or a new save starts with; [lives] removed; Q&A log
 - [Volumes tab plan](plans/project_volumes_tab_plan.md) — COMPLETE (2026-12-01, 3.4's 10th entry, 1 section): every volume slider in a Volume tab of the settings menu, last; from F2 only game ambience, music and heartbeat; Q&A log
 - [Classic records plan](plans/project_classic_records_plan.md) — COMPLETE (2026-12-01, 3.5's 6th entry): classic endless best distance by level in lifetime statistics, as rhythmic endless keeps; Q&A log

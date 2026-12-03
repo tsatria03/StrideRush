@@ -1,6 +1,6 @@
 ---
 name: project_three_settings_plan
-description: SETTLED (2026-12-02, 4 sections, 3.7's 7th to 9th entries): a General tab setting to stop rewriting a missing modes.ini, a Game tab setting for item pickup speech (after ToyMania), and a silent pause while the window is out of focus; one section each; Q&A log
+description: COMPLETE (2026-12-02, 4 sections, 3.7's 7th to 9th entries): a General tab setting to stop rewriting a missing modes.ini, a Game tab setting for item pickup speech (after ToyMania), and a silent pause while the window is out of focus; one section each; Q&A log
 metadata:
   type: project
 ---
@@ -49,3 +49,4 @@ Section 2 BUILT (2026-12-02, on 382d149): item_collect_speech (dec.nvgt, on), sa
 - Test 3 passed (checked again, names spoken). Section 2 COMPLETE.
 Section 3 BUILT (2026-12-02, on 0615608): pause_unfocused (dec.nvgt, on), saved in settings.srf, the Game tab checkbox "Pause the run when the game is not in focus" after the escape question, reset settings turning it on; focus_pause_check() in pause_menu.nvgt, called from run_loop() after focus_mute_check(): out of focus it runs pause_game(), waits (focus_mute_check() still following) until the focus returns, then resume_game(), the same silent pair F1 and F2 use. Language: 1 line added (1787).
 - Tests 1 to 3 passed (2026-12-02): out of focus for 10 seconds, the run picked up where it was, silently; unchecked from F2, the run kept going while away; checked again, the pause menu still worked and the focus pause held. Section 3 COMPLETE.
+Section 4 BUILT (2026-12-02, on fa78b0b): readme.txt's General line (rewriting modes.ini) and Game line (item giving announcements, still logged; the focus pause on a line of its own, "Then, in the game tab, ...", keeping both under 1024); game_values.txt's delete-the-file sentence names the general tab setting; the three 3.7 entries (3.7 at 9 of 10). PLAN COMPLETE (2026-12-02).
