@@ -376,7 +376,7 @@ run_died = false;
 /* A practice run starts with practice_lives, a free run with free_lives, a single-type debug run with debug_lives;
 "all" plays like the real game. Practice deaths have their own retry menu (endrun.nvgt), so a practice run never
 reaches the after death menu. */
-int life_count = practicing ? practice_lives : (free_run ? free_lives : (only_type == "all" ? (hardcore_run ? 1 : starting_lives) : debug_lives)); // a hardcore run always one (hardcore.nvgt)
+int life_count = practicing ? practice_lives : (free_run ? (hardcore_run ? 1 : free_lives) : (only_type == "all" ? (hardcore_run ? 1 : starting_lives) : debug_lives)); // a hardcore run always one (hardcore.nvgt)
 start_run(speed, life_count, only_type, can_run_out == 1, practicing, level);
 show_end_achievements(); // achievements earned as the run ended, first (achievements.nvgt)
 show_unlocks(); // a difficulty or mode the run just opened, before the results (difficulty.nvgt)
@@ -488,7 +488,7 @@ return -1;
 dialog and stays on it. The cursor starts on the last pick until the game closes. Returns 0 for standard, 1 for
 hardcore, or -1 for escape or back, which step back to the steps menu silently. */
 int last_survival = -1;
-int choose_survival()
+int choose_survival(bool always_open = false) // always_open: a free run's, where hardcore is always open
 {
 int focus = last_survival;
 while (true)
@@ -496,12 +496,12 @@ while (true)
 setupmenu();
 m.intro_text = "Choose how you'd like to survive.";
 m.add_item("Standard. Life capsules, steel shields and health potions turn up to keep you going.", "standard");
-if (hardcore_unlocked()) m.add_item("Hardcore. You get one life and nothing to heal or protect you, so the first time your health runs out, the run is over.", "hardcore");
+if (always_open or hardcore_unlocked()) m.add_item("Hardcore. You get one life and nothing to heal or protect you, so the first time your health runs out, the run is over.", "hardcore");
 else m.add_item("Hardcore. Unlocked " + hardcore_lock_reason(), "hardcore");
 m.add_item("back", "back");
 int mres = m.run(focus, false, focus >= 0);
 if (mres < 0 or m.selected_item_id == "back") return -1;
-if (m.selected_item_id == "hardcore" and !hardcore_unlocked())
+if (m.selected_item_id == "hardcore" and !always_open and !hardcore_unlocked())
 {
 dlgmessage_return("Hardcore is unlocked " + hardcore_lock_reason()); // say why, and stay on it
 focus = mres;

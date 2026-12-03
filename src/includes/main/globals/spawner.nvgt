@@ -314,8 +314,8 @@ stretch of normal floor (run_min_floor_time to run_max_floor_time, the level's, 
 the next one's countdown, and its tile. */
 int next_gap(int countdown)
 {
-int min_time = free_run ? free_spacing_min_times[free_spacing] : run_min_floor_time;
-int max_time = free_run ? free_spacing_max_times[free_spacing] : run_max_floor_time;
+int min_time = free_run ? int(free_spacing_min_times[free_spacing] * survival_multiplier(spacing_multipliers)) : run_min_floor_time; // a free run's own spacing, standard or hardcore's too (hardcore.nvgt)
+int max_time = free_run ? int(free_spacing_max_times[free_spacing] * survival_multiplier(spacing_multipliers)) : run_max_floor_time;
 int floor_len = random(floor_tiles(min_time), floor_tiles(max_time));
 return int(max(min_gap_tiles, ledge_after_tiles + floor_len + countdown + 1));
 }

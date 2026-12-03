@@ -48,7 +48,7 @@ lines.insert_last(stat_line("shield defence", points_text(player_shield_defence)
 }
 lines.insert_last(stat_line("lane", lane_names[current_lane].lower()));
 lines.insert_last(stat_line("environment", current_env.replace("_", " ", true)));
-if (run_difficulty >= 0 and !timed_run) lines.insert_last(stat_line("survival", survival_name())); // an endless run's, standard or hardcore (hardcore.nvgt)
+if ((run_difficulty >= 0 and !timed_run) or free_run) lines.insert_last(stat_line("survival", survival_name())); // an endless or free run's, standard or hardcore (hardcore.nvgt)
 if (run_difficulty < 0 and !practice_run and !free_run) lines.insert_last(stat_line("speed", current_step_time() + " milliseconds per step"));
 else lines.insert_last(stat_line("speed", tenths_text(int(round(10000.0 / current_step_time(), 0))) + " steps a second"));
 int steps = int(me.x);
