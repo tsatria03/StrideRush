@@ -63,14 +63,29 @@ dlgmessage_return(pending_unlocks[i]);
 }
 pending_unlocks.resize(0);
 }
-/* A level's line in the difficulty menu: "Easy. Available.", or for a locked level "Medium. Unlocked after you get
-through a real door in 3 more easy runs." ("run" for 1), leaving out "more" when the level below is itself locked, in
-the practice menu's "after you" form. */
+/* A level's line in the difficulty menu: "Easy. Available.", with the level's best for the run's steps and survival
+once there is one, "Easy. Available. Best distance, 412 steps." or in a timed run "Medium. Available. Best finish,
+1 minute 5 seconds."; or for a locked level "Medium. Unlocked after you get through a real door in 3 more easy
+runs." ("run" for 1), leaving out "more" when the level below is itself locked, in the practice menu's "after you" form. */
 string difficulty_line(int level)
 {
 string name = learn_upper_first(difficulty_names[level]);
-if (difficulty_unlocked(level)) return name + ". Available.";
-return name + ". Unlocked " + difficulty_lock_reason(level);
+if (!difficulty_unlocked(level)) return name + ". Unlocked " + difficulty_lock_reason(level);
+if (timed_run)
+{
+int finish = rhythmic_steps ? rhythm_timed_best[level] : timed_best[level];
+if (finish > 0) return name + ". Available. Best finish, " + timed_clock_phrase(finish) + ".";
+return name + ". Available.";
+}
+int best = level_best_distance(level);
+if (best > 0) return name + ". Available. Best distance, " + rhythm_steps_text(best) + ".";
+return name + ". Available.";
+}
+// A level's best endless distance for the run's steps and survival (stats.nvgt, steprecords.nvgt, hardcore.nvgt).
+int level_best_distance(int level)
+{
+if (rhythmic_steps) return hardcore_run ? hardcore_rhythm_best[level] : rhythm_best[level];
+return hardcore_run ? hardcore_best[level] : classic_best[level];
 }
 // Choosing a locked level: the dialog's sentence, the same count as the menu line.
 string difficulty_locked_message(int level)
