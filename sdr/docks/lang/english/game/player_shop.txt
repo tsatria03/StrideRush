@@ -83,6 +83,7 @@ A powerup token or a power crystal is used up when you use it, unless it couldn'
 The player shop in your statistics.
 
 What you spend in an endless run counts toward gold coins spent in your statistics.
+In a hardcore run, the shop has only the character and items tabs, selling attack, max health, ammo packs and hand teleporters, paid for with the gold you find in that run, as the hardcore runs document explains.
 
 The player shop in free runs.
 

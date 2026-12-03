@@ -1,6 +1,6 @@
 ---
 name: project_hardcore_plan
-description: SETTLED (2026-12-02, 3.8, 6 sections): hardcore endless, one life and no survival items, with records of its own; from the todo list; Q&A log
+description: COMPLETE (2026-12-03, 3.8's 2nd to 5th entries, 6 sections): hardcore endless, one life and no survival items, with records of its own; from the todo list; Q&A log
 metadata:
   type: project
 ---
@@ -99,3 +99,4 @@ Section 4 BUILT (2026-12-03, on bda7c33): hardcore.nvgt's hardcore_played, hardc
 - Test 3 passed (2026-12-03): a rhythmic hardcore easy run counted in its own lines, the classic ones unchanged.
 Section 5 BUILT (2026-12-03, on 55abb96): five entries in achievements.ini (scope hardcore: hardcore_first, hardcore_100, hardcore_250, hardcore_500, hardcore_chaos_200; 206 in all); hardcore.nvgt's hardcore_stat_value() (hardcore_runs: all hardcore runs played; hardcore_steps: the best distance on any level, classic or rhythmic; hardcore_chaos_steps: the best on chaos) and check_hardcore_achievements(), called from count_hardcore_run() once the records are in; achievements.nvgt accepts the scope, reads its progress from the records and leaves it out of the per-step check; the achievements menu lists them with the session ones. Language: 18 lines (1813).
 - Tests 1 and 2 passed (2026-12-03): the five listed with the session achievements, Hard Shell's description and progress right; a hardcore run's end earned No Second Chances (and Hard Shell) in dialogs before the results. Section 5 COMPLETE.
+Section 6 BUILT (2026-12-03, on 1ee48a9): new game/hardcore_runs.txt (starting one, what changes with examples, the player shop and session gold, starting values and multipliers, records; no achievement spoilers); endless_runs.txt, the readme's play game line, statistics.txt (hardcore records), player_shop.txt, gold_packs.txt; game_values.txt's Difficulty paragraph explains the two-number multipliers once, the lines don't repeat it; the four 3.8 entries (3.8 at 5 of 10); the todo item moved to finished; project_code_map lists hardcore.nvgt. PLAN COMPLETE (2026-12-03).

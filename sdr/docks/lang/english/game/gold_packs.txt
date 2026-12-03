@@ -29,7 +29,7 @@ Your gold coins are saved as soon as you open a pack, and carry over from one ru
 
 Gold packs in a run.
 
-Gold packs come from the first step of an endless run, on every level, and never come in timed runs. They can't be bought in the player shop.
+Gold packs come from the first step of an endless run, on every level, and never come in timed runs. They can't be bought in the player shop. In a hardcore run, a pack pays twice as much toward that run's own shop, as the hardcore runs document explains.
 Each pack counts toward gold packs picked up, gold packs broken or gold packs used in your statistics, and what it gives you counts toward gold coins earned. Clearing your statistics leaves your gold coins alone, while clear game progresses clears them too.
 
 Gold packs in practice and free runs.

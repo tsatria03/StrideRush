@@ -16,6 +16,7 @@ Core code lives in src/includes/main/globals/:
 - spawner.nvgt: picks and places everything.
 - lane.nvgt, lives.nvgt and endrun.nvgt: lanes, health, lives, how a run ends.
 - difficulty.nvgt, practice.nvgt.
+- hardcore.nvgt: the hardcore flag, its rules' helpers (hardcore_sells()), survival_multiplier() for tuning.nvgt's standard and hardcore multipliers, the hardcore records and achievements ([[project_hardcore_plan]]).
 - decpool.nvgt: the pool registry ([[project_audio_model]]).
 
 One file per obstacle or item type lives in src/includes/game/.

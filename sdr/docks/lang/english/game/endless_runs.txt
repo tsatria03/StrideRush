@@ -4,7 +4,7 @@ An endless run is the main way to play. You choose a difficulty, and the belt ca
 
 Starting one.
 
-Endless run is in play game, and opens once you've jumped over your first 5 hazards while practicing them, since a hazard is the one obstacle that ends a run outright. Choosing it asks how you'd like to step, classic steps or rhythmic steps, as described under rhythmic steps, then for one of the five difficulty levels, easy, medium, hard, insane or chaos, as described under difficulty.
+Endless run is in play game, and opens once you've jumped over your first 5 hazards while practicing them, since a hazard is the one obstacle that ends a run outright. Choosing it asks how you'd like to step, classic steps or rhythmic steps, as described under rhythmic steps, then how you'd like to survive, standard or hardcore, as described under hardcore runs, then for one of the five difficulty levels, easy, medium, hard, insane or chaos, as described under difficulty.
 
 How an endless run works.
 

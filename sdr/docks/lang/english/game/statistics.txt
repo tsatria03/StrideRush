@@ -21,6 +21,10 @@ Rhythmic records.
 
 After your timed run records come your rhythmic records: rhythmic endless runs played and your best distance on each level, rhythmic timed runs played, wins, time-outs, deaths and your best finish on each level, then your total good steps, drags, stumbles, trips and falls off the belt, as described under rhythmic steps. They're saved whenever a rhythmic run ends, and clearing your lifetime stats clears them too.
 
+Hardcore records.
+
+After your rhythmic records come your hardcore records: hardcore runs played and your best hardcore distance on each level on classic steps, then the same on rhythmic steps, as the hardcore runs document describes. A hardcore run still counts in your stats or your rhythmic records like any other endless run.
+
 Clearing, copying and exporting.
 
 The statistics menu can also clear, copy or export your stats, unless you've hidden those options in the menu tab of the settings menu. Clear game statistics clears your session stats, your lifetime stats or both, after asking you first, and never clears your achievements or changes which difficulties, modes or practice obstacles you've unlocked. Copy all game statistics to clipboard copies your session and lifetime stats as one text, and export all game statistics to file saves the same text as player_statistics.txt in a stats folder beside your settings.

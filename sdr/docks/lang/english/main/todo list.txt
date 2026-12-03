@@ -1,9 +1,10 @@
 ####These are the things that need to be finished for future versions of the game.
 
-**Unfinished. Add a hardcore option to endless runs, with one life and no life capsules, steel shields or health potions on any level, and records of its own.
+Nothing is waiting here right now. New bugs, planned changes and anything still to be decided will be listed here as they come up.
 
 ##These are the things that are already finished from earlier versions of the game.
 
+**Finished. Add a hardcore option to endless runs, with one life and no life capsules, steel shields or health potions on any level, and records of its own.
 **Finished. Add a quick start document to the documentation menu, and move the readme's getting started section into it.
 **Finished. Add difficulties to the autopilot, from none, which never makes a mistake, up to chaos, where it makes mistakes more often as the belt speeds up.
 **Finished. Add an autopilot to free runs that plays the run for you, jumping, crouching, switching lanes, stepping, and using your hands, weapons and items.

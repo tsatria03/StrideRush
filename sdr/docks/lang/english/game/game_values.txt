@@ -115,8 +115,9 @@ free_spacing_min_times and free_spacing_max_times: the least milliseconds of flo
 
 Difficulty.
 
-What each level changes, and the values that scale the whole game. Most are lists by level. A level starts at its start time, speeds up to its top step time, and takes its percent of every blow, while its item percent scales how often survival items, slides, trampolines and hand gliders come. hp_spread gives every health that grows with speed, a fake wall's, a fake door's, a vehicle's, an aircraft's or an insect's, some variety around the middle for that speed.
+What each level changes, and the values that scale the whole game. Most are lists by level. The four multipliers are two numbers each, the first for standard runs, which is every run that isn't hardcore, and the second for hardcore runs. A level starts at its start time, speeds up to its top step time, and takes its percent of every blow, while its item percent scales how often survival items, slides, trampolines and hand gliders come. hp_spread gives every health that grows with speed, a fake wall's, a fake door's, a vehicle's, an aircraft's or an insect's, some variety around the middle for that speed.
 
+damage_multipliers: every blow's damage after the level's percent, each from 0.1 to 10.
 difficulty_combo_percents: the percent of obstacles that come as a combination, by level, each from 0 to 100.
 difficulty_damage_percents: the percent of every blow's damage you take, by level, each from 0 to 1000.
 difficulty_item_percents: the percent of their normal chance that survival items, slides, trampolines and hand gliders come, by level, each from 0 to 100.
@@ -124,7 +125,10 @@ difficulty_min_floor_times and difficulty_max_floor_times: the least millisecond
 difficulty_start_times: milliseconds between steps as a run starts, by level, each from 10 to 2000.
 difficulty_top_step_times: milliseconds between steps where the belt stops speeding up, by level, each from 10 to 2000.
 difficulty_unlock_runs: counted runs on a level that open the next one, from 0 to 1000.
+gold_multipliers: what a gold pack pays toward the run's own shop, a hardcore run's saved coins getting the standard one, each from 0.1 to 10.
+hp_multipliers: the health of whatever you break with weapons, each from 0.1 to 10.
 hp_spread: the percent a fake wall's, fake door's, vehicle's, aircraft's or insect's health may be above or below the middle for its speed, from 0 to 100.
+spacing_multipliers: the plain floor between obstacles, below 1 closer together, each from 0.1 to 10.
 
 Combinations.
 

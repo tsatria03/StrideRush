@@ -1,0 +1,25 @@
+Hardcore runs.
+
+A hardcore run is an endless run with nothing to heal or protect you: one life, no survival items, a small player shop, and everything hitting harder. It's the toughest way to play, on any level you've opened.
+
+Starting one.
+
+Choosing endless run in play game asks how you'd like to step, then how you'd like to survive: standard, where life capsules, steel shields and health potions turn up to keep you going, or hardcore. Then it asks for a difficulty, as usual. Escape steps back one menu at a time. Restarting or replaying a hardcore run keeps it hardcore. Timed runs don't have this choice.
+
+What changes.
+
+You get one life, and no life capsules, steel shields, health potions or hand gliders ever turn up on the belt. Everything else still comes: obstacles, ammo packs, gold packs, keys, hand teleporters, powerups, slides and trampolines.
+Every blow hits twice as hard as in a standard run on the same level, rhythmic falls and trips too, so on easy a spike takes 24 of your 200 health instead of 12, and on chaos a barrier takes 160 instead of 80. Anything you break with weapons, fake walls, fake doors, vehicles, aircraft and insects, is twice as tough, and the plain floor between obstacles is a quarter shorter, so things come closer together. Hazards and floor breakers end the run either way, as always.
+
+The player shop.
+
+In a hardcore run the player shop sells only attack and max health points, ammo packs and hand teleporters, and you can spend only the gold coins you find in that run, starting from none, so your saved coins can't be brought in. Gold packs pay twice as much toward that run's shop, while your saved coins get what a standard run would have paid, and spending in a hardcore run never takes anything from them. Max health also raises your current health, so it's the one way to win health back.
+
+Starting values and multipliers.
+
+If you've changed what runs start with in modes.ini, a hardcore run uses only your full health, gun reserves, drawn weapon, attack, max health, ammo packs, gold packs and hand teleporters, always with one life, and leaves out the rest.
+How much harder a hardcore run hits, how much tougher its obstacles are, how much closer they come and how much more its gold packs pay are set in modes.ini too, beside the standard runs' own, as the game values document explains.
+
+Records.
+
+A hardcore run counts toward unlocking the next level just as a standard run does, and in your statistics or rhythmic records like any endless run on its steps. It also keeps records of its own at the end of lifetime statistics: hardcore runs played and your best hardcore distance on each level, for classic and rhythmic steps apart. Your session results and session statuses say whether a run was standard or hardcore, on their survival line.
