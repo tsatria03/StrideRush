@@ -85,6 +85,14 @@ The dev asked for 2 more suggestions after hardcore and free run hardcore.
 - Hardcore results: a hardcore run's results show its hardcore best distance for the level ("hardcore best distance", ", a new record" when it set one), as classic results show classic_best, instead of the standard best.
 - Best distance in the difficulty menu: each open level's line adds your best distance on it for the steps and survival you chose ("Easy. Available. Best distance, 412 steps."), so you see what you're chasing before you start.
 
+## For 3.9 (offered 2026-12-03)
+The dev asked for up to 5; Claude offered 4, none needing sounds, none on the declined list.
+ALL FOUR LIKED (dev, 2026-12-03: "I like all 4. you can add them to the todo list."), copied to the todo list's open section; each becomes a plan when started.
+1. Pause menu results for every endless and timed run: view session results today only in classic endless (pause_menu.nvgt, stats_counting); rhythmic and timed runs would get their own result lines mid-run.
+2. Deaths by cause: lifetime statistics counting what ended each run (hazards, mines, a barrier, a fall off the belt and so on), so you can hear what keeps getting you; none kept today beyond the last run's death outcome.
+3. Selling in the player shop: sell items you carry back for part of their price, such as half, in an endless run; a way to turn spares into attack or max health, hardcore's sale list too.
+4. Watch it in practice: a practice option where the autopilot plays the chosen obstacle for you a few times before you try, hearing how it's done; uses the free run autopilot.
+
 ## Lane-changing barriers in detail (as explained to the dev, 2026-11-10)
 - In play: a barrier (a car, say) is heard coming in one lane, then plays a swerve cue (tyre squeal, horn) and its sound slides into a neighbouring lane; you track where it ends up and dodge that. The skill is listening for where it lands, not where it started.
 - Fairness: the drift is always announced by its own cue; it moves once, one lane, never at the last moment, finishing while there's still time to react; at least one lane always stays open, as with pairs today. Its countdown (which plays only in its own lane) picks up as it drifts into yours.
