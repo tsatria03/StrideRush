@@ -388,7 +388,7 @@ last_caught = "belt_fall";
 last_caught_kind = "";
 string tile = tile_folder(me.x);
 if (tile != "") play_rhythm_clip(tile + "*fall*"); // the fall as you go off, a fatal one too
-int blow = take_damage(max_health() * rhythm_level_percent(rhythm_fall_percents) / 100, false); // the level's own percent, so not scaled again
+int blow = take_damage(int(max_health() * rhythm_level_percent(rhythm_fall_percents) * survival_multiplier(damage_multipliers) / 100.0), false); // the level's own percent, so not scaled again, but standard or hardcore's multiplier applies
 if (blow == blow_fatal)
 {
 hit_fall_played = true; // the death plays over it, with no second fall after (end_run_hit(), endrun.nvgt)
@@ -408,7 +408,7 @@ last_caught = cause;
 last_caught_kind = "";
 string folder = tile_folder(me.x);
 string clip = folder == "" ? "" : get_pack_sound(folder + "*trip*");
-int blow = take_damage(max_health() * rhythm_level_percent(rhythm_trip_percents) / 100, false); // the level's own percent, so not scaled again
+int blow = take_damage(int(max_health() * rhythm_level_percent(rhythm_trip_percents) * survival_multiplier(damage_multipliers) / 100.0), false); // the level's own percent, so not scaled again, but standard or hardcore's multiplier applies
 int slot = clip == "" ? -1 : p.play_stationary(clip, false);
 if (blow == blow_fatal)
 {

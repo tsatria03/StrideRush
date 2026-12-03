@@ -10,6 +10,11 @@ bool hardcore_sells(const string&in id)
 {
 return !hardcore_run or hardcore_shop_ids.find(id) >= 0;
 }
+// A multiplier list's number for this run (tuning.nvgt): the first, or the second in a hardcore run.
+double survival_multiplier(double[]@ multipliers)
+{
+return multipliers[hardcore_run ? 1 : 0];
+}
 // "standard" or "hardcore", for the survival line of the results and statuses.
 string survival_name()
 {

@@ -219,16 +219,19 @@ int packs = item_count("gold_pack");
 int at = scaling_level() >= 0 ? scaling_level() : 0; // a free run's own level too (difficulty.nvgt)
 int amount = 0;
 for (int i = 0; i < packs; i++) amount += powerup_gold(random(gold_pack_min_coins[at], gold_pack_max_coins[at]) * goldpack_percent() / 100); // Golden Touch or Leaky Purse last (powerup.nvgt)
+// The run's multiplier (gold_multipliers, hardcore.nvgt) for what it can spend; saved coins always get the standard one.
+int normal = int(amount * gold_multipliers[0]);
+int this_run = int(amount * survival_multiplier(gold_multipliers));
 p.play_stationary(get_pack_sound(goldpack_folder + "*use*"), false);
-speak_buffer("You got " + coins_text(amount) + ".", "items");
+speak_buffer("You got " + coins_text(this_run) + ".", "items");
 if (!saved_coins_run())
 {
-run_coins += amount;
+run_coins += this_run;
 return packs;
 }
-player_coins += amount;
-if (hardcore_run) run_coins += amount; // a hardcore run can spend only what it finds
-stat_add("coins_earned", amount);
+player_coins += normal;
+if (hardcore_run) run_coins += this_run; // a hardcore run can spend only what it finds
+stat_add("coins_earned", normal);
 writegame();
 return packs;
 }

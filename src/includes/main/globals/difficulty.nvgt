@@ -17,8 +17,8 @@ void set_run_difficulty(int level)
 if (level < 0 or level >= int(difficulty_names.length())) level = -1;
 run_difficulty = level;
 run_door_passed = false; // every run, restarts and replays included, has to pass its own door
-run_min_floor_time = level < 0 ? min_floor_time : difficulty_min_floor_times[level];
-run_max_floor_time = level < 0 ? max_floor_time : difficulty_max_floor_times[level];
+run_min_floor_time = int((level < 0 ? min_floor_time : difficulty_min_floor_times[level]) * survival_multiplier(spacing_multipliers)); // standard or hardcore spacing (hardcore.nvgt)
+run_max_floor_time = int((level < 0 ? max_floor_time : difficulty_max_floor_times[level]) * survival_multiplier(spacing_multipliers));
 }
 // Easy is always open; every other level once the level below has difficulty_unlock_runs counted runs.
 bool difficulty_unlocked(int level)
@@ -128,7 +128,7 @@ return difficulty_item_percents[run_difficulty];
 and Soft Hide powerups work on the scaled amount. */
 int level_damage(int damage)
 {
-return damage * level_percent() / 100;
+return int(damage * level_percent() * survival_multiplier(damage_multipliers) / 100.0); // then standard or hardcore's multiplier (hardcore.nvgt)
 }
 /* The fastest the belt goes in this run: the level's difficulty_top_step_times in an endless run, min_step_time in a debug
 run. The speed-ups stop there (speedup_check()), and so do the real door and key marks (spawner.nvgt), so there are no

@@ -63,6 +63,14 @@ int[] difficulty_max_floor_times = {5000, 4750, 4500, 4250, 4000};
 /* Damage by level: the percent of every obstacle's damage a blow does. Practice and debug runs, which have no level,
 take 100. Every result is a whole number with today's damages (animals 6 on easy, barriers 48). */
 int[] difficulty_damage_percents = {60, 70, 80, 90, 100};
+/* Standard and hardcore multipliers (hardcore.nvgt), two numbers each, the first for every run that isn't hardcore,
+the second for a hardcore run: every blow's damage after the level's percent (level_damage(), and rhythmic falls and
+trips), the health of whatever weapons break (wall_spawn_hp()), the floor between obstacles (set_run_difficulty()), and
+what a gold pack pays toward the run's own shop (use_goldpacks()), a hardcore run's saved coins getting the first. */
+double[] damage_multipliers = {1, 2};
+double[] hp_multipliers = {1, 2};
+double[] spacing_multipliers = {1, 0.75};
+double[] gold_multipliers = {1, 2};
 /* Survival items by level: life capsules, steel shields and health potions spawn at this percent of their _chance rates,
 pairs' second items too; debug runs at 100. Below these, taking every hit costs more than the items give back. */
 int[] difficulty_item_percents = {25, 20, 15, 10, 5};

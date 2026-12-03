@@ -82,6 +82,7 @@ mode_int(f, "free_run", "free_max_gold", free_max_gold, 1, 9999999);
 mode_int(f, "free_run", "free_max_hp", free_max_hp, 1, 9999999);
 mode_ints_pair(f, "free_run", "free_spacing_min_times", "free_spacing_max_times", free_spacing_min_times, free_spacing_max_times, 0, 60000);
 // [difficulty]
+mode_doubles(f, "difficulty", "damage_multipliers", damage_multipliers, 0.1, 10);
 mode_ints(f, "difficulty", "difficulty_combo_percents", difficulty_combo_percents, 0, 100);
 mode_ints(f, "difficulty", "difficulty_damage_percents", difficulty_damage_percents, 0, 1000);
 mode_ints(f, "difficulty", "difficulty_item_percents", difficulty_item_percents, 0, 100);
@@ -89,7 +90,10 @@ mode_ints_pair(f, "difficulty", "difficulty_min_floor_times", "difficulty_max_fl
 mode_ints(f, "difficulty", "difficulty_start_times", difficulty_start_times, 10, 2000);
 mode_ints(f, "difficulty", "difficulty_top_step_times", difficulty_top_step_times, 10, 2000);
 mode_int(f, "difficulty", "difficulty_unlock_runs", difficulty_unlock_runs, 0, 1000);
+mode_doubles(f, "difficulty", "gold_multipliers", gold_multipliers, 0.1, 10);
+mode_doubles(f, "difficulty", "hp_multipliers", hp_multipliers, 0.1, 10);
 mode_int(f, "difficulty", "hp_spread", hp_spread, 0, 100);
+mode_doubles(f, "difficulty", "spacing_multipliers", spacing_multipliers, 0.1, 10);
 // [combinations]
 mode_int(f, "combinations", "combo_gap_crouch", combo_gap_crouch, 0, 10000);
 mode_int(f, "combinations", "combo_gap_hands", combo_gap_hands, 0, 10000);

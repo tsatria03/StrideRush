@@ -60,7 +60,7 @@ double center = min_hp + progress * (max_hp - min_hp);
 int low = int(max(min_hp, center * (100 - hp_spread) / 100));
 int high = int(min(max_hp, center * (100 + hp_spread) / 100));
 // Then the level's share: 60 percent on easy up to the full toughness on chaos, the same ladder as damage, never below 1.
-int hp = random(low, high) * level_percent() / 100;
+int hp = int(random(low, high) * level_percent() * survival_multiplier(hp_multipliers) / 100.0); // then standard or hardcore's multiplier (hardcore.nvgt)
 return hp < 1 ? 1 : hp;
 }
 // A wall still blocks the way until it's destroyed or crashed through.
