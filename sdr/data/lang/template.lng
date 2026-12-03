@@ -608,6 +608,7 @@ best finish=best finish
 death outcome=death outcome
 distance=distance
 time running=time running
+hardcore best distance=hardcore best distance
 best distance=best distance
 * rhythmic endless runs played=$1 rhythmic endless runs played
 * rhythmic best distance=$1 rhythmic best distance

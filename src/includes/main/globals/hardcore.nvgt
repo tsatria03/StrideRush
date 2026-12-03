@@ -40,19 +40,27 @@ int[] hardcore_played = {0, 0, 0, 0, 0};
 int[] hardcore_best = {0, 0, 0, 0, 0};
 int[] hardcore_rhythm_played = {0, 0, 0, 0, 0};
 int[] hardcore_rhythm_best = {0, 0, 0, 0, 0};
+/* Whether the last hardcore run set its level's hardcore best, for its results: the classic one saved with the session
+(as session_new_best, stats.nvgt), the rhythmic one only until the next rhythmic run. */
+bool hardcore_session_new_best = false;
+bool hardcore_rhythm_new_best = false;
 // From end_run_stats() (classic) and end_rhythm_records() (rhythmic) as an endless run ends, once each.
 void count_hardcore_run(int distance)
 {
+if (rhythmic_steps) hardcore_rhythm_new_best = false;
+else hardcore_session_new_best = false;
 if (!hardcore_run or run_difficulty < 0 or timed_run) return;
 if (rhythmic_steps)
 {
 hardcore_rhythm_played[run_difficulty] += 1;
-if (distance > hardcore_rhythm_best[run_difficulty]) hardcore_rhythm_best[run_difficulty] = distance;
+hardcore_rhythm_new_best = distance > hardcore_rhythm_best[run_difficulty];
+if (hardcore_rhythm_new_best) hardcore_rhythm_best[run_difficulty] = distance;
 check_hardcore_achievements();
 return;
 }
 hardcore_played[run_difficulty] += 1;
-if (distance > hardcore_best[run_difficulty]) hardcore_best[run_difficulty] = distance;
+hardcore_session_new_best = distance > hardcore_best[run_difficulty];
+if (hardcore_session_new_best) hardcore_best[run_difficulty] = distance;
 check_hardcore_achievements();
 }
 /* The hardcore achievements (scope hardcore in achievements.ini), single-run ones in the session group, measured

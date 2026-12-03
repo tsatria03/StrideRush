@@ -98,7 +98,8 @@ add_running_lines(lines, stats, false);
 add_obstacle_and_hit_lines(lines, stats, false);
 // Last, the level's best distance, marked when this run set it; not mid-run, before the run has ended.
 int level = difficulty_names.find(last_run_difficulty);
-if (!live and level >= 0) lines.insert_last(stat_line("best distance", rhythm_steps_text(classic_best[level], true) + (session_new_best ? ", a new record" : "")));
+if (!live and level >= 0 and last_run_survival == "hardcore") lines.insert_last(stat_line("hardcore best distance", rhythm_steps_text(hardcore_best[level], true) + (hardcore_session_new_best ? ", a new record" : ""))); // hardcore.nvgt
+else if (!live and level >= 0) lines.insert_last(stat_line("best distance", rhythm_steps_text(classic_best[level], true) + (session_new_best ? ", a new record" : "")));
 return lines;
 }
 /* A copy of the session so far, with the three stats end_run_stats() only measures at the end filled in live, as

@@ -222,6 +222,7 @@ for (uint i = 0; i < difficulty_names.length(); i++)
 if (gs.d.exists("classic_best_" + difficulty_names[i])) classic_best[i] = gs.read_int("classic_best_" + difficulty_names[i]);
 }
 if (gs.d.exists("session_new_best")) session_new_best = gs.read_bool("session_new_best");
+if (gs.d.exists("hardcore_session_new_best")) hardcore_session_new_best = gs.read_bool("hardcore_session_new_best");
 // The achievements (achievements.nvgt, loaded first): each earned id as "ach_<id>", and each best run as "best_<stat>".
 for (uint i = 0; i < achievements.length(); i++)
 {
@@ -307,6 +308,7 @@ gs.add("last_played_time", last_played_time);
 gs.add("session_end_cause", session_end_cause);
 for (uint i = 0; i < difficulty_names.length(); i++) gs.add("classic_best_" + difficulty_names[i], classic_best[i]);
 gs.add("session_new_best", session_new_best);
+gs.add("hardcore_session_new_best", hardcore_session_new_best);
 for (uint i = 0; i < achievements.length(); i++)
 {
 gs.add("ach_" + achievements[i].id, achievement_earned(achievements[i])); // false too, so clearing all progress takes it off the save

@@ -121,6 +121,7 @@ last_run_difficulty = "";
 last_run_survival = "";
 session_end_cause = "";
 session_new_best = false;
+hardcore_session_new_best = false; // hardcore.nvgt
 }
 // Every total, the runs per difficulty and the last played date and time; the difficulty unlocks are separate.
 void clear_lifetime_stats()

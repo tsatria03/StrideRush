@@ -29,3 +29,8 @@ A3 (dev): "yes". PLAN SETTLED (2026-12-03).
 1. Hardcore results: a hardcore_new_best flag set by count_hardcore_run(), saved in game.srf with the session, cleared with it; the classic session results' last line (stats_menu.nvgt) and the rhythmic results' (steprecords.nvgt) say "hardcore best distance" from hardcore_best or hardcore_rhythm_best in a hardcore run, ", a new record" from the flag; standard unchanged.
 2. The difficulty menu: difficulty_line() adds "Best distance, N steps." for the run's steps and survival on an open level with a best above 0, or in a timed run "Best finish, ... left." from the classic or rhythmic timed best; locked lines and the free run menu unchanged.
 3. Docks: endless_runs.txt, timed_runs.txt, hardcore_runs.txt, difficulty.txt as they describe the menu and results; the two entries (3.8 FULL at 10 of 10).
+
+## Build log
+
+Section 1 BUILT (2026-12-03, on 7ccb6f6): hardcore.nvgt's hardcore_session_new_best (classic, saved in game.srf, cleared with the session) and hardcore_rhythm_new_best (rhythmic, until the next rhythmic run), each reset as its steps' runs end and set by count_hardcore_run(); the classic session results end with "hardcore best distance" when last_run_survival is hardcore, the rhythmic results in a hardcore run; standard unchanged. Two flags, so a later rhythmic run can't clear the classic session's mark. Language: 1 line (1828).
+- Tests 1 and 2 passed (2026-12-03): a classic hardcore run's results ended with its hardcore best and the record mark; a standard run's with the standard best; a rhythmic hardcore run's with the rhythmic hardcore best. Section 1 COMPLETE.
