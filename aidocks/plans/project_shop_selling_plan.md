@@ -1,0 +1,33 @@
+---
+name: project_shop_selling_plan
+description: SETTLED (2026-12-03, 3.9's 1st entry, 3 sections): selling in the player shop, buy or sell on entering, sell_percent in modes.ini (50, 1 to 100); Q&A log
+metadata:
+  type: project
+---
+
+# Shop selling plan
+
+From the todo list (suggestion 3 for 3.9, [[project_suggestions]]). The dev (2026-12-03): "When you enter the player shop, you'll see buy and sell. The sell button will look exactly like buy, but instead of purchasing something, you'll sell something to get cash back. How much you get back can be configured in the modes.ini file, set to 50 by default. 50percent. it cannot go lower than 1percent. 100percent is the full amount."
+
+## Facts
+
+- shop_menu() (shop_menu.nvgt): pauses, says "You're now entering the player shop.", then one tabbed form_menu (character, helpers, items, powerups, specials; a hardcore run only character and items), each line "<name>, costs <price>. You can buy <n>. Description: ...", a pack menu for how many (shop_pack_menu()).
+- Gold: shown_coins() and spend_coins() (goldpack.nvgt): saved coins in endless runs, run_coins in free, debug and hardcore runs.
+- Character points aren't inventory items; they're player stats gone at the run's end (playerstats.nvgt).
+
+## Q&A log
+
+Q1 (Claude): the flow: entering the shop opens a small menu, "Would you like to buy or sell?", buy then sell then nothing else (escape leaves the shop); buy opens today's tabbed shop, sell a tabbed shop in the same shape; escape in either steps back to the buy or sell menu silently. sell_percent=50 in modes.ini's [shop], 1 to 100. Recommended.
+A1 (dev): "the shop will say this. Welcome to the player shop. What would you like to do?" The buy or sell menu's intro; the rest of the flow agreed. The tabbed shops' intros then: "What would you like to buy?" and "What would you like to sell?"
+Q2 (Claude): what can be sold: what you carry that the shop sells (items, specials, powerup tokens and crystals, helpers), never character points (not items) or things the shop doesn't sell (gold packs, keys); each tab lists only what you carry, "<name>, sells for <coins>. You have <n>. Description: ...", a tab with nothing to sell left out, and with nothing at all "You have nothing to sell." back on the buy or sell menu; the price sell_percent of the shop's, rounded down, at least 1 coin. Recommended.
+A2 (dev): "I agree. You cannot sell character stats."
+Q3 (Claude): how a sale works: a sell pack menu like the buy one (shop_pack_menu()): "<Name> menu. You have <n> to sell.", "Sell 1 hand teleporter for 750 gold coins" through the same pack sizes up to what you carry, then "Sell all hand teleporters for ..."; a size above what you carry says you don't have that many; a sale says "You sold 2 hand teleporters for 1,500 gold coins." with the shop's buy sound; the coins go where that run's spending comes from (saved coins in a standard endless run, the run's own in hardcore, free and debug runs), so hardcore sales never reach your savings; not counted as coins earned. Selling the last of a helper that's on switches it off, the last steel shield takes it off, as give_item() already does. Recommended.
+A3 (dev): "yes".
+Q4 (Claude): sections: 1 the buy or sell menu, the sell_percent value (tuning.nvgt, modes.ini [shop]); 2 the sell tabs, the sell pack menu and the sale; 3 docs (player_shop.txt, hardcore_runs.txt's shop part, game_values.txt). Entry, opening 3.9 (build/version.txt to 3.9): "Added selling to the player shop, chosen as you enter it, where you sell what you carry back for half of its price, which modes.ini can change." Recommended.
+A4 (dev): "yes". PLAN SETTLED (2026-12-03).
+
+## Section plan (SETTLED 2026-12-03)
+
+1. The buy or sell menu: shop_menu() opens "Welcome to the player shop. What would you like to do?" (buy, sell; escape leaves); buy runs today's tabbed shop with "What would you like to buy?", escape stepping back; sell_percent=50 (tuning.nvgt, modes.ini [shop], 1 to 100) through the generators.
+2. Selling: the sell tabbed shop ("What would you like to sell?", only carried things the shop sells, empty tabs left out, "You have nothing to sell."), lines "<name>, sells for <coins>. You have <n>. Description: ...", the sell pack menu ("<Name> menu. You have <n> to sell.", the pack sizes up to what you carry, sell all), the sale (give_item() negative, coins to the run's spending pot, not counted as earned, "You sold ...").
+3. Docks: player_shop.txt, hardcore_runs.txt, game_values.txt; the entry opening 3.9, build/version.txt to 3.9.
