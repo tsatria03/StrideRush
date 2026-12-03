@@ -4,7 +4,7 @@ A hardcore run is an endless run with nothing to heal or protect you: one life, 
 
 Starting one.
 
-Choosing endless run in play game asks how you'd like to step, then how you'd like to survive: standard, where life capsules, steel shields and health potions turn up to keep you going, or hardcore. Then it asks for a difficulty, as usual. Escape steps back one menu at a time. Restarting or replaying a hardcore run keeps it hardcore. Timed runs don't have this choice.
+Hardcore opens once you've got through a real door in 5 hard endless runs on classic steps, the same time insane opens, and that run tells you so as it ends, with "Mode unlocked: Hardcore is now available in endless runs." If you've already played a hardcore run, it stays open. Choosing endless run in play game asks how you'd like to step, then how you'd like to survive: standard, where life capsules, steel shields and health potions turn up to keep you going, or hardcore. Then it asks for a difficulty, as usual. Escape steps back one menu at a time. Restarting or replaying a hardcore run keeps it hardcore. Timed runs don't have this choice.
 
 What changes.
 

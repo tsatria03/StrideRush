@@ -49,6 +49,7 @@ else pending_unlocks.insert_last("Difficulty unlocked: " + next + " is now avail
 // Then the mode the same count opens, if any (timerun.nvgt, steps.nvgt, freerun.nvgt).
 if (!rhythmic_steps and run_difficulty == 0) pending_unlocks.insert_last("Mode unlocked: Timed run is now available to play.");
 if (!rhythmic_steps and run_difficulty == 1) pending_unlocks.insert_last("Mode unlocked: Rhythmic steps are now available in endless runs.");
+if (!rhythmic_steps and run_difficulty == 2 and !hardcore_ever_played()) pending_unlocks.insert_last("Mode unlocked: Hardcore is now available in endless runs."); // hardcore.nvgt
 if (rhythmic_steps and run_difficulty == 0) pending_unlocks.insert_last("Mode unlocked: Rhythmic steps are now available in timed runs.");
 if (rhythmic_steps and run_difficulty == 1 and !free_kept_open) pending_unlocks.insert_last("Mode unlocked: Free run is now available to play.");
 }

@@ -1,4 +1,5 @@
 New in 3.8.
+Made it so hardcore is now locked until insane opens in endless runs on classic steps, though it stays open if you've already played it.
 Added 5 achievements for hardcore runs.
 Added hardcore records to your lifetime statistics, the hardcore runs you've played and your best hardcore distance on each level, for classic and rhythmic steps.
 Added damage, health, spacing and gold multipliers to modes.ini, one for standard runs and one for hardcore runs, so hardcore hits twice as hard, its obstacles are twice as tough, they come closer together, and its gold packs pay double toward its shop.

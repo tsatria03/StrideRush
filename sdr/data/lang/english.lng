@@ -284,6 +284,7 @@ Rhythmic difficulty unlocked: * is now available for rhythmic endless runs.=Rhyt
 Difficulty unlocked: * is now available to play.=Difficulty unlocked: $1 is now available to play.
 Mode unlocked: Timed run is now available to play.=Mode unlocked: Timed run is now available to play.
 Mode unlocked: Rhythmic steps are now available in endless runs.=Mode unlocked: Rhythmic steps are now available in endless runs.
+Mode unlocked: Hardcore is now available in endless runs.=Mode unlocked: Hardcore is now available in endless runs.
 Mode unlocked: Rhythmic steps are now available in timed runs.=Mode unlocked: Rhythmic steps are now available in timed runs.
 Mode unlocked: Free run is now available to play.=Mode unlocked: Free run is now available to play.
 *. Available.=$1. Available.
@@ -516,6 +517,10 @@ track *=track $1
 source *=source $1
 
 // Hardcore
+after you get through a real door in * more hard endless run.=after you get through a real door in $1 more hard endless run.
+after you get through a real door in * more hard endless runs.=after you get through a real door in $1 more hard endless runs.
+after you get through a real door in * hard endless run.=after you get through a real door in $1 hard endless run.
+after you get through a real door in * hard endless runs.=after you get through a real door in $1 hard endless runs.
 * hardcore runs played=$1 hardcore runs played
 * hardcore best distance=$1 hardcore best distance
 * rhythmic hardcore runs played=$1 rhythmic hardcore runs played
@@ -769,6 +774,8 @@ Rhythmic steps are unlocked *=Rhythmic steps are unlocked $1
 Choose how you'd like to survive.=Choose how you'd like to survive.
 Standard. Life capsules, steel shields and health potions turn up to keep you going.=Standard. Life capsules, steel shields and health potions turn up to keep you going.
 Hardcore. You get one life and nothing to heal or protect you, so the first time your health runs out, the run is over.=Hardcore. You get one life and nothing to heal or protect you, so the first time your health runs out, the run is over.
+Hardcore. Unlocked *=Hardcore. Unlocked $1
+Hardcore is unlocked *=Hardcore is unlocked $1
 Choose a difficulty level. * of * unlocked.=Choose a difficulty level. $1 of $2 unlocked.
 Choose what to practice. * of * obstacles unlocked.=Choose what to practice. $1 of $2 obstacles unlocked.
 Choose a speed, in steps a second.=Choose a speed, in steps a second.

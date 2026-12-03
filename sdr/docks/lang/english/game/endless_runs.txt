@@ -4,7 +4,7 @@ An endless run is the main way to play. You choose a difficulty, and the belt ca
 
 Starting one.
 
-Endless run is in play game, and opens once you've jumped over your first 5 hazards while practicing them, since a hazard is the one obstacle that ends a run outright. Choosing it asks how you'd like to step, classic steps or rhythmic steps, as described under rhythmic steps, then how you'd like to survive, standard or hardcore, as described under hardcore runs, then for one of the five difficulty levels, easy, medium, hard, insane or chaos, as described under difficulty.
+Endless run is in play game, and opens once you've jumped over your first 5 hazards while practicing them, since a hazard is the one obstacle that ends a run outright. Choosing it asks how you'd like to step, classic steps or rhythmic steps, as described under rhythmic steps, then how you'd like to survive, standard or hardcore, which opens with insane, as described under hardcore runs, then for one of the five difficulty levels, easy, medium, hard, insane or chaos, as described under difficulty.
 
 How an endless run works.
 
@@ -27,4 +27,4 @@ The game tab of the settings menu can turn on your results for the run, which th
 What counts.
 
 Your statistics only count endless runs on classic steps, and are saved whenever one ends, however it ends. Rhythmic endless runs keep records of their own, as described under rhythmic steps. Practice runs and free runs never change your statistics or earn achievements.
-A run counts toward unlocking the next difficulty only if you opened a real door and got through it before you died. Finishing 5 such runs on a level opens the next one, and two of them open a mode too: 5 easy runs open timed runs, and 5 medium runs open rhythmic steps in endless runs, each telling you right after the new level. Rhythmic steps have unlocks of their own.
+A run counts toward unlocking the next difficulty only if you opened a real door and got through it before you died. Finishing 5 such runs on a level opens the next one, and three of them open a mode too: 5 easy runs open timed runs, 5 medium runs open rhythmic steps in endless runs, and 5 hard runs open hardcore, each telling you right after the new level. Rhythmic steps have unlocks of their own.
