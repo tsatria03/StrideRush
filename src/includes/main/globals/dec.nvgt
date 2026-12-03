@@ -16,6 +16,7 @@ savedata st(APPDATA_DIR + "preffs/settings.srf", "Ki4bG6X16S7VxcjHopWbaDrN9eNhvr
 written by writegame() in savefuncts.nvgt, with its own key. */
 savedata gs(APPDATA_DIR + "saves/game.srf", "w9vxiXkaVVDnkJWUFz4tFENQsUmxHXMadxtYP7kA6YGIGdMQvgG5V6QEcZgBSZ9MsWOXa9Uhj7st4xthfmI0d7n8YS7GjR5yFctG8NAKt1FsTb51sfd0FFptgOnnFrUKeHMgnR4YqlCF62ZK4ehtB4PWdHrUQAZsGwuCwZrBd6koOAYNkduCmxykdD5ag1M0gPLWLjhg9arHpdWZXW4kmgL2g9bUFGrhPXl75r7xHfIorNfSuT6f0K7jsZIocJsjfvQBv6BDun24STk6H0wnkbxf5yZRljJzWoJE7SjUTQe7336Au3DDXCdCoa5dh31DgHJ2Gfi7hasYfGOWPI4Lu9CpeoDHL");
 int fademode = 1; // how leaving a run fades every pool: 1 the volume fade (the default), 0 the pitch wind-down
+bool pause_unfocused = true; // the Game tab, on by default: a run freezes silently while another window has the focus (focus_pause_check())
 bool ask_quit_on_escape = true; // false: Escape leaves the run at once, without the quit run question
 bool show_death_results = false; // false, the default: a death skips the results menu
 // The Menu tab's three, each on by default: the clear, copy and export items of the game and statistics menus.

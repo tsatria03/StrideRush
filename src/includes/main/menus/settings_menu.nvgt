@@ -6,7 +6,7 @@ open something of their own (reset, the sound device, the voice, the key screens
 rebuilds the window afterwards, so the unsaved ticks are carried in locals across the rebuild. */
 void settingsmenu(bool ingame = false)
 {
-bool new_ask = ask_quit_on_escape, new_wrap = menuwrap, new_letter = first_letter, new_position = speak_menu_position, new_scroll = side_scrolling, new_fade = fademode == 1, new_behind = behind_pitch, new_hrtf = hrtf, new_loop = loop_previews, new_variants = variant_descriptions, new_clear = show_clear_options, new_copy = show_copy_options, new_export = show_export_options, new_updates = auto_check_updates, new_death_results = show_death_results, new_practice_retry = show_practice_retry, new_vibration = joystick_vibration, new_mute_audio = mute_audio_unfocused, new_mute_speech = mute_speech_unfocused, new_gives = item_give_sounds, new_rewrite_modes = rewrite_modes_ini, new_collect = item_collect_speech;
+bool new_ask = ask_quit_on_escape, new_wrap = menuwrap, new_letter = first_letter, new_position = speak_menu_position, new_scroll = side_scrolling, new_fade = fademode == 1, new_behind = behind_pitch, new_hrtf = hrtf, new_loop = loop_previews, new_variants = variant_descriptions, new_clear = show_clear_options, new_copy = show_copy_options, new_export = show_export_options, new_updates = auto_check_updates, new_death_results = show_death_results, new_practice_retry = show_practice_retry, new_vibration = joystick_vibration, new_mute_audio = mute_audio_unfocused, new_mute_speech = mute_speech_unfocused, new_gives = item_give_sounds, new_rewrite_modes = rewrite_modes_ini, new_collect = item_collect_speech, new_pause_unfocused = pause_unfocused;
 // The volume sliders, in dB from min_volume to 0, shown as 0 to 100 percent.
 int new_amb_vol = ambience_volume, new_char_vol = character_volume, new_step_vol = footstep_volume, new_mus_vol = music_volume, new_heart_vol = heartbeat_volume, new_menu_vol = menumusvolume, new_master_vol = master_volume;
 int new_gender = character_gender, new_health_fmt = health_format, new_shield_fmt = shield_format; // the readout formats (lives.nvgt's format_readout())
@@ -81,6 +81,8 @@ int gives_box = setform.create_checkbox("Enable item giving sounds", new_gives);
 setform.assign_to_tab(gives_box, tabs, tab_game);
 int ask_box = setform.create_checkbox("Ask to quit the run when pressing escape", new_ask);
 setform.assign_to_tab(ask_box, tabs, tab_game);
+int pause_unfocused_box = setform.create_checkbox("Pause the run when the game is not in focus", new_pause_unfocused);
+setform.assign_to_tab(pause_unfocused_box, tabs, tab_game);
 // The two death settings after the Escape question, both off by default.
 int death_results_box = setform.create_checkbox("Show session results after dying", new_death_results);
 setform.assign_to_tab(death_results_box, tabs, tab_game);
@@ -172,6 +174,7 @@ wait(5);
 setform.monitor();
 // Keep the unsaved ticks and the open tab, so a rebuild after a sub-screen shows them as they were.
 new_ask = setform.is_checked(ask_box);
+new_pause_unfocused = setform.is_checked(pause_unfocused_box);
 new_wrap = setform.is_checked(wrap_box);
 new_letter = setform.is_checked(letter_box);
 new_position = setform.is_checked(position_box);
@@ -221,6 +224,7 @@ return;
 if (setform.is_pressed(save_btn))
 {
 ask_quit_on_escape = new_ask;
+pause_unfocused = new_pause_unfocused;
 menuwrap = new_wrap;
 first_letter = new_letter;
 speak_menu_position = new_position;
@@ -266,6 +270,7 @@ if (confirm_reset_settings())
 {
 reset_settings();
 new_ask = ask_quit_on_escape;
+new_pause_unfocused = pause_unfocused;
 new_wrap = menuwrap;
 new_letter = first_letter;
 new_position = speak_menu_position;
@@ -372,6 +377,7 @@ fademode = 1;
 mute_audio_unfocused = true;
 mute_speech_unfocused = true;
 ask_quit_on_escape = true;
+pause_unfocused = true;
 show_death_results = false;
 show_practice_retry = false;
 joystick_vibration = true;

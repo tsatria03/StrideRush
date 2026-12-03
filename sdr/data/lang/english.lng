@@ -825,6 +825,7 @@ Enable behind pitch decrease=Enable behind pitch decrease
 Enable item giving announcements=Enable item giving announcements
 Enable item giving sounds=Enable item giving sounds
 Ask to quit the run when pressing escape=Ask to quit the run when pressing escape
+Pause the run when the game is not in focus=Pause the run when the game is not in focus
 Show session results after dying=Show session results after dying
 Show retry options after a practice death=Show retry options after a practice death
 Enable joystick vibration=Enable joystick vibration

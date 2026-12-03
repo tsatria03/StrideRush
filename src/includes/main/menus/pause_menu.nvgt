@@ -16,6 +16,19 @@ wait_for_enter_up();
 resume_pools();
 resume_timers();
 }
+/* With the Game tab's "Pause the run when the game is not in focus" on, another window taking the focus freezes the
+run as the pause menu does, with no sound or speech either way, until the focus comes back. From run_loop(). */
+void focus_pause_check()
+{
+if (!pause_unfocused or is_window_active()) return;
+pause_game();
+while (!is_window_active())
+{
+wait(5);
+focus_mute_check(); // the mute settings still follow the focus
+}
+resume_game();
+}
 void wait_for_enter_up()
 {
 while (key_down(KEY_RETURN) or key_down(KEY_NUMPAD_ENTER)) wait(5);

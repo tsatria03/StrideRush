@@ -94,6 +94,7 @@ if(st.d.exists("ask_quit_on_escape"))
 {
 ask_quit_on_escape=st.read_bool("ask_quit_on_escape");
 }
+if(st.d.exists("pause_unfocused")) pause_unfocused=st.read_bool("pause_unfocused");
 if(st.d.exists("show_death_results"))
 {
 show_death_results=st.read_bool("show_death_results");
@@ -350,6 +351,7 @@ st.add("show_export_options",show_export_options);
 st.add("auto_check_updates",auto_check_updates);
 st.add("rewrite_modes_ini",rewrite_modes_ini);
 st.add("ask_quit_on_escape",ask_quit_on_escape);
+st.add("pause_unfocused",pause_unfocused);
 st.add("show_death_results",show_death_results);
 st.add("show_practice_retry",show_practice_retry);
 st.add("joystick_vibration",joystick_vibration);
