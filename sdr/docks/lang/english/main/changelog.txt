@@ -1,4 +1,6 @@
 New in 3.8.
+Made it so the difficulty menu now tells you your best distance on each open level, or in a timed run your best finish, for the steps and survival you chose.
+Made it so a hardcore run's results now end with your hardcore best distance on that level, saying when the run set a new record.
 Added standard or hardcore to free runs, asked after the steps and changed from the console with modify survival, so you can try hardcore's single life, multipliers and player shop in a free run.
 Made it so the game no longer goes silent while you're in another window by default, for new players and after you reset your settings.
 Made it so hardcore is now locked until insane opens in endless runs on classic steps, though it stays open if you've already played it.

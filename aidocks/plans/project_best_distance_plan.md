@@ -1,6 +1,6 @@
 ---
 name: project_best_distance_plan
-description: SETTLED (2026-12-03, 3.8's last two entries, 3 sections): hardcore best distance in a hardcore run's results, and your best distance in the difficulty menu's level lines; Q&A log
+description: COMPLETE (2026-12-03, 3.8's last two entries, 3 sections): hardcore best distance in a hardcore run's results, and your best distance in the difficulty menu's level lines; Q&A log
 metadata:
   type: project
 ---
@@ -37,3 +37,4 @@ Section 1 BUILT (2026-12-03, on 7ccb6f6): hardcore.nvgt's hardcore_session_new_b
 Section 2 BUILT (2026-12-03, on ca09312): difficulty_line() (difficulty.nvgt) adds "Best distance, N steps." from level_best_distance() (classic_best, rhythm_best, hardcore_best or hardcore_rhythm_best by the run's steps and survival), or in a timed run "Best finish, ... left." from timed_best or rhythm_timed_best, once above 0; locked lines unchanged. Language: 2 lines (1830).
 - The dev found the hardcore lines empty in the difficulty menu; a false alarm: this save had no hardcore runs yet (the standard lines showed all five bests). No bug.
 - Test 1 passed (a hardcore easy run's distance in the hardcore difficulty menu). Test 2 passed; the dev: "take out the, left, suffix. I mean timed runs." Timed lines now "Best finish, 1 minute 5 seconds." Section 2 COMPLETE.
+Section 3 BUILT (2026-12-03, on d9662b7): difficulty.txt (best distance and best finish in the menu's lines, with examples), hardcore_runs.txt (the results' hardcore best, the menu's hardcore best); the two entries, 3.8 FULL at 10 of 10. PLAN COMPLETE (2026-12-03).

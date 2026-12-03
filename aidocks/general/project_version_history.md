@@ -9,6 +9,14 @@ Moved out of CLAUDE.md on 2026-11-10 (dev: "claude.md seems pritty long ... I hi
 
 Version numbering: minor versions hold 10 changelog entries, majors (x.0) 20; after x.9 comes (x+1).0, never x.10 ([[feedback_changelog_rules]]). Tags are V<major>.<minor>0 (V1.90, V2.00).
 
+## 3.8 (10 of 10; 2026-12-03, full; the dev tags it). The next player-facing change opens "New in 3.9." and bumps build/version.txt to 3.9.
+- Best distances (9 and 10 of 10, [[project_best_distance_plan]], 3 sections): a hardcore run's results end with its hardcore best (hardcore_session_new_best saved, hardcore_rhythm_new_best live); difficulty_line() adds the best distance for the run's steps and survival (level_best_distance()), or a timed run's best finish.
+- Free run hardcore (8 of 10, [[project_free_hardcore_plan]], 2 sections): choose_survival(true) at free setup, modify survival in the console, a 1-life hardcore start, the spacing multiplier on free spacing.
+- Mute audio off by default (7 of 10): mute_audio_unfocused false; mute speech stays on.
+- Hardcore lock (6 of 10): hardcore_unlocked() opens with classic insane (5 counted hard runs) or once any hardcore run is played; announced with the insane unlock, keeping every run to two dialogs.
+- Hardcore (2 to 5 of 10, [[project_hardcore_plan]], 6 sections): globals/hardcore.nvgt; a survival menu (Standard or Hardcore) between the steps and the difficulty in endless runs; one life, no capsules, shields, potions or hand gliders, a shop of attack, max health, ammo packs and hand teleporters on the run's own gold; damage, hp, spacing and gold multipliers (standard, hardcore) in [difficulty]; hardcore records and five achievements (scope hardcore); hardcore_runs.txt.
+- Update check on by default (1 of 10): auto_check_updates true.
+
 ## 3.7 (10 of 10; 2026-12-02, full; the dev tags it). The next player-facing change opens "New in 3.8." and bumps build/version.txt to 3.8.
 - Copy and export off by default (10 of 10): show_copy_options and show_export_options false (dec.nvgt, reset settings), show_clear_options still on.
 - Three settings (7 to 9 of 10, [[project_three_settings_plan]], 4 sections): rewrite_modes_ini (General, on; readpreffs() now before load_modes() in main(), a missing modes.ini written only while it's on); item_collect_speech, "Enable item giving announcements" (Game, before the giving sounds, off by default after the dev's change; speak_collect() in inventory.nvgt, off logging the name to the items buffer silently, at the eight inventory pickups); pause_unfocused (Game, after the escape question, on; focus_pause_check() in pause_menu.nvgt runs pause_game() and resume_game() silently around a wait for the focus). build/lang_template.py's good_line() now skips only a bare file name, so sentences naming an .ini reach the language files.

@@ -5,7 +5,7 @@ The [[name]] links across these memories resolve to aidocks/general/<name>.md or
 ## Project
 - [Runner overview](general/project_runner_overview.md) — audio runner in legacy NVGT, first build COMPLETE and v1.0 playable (game 69dedf8, docks 0f0ccff), git repo tsatria03/StrideRush on main, assets in sdr/, CLAUDE.md written 2026-11-01 as a dispatcher
 - [Game design](general/project_game_design.md) — a lane runner (the dev's term) with three lanes, heard from behind, since 1.4 (2d side-scroller through 1.3), jump, duck or turn on cue or die, weapons/hands later, speed-up step timer with oneshot footsteps, ToyMania sound layout
-- [Version history](general/project_version_history.md) — every version newest first (3.7, full, 3.6, full, 3.5, tagged V3.50, 3.4, tagged V3.40, 3.3, tagged V3.30, a private draft, 3.2, tagged V3.20, 3.1, tagged V3.10, and 3.0, tagged V3.00 at 8bc0f03, down to 1.0, with tags; GitHub releases aren't recorded after 2.7), its entries in engine terms and plans; moved out of CLAUDE.md 2026-11-10; add each closed version here, not to CLAUDE.md
+- [Version history](general/project_version_history.md) — every version newest first (3.8, full, 3.7, full, 3.6, full, 3.5, tagged V3.50, 3.4, tagged V3.40, 3.3, tagged V3.30, a private draft, 3.2, tagged V3.20, 3.1, tagged V3.10, and 3.0, tagged V3.00 at 8bc0f03, down to 1.0, with tags; GitHub releases aren't recorded after 2.7), its entries in engine terms and plans; moved out of CLAUDE.md 2026-11-10; add each closed version here, not to CLAUDE.md
 - [DualSense controller](general/user_dualsense_controller.md) — the dev owns and tests with a PS5 DualSense; cross is the game's A button; Bluetooth rumble needs SDL's PS5 rumble hint
 - [Tuning history](general/project_tuning_history.md) — how tuning.nvgt's values came to be (earlier values, the dev's reasons, dates), moved out of its comments 2026-11-15; read before changing a tuning value
 - [Core code history](general/project_core_code_history.md) — decision history moved out of the 12 core files' comments (game, spawner, decpool, environments, player, surface, lane, lives, endrun, difficulty, practice, practice_hints) 2026-11-15
@@ -96,7 +96,7 @@ The [[name]] links across these memories resolve to aidocks/general/<name>.md or
 - [Presets need a driving need](general/feedback_presets_need_driving_need.md) — no presets or type abstractions without a real pain point
 
 ## Plans
-- [Best distance plan](plans/project_best_distance_plan.md) — SETTLED (2026-12-03, 3.8's last two entries, 3 sections): hardcore best in hardcore results, best distance in the difficulty menu; Q&A log
+- [Best distance plan](plans/project_best_distance_plan.md) — COMPLETE (2026-12-03, 3.8's last two entries, 3 sections): hardcore best in hardcore results, best distance in the difficulty menu; Q&A log
 - [Free run hardcore plan](plans/project_free_hardcore_plan.md) — COMPLETE (2026-12-03, 3.8's 8th entry, 2 sections): standard or hardcore in free runs, at setup and from the console; Q&A log
 - [Hardcore plan](plans/project_hardcore_plan.md) — COMPLETE (2026-12-03, 3.8's 2nd to 5th entries, 6 sections): hardcore endless after the steps menu, one life, no survival items, a stripped shop, damage, health and spacing multipliers, its own records and 5 achievements; Q&A log
 - [Three settings plan](plans/project_three_settings_plan.md) — COMPLETE (2026-12-02, 4 sections, 3.7's 7th to 9th entries): stop rewriting a missing modes.ini (General), item pickup speech (Game, after ToyMania), a silent pause out of focus; one section each; Q&A log
