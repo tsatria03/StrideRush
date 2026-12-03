@@ -38,6 +38,16 @@ mode_int(f, "inventory", "steel_shields", start_steel_shields, 0, 1000);
 // [specials]
 mode_int(f, "specials", "safety_nets", start_safety_nets, 0, 1000);
 mode_int(f, "specials", "trampolines", start_trampolines, 0, 1000);
+// [powerup_tokens]
+mode_int(f, "powerup_tokens", "golden_touch_tokens", start_golden_touch_tokens, 0, 1000);
+mode_int(f, "powerup_tokens", "long_crouch_tokens", start_long_crouch_tokens, 0, 1000);
+mode_int(f, "powerup_tokens", "moon_jump_tokens", start_moon_jump_tokens, 0, 1000);
+mode_int(f, "powerup_tokens", "power_crystals", start_power_crystals, 0, 1000);
+mode_int(f, "powerup_tokens", "quick_swings_tokens", start_quick_swings_tokens, 0, 1000);
+mode_int(f, "powerup_tokens", "rapid_fire_tokens", start_rapid_fire_tokens, 0, 1000);
+mode_int(f, "powerup_tokens", "slow_motion_tokens", start_slow_motion_tokens, 0, 1000);
+mode_int(f, "powerup_tokens", "sturdy_shield_tokens", start_sturdy_shield_tokens, 0, 1000);
+mode_int(f, "powerup_tokens", "tough_hide_tokens", start_tough_hide_tokens, 0, 1000);
 // [belt]
 mode_int_pair(f, "belt", "min_step_time", "max_step_time", min_step_time, max_step_time, 10, 2000);
 mode_int(f, "belt", "speedup_amount", speedup_amount, 0, 500);

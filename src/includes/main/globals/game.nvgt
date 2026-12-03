@@ -35,7 +35,7 @@ reset_shield();
 reset_powerups();
 reset_lane();
 give_debug_shield(); // after clear_inventory(), so the debug shield isn't wiped
-give_start_items(); // modes.ini's [inventory] and [specials], outside practice (inventory.nvgt)
+give_start_items(); // modes.ini's [inventory], [specials] and [powerup_tokens], outside practice (inventory.nvgt)
 reset_spawner();
 reset_heartbeat(); // a fresh heart, its first beat on the run's first frame
 reset_rhythm(true); // no foot yet, and nothing from the last run's drag (steps.nvgt)

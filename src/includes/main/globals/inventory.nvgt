@@ -27,8 +27,8 @@ else inventory.set(item, count);
 string[] keys = inventory_keys();
 if (invpos >= int(keys.length())) invpos = int(max(0, int(keys.length()) - 1));
 }
-/* From reset_run(), after clear_inventory() and the practice or debug shields: modes.ini's [inventory] and [specials]
-counts, in every run but practice, which starts with only its own shields. */
+/* From reset_run(), after clear_inventory() and the practice or debug shields: modes.ini's [inventory], [specials] and
+[powerup_tokens] counts, in every run but practice, which starts with only its own shields. */
 void give_start_items()
 {
 if (practice_run) return;
@@ -41,6 +41,15 @@ if (start_life_capsules > 0) give_item("life_capsule", start_life_capsules);
 if (start_safety_nets > 0) give_item("safety_net", start_safety_nets);
 if (start_steel_shields > 0) give_item("steel_shield", start_steel_shields);
 if (start_trampolines > 0) give_item("trampoline", start_trampolines);
+if (start_golden_touch_tokens > 0) give_item("golden_touch_token", start_golden_touch_tokens);
+if (start_long_crouch_tokens > 0) give_item("long_crouch_token", start_long_crouch_tokens);
+if (start_moon_jump_tokens > 0) give_item("moon_jump_token", start_moon_jump_tokens);
+if (start_power_crystals > 0) give_item("power_crystal", start_power_crystals);
+if (start_quick_swings_tokens > 0) give_item("quick_swings_token", start_quick_swings_tokens);
+if (start_rapid_fire_tokens > 0) give_item("rapid_fire_token", start_rapid_fire_tokens);
+if (start_slow_motion_tokens > 0) give_item("slow_motion_token", start_slow_motion_tokens);
+if (start_sturdy_shield_tokens > 0) give_item("sturdy_shield_token", start_sturdy_shield_tokens);
+if (start_tough_hide_tokens > 0) give_item("tough_hide_token", start_tough_hide_tokens);
 invpos = 0;
 }
 // Moves the cursor onto an item you have, silently: a lane pickup's, whether by hand, the item helper or a slide.

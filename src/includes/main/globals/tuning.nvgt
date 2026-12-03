@@ -252,6 +252,16 @@ int start_steel_shields = 0;
 // And the shop's specials (modes.ini's [specials]), never found on the belt.
 int start_safety_nets = 0;
 int start_trampolines = 0;
+// And the shop's powerup tokens and power crystals (modes.ini's [powerup_tokens]).
+int start_golden_touch_tokens = 0;
+int start_long_crouch_tokens = 0;
+int start_moon_jump_tokens = 0;
+int start_power_crystals = 0;
+int start_quick_swings_tokens = 0;
+int start_rapid_fire_tokens = 0;
+int start_slow_motion_tokens = 0;
+int start_sturdy_shield_tokens = 0;
+int start_tough_hide_tokens = 0;
 int spike_damage = 20;
 int mine_damage = 60;
 int forcefield_damage = 30; // the throw still happens
