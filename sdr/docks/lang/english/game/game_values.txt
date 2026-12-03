@@ -1,12 +1,76 @@
 Game values.
 
-The numbers behind how every part of Stride Rush plays, from the belt's speed and every obstacle's timing and damage to the items, the shop's prices, the powerups and the autopilot, are kept in modes.ini, in the game's data/config/game folder. You can change them there, at your own risk: they can make achievements, records, unlocks and gold far easier to get, or leave runs unplayable, and nothing stops a changed game from counting toward your progress.
+The numbers behind how every part of Stride Rush plays, from what you start with, the belt's speed and every obstacle's timing and damage to the items, the shop's prices, the powerups and the autopilot, are kept in modes.ini, in the game's data/config/game folder. You can change them there, at your own risk: they can make achievements, records, unlocks and gold far easier to get, or leave runs unplayable, and nothing stops a changed game from counting toward your progress.
 
 How the file works.
 
-Each value is one line, its name, an equals sign and its number, under its section's name in brackets, such as [belt] with min_step_time=50 below it. A list is numbers separated by commas, in the order its line below gives. Times are in milliseconds, 1000 to a second, and a tile is one step of the belt.
-The game reads the file when it starts, so restart it after a change. A line it can't use is ignored and the game's own value is used instead: one that isn't a plain number, one outside its range, a list with the wrong count of numbers, or a smallest and largest pair with the smallest above the largest. Delete a line to get the game's own value for it back, or delete the whole file, and the game writes it again with all its own values the next time it starts. That fresh file is the same as the one the game comes with, so any changes of your own go with the old one: to keep a setup you like, copy modes.ini somewhere safe first, and put it back whenever you want it again. If only one line is wrong, there's no need to delete the whole file, since a line the game can't use is already ignored: fix or delete just that line, and the rest of your changes stay.
+Each value is one line, its name, an equals sign and its number, under its section's name in brackets, such as [belt] with min_step_time=50 below it. A list is numbers separated by commas, in the order its line below gives. A count and a switch is a number, a colon and true or false, such as item_helper=1:true. Times are in milliseconds, 1000 to a second, and a tile is one step of the belt.
+The game reads the file when it starts, so restart it after a change. A line it can't use is ignored and the game's own value is used instead: one that isn't a plain number, one outside its range, a list with the wrong count of numbers, a smallest and largest pair with the smallest above the largest, or a count and a switch without both. Delete a line to get the game's own value for it back, or delete the whole file, and the game writes it again with all its own values the next time it starts. That fresh file is the same as the one the game comes with, so any changes of your own go with the old one: to keep a setup you like, copy modes.ini somewhere safe first, and put it back whenever you want it again. If only one line is wrong, there's no need to delete the whole file, since a line the game can't use is already ignored: fix or delete just that line, and the rest of your changes stay.
 The sections below follow the file's order, and each value's line gives what it does and its range.
+
+Player.
+
+What you start with: your full health, your lives, each gun's reserve, the weapon you draw and your character stats, in every kind of run but practice, which has its own lives and shields under practice and no stats, though it keeps your full health, your gun reserves and, when it needs weapons, your drawn weapon. Gold is different: it's the gold coins a new game starts with, and a game whose progress you clear, and it's never added to coins you already have.
+
+attack: attack points every run but practice starts with, from 0 to 1000.
+defence: defence points every run but practice starts with, from 0 to 1000.
+drawn_weapon: the weapon drawn as a run starts, by its place in the weapon order, bat, boot, club, dagger, fist, hammer, knife, sword, machine gun and pistol, from 1 to 10.
+gold: the gold coins a new game starts with, and a game whose progress you clear, from 0 to 1,000,000,000.
+gun_reserve: the rounds each gun starts a run with in reserve, from 0 to 100,000.
+hp: your full health, from 1 to 100,000.
+lives: the lives a run starts with, from 1 to 1000.
+max_health: max health points every run but practice starts with, from 0 to 1000.
+max_shield_strength: max shield strength points every run but practice starts with, from 0 to 1000.
+shield_defence: shield defence points every run but practice starts with, from 0 to 1000.
+
+Inventory.
+
+The items every run but practice starts with in your inventory, before any you find. Steel shields also take a switch: true puts the first one on at full strength as the run starts, the rest carried as spares, and false carries them all.
+
+ammo_packs: ammo packs every run but practice starts with in your inventory, from 0 to 1000.
+gold_packs: gold packs every run but practice starts with in your inventory, from 0 to 1000.
+hand_gliders: hand gliders every run but practice starts with in your inventory, from 0 to 1000.
+hand_teleporters: hand teleporters every run but practice starts with in your inventory, from 0 to 1000.
+health_potions: health potions every run but practice starts with in your inventory, from 0 to 1000.
+life_capsules: life capsules every run but practice starts with in your inventory, from 0 to 1000.
+steel_shields: steel shields every run but practice starts with in your inventory, the count from 0 to 1000, then a colon and true to start with the first one on and the rest carried or false for all of them carried.
+
+Specials.
+
+The player shop's specials every run but practice starts with in your inventory, the ones never found on the belt.
+
+safety_nets: safety nets every run but practice starts with in your inventory, never found on the belt, from 0 to 1000.
+trampolines: trampolines every run but practice starts with in your inventory, never found on the belt, from 0 to 1000.
+
+Powerup tokens.
+
+The player shop's powerup tokens and power crystals every run but practice starts with in your inventory.
+
+golden_touch_tokens: Golden Touch tokens every run but practice starts with in your inventory, from 0 to 1000.
+long_crouch_tokens: Long Crouch tokens every run but practice starts with in your inventory, from 0 to 1000.
+moon_jump_tokens: Moon Jump tokens every run but practice starts with in your inventory, from 0 to 1000.
+power_crystals: power crystals every run but practice starts with in your inventory, from 0 to 1000.
+quick_swings_tokens: Quick Swings tokens every run but practice starts with in your inventory, from 0 to 1000.
+rapid_fire_tokens: Rapid Fire tokens every run but practice starts with in your inventory, from 0 to 1000.
+slow_motion_tokens: Slow Motion tokens every run but practice starts with in your inventory, from 0 to 1000.
+sturdy_shield_tokens: Sturdy Shield tokens every run but practice starts with in your inventory, from 0 to 1000.
+tough_hide_tokens: Tough Hide tokens every run but practice starts with in your inventory, from 0 to 1000.
+
+Helpers.
+
+The player shop's helpers every run but practice starts with, each a count and a switch. Only the switch changes a run, since a second copy of a helper does nothing more than the first: 1:true is a helper working from the first step, and 1:false one waiting in your inventory for you to switch on.
+
+ammo_pack_helper: ammo pack helpers every run but practice starts with, the count from 0 to 1000, then a colon and true to start with it switched on or false for it off.
+animal_helper: animal helpers every run but practice starts with, the count from 0 to 1000, then a colon and true to start with it switched on or false for it off.
+door_helper: door helpers every run but practice starts with, the count from 0 to 1000, then a colon and true to start with it switched on or false for it off.
+floor_helper: floor helpers every run but practice starts with, the count from 0 to 1000, then a colon and true to start with it switched on or false for it off.
+force_field_helper: force field helpers every run but practice starts with, the count from 0 to 1000, then a colon and true to start with it switched on or false for it off.
+gold_pack_helper: gold pack helpers every run but practice starts with, the count from 0 to 1000, then a colon and true to start with it switched on or false for it off.
+item_helper: item helpers every run but practice starts with, the count from 0 to 1000, then a colon and true to start with it switched on or false for it off.
+ladder_helper: ladder helpers every run but practice starts with, the count from 0 to 1000, then a colon and true to start with it switched on or false for it off.
+master_helper: master helpers every run but practice starts with, the count from 0 to 1000, then a colon and true to start with it switched on or false for it off.
+master_helper_deluxe: master helper deluxes every run but practice starts with, the count from 0 to 1000, then a colon and true to start with it switched on or false for it off.
+powerup_helper: powerup helpers every run but practice starts with, the count from 0 to 1000, then a colon and true to start with it switched on or false for it off.
 
 Belt.
 
@@ -184,14 +248,6 @@ timed_unlock_runs: timed runs on a level that open the next one, from 0 to 1000.
 timed_warn_rearm_seconds: seconds the clock must climb above a warning before it can play again, from 1 to 3600.
 timed_warn_seconds: seconds left on the clock when a warning plays, five numbers, highest first, each from 1 to 3600.
 
-Lives.
-
-Your lives and health in every kind of run but practice, which has its own under practice.
-
-life_capsule_min_lives and life_capsule_max_lives: the fewest lives a life capsule gives, and the most, each from 1 to 100, the first never above the second.
-player_hp: your full health, from 1 to 100,000.
-starting_lives: lives every run starts with, from 1 to 1000.
-
 Practice.
 
 Practice runs, where you drill one obstacle at a time, the counts that open the next ones, and how often rhythmic practice cheers you on.
@@ -287,8 +343,7 @@ Your weapons. The lists go in the weapons' own order, as each line says.
 
 bullet_tile_time: milliseconds for each tile a bullet travels, from 5 to 1000.
 gun_max_reserve: the most rounds a gun's reserve can hold, from 0 to 100,000.
-gun_start_loaded: rounds loaded in each gun as a run starts, from 0 to 10,000.
-gun_start_reserve: rounds in each gun's reserve as a run starts, from 0 to 100,000.
+gun_start_loaded: rounds loaded in each gun as a run starts, and what a reload fills it to, from 0 to 10,000.
 machine_gun_fire_gap: milliseconds between machine gun shots while held, from 10 to 10,000.
 melee_recovery_times: milliseconds after a hit before the next swing, in the same order, each from 0 to 10,000.
 melee_swing_times: milliseconds from a swing to its hit, eight numbers, bat, boot, club, dagger, fist, hammer, knife and sword, each from 0 to 10,000.
@@ -298,7 +353,7 @@ weapon_reach_times: how far ahead each weapon reaches in milliseconds of belt, t
 
 Items.
 
-Items and packs on the belt. Most come as about one spawn in some number, and the survival items, steel shields, life capsules, health potions and hand gliders, also by the level's item percent.
+Items and packs on the belt, and what they give. Most come as about one spawn in some number, and the survival items, steel shields, life capsules, health potions and hand gliders, also by the level's item percent.
 
 ammo_pack_chance: about one spawn in this many is an ammo pack, from 1 to 1000.
 ammo_pack_min and ammo_pack_max: the fewest rounds an ammo pack gives, and the most, each from 1 to 10,000, the first never above the second.
@@ -310,6 +365,7 @@ health_potion_chance: about one spawn in this many is a health potion, before th
 health_potion_min_percent and health_potion_max_percent: the least percent of your full health a potion heals, and the most, each from 0 to 100, the first never above the second.
 item_pair_percent: the percent of items that come with a second one in another lane, from 0 to 100.
 life_capsule_chance: about one spawn in this many is a life capsule, before the level's item percent, from 1 to 1000.
+life_capsule_min_lives and life_capsule_max_lives: the fewest lives a life capsule gives, and the most, each from 1 to 100, the first never above the second.
 shield_chance: about one spawn in this many is a steel shield, before the level's item percent, from 1 to 1000.
 shield_hp: a steel shield's full strength, from 1 to 100,000.
 teleport_min_time and teleport_max_time: the least milliseconds of belt a hand teleporter moves you, and the most, each from 100 to 60,000, the first never above the second.

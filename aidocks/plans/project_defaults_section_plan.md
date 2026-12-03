@@ -1,6 +1,6 @@
 ---
 name: project_defaults_section_plan
-description: SETTLED (2026-12-02, 3.7, 5 sections): a [defaults] section in modes.ini for what a run or a new save starts with; Q&A log
+description: COMPLETE (2026-12-02, 3.7's 2nd to 6th entries, 5 sections): a [defaults] section in modes.ini for what a run or a new save starts with; Q&A log
 metadata:
   type: project
 ---
@@ -93,3 +93,4 @@ Section 3 BUILT (2026-12-02, on 6671dae): tuning.nvgt start_golden_touch_tokens 
 - Tests 1 and 2 passed (2026-12-02): 2 Moon Jump tokens and a power crystal in a debug run, a token starting Moon Jump; none in a spikes practice. Values restored. Section 3 COMPLETE.
 Section 4 BUILT (2026-12-02, on 2bc4220): mode_count_switch() in modes.nvgt (exactly two parts, the count via mode_parse() in range, the switch true or false any case, else both kept; written as count:switch); the generators' cswitch kind with SW naming each switch variable; tuning.nvgt start_steel_shield_on and, per helper, start_<helper>s and start_<helper>_on; steel_shields=0:false in [inventory] and [helpers] fifth (276 keys matching); give_start_items() gives the helpers, set_helper() for a true switch, and puts the first steel shield on with toggle_shield(true), its new quiet parameter (no sound or speech).
 - Tests 1 to 3 passed (2026-12-02): item_helper=2:true and animal_helper=1:false gave 2 item helpers on, picking up lane items, and 1 animal helper off; steel_shields=2:true put one on silently at full strength; item_helper=3 and door_helper=2:yes were ignored. Values restored. Section 4 COMPLETE.
+Section 5 BUILT (2026-12-02, on e5b1405): game_values.txt regenerated (Player, Inventory, Specials, Powerup tokens and Helpers first, the count and switch explained in How the file works, Lives gone, its capsule pair under Items, gun_start_loaded as the reload's fill); the five 3.7 entries (3.7 at 6 of 10). PLAN COMPLETE (2026-12-02).

@@ -1,4 +1,9 @@
 New in 3.7.
+Added a helpers section to modes.ini, setting how many of each helper you start every run but practice with, and whether it starts switched on, none by default.
+Added a powerup tokens section to modes.ini, setting how many of each powerup token and power crystals you start every run but practice with.
+Added a specials section to modes.ini, setting how many safety nets and trampolines you start every run but practice with.
+Added an inventory section to modes.ini, setting how many of each item, from ammo packs to steel shields, you start every run but practice with, and whether a steel shield starts on.
+Added a player section to modes.ini, first in the file, setting the health, lives, gun reserves, drawn weapon and stats you start a run with and the gold a new game starts with, while the lives section is gone, its health and lives moving to player along with the gun reserves from weapons, and its life capsule values to items, so if you changed any of these, move it to its new section.
 Made it so modes.ini now has a ducking section of its own, holding the crouch values that used to sit under jumping, and the rhythmic practice cheer now sits under practice instead of rhythmic steps, so if you changed any of these, move it to its new section.
 New in 3.6.
 Made it so the menu after a run ends now has view session results, which shows that run's results, and in endless runs lets you copy or export them, while the setting to show copy and export options after dying is gone, since the menu tab's copy and export settings now cover it.
