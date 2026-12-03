@@ -9,14 +9,14 @@ int player_shield_defence = 0;
 int player_max_health = 0;
 int player_max_shield = 0;
 
-// From reset_run(): every run starts with none.
+// From reset_run(): every run starts with modes.ini's starting stats, but a practice run with none.
 void reset_player_stats()
 {
-player_attack = 0;
-player_defence = 0;
-player_shield_defence = 0;
-player_max_health = 0;
-player_max_shield = 0;
+player_attack = practice_run ? 0 : start_attack;
+player_defence = practice_run ? 0 : start_defence;
+player_shield_defence = practice_run ? 0 : start_shield_defence;
+player_max_health = practice_run ? 0 : start_max_health;
+player_max_shield = practice_run ? 0 : start_max_shield;
 }
 bool is_player_stat(const string&in item)
 {

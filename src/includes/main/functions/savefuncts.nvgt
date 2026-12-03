@@ -202,6 +202,7 @@ else if (gs.d.exists("session_" + old_save_key(stat_keys[i]))) session_stats.set
 }
 if (gs.d.exists("has_session")) has_session = gs.read_bool("has_session");
 if (gs.d.exists("player_coins")) player_coins = gs.read_int64("player_coins");
+else player_coins = start_gold; // a new game's coins (modes.ini's gold)
 if (gs.d.exists("last_run_difficulty")) last_run_difficulty = gs.read_string("last_run_difficulty");
 if (gs.d.exists("last_played_date")) last_played_date = gs.read_string("last_played_date");
 if (gs.d.exists("last_played_time")) last_played_time = gs.read_string("last_played_time");

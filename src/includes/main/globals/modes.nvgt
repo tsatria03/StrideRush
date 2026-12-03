@@ -16,6 +16,17 @@ modes_after();
 reading the file normally, or, while modes_writing, adding each value's line to modes_out instead. */
 void modes_apply(ini@ f)
 {
+// [player]
+mode_int(f, "player", "attack", start_attack, 0, 1000);
+mode_int(f, "player", "defence", start_defence, 0, 1000);
+mode_int(f, "player", "drawn_weapon", start_weapon, 1, 10);
+mode_int(f, "player", "gold", start_gold, 0, 1000000000);
+mode_int(f, "player", "gun_reserve", gun_start_reserve, 0, 100000);
+mode_int(f, "player", "hp", player_hp, 1, 100000);
+mode_int(f, "player", "lives", starting_lives, 1, 1000);
+mode_int(f, "player", "max_health", start_max_health, 0, 1000);
+mode_int(f, "player", "max_shield_strength", start_max_shield, 0, 1000);
+mode_int(f, "player", "shield_defence", start_shield_defence, 0, 1000);
 // [belt]
 mode_int_pair(f, "belt", "min_step_time", "max_step_time", min_step_time, max_step_time, 10, 2000);
 mode_int(f, "belt", "speedup_amount", speedup_amount, 0, 500);
@@ -124,10 +135,6 @@ mode_ints(f, "timed_runs", "timed_start_seconds", timed_start_seconds, 1, 3600);
 mode_int(f, "timed_runs", "timed_unlock_runs", timed_unlock_runs, 0, 1000);
 mode_int(f, "timed_runs", "timed_warn_rearm_seconds", timed_warn_rearm_seconds, 1, 3600);
 mode_ints(f, "timed_runs", "timed_warn_seconds", timed_warn_seconds, 1, 3600);
-// [lives]
-mode_int_pair(f, "lives", "life_capsule_min_lives", "life_capsule_max_lives", life_capsule_min_lives, life_capsule_max_lives, 1, 100);
-mode_int(f, "lives", "player_hp", player_hp, 1, 100000);
-mode_int(f, "lives", "starting_lives", starting_lives, 1, 1000);
 // [practice]
 mode_int(f, "practice", "practice_hint_limit", practice_hint_limit, 0, 100);
 mode_int(f, "practice", "practice_lives", practice_lives, 1, 1000);
@@ -177,7 +184,6 @@ mode_double(f, "insects", "insect_speed_factor", insect_speed_factor, 0.5, 10);
 mode_int(f, "weapons", "bullet_tile_time", bullet_tile_time, 5, 1000);
 mode_int(f, "weapons", "gun_max_reserve", gun_max_reserve, 0, 100000);
 mode_int(f, "weapons", "gun_start_loaded", gun_start_loaded, 0, 10000);
-mode_int(f, "weapons", "gun_start_reserve", gun_start_reserve, 0, 100000);
 mode_int(f, "weapons", "machine_gun_fire_gap", machine_gun_fire_gap, 10, 10000);
 mode_ints(f, "weapons", "melee_recovery_times", melee_recovery_times, 0, 10000);
 mode_ints(f, "weapons", "melee_swing_times", melee_swing_times, 0, 10000);
@@ -195,6 +201,7 @@ mode_int(f, "items", "health_potion_chance", health_potion_chance, 1, 1000);
 mode_int_pair(f, "items", "health_potion_min_percent", "health_potion_max_percent", health_potion_min_percent, health_potion_max_percent, 0, 100);
 mode_int(f, "items", "item_pair_percent", item_pair_percent, 0, 100);
 mode_int(f, "items", "life_capsule_chance", life_capsule_chance, 1, 1000);
+mode_int_pair(f, "items", "life_capsule_min_lives", "life_capsule_max_lives", life_capsule_min_lives, life_capsule_max_lives, 1, 100);
 mode_int(f, "items", "shield_chance", shield_chance, 1, 1000);
 mode_int(f, "items", "shield_hp", shield_hp, 1, 100000);
 mode_int_pair(f, "items", "teleport_min_time", "teleport_max_time", teleport_min_time, teleport_max_time, 100, 60000);

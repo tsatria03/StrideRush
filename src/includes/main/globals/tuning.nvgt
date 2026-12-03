@@ -230,6 +230,17 @@ int practice_rising_top = 100; // and stops at 10 steps a second, the fastest pr
 int practice_lives = 1; // every practice run starts with this, and gets it back after each practice death
 int practice_shields = 1; // and with this steel shield in the inventory, none on the belt
 int player_hp = 200;
+/* What else a run starts with (modes.ini's [player], with starting_lives, player_hp and gun_start_reserve): start_weapon is
+the drawn weapon's place in weapon_names counting from 1 (5, the fist), unless the autopilot draws its own or a practice
+needs no weapons; the five stats are every run's but practice's, which starts with none. start_gold is the gold coins a
+new game starts with, and a game whose progress is cleared. */
+int start_weapon = 5;
+int start_gold = 0;
+int start_attack = 0;
+int start_defence = 0;
+int start_max_health = 0;
+int start_max_shield = 0;
+int start_shield_defence = 0;
 int spike_damage = 20;
 int mine_damage = 60;
 int forcefield_damage = 30; // the throw still happens
@@ -268,7 +279,7 @@ int switch_min_time = 500;
 
 // Weapons: every hit's damage is the weapon's base damage (weapons.nvgt) times this, for all ten weapons at once.
 int weapon_damage_multiplier = 4;
-// Each gun starts every run with this much loaded and in reserve; ammo packs refill the reserve.
+// Each gun starts every run with gun_start_loaded loaded, which is also what a reload fills it to, and gun_start_reserve in reserve; ammo packs refill the reserve.
 int gun_start_loaded = 50;
 int gun_start_reserve = 50;
 /* Melee swings, one entry per melee weapon in weapon_names' order (bat, boot, club, dagger, fist, hammer, knife, sword):

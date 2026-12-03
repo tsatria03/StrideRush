@@ -43,10 +43,10 @@ string weapon_display_name(int w)
 {
 return weapon_names[w].replace("_", " ", true);
 }
-/* Every run starts fresh: the guns full, nothing reloading, and the fist drawn the normal way, with its draw sound and
-"fist equipped.", or the sword under auto control, since the autopilot never uses the fist (autopilot.nvgt). Each is
-found by name, so a reordered lineup still starts with it. current_weapon is cleared first
-so draw_weapon() doesn't skip it as already held. */
+/* Every run starts fresh: the guns full, nothing reloading, and start_weapon drawn the normal way (modes.ini's
+drawn_weapon, the fist unless changed), with its draw sound and "fist equipped.", or the sword under auto control, since
+the autopilot never uses the fist (autopilot.nvgt), found by name so a reordered lineup still starts with it.
+current_weapon is cleared first so draw_weapon() doesn't skip it as already held. */
 void reset_weapons()
 {
 for (int w = 0; w < int(weapon_names.length()); w++)
@@ -63,7 +63,7 @@ firetimer.restart();
 reloadtimer.restart();
 current_weapon = -1;
 if (practice_weapons_off()) return; // a practice run that needs no weapons: none drawn (practice.nvgt)
-draw_weapon(weapon_names.find(autopilot_active() ? "sword" : "fist"));
+draw_weapon(autopilot_active() ? weapon_names.find("sword") : start_weapon - 1);
 }
 // Runs every frame from run_input(): the reload finishing, the number keys, a swing landing, Space, R and X.
 void weapon_input()

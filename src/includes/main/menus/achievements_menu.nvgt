@@ -175,7 +175,7 @@ return;
 clear_session_stats();
 clear_lifetime_stats(); // the best records and the timed run records go with it
 earned_achievements.delete_all();
-player_coins = 0;
+player_coins = start_gold; // back to a new game's coins (modes.ini's gold)
 writegame();
 m.fade_music();
 temp.play_stationary(get_pack_sound("main/ui/other/*complete*"), false);
