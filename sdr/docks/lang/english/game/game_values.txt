@@ -4,7 +4,7 @@ The numbers behind how every part of Stride Rush plays, from what you start with
 
 How the file works.
 
-Each value is one line, its name, an equals sign and its number, under its section's name in brackets, such as [belt] with min_step_time=50 below it. A list is numbers separated by commas, in the order its line below gives. A count and a switch is a number, a colon and true or false, such as item_helper=1:true. Times are in milliseconds, 1000 to a second, and a tile is one step of the belt.
+Each value is one line, its name, an equals sign and its number, under its section's name in brackets, such as [belt] with min_step_time=50 below it. A list is numbers separated by commas, in the order its line below gives, and a list by level is five numbers, easy, medium, hard, insane and chaos. A pair is a smallest and a largest value, the first never above the second. A count and a switch is a number, a colon and true or false, such as item_helper=1:true. Times are in milliseconds, 1000 to a second, and a tile is one step of the belt.
 The game reads the file when it starts, so restart it after a change. A line it can't use is ignored and the game's own value is used instead: one that isn't a plain number, one outside its range, a list with the wrong count of numbers, a smallest and largest pair with the smallest above the largest, or a count and a switch without both. Delete a line to get the game's own value for it back, or delete the whole file, and the game writes it again with all its own values the next time it starts. That fresh file is the same as the one the game comes with, so any changes of your own go with the old one: to keep a setup you like, copy modes.ini somewhere safe first, and put it back whenever you want it again. If only one line is wrong, there's no need to delete the whole file, since a line the game can't use is already ignored: fix or delete just that line, and the rest of your changes stay.
 The sections below follow the file's order, and each value's line gives what it does and its range.
 
@@ -12,71 +12,71 @@ Player.
 
 What you start with: your full health, your lives, each gun's reserve, the weapon you draw and your character stats, in every kind of run but practice, which has its own lives and shields under practice and no stats, though it keeps your full health, your gun reserves and, when it needs weapons, your drawn weapon. Gold is different: it's the gold coins a new game starts with, and a game whose progress you clear, and it's never added to coins you already have.
 
-attack: attack points every run but practice starts with, from 0 to 1000.
-defence: defence points every run but practice starts with, from 0 to 1000.
+attack: attack points, from 0 to 1000.
+defence: defence points, from 0 to 1000.
 drawn_weapon: the weapon drawn as a run starts, by its place in the weapon order, bat, boot, club, dagger, fist, hammer, knife, sword, machine gun and pistol, from 1 to 10.
 gold: the gold coins a new game starts with, and a game whose progress you clear, from 0 to 1,000,000,000.
 gun_reserve: the rounds each gun starts a run with in reserve, from 0 to 100,000.
 hp: your full health, from 1 to 100,000.
 lives: the lives a run starts with, from 1 to 1000.
-max_health: max health points every run but practice starts with, from 0 to 1000.
-max_shield_strength: max shield strength points every run but practice starts with, from 0 to 1000.
-shield_defence: shield defence points every run but practice starts with, from 0 to 1000.
+max_health: max health points, from 0 to 1000.
+max_shield_strength: max shield strength points, from 0 to 1000.
+shield_defence: shield defence points, from 0 to 1000.
 
 Inventory.
 
 The items every run but practice starts with in your inventory, before any you find. Steel shields also take a switch: true puts the first one on at full strength as the run starts, the rest carried as spares, and false carries them all.
 
-ammo_packs: ammo packs every run but practice starts with in your inventory, from 0 to 1000.
-gold_packs: gold packs every run but practice starts with in your inventory, from 0 to 1000.
-hand_gliders: hand gliders every run but practice starts with in your inventory, from 0 to 1000.
-hand_teleporters: hand teleporters every run but practice starts with in your inventory, from 0 to 1000.
-health_potions: health potions every run but practice starts with in your inventory, from 0 to 1000.
-life_capsules: life capsules every run but practice starts with in your inventory, from 0 to 1000.
-steel_shields: steel shields every run but practice starts with in your inventory, the count from 0 to 1000, then a colon and true to start with the first one on and the rest carried or false for all of them carried.
+ammo_packs: ammo packs, from 0 to 1000.
+gold_packs: gold packs, from 0 to 1000.
+hand_gliders: hand gliders, from 0 to 1000.
+hand_teleporters: hand teleporters, from 0 to 1000.
+health_potions: health potions, from 0 to 1000.
+life_capsules: life capsules, from 0 to 1000.
+steel_shields: steel shields, the count from 0 to 1000.
 
 Specials.
 
 The player shop's specials every run but practice starts with in your inventory, the ones never found on the belt.
 
-safety_nets: safety nets every run but practice starts with in your inventory, never found on the belt, from 0 to 1000.
-trampolines: trampolines every run but practice starts with in your inventory, never found on the belt, from 0 to 1000.
+safety_nets: safety nets, from 0 to 1000.
+trampolines: trampolines, from 0 to 1000.
 
 Powerup tokens.
 
 The player shop's powerup tokens and power crystals every run but practice starts with in your inventory.
 
-golden_touch_tokens: Golden Touch tokens every run but practice starts with in your inventory, from 0 to 1000.
-long_crouch_tokens: Long Crouch tokens every run but practice starts with in your inventory, from 0 to 1000.
-moon_jump_tokens: Moon Jump tokens every run but practice starts with in your inventory, from 0 to 1000.
-power_crystals: power crystals every run but practice starts with in your inventory, from 0 to 1000.
-quick_swings_tokens: Quick Swings tokens every run but practice starts with in your inventory, from 0 to 1000.
-rapid_fire_tokens: Rapid Fire tokens every run but practice starts with in your inventory, from 0 to 1000.
-slow_motion_tokens: Slow Motion tokens every run but practice starts with in your inventory, from 0 to 1000.
-sturdy_shield_tokens: Sturdy Shield tokens every run but practice starts with in your inventory, from 0 to 1000.
-tough_hide_tokens: Tough Hide tokens every run but practice starts with in your inventory, from 0 to 1000.
+golden_touch_tokens: Golden Touch tokens, from 0 to 1000.
+long_crouch_tokens: Long Crouch tokens, from 0 to 1000.
+moon_jump_tokens: Moon Jump tokens, from 0 to 1000.
+power_crystals: power crystals, from 0 to 1000.
+quick_swings_tokens: Quick Swings tokens, from 0 to 1000.
+rapid_fire_tokens: Rapid Fire tokens, from 0 to 1000.
+slow_motion_tokens: Slow Motion tokens, from 0 to 1000.
+sturdy_shield_tokens: Sturdy Shield tokens, from 0 to 1000.
+tough_hide_tokens: Tough Hide tokens, from 0 to 1000.
 
 Helpers.
 
-The player shop's helpers every run but practice starts with, each a count and a switch. Only the switch changes a run, since a second copy of a helper does nothing more than the first: 1:true is a helper working from the first step, and 1:false one waiting in your inventory for you to switch on.
+The player shop's helpers every run but practice starts with, each a count and a switch. Only the switch changes a run, since a second copy of a helper does nothing more than the first: 1:true is a helper working from the first step, and 1:false one waiting in your inventory for you to switch on. Each line is the count, a colon, then true to start with it switched on or false for off.
 
-ammo_pack_helper: ammo pack helpers every run but practice starts with, the count from 0 to 1000, then a colon and true to start with it switched on or false for it off.
-animal_helper: animal helpers every run but practice starts with, the count from 0 to 1000, then a colon and true to start with it switched on or false for it off.
-door_helper: door helpers every run but practice starts with, the count from 0 to 1000, then a colon and true to start with it switched on or false for it off.
-floor_helper: floor helpers every run but practice starts with, the count from 0 to 1000, then a colon and true to start with it switched on or false for it off.
-force_field_helper: force field helpers every run but practice starts with, the count from 0 to 1000, then a colon and true to start with it switched on or false for it off.
-gold_pack_helper: gold pack helpers every run but practice starts with, the count from 0 to 1000, then a colon and true to start with it switched on or false for it off.
-item_helper: item helpers every run but practice starts with, the count from 0 to 1000, then a colon and true to start with it switched on or false for it off.
-ladder_helper: ladder helpers every run but practice starts with, the count from 0 to 1000, then a colon and true to start with it switched on or false for it off.
-master_helper: master helpers every run but practice starts with, the count from 0 to 1000, then a colon and true to start with it switched on or false for it off.
-master_helper_deluxe: master helper deluxes every run but practice starts with, the count from 0 to 1000, then a colon and true to start with it switched on or false for it off.
-powerup_helper: powerup helpers every run but practice starts with, the count from 0 to 1000, then a colon and true to start with it switched on or false for it off.
+ammo_pack_helper: ammo pack helpers, the count from 0 to 1000.
+animal_helper: animal helpers, the count from 0 to 1000.
+door_helper: door helpers, the count from 0 to 1000.
+floor_helper: floor helpers, the count from 0 to 1000.
+force_field_helper: force field helpers, the count from 0 to 1000.
+gold_pack_helper: gold pack helpers, the count from 0 to 1000.
+item_helper: item helpers, the count from 0 to 1000.
+ladder_helper: ladder helpers, the count from 0 to 1000.
+master_helper: master helpers, the count from 0 to 1000.
+master_helper_deluxe: master helper deluxes, the count from 0 to 1000.
+powerup_helper: powerup helpers, the count from 0 to 1000.
 
 Belt.
 
 The belt carries you forward one step at a time, and its speed is the time between steps, so a smaller number is a faster belt. Every run speeds up by speedup_amount every speedup_period of running, until its level's top speed under difficulty. min_step_time and max_step_time are the limits under all of it: nothing, not even Rush Hour or Slow Motion, takes the belt faster than min_step_time or slower than max_step_time, and a run with no level, a debug or free run, starts at max_step_time.
 
-min_step_time and max_step_time: milliseconds between steps at the fastest the belt can ever go, and milliseconds between steps at the slowest the belt goes, where a run with no level starts (debug and free runs), each from 10 to 2000, the first never above the second.
+min_step_time and max_step_time: milliseconds between steps at the fastest the belt can ever go, and milliseconds between steps at the slowest the belt goes, where a run with no level starts (debug and free runs), each from 10 to 2000.
 speedup_amount: milliseconds taken off the step time at each speed-up, from 0 to 500.
 speedup_period: milliseconds of running between each speed-up, from 100 to 600,000.
 
@@ -100,7 +100,7 @@ How obstacles are spread along the belt. Each obstacle appears spawn_ahead_time 
 
 ledge_after_tiles: tiles of ledge after a hazard, from 1 to 20.
 min_floor_tiles: the fewest tiles of plain floor between obstacles, from 1 to 100.
-min_floor_time and max_floor_time: the least milliseconds of plain floor between obstacles with no level, and the most milliseconds of plain floor between obstacles with no level, each from 0 to 60,000, the first never above the second.
+min_floor_time and max_floor_time: the least milliseconds of plain floor between obstacles with no level, and the most milliseconds of plain floor between obstacles with no level, each from 0 to 60,000.
 min_gap_tiles: the fewest tiles between two obstacles, from 1 to 100.
 spawn_ahead_time: milliseconds of belt ahead of its countdown that an obstacle appears, from 500 to 20,000.
 
@@ -111,18 +111,18 @@ Free runs: the five choices of the console's modify spacing, and the most the co
 free_max_amount: the most the console can set of anything else: counts, items, lives and ammo, from 1 to 9,999,999.
 free_max_gold: the most gold coins the console can set, from 1 to 9,999,999.
 free_max_hp: the most health or shield strength the console can set, an added obstacle's health too, from 1 to 9,999,999.
-free_spacing_min_times and free_spacing_max_times: the least milliseconds of floor for each spacing, very close, close, normal, far and very far, and the most milliseconds of floor for each spacing, in the same order, each number from 0 to 60,000, the first never above the second.
+free_spacing_min_times and free_spacing_max_times: the least milliseconds of floor for each spacing, very close, close, normal, far and very far, and the most milliseconds of floor for each spacing, in the same order, each number from 0 to 60,000.
 
 Difficulty.
 
-What each level changes, and the values that scale the whole game. Most are lists of five numbers, easy, medium, hard, insane and chaos in that order. A level starts at its start time, speeds up to its top step time, and takes its percent of every blow, while its item percent scales how often survival items, slides, trampolines and hand gliders come. hp_spread gives every health that grows with speed, a fake wall's, a fake door's, a vehicle's, an aircraft's or an insect's, some variety around the middle for that speed.
+What each level changes, and the values that scale the whole game. Most are lists by level. A level starts at its start time, speeds up to its top step time, and takes its percent of every blow, while its item percent scales how often survival items, slides, trampolines and hand gliders come. hp_spread gives every health that grows with speed, a fake wall's, a fake door's, a vehicle's, an aircraft's or an insect's, some variety around the middle for that speed.
 
-difficulty_combo_percents: the percent of obstacles that come as a combination, five numbers, easy, medium, hard, insane and chaos, each from 0 to 100.
-difficulty_damage_percents: the percent of every blow's damage you take, five numbers, easy, medium, hard, insane and chaos, each from 0 to 1000.
-difficulty_item_percents: the percent of their normal chance that survival items, slides, trampolines and hand gliders come, five numbers, easy, medium, hard, insane and chaos, each from 0 to 100.
-difficulty_min_floor_times and difficulty_max_floor_times: the least milliseconds of floor between obstacles, five numbers, easy, medium, hard, insane and chaos, and the most milliseconds of floor between obstacles, each number from 0 to 60,000, the first never above the second.
-difficulty_start_times: milliseconds between steps as a run starts, five numbers, easy, medium, hard, insane and chaos, each from 10 to 2000.
-difficulty_top_step_times: milliseconds between steps where the belt stops speeding up, five numbers, easy, medium, hard, insane and chaos, each from 10 to 2000.
+difficulty_combo_percents: the percent of obstacles that come as a combination, by level, each from 0 to 100.
+difficulty_damage_percents: the percent of every blow's damage you take, by level, each from 0 to 1000.
+difficulty_item_percents: the percent of their normal chance that survival items, slides, trampolines and hand gliders come, by level, each from 0 to 100.
+difficulty_min_floor_times and difficulty_max_floor_times: the least milliseconds of floor between obstacles, by level, and the most milliseconds of floor between obstacles, each number from 0 to 60,000.
+difficulty_start_times: milliseconds between steps as a run starts, by level, each from 10 to 2000.
+difficulty_top_step_times: milliseconds between steps where the belt stops speeding up, by level, each from 10 to 2000.
 difficulty_unlock_runs: counted runs on a level that open the next one, from 0 to 1000.
 hp_spread: the percent a fake wall's, fake door's, vehicle's, aircraft's or insect's health may be above or below the middle for its speed, from 0 to 100.
 
@@ -140,7 +140,7 @@ Slides.
 Slides carry you faster for a few seconds while you catch the items in your lane, and nothing can hurt you on one. They come rarer on harder levels, by the level's item percent.
 
 slide_chance: about one spawn in this many is a slide, before the level's item percent, from 1 to 1000.
-slide_min_time and slide_max_time: the shortest slide ride in milliseconds, and the longest slide ride in milliseconds, each from 100 to 60,000, the first never above the second.
+slide_min_time and slide_max_time: the shortest slide ride in milliseconds, and the longest slide ride in milliseconds, each from 100 to 60,000.
 slide_speed_factor: how many times faster the belt carries you while you slide, from 1 to 10.
 
 Winds.
@@ -153,20 +153,20 @@ wind_speed_factor: how many times faster than a still obstacle a wind closes in,
 
 Ladders.
 
-Real walls come with a ladder you grab and climb hand over hand, alternating hands, neither too slowly nor too quickly. Several values are lists of five numbers by level, easy to chaos.
+Real walls come with a ladder you grab and climb hand over hand, alternating hands, neither too slowly nor too quickly. Several values are lists by level.
 
 ladder_break_damage: the blow when a ladder collapses, from 0 to 10,000.
 ladder_fall_damage: the blow when you fall off a ladder, from 0 to 10,000.
 ladder_grab_run_up: true to run on to the ladder after grabbing it, false to start climbing at the grab.
-ladder_rung_min_times and ladder_rung_max_times: the least milliseconds between rungs, any sooner and you fall off, five numbers, easy, medium, hard, insane and chaos, and the most milliseconds between rungs before the ladder collapses, each number from 0 to 10,000, the first never above the second.
-ladder_rungs_min and ladder_rungs_max: the fewest rungs on a ladder, five numbers, easy, medium, hard, insane and chaos, and the most rungs on a ladder, each number from 1 to 100, the first never above the second.
+ladder_rung_min_times and ladder_rung_max_times: the least milliseconds between rungs, any sooner and you fall off, by level, and the most milliseconds between rungs before the ladder collapses, each number from 0 to 10,000.
+ladder_rungs_min and ladder_rungs_max: the fewest rungs on a ladder, by level, and the most rungs on a ladder, each number from 1 to 100.
 ladder_wall_gap: steps from a ladder to its wall, from 1 to 50.
 
 Floor breakers.
 
-A floor breaker opens a hole across the belt that you rebuild piece by piece with your hands. Both values are lists of five numbers by level, easy to chaos.
+A floor breaker opens a hole across the belt that you rebuild piece by piece with your hands. Both values are lists by level.
 
-floor_pieces_min and floor_pieces_max: the fewest pieces to rebuild a floor breaker, five numbers, easy, medium, hard, insane and chaos, and the most pieces, each number from 1 to 100, the first never above the second.
+floor_pieces_min and floor_pieces_max: the fewest pieces to rebuild a floor breaker, by level, and the most pieces, each number from 1 to 100.
 
 Vehicles.
 
@@ -176,7 +176,7 @@ vehicle_aim_delay: milliseconds it waits, lined up with you, before a burst, fro
 vehicle_beat_time: milliseconds between each lane it moves toward yours, from 50 to 10,000.
 vehicle_burst_pause: milliseconds between bursts, from 0 to 60,000.
 vehicle_burst_shots: shots in each burst, from 0 to 100.
-vehicle_min_hp and vehicle_max_hp: a vehicle's health at the slowest speed, and its health at the fastest, each from 1 to 1,000,000, the first never above the second.
+vehicle_min_hp and vehicle_max_hp: a vehicle's health at the slowest speed, and its health at the fastest, each from 1 to 1,000,000.
 vehicle_ram_damage: its ram, from 0 to 10,000.
 vehicle_ram_range: tiles from you where it stops firing and rams, from 0 to 20.
 vehicle_shot_damage: each shot that hits you, from 0 to 10,000.
@@ -197,7 +197,7 @@ aircraft_hover_beat: milliseconds between each lane it moves toward yours, flyin
 aircraft_hover_time: milliseconds it hovers over you, from 500 to 60,000.
 aircraft_land_beat: milliseconds between each lane it moves toward yours as it lands, from 50 to 10,000.
 aircraft_land_time: milliseconds it takes to land, from 500 to 60,000.
-aircraft_min_hp and aircraft_max_hp: an aircraft's health at the slowest speed, and its health at the fastest, each from 1 to 1,000,000, the first never above the second.
+aircraft_min_hp and aircraft_max_hp: an aircraft's health at the slowest speed, and its health at the fastest, each from 1 to 1,000,000.
 aircraft_shot_damage: each shot that hits you, from 0 to 10,000.
 aircraft_shot_delay: milliseconds from a shot to where it lands, from 50 to 10,000.
 aircraft_speed_factor: how many times faster than a still obstacle an aircraft flies in, from 0.5 to 10.
@@ -216,17 +216,17 @@ Rhythmic steps.
 Rhythmic steps, where you take every step yourself in time with the belt. Step too fast and you stumble or trip, miss a beat and you're dragged back, and dragged too far, you fall off the belt.
 
 rhythm_fall_min: the fewest beats before you fall off, from 1 to 100.
-rhythm_fall_percents: the percent of your full health a fall costs, five numbers, easy, medium, hard, insane and chaos, each from 0 to 100.
+rhythm_fall_percents: the percent of your full health a fall costs, by level, each from 0 to 100.
 rhythm_fall_time: milliseconds worth of beats you can be dragged back before you fall off, from 500 to 60,000.
-rhythm_min_pairs and rhythm_max_pairs: good step pairs to win your place back after a short drag, and good step pairs to win it back near the fall, each from 1 to 50, the first never above the second.
+rhythm_min_pairs and rhythm_max_pairs: good step pairs to win your place back after a short drag, and good step pairs to win it back near the fall, each from 1 to 50.
 rhythm_miss_percent: the percent of a beat with no step that counts as a missed beat, from 100 to 1000.
 rhythm_pace_steps: how many of your last steps your pace is the average of, from 2 to 20.
 rhythm_pace_window: the percent of a beat either side that a step still counts as in time, from 1 to 100.
 rhythm_start_beats: beats you get to start stepping after a fresh start, from 1 to 20.
-rhythm_top_step_times: milliseconds between steps where a rhythmic run stops speeding up, five numbers, easy, medium, hard, insane and chaos, each from 10 to 2000.
+rhythm_top_step_times: milliseconds between steps where a rhythmic run stops speeding up, by level, each from 10 to 2000.
 rhythm_trip_guard: milliseconds after that before you can trip again, from 0 to 60,000.
 rhythm_trip_lock: milliseconds a trip locks your feet, from 0 to 10,000.
-rhythm_trip_percents: the percent of your full health a stumble or trip costs, five numbers, easy, medium, hard, insane and chaos, each from 0 to 100.
+rhythm_trip_percents: the percent of your full health a stumble or trip costs, by level, each from 0 to 100.
 
 Schedule.
 
@@ -236,14 +236,14 @@ schedule_join_times: milliseconds between steps where each kind joins, on easy t
 
 Timed runs.
 
-Timed runs race a clock to a finish line: getting past things and picking up items add time, and hits and broken items take it away. The lists are by level, easy to chaos.
+Timed runs race a clock to a finish line: getting past things and picking up items add time, and hits and broken items take it away. The lists are by level.
 
-timed_break_seconds: seconds each item you break takes away, five numbers, easy, medium, hard, insane and chaos, each from 0 to 3600.
-timed_finish_seconds: seconds of running to the finish line, five numbers, easy, medium, hard, insane and chaos, each from 1 to 36,000.
-timed_hit_seconds: seconds each hit takes away, five numbers, easy, medium, hard, insane and chaos, each from 0 to 3600.
-timed_item_seconds: seconds each item you pick up adds, five numbers, easy, medium, hard, insane and chaos, each from 0 to 3600.
-timed_pass_seconds: seconds each obstacle you get past adds, five numbers, easy, medium, hard, insane and chaos, each from 0 to 3600.
-timed_start_seconds: seconds on the clock as a timed run starts, five numbers, easy, medium, hard, insane and chaos, each from 1 to 3600.
+timed_break_seconds: seconds each item you break takes away, by level, each from 0 to 3600.
+timed_finish_seconds: seconds of running to the finish line, by level, each from 1 to 36,000.
+timed_hit_seconds: seconds each hit takes away, by level, each from 0 to 3600.
+timed_item_seconds: seconds each item you pick up adds, by level, each from 0 to 3600.
+timed_pass_seconds: seconds each obstacle you get past adds, by level, each from 0 to 3600.
+timed_start_seconds: seconds on the clock as a timed run starts, by level, each from 1 to 3600.
 timed_unlock_runs: timed runs on a level that open the next one, from 0 to 1000.
 timed_warn_rearm_seconds: seconds the clock must climb above a warning before it can play again, from 1 to 3600.
 timed_warn_seconds: seconds left on the clock when a warning plays, five numbers, highest first, each from 1 to 3600.
@@ -266,7 +266,7 @@ Spikes.
 Spikes swing back and forth, each on its own rhythm, and you jump them. Every damage in this document is before the level's damage percent.
 
 spike_damage: a spike, from 0 to 10,000.
-spike_swing_min and spike_swing_max: the shortest milliseconds of a spike's swing, and the longest, each from 100 to 10,000, the first never above the second.
+spike_swing_min and spike_swing_max: the shortest milliseconds of a spike's swing, and the longest, each from 100 to 10,000.
 
 Mines.
 
@@ -281,7 +281,7 @@ Doors.
 Real doors are unlocked with a key and opened by hand, while fake doors play at an odd pitch and are broken with weapons, their health growing with the belt's speed.
 
 door_damage: crashing into any door, from 0 to 10,000.
-door_min_hp and door_max_hp: a fake door's health at the slowest speed, and its health at the fastest, each from 1 to 1,000,000, the first never above the second.
+door_min_hp and door_max_hp: a fake door's health at the slowest speed, and its health at the fastest, each from 1 to 1,000,000.
 door_section_ms: a real door marks each time the step time drops by this many milliseconds, from 10 to 500.
 key_reach_time: how far ahead a key unlocks a real door, in milliseconds of belt, from 100 to 60,000.
 
@@ -290,7 +290,7 @@ Walls.
 Fake walls are broken with weapons, their health growing with the belt's speed, and crashing into one hurts.
 
 wall_damage: crashing into a wall, from 0 to 10,000.
-wall_min_hp and wall_max_hp: a fake wall's health at the slowest speed, and its health at the fastest, each from 1 to 1,000,000, the first never above the second.
+wall_min_hp and wall_max_hp: a fake wall's health at the slowest speed, and its health at the fastest, each from 1 to 1,000,000.
 
 Projectiles.
 
@@ -333,7 +333,7 @@ Insects fly at you and hover at your head, to be killed while you crouch before 
 
 insect_damage: a sting, from 0 to 10,000.
 insect_dive_time: milliseconds you have to kill a hovering insect before it dives, from 100 to 10,000.
-insect_min_hp and insect_max_hp: an insect's health at the slowest speed, and its health at the fastest, each from 1 to 1,000,000, the first never above the second.
+insect_min_hp and insect_max_hp: an insect's health at the slowest speed, and its health at the fastest, each from 1 to 1,000,000.
 insect_rush_time: the most milliseconds a clapped-at insect takes to rush and sting, from 50 to 10,000.
 insect_speed_factor: how many times faster than a still obstacle an insect closes in, from 0.5 to 10.
 
@@ -356,19 +356,19 @@ Items.
 Items and packs on the belt, and what they give. Most come as about one spawn in some number, and the survival items, steel shields, life capsules, health potions and hand gliders, also by the level's item percent.
 
 ammo_pack_chance: about one spawn in this many is an ammo pack, from 1 to 1000.
-ammo_pack_min and ammo_pack_max: the fewest rounds an ammo pack gives, and the most, each from 1 to 10,000, the first never above the second.
+ammo_pack_min and ammo_pack_max: the fewest rounds an ammo pack gives, and the most, each from 1 to 10,000.
 glider_chance: about one spawn in this many is a hand glider, before the level's item percent, from 1 to 1000.
 gold_pack_chance: about one spawn in this many is a gold pack, from 1 to 1000.
-gold_pack_min_coins and gold_pack_max_coins: the fewest coins a gold pack gives at a level's top speed, five numbers, easy, medium, hard, insane and chaos, and the most, each number from 0 to 10,000,000, the first never above the second.
+gold_pack_min_coins and gold_pack_max_coins: the fewest coins a gold pack gives at a level's top speed, by level, and the most, each number from 0 to 10,000,000.
 gold_pack_start_percent: the percent of that a gold pack pays at a level's starting speed, rising to all of it at the top, from 0 to 100.
 health_potion_chance: about one spawn in this many is a health potion, before the level's item percent, from 1 to 1000.
-health_potion_min_percent and health_potion_max_percent: the least percent of your full health a potion heals, and the most, each from 0 to 100, the first never above the second.
+health_potion_min_percent and health_potion_max_percent: the least percent of your full health a potion heals, and the most, each from 0 to 100.
 item_pair_percent: the percent of items that come with a second one in another lane, from 0 to 100.
 life_capsule_chance: about one spawn in this many is a life capsule, before the level's item percent, from 1 to 1000.
-life_capsule_min_lives and life_capsule_max_lives: the fewest lives a life capsule gives, and the most, each from 1 to 100, the first never above the second.
+life_capsule_min_lives and life_capsule_max_lives: the fewest lives a life capsule gives, and the most, each from 1 to 100.
 shield_chance: about one spawn in this many is a steel shield, before the level's item percent, from 1 to 1000.
 shield_hp: a steel shield's full strength, from 1 to 100,000.
-teleport_min_time and teleport_max_time: the least milliseconds of belt a hand teleporter moves you, and the most, each from 100 to 60,000, the first never above the second.
+teleport_min_time and teleport_max_time: the least milliseconds of belt a hand teleporter moves you, and the most, each from 100 to 60,000.
 teleporter_chance: about one spawn in this many is a hand teleporter, from 1 to 1000.
 
 Shop.
@@ -404,7 +404,7 @@ Environments.
 
 With more than one environment to go to, a run moves to another one every so often.
 
-env_switch_min_time and env_switch_max_time: the least milliseconds of running before a run moves to another environment, and the most, each from 10,000 to 3,600,000, the first never above the second.
+env_switch_min_time and env_switch_max_time: the least milliseconds of running before a run moves to another environment, and the most, each from 10,000 to 3,600,000.
 
 Autopilot.
 
@@ -413,26 +413,26 @@ The autopilot in free runs: when it acts, how often it makes mistakes by its dif
 ap_air_share: the share of an aircraft's time it spends in the air, from 0.1 to 1.
 ap_barrier_tiles: tiles ahead it dodges a barrier in its lane, from 1 to 50.
 ap_draw_gap: the least milliseconds between weapon draws, from 0 to 10,000.
-ap_duck_lead_min and ap_duck_lead_max: the least milliseconds before a projectile that it crouches, and the most, each from 0 to 10,000, the first never above the second.
+ap_duck_lead_min and ap_duck_lead_max: the least milliseconds before a projectile that it crouches, and the most, each from 0 to 10,000.
 ap_fail_high: the percent its actions fail at ap_fail_fast steps a second, six numbers, none, easy, medium, hard, insane and chaos, each from 0 to 100.
 ap_fail_low: the percent its actions fail at ap_fail_slow steps a second, six numbers, none, easy, medium, hard, insane and chaos, each from 0 to 100.
 ap_fail_slow and ap_fail_fast: the steps a second where its failing starts rising, and the steps a second where it stops rising, each from 1 to 100, the first always below the second.
 ap_fight_margin: the share of the time left it counts on in a fight, from 0.1 to 1.
-ap_first_step_min and ap_first_step_max: the least percent of a beat before its first rhythmic step, and the most, each from 1 to 500, the first never above the second.
-ap_flounder_min and ap_flounder_max: the least percent of a drag's time it flounders, and the most, each from 0 to 1000, the first never above the second.
+ap_first_step_min and ap_first_step_max: the least percent of a beat before its first rhythmic step, and the most, each from 1 to 500.
+ap_flounder_min and ap_flounder_max: the least percent of a drag's time it flounders, and the most, each from 0 to 1000.
 ap_flounder_pace: the percent of a beat apart its slow steps come while floundering, from 100 to 1000.
 ap_forget_tiles: tiles behind you that it forgets, from 1 to 1000.
 ap_forget_time: milliseconds between clearing its memory of things behind you, from 100 to 60,000.
-ap_fumble_min and ap_fumble_max: the least milliseconds it hesitates after a failed action, and the most, each from 0 to 10,000, the first never above the second.
+ap_fumble_min and ap_fumble_max: the least milliseconds it hesitates after a failed action, and the most, each from 0 to 10,000.
 ap_hand_gap: the least milliseconds between its hand presses, from 10 to 5000.
 ap_hand_pace: milliseconds past the fastest allowed that it climbs and repairs, from 0 to 5000.
 ap_hard_blow: the damage that counts as a heavy blow, from 0 to 10,000.
 ap_hard_time: milliseconds ahead a heavy blow makes it switch the shield on, from 0 to 60,000.
 ap_heal_time: milliseconds ahead a heavy blow sends its potions toward full health, and the shield stays on, from 0 to 60,000.
-ap_insect_lead_min and ap_insect_lead_max: the least milliseconds before an insect that it crouches, and the most, each from 0 to 10,000, the first never above the second.
+ap_insect_lead_min and ap_insect_lead_max: the least milliseconds before an insect that it crouches, and the most, each from 0 to 10,000.
 ap_item_gap: the least milliseconds between item uses, from 10 to 10,000.
 ap_item_seek: tiles ahead it looks for items in other lanes, from 0 to 50.
-ap_jump_lead_min and ap_jump_lead_max: the least milliseconds before a thing that it jumps, and the most, each from 0 to 10,000, the first never above the second.
+ap_jump_lead_min and ap_jump_lead_max: the least milliseconds before a thing that it jumps, and the most, each from 0 to 10,000.
 ap_land_margin: milliseconds after an aircraft's last drift that it leaves the landing lane, from 0 to 5000.
 ap_lane_gap: the least milliseconds between its lane moves, from 10 to 5000.
 ap_late: milliseconds before a thing arrives that it acts whatever moment it picked, from 0 to 5000.
@@ -440,7 +440,7 @@ ap_melee_hits: the most hits it takes a melee weapon to break a target before it
 ap_pad_tiles: tiles ahead it dodges a worn trampoline in its lane, from 1 to 50.
 ap_reload_guess: milliseconds it expects a reload to take before it has heard one, from 100 to 10,000.
 ap_rescue_window: milliseconds after a failed move that it reaches for a rescue item, from 0 to 10,000.
-ap_return_min and ap_return_max: the least milliseconds before it heads back to the middle lane, and the most, each from 0 to 60,000, the first never above the second.
+ap_return_min and ap_return_max: the least milliseconds before it heads back to the middle lane, and the most, each from 0 to 60,000.
 ap_rush_pace: the percent of a beat apart a rush's steps come, from 10 to 100.
 ap_rush_steps: steps in a rush, from 1 to 20.
 ap_rush_tenths and ap_stall_tenths: times in ten a missed step is a rush, with ap_stall_tenths adding up to 10 or less, and times in ten it's a stall; the rest are missed beats, each from 0 to 10.
