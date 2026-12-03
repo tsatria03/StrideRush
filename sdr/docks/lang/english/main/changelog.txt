@@ -1,3 +1,5 @@
+New in 3.8.
+Made it so the game now checks for updates each time it starts by default, for new players and after you reset your settings.
 New in 3.7.
 Made it so the settings to show copy and export options in menus are now off by default, for new players and after you reset your settings.
 Added a setting to the game tab to pause a run silently while the game is out of focus, carrying on when you come back, on by default.
