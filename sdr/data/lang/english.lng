@@ -515,6 +515,12 @@ You are running * steps a second.=You are running $1 steps a second.
 track *=track $1
 source *=source $1
 
+// Hardcore
+* hardcore runs played=$1 hardcore runs played
+* hardcore best distance=$1 hardcore best distance
+* rhythmic hardcore runs played=$1 rhythmic hardcore runs played
+* rhythmic hardcore best distance=$1 rhythmic hardcore best distance
+
 // Heartbeat
 Your heart rate is * beats per minute.=Your heart rate is $1 beats per minute.
 

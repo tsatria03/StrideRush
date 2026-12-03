@@ -15,6 +15,54 @@ double survival_multiplier(double[]@ multipliers)
 {
 return multipliers[hardcore_run ? 1 : 0];
 }
+/* The hardcore records, per level, classic and rhythmic steps apart: runs played and the best distance in steps, at
+any ending, a quit or restart too, as the other endless records count. In lifetime statistics after the rhythmic
+records and cleared with them; saved in saves/game.srf as hardcore_<record>_<level>. */
+int[] hardcore_played = {0, 0, 0, 0, 0};
+int[] hardcore_best = {0, 0, 0, 0, 0};
+int[] hardcore_rhythm_played = {0, 0, 0, 0, 0};
+int[] hardcore_rhythm_best = {0, 0, 0, 0, 0};
+// From end_run_stats() (classic) and end_rhythm_records() (rhythmic) as an endless run ends, once each.
+void count_hardcore_run(int distance)
+{
+if (!hardcore_run or run_difficulty < 0 or timed_run) return;
+if (rhythmic_steps)
+{
+hardcore_rhythm_played[run_difficulty] += 1;
+if (distance > hardcore_rhythm_best[run_difficulty]) hardcore_rhythm_best[run_difficulty] = distance;
+return;
+}
+hardcore_played[run_difficulty] += 1;
+if (distance > hardcore_best[run_difficulty]) hardcore_best[run_difficulty] = distance;
+}
+void clear_hardcore_records()
+{
+for (uint i = 0; i < hardcore_played.length(); i++)
+{
+hardcore_played[i] = 0;
+hardcore_best[i] = 0;
+hardcore_rhythm_played[i] = 0;
+hardcore_rhythm_best[i] = 0;
+}
+}
+// The statistics menu's hardcore records: each level's classic lines, then its rhythmic ones.
+string[] hardcore_record_lines()
+{
+string[] lines;
+for (uint i = 0; i < difficulty_names.length(); i++)
+{
+string lv = difficulty_names[i];
+lines.insert_last(stat_line(lv + " hardcore runs played", thousands_text(hardcore_played[i])));
+lines.insert_last(stat_line(lv + " hardcore best distance", rhythm_steps_text(hardcore_best[i], true)));
+}
+for (uint i = 0; i < difficulty_names.length(); i++)
+{
+string lv = difficulty_names[i];
+lines.insert_last(stat_line(lv + " rhythmic hardcore runs played", thousands_text(hardcore_rhythm_played[i])));
+lines.insert_last(stat_line(lv + " rhythmic hardcore best distance", rhythm_steps_text(hardcore_rhythm_best[i], true)));
+}
+return lines;
+}
 // "standard" or "hardcore", for the survival line of the results and statuses.
 string survival_name()
 {

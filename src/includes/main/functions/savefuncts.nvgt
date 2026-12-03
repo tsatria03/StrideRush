@@ -166,6 +166,11 @@ if (gs.d.exists("timed_timeouts_" + lv)) timed_timeouts[i] = gs.read_int("timed_
 if (gs.d.exists("timed_deaths_" + lv)) timed_deaths[i] = gs.read_int("timed_deaths_" + lv);
 if (gs.d.exists("timed_best_" + lv)) timed_best[i] = gs.read_int("timed_best_" + lv);
 if (gs.d.exists("timed_kept_open_" + lv)) timed_kept_open[i] = gs.read_bool("timed_kept_open_" + lv);
+// The hardcore records (hardcore.nvgt).
+if (gs.d.exists("hardcore_played_" + lv)) hardcore_played[i] = gs.read_int("hardcore_played_" + lv);
+if (gs.d.exists("hardcore_best_" + lv)) hardcore_best[i] = gs.read_int("hardcore_best_" + lv);
+if (gs.d.exists("hardcore_rhythm_played_" + lv)) hardcore_rhythm_played[i] = gs.read_int("hardcore_rhythm_played_" + lv);
+if (gs.d.exists("hardcore_rhythm_best_" + lv)) hardcore_rhythm_best[i] = gs.read_int("hardcore_rhythm_best_" + lv);
 // The rhythmic records (steprecords.nvgt).
 if (gs.d.exists("rhythm_played_" + lv)) rhythm_played[i] = gs.read_int("rhythm_played_" + lv);
 if (gs.d.exists("rhythm_best_" + lv)) rhythm_best[i] = gs.read_int("rhythm_best_" + lv);
@@ -269,6 +274,10 @@ gs.add("timed_timeouts_" + difficulty_names[i], timed_timeouts[i]);
 gs.add("timed_deaths_" + difficulty_names[i], timed_deaths[i]);
 gs.add("timed_best_" + difficulty_names[i], timed_best[i]);
 gs.add("timed_kept_open_" + difficulty_names[i], timed_kept_open[i]);
+gs.add("hardcore_played_" + difficulty_names[i], hardcore_played[i]);
+gs.add("hardcore_best_" + difficulty_names[i], hardcore_best[i]);
+gs.add("hardcore_rhythm_played_" + difficulty_names[i], hardcore_rhythm_played[i]);
+gs.add("hardcore_rhythm_best_" + difficulty_names[i], hardcore_rhythm_best[i]);
 gs.add("rhythm_played_" + difficulty_names[i], rhythm_played[i]);
 gs.add("rhythm_best_" + difficulty_names[i], rhythm_best[i]);
 gs.add("rhythm_timed_played_" + difficulty_names[i], rhythm_timed_played[i]);

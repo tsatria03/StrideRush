@@ -133,6 +133,9 @@ for (uint i = 0; i < timed.length(); i++) lines.insert_last(timed[i]);
 // Then the rhythmic records (steprecords.nvgt).
 string[] rhythm = rhythm_record_lines();
 for (uint i = 0; i < rhythm.length(); i++) lines.insert_last(rhythm[i]);
+// Then the hardcore records (hardcore.nvgt).
+string[] hardcore = hardcore_record_lines();
+for (uint i = 0; i < hardcore.length(); i++) lines.insert_last(hardcore[i]);
 return lines;
 }
 // A count stat's line: "total " first in the lifetime, then the label and the count.

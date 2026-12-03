@@ -67,6 +67,7 @@ if (rhythm_end_distance > rhythm_best[run_difficulty])
 rhythm_best[run_difficulty] = rhythm_end_distance;
 rhythm_new_best = true;
 }
+count_hardcore_run(rhythm_end_distance); // and a hardcore run's own records (hardcore.nvgt)
 }
 check_rhythm_achievements(); // after the run's records are in, so they're shown before the results
 writegame();
