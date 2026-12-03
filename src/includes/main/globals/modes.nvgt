@@ -34,7 +34,7 @@ mode_int(f, "inventory", "hand_gliders", start_hand_gliders, 0, 1000);
 mode_int(f, "inventory", "hand_teleporters", start_hand_teleporters, 0, 1000);
 mode_int(f, "inventory", "health_potions", start_health_potions, 0, 1000);
 mode_int(f, "inventory", "life_capsules", start_life_capsules, 0, 1000);
-mode_int(f, "inventory", "steel_shields", start_steel_shields, 0, 1000);
+mode_count_switch(f, "inventory", "steel_shields", start_steel_shields, start_steel_shield_on, 0, 1000);
 // [specials]
 mode_int(f, "specials", "safety_nets", start_safety_nets, 0, 1000);
 mode_int(f, "specials", "trampolines", start_trampolines, 0, 1000);
@@ -48,6 +48,18 @@ mode_int(f, "powerup_tokens", "rapid_fire_tokens", start_rapid_fire_tokens, 0, 1
 mode_int(f, "powerup_tokens", "slow_motion_tokens", start_slow_motion_tokens, 0, 1000);
 mode_int(f, "powerup_tokens", "sturdy_shield_tokens", start_sturdy_shield_tokens, 0, 1000);
 mode_int(f, "powerup_tokens", "tough_hide_tokens", start_tough_hide_tokens, 0, 1000);
+// [helpers]
+mode_count_switch(f, "helpers", "ammo_pack_helper", start_ammo_pack_helpers, start_ammo_pack_helper_on, 0, 1000);
+mode_count_switch(f, "helpers", "animal_helper", start_animal_helpers, start_animal_helper_on, 0, 1000);
+mode_count_switch(f, "helpers", "door_helper", start_door_helpers, start_door_helper_on, 0, 1000);
+mode_count_switch(f, "helpers", "floor_helper", start_floor_helpers, start_floor_helper_on, 0, 1000);
+mode_count_switch(f, "helpers", "force_field_helper", start_force_field_helpers, start_force_field_helper_on, 0, 1000);
+mode_count_switch(f, "helpers", "gold_pack_helper", start_gold_pack_helpers, start_gold_pack_helper_on, 0, 1000);
+mode_count_switch(f, "helpers", "item_helper", start_item_helpers, start_item_helper_on, 0, 1000);
+mode_count_switch(f, "helpers", "ladder_helper", start_ladder_helpers, start_ladder_helper_on, 0, 1000);
+mode_count_switch(f, "helpers", "master_helper", start_master_helpers, start_master_helper_on, 0, 1000);
+mode_count_switch(f, "helpers", "master_helper_deluxe", start_master_helper_deluxes, start_master_helper_deluxe_on, 0, 1000);
+mode_count_switch(f, "helpers", "powerup_helper", start_powerup_helpers, start_powerup_helper_on, 0, 1000);
 // [belt]
 mode_int_pair(f, "belt", "min_step_time", "max_step_time", min_step_time, max_step_time, 10, 2000);
 mode_int(f, "belt", "speedup_amount", speedup_amount, 0, 500);
@@ -417,6 +429,21 @@ if (!f.key_exists(section, key)) return;
 string s = f.get_string(section, key).trim_whitespace().lower();
 if (s == "true") value = true;
 else if (s == "false") value = false;
+}
+/* A count and a switch, as count:switch (2:true): kept only when it's exactly two parts, the count a whole number within
+lo to hi and the switch true or false, any case; anything else keeps both. */
+void mode_count_switch(ini@ f, const string&in section, const string&in key, int &inout count, bool &inout on, int lo, int hi)
+{
+if (modes_writing) { modes_put(section, key, "" + count + ":" + (on ? "true" : "false")); return; }
+if (!f.key_exists(section, key)) return;
+string[]@ parts = f.get_string(section, key).split(":");
+if (parts.length() != 2) return;
+double v = 0;
+if (!mode_parse(parts[0], v, true) or v < lo or v > hi) return;
+string s = parts[1].trim_whitespace().lower();
+if (s != "true" and s != "false") return;
+count = int(v);
+on = s == "true";
 }
 void mode_ints(ini@ f, const string&in section, const string&in key, int[]@ values, int lo, int hi)
 {

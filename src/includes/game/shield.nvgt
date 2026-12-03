@@ -182,7 +182,7 @@ stop_shield(shields[i]);
 shields.resize(0);
 }
 // U on a shield: switches the current one on or off. The first time it goes on, it starts at full hp and counts as used.
-void toggle_shield()
+void toggle_shield(bool quiet = false) // quiet: a starting shield put on as the run starts, with no sound or speech (inventory.nvgt)
 {
 if (shield_worn)
 {
@@ -199,6 +199,7 @@ shield_hp_left = shield_full(); // with any max shield strength (playerstats.nvg
 stat_add("steel_shields_used");
 }
 shield_worn = true;
+if (quiet) return;
 p.play_stationary(get_pack_sound(shield_folder + "*wear*"), false);
 speak_buffer("Shield on.", "items");
 }
