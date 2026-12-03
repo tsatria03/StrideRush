@@ -27,6 +27,22 @@ else inventory.set(item, count);
 string[] keys = inventory_keys();
 if (invpos >= int(keys.length())) invpos = int(max(0, int(keys.length()) - 1));
 }
+/* From reset_run(), after clear_inventory() and the practice or debug shields: modes.ini's [inventory] and [specials]
+counts, in every run but practice, which starts with only its own shields. */
+void give_start_items()
+{
+if (practice_run) return;
+if (start_ammo_packs > 0) give_item("ammo_pack", start_ammo_packs);
+if (start_gold_packs > 0) give_item("gold_pack", start_gold_packs);
+if (start_hand_gliders > 0) give_item("hand_glider", start_hand_gliders);
+if (start_hand_teleporters > 0) give_item("hand_teleporter", start_hand_teleporters);
+if (start_health_potions > 0) give_item("health_potion", start_health_potions);
+if (start_life_capsules > 0) give_item("life_capsule", start_life_capsules);
+if (start_safety_nets > 0) give_item("safety_net", start_safety_nets);
+if (start_steel_shields > 0) give_item("steel_shield", start_steel_shields);
+if (start_trampolines > 0) give_item("trampoline", start_trampolines);
+invpos = 0;
+}
 // Moves the cursor onto an item you have, silently: a lane pickup's, whether by hand, the item helper or a slide.
 void focus_item(const string&in item)
 {

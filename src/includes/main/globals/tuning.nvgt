@@ -241,6 +241,17 @@ int start_defence = 0;
 int start_max_health = 0;
 int start_max_shield = 0;
 int start_shield_defence = 0;
+// The items every run but practice starts with in the inventory (modes.ini's [inventory]), before any it finds; steel shields carried, not worn.
+int start_ammo_packs = 0;
+int start_gold_packs = 0;
+int start_hand_gliders = 0;
+int start_hand_teleporters = 0;
+int start_health_potions = 0;
+int start_life_capsules = 0;
+int start_steel_shields = 0;
+// And the shop's specials (modes.ini's [specials]), never found on the belt.
+int start_safety_nets = 0;
+int start_trampolines = 0;
 int spike_damage = 20;
 int mine_damage = 60;
 int forcefield_damage = 30; // the throw still happens

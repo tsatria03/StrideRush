@@ -27,6 +27,17 @@ mode_int(f, "player", "lives", starting_lives, 1, 1000);
 mode_int(f, "player", "max_health", start_max_health, 0, 1000);
 mode_int(f, "player", "max_shield_strength", start_max_shield, 0, 1000);
 mode_int(f, "player", "shield_defence", start_shield_defence, 0, 1000);
+// [inventory]
+mode_int(f, "inventory", "ammo_packs", start_ammo_packs, 0, 1000);
+mode_int(f, "inventory", "gold_packs", start_gold_packs, 0, 1000);
+mode_int(f, "inventory", "hand_gliders", start_hand_gliders, 0, 1000);
+mode_int(f, "inventory", "hand_teleporters", start_hand_teleporters, 0, 1000);
+mode_int(f, "inventory", "health_potions", start_health_potions, 0, 1000);
+mode_int(f, "inventory", "life_capsules", start_life_capsules, 0, 1000);
+mode_int(f, "inventory", "steel_shields", start_steel_shields, 0, 1000);
+// [specials]
+mode_int(f, "specials", "safety_nets", start_safety_nets, 0, 1000);
+mode_int(f, "specials", "trampolines", start_trampolines, 0, 1000);
 // [belt]
 mode_int_pair(f, "belt", "min_step_time", "max_step_time", min_step_time, max_step_time, 10, 2000);
 mode_int(f, "belt", "speedup_amount", speedup_amount, 0, 500);
