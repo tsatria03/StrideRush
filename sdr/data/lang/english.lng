@@ -582,6 +582,7 @@ stumbles=stumbles
 trips=trips
 falls off the belt=falls off the belt
 difficulty=difficulty
+survival=survival
 outcome=outcome
 time left on the clock=time left on the clock
 time survived=time survived
@@ -759,6 +760,9 @@ Classic steps. The belt steps for you, so all you have to do is get past whateve
 Rhythmic steps. You take every step yourself, left foot then right foot, in time with the belt, and slip back if you fall behind.=Rhythmic steps. You take every step yourself, left foot then right foot, in time with the belt, and slip back if you fall behind.
 Rhythmic steps. Unlocked *=Rhythmic steps. Unlocked $1
 Rhythmic steps are unlocked *=Rhythmic steps are unlocked $1
+Choose how you'd like to survive.=Choose how you'd like to survive.
+Standard. Life capsules, steel shields and health potions turn up to keep you going.=Standard. Life capsules, steel shields and health potions turn up to keep you going.
+Hardcore. You get one life and nothing to heal or protect you, so the first time your health runs out, the run is over.=Hardcore. You get one life and nothing to heal or protect you, so the first time your health runs out, the run is over.
 Choose a difficulty level. * of * unlocked.=Choose a difficulty level. $1 of $2 unlocked.
 Choose what to practice. * of * obstacles unlocked.=Choose what to practice. $1 of $2 obstacles unlocked.
 Choose a speed, in steps a second.=Choose a speed, in steps a second.

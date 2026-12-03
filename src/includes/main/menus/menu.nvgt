@@ -311,8 +311,8 @@ stage = 9;
 }
 else if (mode == "endless" or mode == "timed")
 {
-/* The steps menu, then the difficulty menu; escaping the difficulty steps back to the steps, and escaping the steps
-stays on the mode menu (stage 0); otherwise straight to the run at the level's speed. A timed run is an endless run
+/* The steps menu, then for an endless run the survival menu, then the difficulty menu; escaping each steps back to
+the one before, and escaping the steps stays on the mode menu (stage 0); otherwise straight to the run at the level's speed. A timed run is an endless run
 with its clocks, and the difficulty menu reads the counts of its own mode and steps (difficulty_unlocked()). */
 timed_run = mode == "timed";
 level = -1;
@@ -321,7 +321,20 @@ while (level < 0)
 int step_mode = choose_steps();
 if (step_mode < 0) break;
 rhythmic_steps = step_mode == 1;
+if (timed_run)
+{
+hardcore_run = false; // timed runs have no survival choice
 level = choose_difficulty();
+continue;
+}
+// An endless run asks standard or hardcore next; escaping the difficulty steps back to it, escaping it to the steps.
+while (level < 0)
+{
+int survival = choose_survival();
+if (survival < 0) break;
+hardcore_run = survival == 1;
+level = choose_difficulty();
+}
 }
 if (level < 0) continue;
 /* The real game. Set every choice here, not just once above, since escaping back from a debug option leaves
@@ -373,6 +386,7 @@ while (restart_run_requested);
 timed_run = false; // back at the game menu, no run is timed
 free_run = false; // or free
 rhythmic_steps = false; // or rhythmic
+hardcore_run = false; // or hardcore (hardcore.nvgt)
 reset_autopilot(); // and no autopilot (autopilot.nvgt)
 }
 /* Restart game: starts a fresh copy of the game and closes this one. Compiled, it runs
@@ -468,6 +482,22 @@ last_steps = m.selected_item_id == "rhythmic" ? 1 : 0;
 return last_steps;
 }
 return -1;
+}
+/* The survival menu, after the steps in an endless run: standard, with the survival items as always, or hardcore
+(hardcore.nvgt). The cursor starts on the last pick until the game closes. Returns 0 for standard, 1 for hardcore, or
+-1 for escape or back, which step back to the steps menu silently. */
+int last_survival = -1;
+int choose_survival()
+{
+setupmenu();
+m.intro_text = "Choose how you'd like to survive.";
+m.add_item("Standard. Life capsules, steel shields and health potions turn up to keep you going.", "standard");
+m.add_item("Hardcore. You get one life and nothing to heal or protect you, so the first time your health runs out, the run is over.", "hardcore");
+m.add_item("back", "back");
+int mres = m.run(last_survival, false, last_survival >= 0);
+if (mres < 0 or m.selected_item_id == "back") return -1;
+last_survival = m.selected_item_id == "hardcore" ? 1 : 0;
+return last_survival;
 }
 /* The difficulty menu, after endless or timed run: the five levels in difficulty order (not alphabetical), then back.
 Each level reads as difficulty_line() puts it: "Easy. Available." or, locked, "Medium. Unlocked after you get through

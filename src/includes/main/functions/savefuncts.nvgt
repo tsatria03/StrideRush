@@ -207,6 +207,7 @@ if (gs.d.exists("has_session")) has_session = gs.read_bool("has_session");
 if (gs.d.exists("player_coins")) player_coins = gs.read_int64("player_coins");
 else player_coins = start_gold; // a new game's coins (modes.ini's gold)
 if (gs.d.exists("last_run_difficulty")) last_run_difficulty = gs.read_string("last_run_difficulty");
+if (gs.d.exists("last_run_survival")) last_run_survival = gs.read_string("last_run_survival");
 if (gs.d.exists("last_played_date")) last_played_date = gs.read_string("last_played_date");
 if (gs.d.exists("last_played_time")) last_played_time = gs.read_string("last_played_time");
 if (gs.d.exists("session_end_cause")) session_end_cause = gs.read_string("session_end_cause");
@@ -291,6 +292,7 @@ for (uint i = 0; i < stat_keys.length(); i++) gs.add("session_" + stat_keys[i], 
 gs.add("has_session", has_session);
 gs.add("player_coins", player_coins);
 gs.add("last_run_difficulty", last_run_difficulty);
+gs.add("last_run_survival", last_run_survival);
 gs.add("last_played_date", last_played_date);
 gs.add("last_played_time", last_played_time);
 gs.add("session_end_cause", session_end_cause);

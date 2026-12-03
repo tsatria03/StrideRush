@@ -16,6 +16,7 @@ dictionary session_stats, lifetime_stats;
 bool stats_counting = false; // true only during an endless run
 bool has_session = false; // false until the first endless run, so session statistics can say there's none yet
 string last_run_difficulty = ""; // the session's difficulty, such as "easy"
+string last_run_survival = ""; // and its survival, "standard" or "hardcore" (empty from before hardcore runs)
 string last_played_date = "", last_played_time = ""; // when the last endless run ended (get_date() and get_time())
 /* What ended the run: last_caught is the obstacle whose blow came last (stat_caught()), run_end_cause what
 ended this run ("hazards", an obstacle type, or "" for a quit or restart), and session_end_cause the last run's, saved. */
@@ -76,6 +77,7 @@ last_caught = "";
 run_end_cause = "";
 has_session = true;
 last_run_difficulty = difficulty_names[run_difficulty];
+last_run_survival = survival_name();
 }
 /* From start_run() when the run loop returns: the stats measured at the end (steps, time
 running and top speed), then the session added into the lifetime and everything saved. Does nothing outside an endless
@@ -115,6 +117,7 @@ void clear_session_stats()
 session_stats.delete_all();
 has_session = false;
 last_run_difficulty = "";
+last_run_survival = "";
 session_end_cause = "";
 session_new_best = false;
 }

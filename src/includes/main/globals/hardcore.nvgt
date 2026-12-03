@@ -1,0 +1,8 @@
+/* Hardcore runs: an endless run, classic or rhythmic steps, chosen as hardcore in the survival menu (choose_survival(),
+menu.nvgt) after the steps. Set before start_run() and kept by restarts and replays; cleared back at the game menu. */
+bool hardcore_run = false;
+// "standard" or "hardcore", for the survival line of the results and statuses.
+string survival_name()
+{
+return hardcore_run ? "hardcore" : "standard";
+}

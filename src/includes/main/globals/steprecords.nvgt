@@ -159,6 +159,7 @@ string[] rhythm_result_lines()
 string[] lines;
 int level = run_difficulty;
 lines.insert_last(stat_line("difficulty", difficulty_names[level]));
+if (!timed_run) lines.insert_last(stat_line("survival", survival_name())); // an endless run's (hardcore.nvgt)
 if (timed_run)
 {
 lines.insert_last(stat_line("outcome", timed_outcome_text()));
