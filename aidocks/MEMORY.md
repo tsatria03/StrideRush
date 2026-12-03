@@ -96,6 +96,7 @@ The [[name]] links across these memories resolve to aidocks/general/<name>.md or
 - [Presets need a driving need](general/feedback_presets_need_driving_need.md) — no presets or type abstractions without a real pain point
 
 ## Plans
+- [Best distance plan](plans/project_best_distance_plan.md) — SETTLED (2026-12-03, 3.8's last two entries, 3 sections): hardcore best in hardcore results, best distance in the difficulty menu; Q&A log
 - [Free run hardcore plan](plans/project_free_hardcore_plan.md) — COMPLETE (2026-12-03, 3.8's 8th entry, 2 sections): standard or hardcore in free runs, at setup and from the console; Q&A log
 - [Hardcore plan](plans/project_hardcore_plan.md) — COMPLETE (2026-12-03, 3.8's 2nd to 5th entries, 6 sections): hardcore endless after the steps menu, one life, no survival items, a stripped shop, damage, health and spacing multipliers, its own records and 5 achievements; Q&A log
 - [Three settings plan](plans/project_three_settings_plan.md) — COMPLETE (2026-12-02, 4 sections, 3.7's 7th to 9th entries): stop rewriting a missing modes.ini (General), item pickup speech (Game, after ToyMania), a silent pause out of focus; one section each; Q&A log

@@ -80,6 +80,11 @@ After the achievements safeguard (3.5's 3rd entry). The dev: "I think I like 1, 
 ## For 3.8, not settings (offered 2026-12-02)
 The dev asked for 3.8 suggestions besides setting changes. Every sound folder is already in use (one environment, default), so nothing waits on sounds already in. Offered again: 7 (hardcore endless), 21 (progress backup and restore), 4 (the pursuer as a chase), 1 (lane-changing barriers, then declined as covered by winds and vehicles); 4 needs a pursuer sound first.
 
+## For 3.8, two more (offered 2026-12-03, at 8 of 10)
+The dev asked for 2 more suggestions after hardcore and free run hardcore.
+- Hardcore results: a hardcore run's results show its hardcore best distance for the level ("hardcore best distance", ", a new record" when it set one), as classic results show classic_best, instead of the standard best.
+- Best distance in the difficulty menu: each open level's line adds your best distance on it for the steps and survival you chose ("Easy. Available. Best distance, 412 steps."), so you see what you're chasing before you start.
+
 ## Lane-changing barriers in detail (as explained to the dev, 2026-11-10)
 - In play: a barrier (a car, say) is heard coming in one lane, then plays a swerve cue (tyre squeal, horn) and its sound slides into a neighbouring lane; you track where it ends up and dodge that. The skill is listening for where it lands, not where it started.
 - Fairness: the drift is always announced by its own cue; it moves once, one lane, never at the last moment, finishing while there's still time to react; at least one lane always stays open, as with pairs today. Its countdown (which plays only in its own lane) picks up as it drifts into yours.
