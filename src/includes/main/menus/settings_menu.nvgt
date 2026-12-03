@@ -6,7 +6,7 @@ open something of their own (reset, the sound device, the voice, the key screens
 rebuilds the window afterwards, so the unsaved ticks are carried in locals across the rebuild. */
 void settingsmenu(bool ingame = false)
 {
-bool new_ask = ask_quit_on_escape, new_wrap = menuwrap, new_letter = first_letter, new_position = speak_menu_position, new_scroll = side_scrolling, new_fade = fademode == 1, new_behind = behind_pitch, new_hrtf = hrtf, new_loop = loop_previews, new_variants = variant_descriptions, new_clear = show_clear_options, new_copy = show_copy_options, new_export = show_export_options, new_updates = auto_check_updates, new_death_results = show_death_results, new_practice_retry = show_practice_retry, new_vibration = joystick_vibration, new_mute_audio = mute_audio_unfocused, new_mute_speech = mute_speech_unfocused, new_gives = item_give_sounds;
+bool new_ask = ask_quit_on_escape, new_wrap = menuwrap, new_letter = first_letter, new_position = speak_menu_position, new_scroll = side_scrolling, new_fade = fademode == 1, new_behind = behind_pitch, new_hrtf = hrtf, new_loop = loop_previews, new_variants = variant_descriptions, new_clear = show_clear_options, new_copy = show_copy_options, new_export = show_export_options, new_updates = auto_check_updates, new_death_results = show_death_results, new_practice_retry = show_practice_retry, new_vibration = joystick_vibration, new_mute_audio = mute_audio_unfocused, new_mute_speech = mute_speech_unfocused, new_gives = item_give_sounds, new_rewrite_modes = rewrite_modes_ini;
 // The volume sliders, in dB from min_volume to 0, shown as 0 to 100 percent.
 int new_amb_vol = ambience_volume, new_char_vol = character_volume, new_step_vol = footstep_volume, new_mus_vol = music_volume, new_heart_vol = heartbeat_volume, new_menu_vol = menumusvolume, new_master_vol = master_volume;
 int new_gender = character_gender, new_health_fmt = health_format, new_shield_fmt = shield_format; // the readout formats (lives.nvgt's format_readout())
@@ -35,11 +35,11 @@ int tab_speech = ingame ? 2 : 6;
 int tab_volumes = ingame ? 3 : 7;
 int language_list = -1;
 string[] language_choices = {"fallback"};
-int mute_audio_box = -1, vibration_box = -1, joy_rebind_btn = -1, joy_view_btn = -1, reset_btn = -1, view_btn = -1, rebind_btn = -1, fade_box = -1, hrtf_box = -1, device_btn = -1, loop_box = -1, menu_vol_slider = -1, master_vol_slider = -1, updates_box = -1;
+int mute_audio_box = -1, vibration_box = -1, joy_rebind_btn = -1, joy_view_btn = -1, reset_btn = -1, view_btn = -1, rebind_btn = -1, fade_box = -1, hrtf_box = -1, device_btn = -1, loop_box = -1, menu_vol_slider = -1, master_vol_slider = -1, updates_box = -1, rewrite_modes_box = -1;
 if (!ingame)
 {
-/* The General tab: the language first (fallback, then every language found), then the startup update check, then
-reset; checkboxes always come before buttons in a tab. */
+/* The General tab: the language first (fallback, then every language found), then the startup update check and
+rewriting a missing modes.ini, then reset; checkboxes always come before buttons in a tab. */
 string[] found_languages = language_names();
 for (uint i = 0; i < found_languages.length(); i++) language_choices.insert_last(found_languages[i]);
 language_list = setform.create_list("Language");
@@ -49,6 +49,8 @@ setform.set_list_position(language_list, language_at >= 0 ? language_at : 0);
 setform.assign_to_tab(language_list, tabs, tab_general);
 updates_box = setform.create_checkbox("Enable checking for game updates at startup", new_updates);
 setform.assign_to_tab(updates_box, tabs, tab_general);
+rewrite_modes_box = setform.create_checkbox("Write modes.ini again when it's missing", new_rewrite_modes);
+setform.assign_to_tab(rewrite_modes_box, tabs, tab_general);
 reset_btn = setform.create_button("&Reset settings");
 setform.assign_to_tab(reset_btn, tabs, tab_general);
 }
@@ -184,6 +186,7 @@ new_clear = setform.is_checked(clear_box);
 new_copy = setform.is_checked(copy_box);
 new_export = setform.is_checked(export_box);
 if (updates_box != -1) new_updates = setform.is_checked(updates_box);
+if (rewrite_modes_box != -1) new_rewrite_modes = setform.is_checked(rewrite_modes_box);
 new_death_results = setform.is_checked(death_results_box);
 new_practice_retry = setform.is_checked(practice_retry_box);
 if (vibration_box != -1) new_vibration = setform.is_checked(vibration_box);
@@ -228,6 +231,7 @@ show_clear_options = new_clear;
 show_copy_options = new_copy;
 show_export_options = new_export;
 if (!ingame) auto_check_updates = new_updates;
+if (!ingame) rewrite_modes_ini = new_rewrite_modes;
 show_death_results = new_death_results;
 show_practice_retry = new_practice_retry;
 if (!ingame) joystick_vibration = new_vibration;
@@ -274,6 +278,7 @@ new_clear = show_clear_options;
 new_copy = show_copy_options;
 new_export = show_export_options;
 new_updates = auto_check_updates;
+new_rewrite_modes = rewrite_modes_ini;
 new_death_results = show_death_results;
 new_practice_retry = show_practice_retry;
 new_vibration = joystick_vibration;
@@ -381,6 +386,7 @@ show_clear_options = true;
 show_copy_options = true;
 show_export_options = true;
 auto_check_updates = false; // off by default
+rewrite_modes_ini = true;
 for (uint i = 0; i < buffers.length(); i++) buffers[i].muted = false; // every buffer unmuted, saved below
 use_sr = true;
 tts.set_rate(0);

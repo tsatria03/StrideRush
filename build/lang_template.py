@@ -249,7 +249,8 @@ def good_line(text):
     t = text.strip()
     if not re.search(r"[A-Za-z]", t) or "=" in t or "\n" in t or "\r" in t:
         return False
-    if "/" in t or "\\" in t or re.search(r"\.(ogg|wav|mp3|txt|ini|lng|srf|nvgt|exe|dat)\b", t):
+    # A file name on its own is skipped, but a sentence that names one (it has a space) is speech.
+    if "/" in t or "\\" in t or (" " not in t and re.search(r"\.(ogg|wav|mp3|txt|ini|lng|srf|nvgt|exe|dat)\b", t)):
         return False
     if t.startswith("Debug run."):
         return False

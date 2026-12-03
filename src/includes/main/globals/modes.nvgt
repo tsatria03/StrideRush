@@ -7,7 +7,7 @@ value, silently. Nothing here gates progress: a changed game counts like any oth
 const string modes_path = "data/config/game/modes.ini";
 void load_modes()
 {
-if (!file_exists(modes_path)) modes_write(); // deleted: written again with the game's own values, then read as usual
+if (rewrite_modes_ini and !file_exists(modes_path)) modes_write(); // deleted: written again with the game's own values, then read as usual, unless the General tab's setting is off
 ini f;
 if (f.load(modes_path)) modes_apply(f);
 modes_after();

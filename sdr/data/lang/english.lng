@@ -692,8 +692,11 @@ Edit binding=Edit binding
 Remove binding=Remove binding
 Do you want to remove all bindings for *?=Do you want to remove all bindings for $1?
 Would you like to change the trigger for this *? It's set to press by default.=Would you like to change the trigger for this $1? It's set to press by default.
+The change works for now, but it could not be saved to keyboard.ini.=The change works for now, but it could not be saved to keyboard.ini.
 Rebind joystick buttons=Rebind joystick buttons
 No joystick is connected.=No joystick is connected.
+The change works for now, but it could not be saved to joystick.ini.=The change works for now, but it could not be saved to joystick.ini.
+Joystick bindings aren't available, because joystick.ini couldn't be loaded.=Joystick bindings aren't available, because joystick.ini couldn't be loaded.
 
 // Learn sounds menu
 This category has a total of * sound.=This category has a total of $1 sound.
@@ -806,6 +809,7 @@ Sound=Sound
 Speech=Speech
 Language=Language
 Enable checking for game updates at startup=Enable checking for game updates at startup
+Write modes.ini again when it's missing=Write modes.ini again when it's missing
 Reset settings=Reset settings
 Character gender=Character gender
 Male=Male
