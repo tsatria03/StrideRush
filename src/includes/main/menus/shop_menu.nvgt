@@ -32,19 +32,32 @@ shop_tab_contents(tab_ids, tab_prices);
 setupmenu();
 m.intro_text = first ? "Welcome to the player shop. What would you like to buy?" : ""; // coming back, only the line you're on
 m.tab_caption = "Category";
-// Written out one by one, in order, so the language template finds the names.
-int[] tabs;
+/* Written out one by one, in order, so the language template finds the names. kinds holds each tab's place in
+shop_tab_names, since a hardcore run has only the character and items tabs (hardcore.nvgt). */
+int[] tabs, kinds;
 tabs.insert_last(m.add_tab("character"));
+kinds.insert_last(0);
+if (!hardcore_run)
+{
 tabs.insert_last(m.add_tab("helpers"));
+kinds.insert_last(1);
+}
 tabs.insert_last(m.add_tab("items"));
+kinds.insert_last(2);
+if (!hardcore_run)
+{
 tabs.insert_last(m.add_tab("powerups"));
+kinds.insert_last(3);
 tabs.insert_last(m.add_tab("specials"));
+kinds.insert_last(4);
+}
 for (uint t = 0; t < tabs.length(); t++)
 {
 int tab = tabs[t];
-for (uint i = 0; i < tab_ids[t].length(); i++)
+int k = kinds[t];
+for (uint i = 0; i < tab_ids[k].length(); i++)
 {
-m.add_item_to_tab(tab, item_display_name(tab_ids[t][i]) + ", costs " + coins_text(tab_prices[t][i]) + ". You can buy " + thousands_text(shown_coins() / tab_prices[t][i]) + ". Description: " + shop_description(tab_ids[t][i]), tab_ids[t][i]);
+m.add_item_to_tab(tab, item_display_name(tab_ids[k][i]) + ", costs " + coins_text(tab_prices[k][i]) + ". You can buy " + thousands_text(shown_coins() / tab_prices[k][i]) + ". Description: " + shop_description(tab_ids[k][i]), tab_ids[k][i]);
 }
 }
 if (saved_tab > 0) m.set_active_tab_silent(saved_tab);
@@ -54,14 +67,15 @@ if (mres < 0) break;
 saved_tab = m.selected_tab;
 if (saved_tab < 0 or saved_tab >= int(tabs.length())) saved_tab = 0;
 saved_pos = mres;
-int at = tab_ids[saved_tab].find(m.selected_item_id);
+int kind = kinds[saved_tab];
+int at = tab_ids[kind].find(m.selected_item_id);
 if (at < 0) continue;
-string item = tab_ids[saved_tab][at];
-int price = tab_prices[saved_tab][at];
+string item = tab_ids[kind][at];
+int price = tab_prices[kind][at];
 string name = item_display_name(item);
 if (shown_coins() < price)
 {
-shop_error(shown_coins() < 1 ? "Error! You have no gold coins to buy " + shop_things(shop_tab_names[saved_tab]) + " with!" : "Error! You can't afford 1 " + shop_item_words(name, 1) + "!");
+shop_error(shown_coins() < 1 ? "Error! You have no gold coins to buy " + shop_things(shop_tab_names[kind]) + " with!" : "Error! You can't afford 1 " + shop_item_words(name, 1) + "!");
 continue;
 }
 shop_pack_menu(item, price);
@@ -70,19 +84,25 @@ speak("You're now exiting the player shop.");
 dlgplay(get_pack_sound(shop_sounds + "*close*"));
 resume_game();
 }
-// Each tab's things and prices, in shop_tab_names' order; the character tab has the shield stats only while you have a shield.
+/* Each tab's things and prices, in shop_tab_names' order; the character tab has the shield stats only while you have a
+shield, and a hardcore run's character and items tabs only what hardcore_sells() (hardcore.nvgt). */
 void shop_tab_contents(string[][]@ ids, int[][]@ prices)
 {
 for (uint i = 0; i < shop_character_ids.length(); i++)
 {
 if (is_shield_stat(shop_character_ids[i]) and !has_a_shield()) continue;
+if (!hardcore_sells(shop_character_ids[i])) continue;
 ids[0].insert_last(shop_character_ids[i]);
 prices[0].insert_last(shop_character_prices[i]);
 }
 ids[1] = shop_helper_ids;
 prices[1] = shop_helper_prices;
-ids[2] = shop_item_ids;
-prices[2] = shop_item_prices;
+for (uint i = 0; i < shop_item_ids.length(); i++)
+{
+if (!hardcore_sells(shop_item_ids[i])) continue;
+ids[2].insert_last(shop_item_ids[i]);
+prices[2].insert_last(shop_item_prices[i]);
+}
 ids[3] = shop_powerup_ids;
 prices[3] = shop_powerup_prices;
 ids[4] = shop_special_ids;

@@ -35,8 +35,13 @@ void give_start_items()
 if (practice_run) return;
 if (start_ammo_packs > 0) give_item("ammo_pack", start_ammo_packs);
 if (start_gold_packs > 0) give_item("gold_pack", start_gold_packs);
-if (start_hand_gliders > 0) give_item("hand_glider", start_hand_gliders);
 if (start_hand_teleporters > 0) give_item("hand_teleporter", start_hand_teleporters);
+if (hardcore_run)
+{
+invpos = 0;
+return; // nothing else in a hardcore run (hardcore.nvgt)
+}
+if (start_hand_gliders > 0) give_item("hand_glider", start_hand_gliders);
 if (start_health_potions > 0) give_item("health_potion", start_health_potions);
 if (start_life_capsules > 0) give_item("life_capsule", start_life_capsules);
 if (start_safety_nets > 0) give_item("safety_net", start_safety_nets);

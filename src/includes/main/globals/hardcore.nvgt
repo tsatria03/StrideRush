@@ -1,6 +1,15 @@
 /* Hardcore runs: an endless run, classic or rhythmic steps, chosen as hardcore in the survival menu (choose_survival(),
 menu.nvgt) after the steps. Set before start_run() and kept by restarts and replays; cleared back at the game menu. */
 bool hardcore_run = false;
+/* What a hardcore run takes away: no life capsules, steel shields, health potions or hand gliders on the belt
+(survival_roll(), spawner.nvgt), one life (play_game(), menu.nvgt), from modes.ini's starting values only hp, the gun
+reserve, the drawn weapon, attack, max health, ammo packs, gold packs and hand teleporters (give_start_items(),
+reset_player_stats()), and a player shop of attack, max health, ammo packs and hand teleporters (shop_menu.nvgt). */
+const string[] hardcore_shop_ids = {"attack", "max_health", "ammo_pack", "hand_teleporter"};
+bool hardcore_sells(const string&in id)
+{
+return !hardcore_run or hardcore_shop_ids.find(id) >= 0;
+}
 // "standard" or "hardcore", for the survival line of the results and statuses.
 string survival_name()
 {

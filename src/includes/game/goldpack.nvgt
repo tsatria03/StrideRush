@@ -4,7 +4,7 @@ weapon hit breaks it. Packs stack in the inventory, and the use key opens one fo
 run adds it to your saved coins and the statistics; a free or debug run adds it to run_coins, a balance from 0 that
 is thrown away when the run ends. Timed and practice runs never bring them, and the shop never sells them. */
 int64 player_coins = 0; // saved in saves/game.srf
-int64 run_coins = 0; // a free or debug run's coins, reset by reset_run()
+int64 run_coins = 0; // a free or debug run's coins, or a hardcore run's spendable ones, reset by reset_run()
 // Endless and debug runs bring them on their own; a free run adds them from its console.
 bool gold_packs_allowed()
 {
@@ -16,17 +16,24 @@ bool saved_coins_run()
 {
 return run_difficulty >= 0 and !timed_run and !practice_run;
 }
-// The balance Y reads: a free or debug run's own, otherwise your saved coins.
+/* The balance Y reads and the shop spends: a free or debug run's own, a hardcore run's gold from this run only (it
+still goes into your saved coins too, hardcore.nvgt), otherwise your saved coins. */
 int64 shown_coins()
 {
-return free_run or (run_difficulty < 0 and !practice_run) ? run_coins : player_coins;
+return free_run or hardcore_run or (run_difficulty < 0 and !practice_run) ? run_coins : player_coins;
 }
-// A shop purchase: an endless run's comes off your saved coins, counted and saved at once; a debug or free run's off its own.
+// A shop purchase: an endless run's comes off your saved coins, counted and saved at once; a debug or free run's off its own, and a hardcore run's off its own too.
 void spend_coins(int64 cost)
 {
 if (!saved_coins_run())
 {
 run_coins -= cost;
+return;
+}
+if (hardcore_run)
+{
+run_coins -= cost; // a hardcore run spends only what it found, never your saved coins (hardcore.nvgt)
+stat_add("coins_spent", cost);
 return;
 }
 player_coins -= cost;
@@ -220,6 +227,7 @@ run_coins += amount;
 return packs;
 }
 player_coins += amount;
+if (hardcore_run) run_coins += amount; // a hardcore run can spend only what it finds
 stat_add("coins_earned", amount);
 writegame();
 return packs;

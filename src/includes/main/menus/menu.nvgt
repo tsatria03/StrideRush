@@ -376,7 +376,7 @@ run_died = false;
 /* A practice run starts with practice_lives, a free run with free_lives, a single-type debug run with debug_lives;
 "all" plays like the real game. Practice deaths have their own retry menu (endrun.nvgt), so a practice run never
 reaches the after death menu. */
-int life_count = practicing ? practice_lives : (free_run ? free_lives : (only_type == "all" ? starting_lives : debug_lives));
+int life_count = practicing ? practice_lives : (free_run ? free_lives : (only_type == "all" ? (hardcore_run ? 1 : starting_lives) : debug_lives)); // a hardcore run always one (hardcore.nvgt)
 start_run(speed, life_count, only_type, can_run_out == 1, practicing, level);
 show_end_achievements(); // achievements earned as the run ended, first (achievements.nvgt)
 show_unlocks(); // a difficulty or mode the run just opened, before the results (difficulty.nvgt)

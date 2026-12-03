@@ -421,6 +421,7 @@ return type == "life_capsules" or type == "steel_shields" or type == "health_pot
 }
 bool survival_roll()
 {
+if (hardcore_run) return false; // none at all in a hardcore run (hardcore.nvgt)
 return random(1, 100) <= item_percent();
 }
 // One item of a kind in a lane. Each kind's sounds are one set, no themes (a key picks its color in spawn_key()).
