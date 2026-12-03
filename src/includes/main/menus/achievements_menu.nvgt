@@ -61,7 +61,7 @@ else dlgmessage_return("This achievement is locked. " + a.hint);
 // Which menu group an achievement sits in: the timed run ones (scope timed) go with session achievements, each earned in a single run.
 bool achievement_in_group(achievement@ a, const string&in group)
 {
-if (group == "session") return a.scope == "session" or a.scope == "timed" or a.scope == "rhythm"; // the rhythmic run ones too
+if (group == "session") return a.scope == "session" or a.scope == "timed" or a.scope == "rhythm" or a.scope == "hardcore"; // the rhythmic and hardcore run ones too
 if (group == "lifetime") return a.scope == "lifetime" or a.scope == "rhythm_total"; // and the rhythmic totals
 return a.scope == group;
 }

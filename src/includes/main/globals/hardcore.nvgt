@@ -30,10 +30,49 @@ if (rhythmic_steps)
 {
 hardcore_rhythm_played[run_difficulty] += 1;
 if (distance > hardcore_rhythm_best[run_difficulty]) hardcore_rhythm_best[run_difficulty] = distance;
+check_hardcore_achievements();
 return;
 }
 hardcore_played[run_difficulty] += 1;
 if (distance > hardcore_best[run_difficulty]) hardcore_best[run_difficulty] = distance;
+check_hardcore_achievements();
+}
+/* The hardcore achievements (scope hardcore in achievements.ini), single-run ones in the session group, measured
+against the records: hardcore_runs, every hardcore run played; hardcore_steps, the best distance in any of them;
+hardcore_chaos_steps, the best on chaos. Checked as a hardcore run ends, once its records are in. */
+int64 hardcore_stat_value(const string&in stat)
+{
+int64 best = 0;
+if (stat == "hardcore_runs")
+{
+for (uint i = 0; i < hardcore_played.length(); i++) best += hardcore_played[i] + hardcore_rhythm_played[i];
+return best;
+}
+if (stat == "hardcore_steps")
+{
+for (uint i = 0; i < hardcore_best.length(); i++)
+{
+if (hardcore_best[i] > best) best = hardcore_best[i];
+if (hardcore_rhythm_best[i] > best) best = hardcore_rhythm_best[i];
+}
+return best;
+}
+if (stat == "hardcore_chaos_steps")
+{
+int chaos = difficulty_names.find("chaos");
+if (chaos < 0) return 0;
+return hardcore_best[chaos] > hardcore_rhythm_best[chaos] ? hardcore_best[chaos] : hardcore_rhythm_best[chaos];
+}
+return 0;
+}
+void check_hardcore_achievements()
+{
+for (uint i = 0; i < achievements.length(); i++)
+{
+achievement@ a = achievements[i];
+if (a.scope != "hardcore" or achievement_earned(a)) continue;
+if (hardcore_stat_value(a.stat) >= a.threshold) earn_achievement(a);
+}
 }
 void clear_hardcore_records()
 {
