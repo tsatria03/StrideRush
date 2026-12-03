@@ -1,6 +1,6 @@
 ---
 name: project_free_hardcore_plan
-description: SETTLED (2026-12-03, 3.8, 2 sections): hardcore in free runs, standard or hardcore at setup and from the console, for the dev to try hardcore and the autopilot in it; Q&A log
+description: COMPLETE (2026-12-03, 3.8's 8th entry, 2 sections): hardcore in free runs, standard or hardcore at setup and from the console, for the dev to try hardcore and the autopilot in it; Q&A log
 metadata:
   type: project
 ---
@@ -36,3 +36,4 @@ The dev: "WIll the survival question be asked before the difficulty level? If so
 
 Section 1 BUILT (2026-12-03, on 619e7ce): choose_survival(bool always_open) (a free run's always open); choose_free_setup() asks it between the steps and the difficulty, escapes stepping back; free_survival_menu() ("modify survival" after modify step mode, "Survival set to hardcore.") in freerun.nvgt; free_setup_lines() gains survival; a free run starts (and replays) with 1 life in hardcore (menu.nvgt); next_gap() multiplies the free spacing times by the spacing multiplier; the statuses' survival line in free runs. The rest (multipliers, shop, gold, starting values) already follows hardcore_run. Language: 6 lines (1827).
 - Tests 1 to 3 passed (2026-12-03), free run opened for them by a temporary free_mode_unlocked() return true at the dev's request, reverted after: the survival menu in free setup and its escape; 1 life, modify survival, the trimmed shop in hardcore; switched to standard, the full shop back, survival, standard in the statuses, lives unchanged. Section 1 COMPLETE.
+Section 2 BUILT (2026-12-03, on a037611): free_runs.txt (setup, the settings list, view current setup, a modify survival paragraph), hardcore_runs.txt (free runs can be hardcore, counting nothing), the entry (3.8 at 8 of 10). PLAN COMPLETE (2026-12-03).
