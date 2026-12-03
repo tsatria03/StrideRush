@@ -76,6 +76,13 @@ if (start_powerup_helpers > 0) give_item("powerup_helper", start_powerup_helpers
 if (start_powerup_helpers > 0 and start_powerup_helper_on) set_helper("powerup_helper", true);
 invpos = 0;
 }
+/* A pickup into the inventory says the item's name in the items buffer, or, with the Game tab's item collect speech
+off, only logs it there, as a muted buffer would. */
+void speak_collect(const string&in name)
+{
+if (item_collect_speech) speak_buffer(name, "items");
+else add_buffer_item("items", translate(name), false);
+}
 // Moves the cursor onto an item you have, silently: a lane pickup's, whether by hand, the item helper or a slide.
 void focus_item(const string&in item)
 {

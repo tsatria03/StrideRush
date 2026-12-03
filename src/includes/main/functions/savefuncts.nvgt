@@ -57,6 +57,7 @@ if(st.d.exists("behind_pitch"))
 {
 behind_pitch=st.read_bool("behind_pitch");
 }
+if(st.d.exists("item_collect_speech")) item_collect_speech=st.read_bool("item_collect_speech");
 if(st.d.exists("item_give_sounds"))
 {
 item_give_sounds=st.read_bool("item_give_sounds");
@@ -339,6 +340,7 @@ st.add("mute_audio_unfocused",mute_audio_unfocused);
 st.add("mute_speech_unfocused",mute_speech_unfocused);
 st.add("hrtf",hrtf);
 st.add("behind_pitch",behind_pitch);
+st.add("item_collect_speech",item_collect_speech);
 st.add("item_give_sounds",item_give_sounds);
 st.add("loop_previews",loop_previews);
 st.add("variant_descriptions",variant_descriptions);

@@ -60,7 +60,7 @@ if (item_give_sounds) p.play_stationary(get_pack_sound("main/misc/player/global/
 give_item("hand_glider", 1);
 focus_item("hand_glider"); // the inventory moves onto what you just picked up (inventory.nvgt)
 stat_add("hand_gliders_picked_up");
-speak_buffer(item_display_name("hand_glider"), "items");
+speak_collect(item_display_name("hand_glider"));
 return true;
 }
 /* Runs once per step, right after the move. Arriving on a glider's tile on the ground breaks it; once you're past
