@@ -1,6 +1,7 @@
 New in 3.7.
+Made it so the settings to show copy and export options in menus are now off by default, for new players and after you reset your settings.
 Added a setting to the game tab to pause a run silently while the game is out of focus, carrying on when you come back, on by default.
-Added a setting to the game tab to turn off speech when you pick up an item into your inventory, on by default.
+Added a setting to the game tab to turn on speech when you pick up an item into your inventory, off by default, while the item still goes into your items buffer either way.
 Added a setting to the general tab to turn off writing modes.ini again when it's missing, so a deleted modes.ini stays deleted and the game runs on its own values, on by default.
 Added a helpers section to modes.ini, setting how many of each helper you start every run but practice with, and whether it starts switched on, none by default.
 Added a powerup tokens section to modes.ini, setting how many of each powerup token and power crystals you start every run but practice with.

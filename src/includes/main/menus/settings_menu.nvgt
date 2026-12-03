@@ -388,15 +388,15 @@ language = "fallback";
 load_language(language);
 behind_pitch = true;
 apply_behind_pitch();
-item_collect_speech = true;
+item_collect_speech = false;
 item_give_sounds = true;
 hrtf = true;
 sound_global_hrtf = hrtf;
 loop_previews = false;
 variant_descriptions = false;
 show_clear_options = true;
-show_copy_options = true;
-show_export_options = true;
+show_copy_options = false;
+show_export_options = false;
 auto_check_updates = false; // off by default
 rewrite_modes_ini = true;
 for (uint i = 0; i < buffers.length(); i++) buffers[i].muted = false; // every buffer unmuted, saved below

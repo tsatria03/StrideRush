@@ -21,7 +21,7 @@ Press P for the pause menu, where you can resume, restart or quit the run, view 
 
 When a run ends.
 
-When an endless run ends in a death, you're asked what you'd like to do now, starting with "You have died": view session results, replay the run on the same difficulty, or return to the game menu. View session results opens a results menu with the run's final stats, and copy and export options unless the menu tab of the settings menu hides them, then brings you back to the question.
+When an endless run ends in a death, you're asked what you'd like to do now, starting with "You have died": view session results, replay the run on the same difficulty, or return to the game menu. View session results opens a results menu with the run's final stats, and copy and export options if the menu tab of the settings menu shows them, then brings you back to the question.
 The game tab of the settings menu can turn on your results for the run, which then come up straight away, starting with the difficulty and your death outcome, which tells you what killed you, and pressing escape or back then brings the question. The question then offers to copy or export them in place of view session results, and copying or exporting brings you back to the same question, so you can do both before you choose.
 
 What counts.
