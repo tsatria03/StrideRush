@@ -1,4 +1,5 @@
 New in 3.9.
+Made it so F2 during a run no longer shows the retry options, the clear options, variant descriptions or muting speech when the game is not in focus, which you can still change from the main menu.
 Made it so the setting for things behind you sounding lower in pitch is now in the sound tab of the settings menu, just before HRTF, instead of the game tab, and both can now be changed from F2 during a run.
 Made it so the retry options after a practice death are now on by default, for new players and after you reset your settings.
 Added a setting to the game tab to show or hide the retry options after a practice demo, on by default.

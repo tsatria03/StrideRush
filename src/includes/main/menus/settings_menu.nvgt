@@ -84,10 +84,14 @@ setform.assign_to_tab(pause_unfocused_box, tabs, tab_game);
 // The two death settings after the Escape question, both off by default.
 int death_results_box = setform.create_checkbox("Show session results after dying", new_death_results);
 setform.assign_to_tab(death_results_box, tabs, tab_game);
-int practice_retry_box = setform.create_checkbox("Show retry options after a practice death", new_practice_retry);
+int practice_retry_box = -1, demo_options_box = -1; // the two retry options: from the main menu only
+if (!ingame)
+{
+practice_retry_box = setform.create_checkbox("Show retry options after a practice death", new_practice_retry);
 setform.assign_to_tab(practice_retry_box, tabs, tab_game);
-int demo_options_box = setform.create_checkbox("Show retry options after a practice demo", new_demo_options);
+demo_options_box = setform.create_checkbox("Show retry options after a practice demo", new_demo_options);
 setform.assign_to_tab(demo_options_box, tabs, tab_game);
+}
 if (!ingame)
 {
 // The Joystick tab, before Keyboard, built the same way: rebind first, then view.
@@ -111,11 +115,19 @@ setform.assign_to_tab(position_box, tabs, tab_menu);
 int scroll_box = setform.create_checkbox("Enable side scrolling in menus", new_scroll);
 setform.assign_to_tab(scroll_box, tabs, tab_menu);
 // The learn sounds menu's labels, after side scrolling.
-int variants_box = setform.create_checkbox("Enable variant descriptions in the learn sounds menu", new_variants);
+int variants_box = -1; // the learn sounds menu's, from the main menu only
+if (!ingame)
+{
+variants_box = setform.create_checkbox("Enable variant descriptions in the learn sounds menu", new_variants);
 setform.assign_to_tab(variants_box, tabs, tab_menu);
+}
 // After the enable boxes, the three that show or hide the game and statistics menus' clear, copy and export items.
-int clear_box = setform.create_checkbox("Show clear options in menus", new_clear);
+int clear_box = -1; // the game and statistics menus' clear, from the main menu only
+if (!ingame)
+{
+clear_box = setform.create_checkbox("Show clear options in menus", new_clear);
 setform.assign_to_tab(clear_box, tabs, tab_menu);
+}
 int copy_box = setform.create_checkbox("Show copy options in menus", new_copy);
 setform.assign_to_tab(copy_box, tabs, tab_menu);
 int export_box = setform.create_checkbox("Show export options in menus", new_export);
@@ -137,8 +149,12 @@ setform.assign_to_tab(mute_audio_box, tabs, tab_sound);
 device_btn = setform.create_button("Select sound &device. Currently set to " + soundcard);
 setform.assign_to_tab(device_btn, tabs, tab_sound);
 }
-int mute_speech_box = setform.create_checkbox("Mute speech when the game is not in focus", new_mute_speech); // the Speech tab, mid-run too
+int mute_speech_box = -1; // the Speech tab, from the main menu only
+if (!ingame)
+{
+mute_speech_box = setform.create_checkbox("Mute speech when the game is not in focus", new_mute_speech);
 setform.assign_to_tab(mute_speech_box, tabs, tab_speech);
+}
 int voice_btn = setform.create_button("&Configure voice");
 setform.assign_to_tab(voice_btn, tabs, tab_speech);
 int preview_btn = setform.create_button("&Preview voice");
@@ -183,21 +199,21 @@ new_position = setform.is_checked(position_box);
 new_scroll = setform.is_checked(scroll_box);
 if (fade_box != -1) new_fade = setform.is_checked(fade_box);
 if (mute_audio_box != -1) new_mute_audio = setform.is_checked(mute_audio_box);
-new_mute_speech = setform.is_checked(mute_speech_box);
+if (mute_speech_box != -1) new_mute_speech = setform.is_checked(mute_speech_box);
 if (behind_box != -1) new_behind = setform.is_checked(behind_box);
 new_collect = setform.is_checked(collect_box);
 new_gives = setform.is_checked(gives_box);
 if (hrtf_box != -1) new_hrtf = setform.is_checked(hrtf_box);
 if (loop_box != -1) new_loop = setform.is_checked(loop_box);
-new_variants = setform.is_checked(variants_box);
-new_clear = setform.is_checked(clear_box);
+if (variants_box != -1) new_variants = setform.is_checked(variants_box);
+if (clear_box != -1) new_clear = setform.is_checked(clear_box);
 new_copy = setform.is_checked(copy_box);
 new_export = setform.is_checked(export_box);
 if (updates_box != -1) new_updates = setform.is_checked(updates_box);
 if (rewrite_modes_box != -1) new_rewrite_modes = setform.is_checked(rewrite_modes_box);
 new_death_results = setform.is_checked(death_results_box);
-new_practice_retry = setform.is_checked(practice_retry_box);
-new_demo_options = setform.is_checked(demo_options_box);
+if (practice_retry_box != -1) new_practice_retry = setform.is_checked(practice_retry_box);
+if (demo_options_box != -1) new_demo_options = setform.is_checked(demo_options_box);
 if (vibration_box != -1) new_vibration = setform.is_checked(vibration_box);
 int gender_now = setform.get_list_position(gender_list);
 if (gender_now >= 0) new_gender = gender_now;

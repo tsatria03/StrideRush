@@ -36,7 +36,7 @@ End or F5: Lowers the in-game ambience volume by 1 decibel.
 Letter P: Brings up the pause menu. The pause menu lets you resume, restart or quit the run, view your session statuses, and in an endless run, view, copy or export your session results. Pressing escape in the pause menu also resumes the run.
 Escape: Asks whether you want to quit the run, or quits it straight away if you've turned the question off in the settings menu.
 F1: Shows every key binding, and every joystick binding while a joystick is connected, with the run paused until you close it.
-F2: Opens the settings menu with its game, menu and speech tabs, with the run paused until you close it.
+F2: Opens the settings menu with its game, menu, sound, speech and volume tabs, with the run paused until you close it.
 Backslash or F7: In a free run, opens the free run console, with the run paused until you close it.
 Slash or F8: In an endless or free run, opens the player shop, with the run paused until you leave it.
 
