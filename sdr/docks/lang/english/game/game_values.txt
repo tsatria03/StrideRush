@@ -256,6 +256,8 @@ Practice.
 
 Practice runs, where you drill one obstacle at a time, the counts that open the next ones, and how often rhythmic practice cheers you on.
 
+practice_demo_count: the clean passes you're shown before your turn when you choose to be shown what to do first, from 1 to 100.
+practice_demo_steps: the good steps you're shown first in rhythmic steps, empty, from 1 to 10,000.
 practice_hint_limit: spoken hints for each kind in a practice run, and how many must pass before the closing line, from 0 to 100.
 practice_lives: lives a practice run starts with and gets back after each death, from 1 to 1000.
 practice_rhythm_steps: good steps that open the next rhythmic practice, from 1 to 10,000.

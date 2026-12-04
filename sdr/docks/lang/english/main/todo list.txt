@@ -2,10 +2,10 @@
 
 **Unfinished. Add view session results to the pause menu in rhythmic endless runs and timed runs, showing that run's own results so far.
 **Unfinished. Add deaths by cause to your lifetime statistics, counting what ended your runs, such as hazards, mines or falling off the belt.
-**Unfinished. Add a practice option where the autopilot plays your chosen obstacle a few times before you try it yourself.
 
 ##These are the things that are already finished from earlier versions of the game.
 
+**Finished. Add a way to be shown what to do in practice before you try it yourself.
 **Finished. Add a way to sell the items you carry back in the player shop for part of their price.
 **Finished. Add a hardcore option to endless runs, with one life and no life capsules, steel shields or health potions on any level, and records of its own.
 **Finished. Add a quick start document to the documentation menu, and move the readme's getting started section into it.

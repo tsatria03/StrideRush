@@ -1,4 +1,7 @@
 New in 3.9.
+Made it so the retry options after a practice death are now on by default, for new players and after you reset your settings.
+Added a setting to the game tab to show or hide the retry options after a practice demo, on by default.
+Added a way to be shown what to do in practice before you try it, played out for you 5 times, then asking if you'd like it shown again, to take your turn or to leave.
 Made it so the player shop's buying menus now offer only as many as you can afford, before buy all.
 Added selling to the player shop, chosen as you enter it, where you sell what you carry back for half of its price, which modes.ini can change.
 New in 3.8.

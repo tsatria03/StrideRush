@@ -96,7 +96,7 @@ The [[name]] links across these memories resolve to aidocks/general/<name>.md or
 - [Presets need a driving need](general/feedback_presets_need_driving_need.md) — no presets or type abstractions without a real pain point
 
 ## Plans
-- [Practice demo plan](plans/project_practice_demo_plan.md) — SETTLED (2026-12-03, 3.9's 3rd and 4th entries, 3 sections): the autopilot shows a practice obstacle first; Q&A log
+- [Practice demo plan](plans/project_practice_demo_plan.md) — COMPLETE (2026-12-03, 3.9's 3rd to 5th entries, 3 sections): the autopilot shows a practice obstacle first; Q&A log
 - [Shop selling plan](plans/project_shop_selling_plan.md) — COMPLETE (2026-12-03, 3.9's 1st and 2nd entries, 3 sections): buy or sell in the player shop, sell_percent in modes.ini; Q&A log
 - [Best distance plan](plans/project_best_distance_plan.md) — COMPLETE (2026-12-03, 3.8's last two entries, 3 sections): hardcore best in hardcore results, best distance in the difficulty menu; Q&A log
 - [Free run hardcore plan](plans/project_free_hardcore_plan.md) — COMPLETE (2026-12-03, 3.8's 8th entry, 2 sections): standard or hardcore in free runs, at setup and from the console; Q&A log

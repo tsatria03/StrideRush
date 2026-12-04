@@ -1,6 +1,6 @@
 ---
 name: project_practice_demo_plan
-description: SETTLED (2026-12-03, 3.9's 3rd and 4th entries, 3 sections): the autopilot shows a practice obstacle a few times before you try it; Q&A log
+description: COMPLETE (2026-12-03, 3.9's 3rd to 5th entries, 3 sections): the autopilot shows a practice obstacle a few times before you try it; Q&A log
 metadata:
   type: project
 ---
@@ -55,3 +55,4 @@ Section 2 BUILT (2026-12-03, on cc93241): practice_demo_end() asks "Would you li
 - Test 2 passed (the setting off: straight to your turn). Section 2 COMPLETE.
 - The dev: "the show retry options after a practice death should be on by default too". show_practice_retry true (dec.nvgt, reset settings); its own entry and the readme in section 3.
 - Entry agreed ("yes"): "Made it so the retry options after a practice death are now on by default, for new players and after you reset your settings." Section 3 writes three entries (3.9 at 5 of 10).
+Section 3 BUILT (2026-12-03, on 46f0a30): practice_runs.txt (the question after the speed, a Being shown what to do part, never naming the autopilot; dying now with the retry menu by default), the readme's Game tab line, game_values.txt (the two values); three entries (3.9 at 5 of 10); the todo item finished, reworded without the autopilot. PLAN COMPLETE (2026-12-03).

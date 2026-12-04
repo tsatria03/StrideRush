@@ -13,7 +13,12 @@ Floor breakers, barriers, winds, vehicles, aircrafts.
 Trampolines, combinations, mixed obstacles.
 Rhythmic steps, empty, rhythmic steps, obstacles.
 
-Then choose a speed of 2, 2.5, 3.3, 5 or 10 steps a second, or rising.
+Then choose a speed of 2, 2.5, 3.3, 5 or 10 steps a second, or rising, and whether you'd like to be shown what to do first, where no starts the run straight away.
+
+Being shown what to do.
+
+If you choose to be shown first, the run starts with "Watch how it's done.", and what you chose is played out for you 5 times, or for 50 good steps in rhythmic steps, empty, while your own movement and action keys do nothing and no hints play. Pause, quit and the readouts still work, and nothing shown counts toward opening the next choice.
+Once it's safely past the last one, off any ledge, you're asked "Would you like it shown again?": yes shows it again, no hands the run to you with "Your turn." and what to do, such as "Jump over the hazards.", and cancel or escape takes you back to the game menu. Turn off show retry options after a practice demo in the game tab of the settings menu to go straight to your turn. Either way, no hints play for the rest of the run, except in mixed obstacles, and restarting the run shows it again.
 
 How a practice run works.
 
@@ -25,7 +30,7 @@ You only have weapons when practicing insects, fake walls, mixed walls, fake doo
 Dying in practice.
 
 Hits take your health as they do in a real run, and when one would take your last life, or you fall into a hazard or a floor breaker, you die just as you would in a real run, but the run doesn't end. You hear yourself die, and a message tells you what caught you and how to get past it.
-Pressing enter sets you down just past what caught you, with full health, your life and your shield back. If you'd rather choose each time, turn on show retry options after a practice death in the game tab of the settings menu, and after you press enter, choose retry practice to be set down past it, or return to game menu to stop, which escape does too.
+After you press enter, choose retry practice to be set down just past what caught you, with full health, your life and your shield back, or return to game menu to stop, which escape does too. If you'd rather be set down straight away each time, turn off show retry options after a practice death in the game tab of the settings menu.
 Quit from the pause menu or with escape when you're done, or restart to begin the same practice again.
 
 Practice hints.
