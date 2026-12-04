@@ -31,3 +31,9 @@ A4 (dev): "yes". PLAN SETTLED (2026-12-03).
 1. The buy or sell menu: shop_menu() opens "Welcome to the player shop. What would you like to do?" (buy, sell; escape leaves); buy runs today's tabbed shop with "What would you like to buy?", escape stepping back; sell_percent=50 (tuning.nvgt, modes.ini [shop], 1 to 100) through the generators.
 2. Selling: the sell tabbed shop ("What would you like to sell?", only carried things the shop sells, empty tabs left out, "You have nothing to sell."), lines "<name>, sells for <coins>. You have <n>. Description: ...", the sell pack menu ("<Name> menu. You have <n> to sell.", the pack sizes up to what you carry, sell all), the sale (give_item() negative, coins to the run's spending pot, not counted as earned, "You sold ...").
 3. Docks: player_shop.txt, hardcore_runs.txt, game_values.txt; the entry opening 3.9, build/version.txt to 3.9.
+
+## Build log
+
+Section 1 BUILT (2026-12-03, on 98a47cb): shop_menu() now the buy or sell menu ("Welcome to the player shop. What would you like to do?", escape leaving, the entering and exiting speech and sounds around it); the old loop is shop_buy() ("What would you like to buy?", escape stepping back); shop_sell() a placeholder saying "You have nothing to sell." until section 2; sell_percent=50 (tuning.nvgt, [shop], 1 to 100, 281 keys matching). Language: 4 lines in, the old welcome out.
+- Found: shop_error() isn't among build/lang_template.py's speaking calls, so its messages ("Error! You can't afford ...") never reached the language files. The dev: "That's okay." Folded into section 2: shop_error added to CALLS.
+- Tests 1 and 2 passed (2026-12-03): the buy or sell menu, sell's placeholder; buy's tabbed shop, escape back to the buy or sell menu, then out of the shop. Section 1 COMPLETE.

@@ -244,6 +244,7 @@ mode_int(f, "items", "shield_hp", shield_hp, 1, 100000);
 mode_int_pair(f, "items", "teleport_min_time", "teleport_max_time", teleport_min_time, teleport_max_time, 100, 60000);
 mode_int(f, "items", "teleporter_chance", teleporter_chance, 1, 1000);
 // [shop]
+mode_int(f, "shop", "sell_percent", sell_percent, 1, 100);
 mode_ints(f, "shop", "shop_character_prices", shop_character_prices, 0, 100000000);
 mode_ints(f, "shop", "shop_helper_prices", shop_helper_prices, 0, 100000000);
 mode_ints(f, "shop", "shop_item_prices", shop_item_prices, 0, 100000000);

@@ -891,10 +891,13 @@ Sound device set to *.=Sound device set to $1.
 
 // Player shop
 You're now entering the player shop.=You're now entering the player shop.
-Welcome to the player shop. What would you like to buy?=Welcome to the player shop. What would you like to buy?
+Welcome to the player shop. What would you like to do?=Welcome to the player shop. What would you like to do?
+buy=buy
+sell=sell
+You're now exiting the player shop.=You're now exiting the player shop.
+What would you like to buy?=What would you like to buy?
 character=character
 *, costs *. You can buy *. Description: *=$1, costs $2. You can buy $3. Description: $4
-You're now exiting the player shop.=You're now exiting the player shop.
 Adds 1 damage to every hit from any weapon.=Adds 1 damage to every hit from any weapon.
 Takes 1 off every blow to your health.=Takes 1 off every blow to your health.
 Adds 1 to your full and current health.=Adds 1 to your full and current health.

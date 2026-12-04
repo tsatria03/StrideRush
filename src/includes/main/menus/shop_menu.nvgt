@@ -11,16 +11,37 @@ return saved_coins_run() or (run_difficulty < 0 and !practice_run); // every end
 }
 // The shop's tabs, in order, as shop_menu() adds them.
 const string[] shop_tab_names = {"character", "helpers", "items", "powerups", "specials"};
-/* The run_input() key: pauses the run, runs the shop until you leave it, and resumes. The shop is one tabbed menu
-(form_menu's tabs): character, helpers, items, powerups and specials, each listing its things with their prices and how many you can afford.
-There are no back items; escape leaves. Leaving a pack menu rebuilds the tabs, so the counts are current, and brings you
-back to the same tab and line; each visit opens on the character tab. Every tab always lists what it sells, so you can see
-what you're saving for, and choosing something you can't afford gives an error. */
+/* The run_input() key: pauses the run, asks whether to buy or sell until you leave, and resumes. Escape on the buy or
+sell menu leaves the shop; escape in either one steps back to it silently. */
 void shop_menu()
 {
 pause_game();
 speak("You're now entering the player shop.");
 dlgplay(get_pack_sound(shop_sounds + "*open*"));
+int focus = -1;
+while (true)
+{
+setupmenu();
+m.intro_text = "Welcome to the player shop. What would you like to do?";
+m.add_item("buy", "buy");
+m.add_item("sell", "sell");
+int mres = m.run(focus, false, focus >= 0);
+if (mres < 0) break;
+focus = mres;
+if (m.selected_item_id == "sell") shop_sell();
+else shop_buy();
+}
+speak("You're now exiting the player shop.");
+dlgplay(get_pack_sound(shop_sounds + "*close*"));
+resume_game();
+}
+/* Buying: one tabbed menu (form_menu's tabs): character, helpers, items, powerups and specials, each listing its things
+with their prices and how many you can afford. There are no back items; escape steps back to the buy or sell menu.
+Leaving a pack menu rebuilds the tabs, so the counts are current, and brings you back to the same tab and line; each
+visit opens on the character tab. Every tab always lists what it sells, so you can see what you're saving for, and
+choosing something you can't afford gives an error. */
+void shop_buy()
+{
 int saved_tab = 0;
 int saved_pos = -1;
 bool first = true;
@@ -30,7 +51,7 @@ string[][] tab_ids(shop_tab_names.length());
 int[][] tab_prices(shop_tab_names.length());
 shop_tab_contents(tab_ids, tab_prices);
 setupmenu();
-m.intro_text = first ? "Welcome to the player shop. What would you like to buy?" : ""; // coming back, only the line you're on
+m.intro_text = first ? "What would you like to buy?" : ""; // coming back, only the line you're on
 m.tab_caption = "Category";
 /* Written out one by one, in order, so the language template finds the names. kinds holds each tab's place in
 shop_tab_names, since a hardcore run has only the character and items tabs (hardcore.nvgt). */
@@ -80,9 +101,11 @@ continue;
 }
 shop_pack_menu(item, price);
 }
-speak("You're now exiting the player shop.");
-dlgplay(get_pack_sound(shop_sounds + "*close*"));
-resume_game();
+}
+// Selling, built in its own section next: for now, nothing to sell.
+void shop_sell()
+{
+shop_error("You have nothing to sell.");
 }
 /* Each tab's things and prices, in shop_tab_names' order; the character tab has the shield stats only while you have a
 shield, and a hardcore run's character and items tabs only what hardcore_sells() (hardcore.nvgt). */
