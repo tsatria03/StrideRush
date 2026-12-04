@@ -1,0 +1,61 @@
+/* The practice demo: chosen after the practice speed (choose_practice_demo(), menu.nvgt), the run starts with the
+autopilot playing (autopilot_active(), autopilot.nvgt) at none, so it never fails, while your gameplay keys do nothing
+and no practice hints play. It ends after practice_demo_count clean passes of the choice's goal, any obstacle in a
+choice with none, or practice_demo_steps good steps in rhythmic steps, empty; then "Your turn." and what to do, and the run is yours,
+with no hints for the rest of it but in mixed obstacles. Its passes never count toward unlocks. Restart run shows it
+again; a practice death sets you down without it. The player never hears it called the autopilot. */
+bool practice_demo_wanted = false; // chosen for this practice, kept by restarts; cleared back at the game menu
+bool practice_demo_active = false; // showing now
+bool practice_demo_seen = false; // shown this run, so the hints stay off
+int practice_demo_done = 0; // passes, or good steps, shown so far
+// From start_run(), once practice_run is set and before reset_run() draws the weapon: every new or restarted run.
+void practice_demo_begin()
+{
+practice_demo_active = practice_run and practice_demo_wanted;
+practice_demo_seen = false;
+practice_demo_done = 0;
+if (!practice_demo_active) return;
+autopilot_level = 0; // none: it never makes a mistake
+speak_buffer("Watch how it's done.", "practice");
+}
+// From stat_add(): a clean pass shown, the choice's own goal, or any obstacle in a choice with none.
+void practice_demo_pass(const string&in key)
+{
+if (!practice_demo_active or practice_choice == "rhythmic_steps_empty") return; // that one counts good steps (practice_demo_step())
+int i = practice_choices.find(practice_choice);
+bool counts = (i >= 0 and practice_goal_stats[i] != "") ? (key == practice_goal_stats[i] or key == practice_goal_stats2[i]) : timed_pass_stats.find(key) >= 0;
+if (!counts) return;
+practice_demo_done += 1;
+if (practice_demo_done >= practice_demo_count) practice_demo_end();
+}
+// From rhythm_lesson_step() (steps.nvgt): a good step shown in rhythmic steps, empty.
+void practice_demo_step()
+{
+practice_demo_done += 1;
+if (practice_demo_done >= practice_demo_steps) practice_demo_end();
+}
+// The demo is over: "Your turn." with what to do, and your own weapon drawn where the choice has weapons, since the demo used the sword.
+void practice_demo_end()
+{
+practice_demo_active = false;
+practice_demo_seen = true;
+ap_picks.delete_all();
+speak_buffer(practice_demo_turn_line(), "practice");
+if (!practice_weapons_off()) draw_weapon(start_weapon - 1);
+}
+// The handover, saying what to do, as two sentences at the dev's wish: "Your turn. Jump over the spikes.", from the choice's goal verb and name (practice.nvgt).
+string practice_demo_turn_line()
+{
+if (practice_choice == "rhythmic_steps_empty") return "Your turn. Step in time with the belt.";
+if (practice_choice == "rhythmic_steps_obstacles") return "Your turn. Step in time and get past whatever comes.";
+if (practice_choice == "mixed_obstacles") return "Your turn. Get past whatever comes.";
+if (practice_choice == "trampolines") return "Your turn. Ride the trampolines.";
+int i = practice_choices.find(practice_choice);
+if (i < 0 or practice_goal_verbs[i] == "") return "Your turn. Get past whatever comes.";
+return "Your turn. " + learn_upper_first(practice_goal_verbs[i]) + " the " + practice_noun(i) + ".";
+}
+// Practice hints after a demo: none for the rest of the run, but mixed obstacles keep theirs.
+bool practice_demo_quiet()
+{
+return practice_run and (practice_demo_active or (practice_demo_seen and practice_choice != "mixed_obstacles"));
+}

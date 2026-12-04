@@ -173,6 +173,8 @@ mode_int(f, "timed_runs", "timed_unlock_runs", timed_unlock_runs, 0, 1000);
 mode_int(f, "timed_runs", "timed_warn_rearm_seconds", timed_warn_rearm_seconds, 1, 3600);
 mode_ints(f, "timed_runs", "timed_warn_seconds", timed_warn_seconds, 1, 3600);
 // [practice]
+mode_int(f, "practice", "practice_demo_count", practice_demo_count, 1, 100);
+mode_int(f, "practice", "practice_demo_steps", practice_demo_steps, 1, 10000);
 mode_int(f, "practice", "practice_hint_limit", practice_hint_limit, 0, 100);
 mode_int(f, "practice", "practice_lives", practice_lives, 1, 1000);
 mode_int(f, "practice", "practice_rhythm_steps", practice_rhythm_steps, 1, 10000);

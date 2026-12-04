@@ -14,10 +14,10 @@ void reset_autopilot()
 autopilot_on = false;
 autopilot_level = 0;
 }
-// True while the autopilot is playing this run: only ever a free or debug run, never one that counts.
+// True while the autopilot is playing this run: a free or debug run, or a practice demo (practice_demo.nvgt), never one that counts.
 bool autopilot_active()
 {
-return autopilot_on and run_difficulty < 0 and !practice_run;
+return (autopilot_on and run_difficulty < 0 and !practice_run) or practice_demo_active;
 }
 // The mode as the console names it: "manual control" or "auto control", never on and off.
 string autopilot_mode_name()

@@ -49,6 +49,7 @@ difficulty_names), or -1 for debug, practice and free runs. */
 void start_run(int starting_step_time = max_step_time, int starting_life_count = starting_lives, string only_type = "all", bool can_run_out = true, bool practice = false, int difficulty = -1)
 {
 practice_run = practice;
+practice_demo_begin(); // before reset_run() draws the weapon (practice_demo.nvgt)
 set_run_difficulty(difficulty); // before reset_run(), whose reset_spawner() places the first obstacle with the level's floor
 set_spawn_only(only_type); // before reset_run(), whose reset_spawner() picks the first obstacle; splits an item's debug lane choice off
 step_time = starting_step_time; // the new run's speed, which has_joined() reads in pick_start_env(); reset_run() sets it too

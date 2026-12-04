@@ -116,7 +116,7 @@ unlock and says "Obstacle unlocked: Spikes are now available for practice." in t
 comes first, unlock and "Mode unlocked: Endless run is now available to play.", then the obstacle's. */
 void practice_pass(const string&in key)
 {
-if (!practice_run) return;
+if (!practice_run or practice_demo_active) return; // a demo's passes never count (practice_demo.nvgt)
 int i = practice_choices.find(practice_choice);
 if (i < 0 or practice_goal_stats[i] == "") return;
 if (key != practice_goal_stats[i] and key != practice_goal_stats2[i]) return;

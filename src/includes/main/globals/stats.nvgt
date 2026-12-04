@@ -39,6 +39,7 @@ return value;
 count clean passes toward the next practice obstacle and a timed run's clock, and never touch the stats. */
 void stat_add(const string&in key, int64 amount = 1)
 {
+practice_demo_pass(key); // a demo's pass (practice_demo.nvgt)
 practice_pass(key);
 timed_pass(key); // a timed run's clean pass adds time (timerun.nvgt)
 if (!stats_counting) return;

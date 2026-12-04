@@ -574,6 +574,14 @@ This obstacle is unlocked *.=This obstacle is unlocked $1.
 Mode unlocked: Endless run is now available to play.=Mode unlocked: Endless run is now available to play.
 Obstacle unlocked: * are now available for practice.=Obstacle unlocked: $1 are now available for practice.
 
+// Practice demo
+Watch how it's done.=Watch how it's done.
+Your turn. Step in time with the belt.=Your turn. Step in time with the belt.
+Your turn. Step in time and get past whatever comes.=Your turn. Step in time and get past whatever comes.
+Your turn. Get past whatever comes.=Your turn. Get past whatever comes.
+Your turn. Ride the trampolines.=Your turn. Ride the trampolines.
+Your turn. * the *.=Your turn. $1 the $2.
+
 // Practice hints
 You died.=You died.
 You died. *=You died. $1
@@ -787,6 +795,7 @@ Hardcore. You get one life and nothing to heal or protect you, so the first time
 Hardcore. Unlocked *=Hardcore. Unlocked $1
 Hardcore is unlocked *=Hardcore is unlocked $1
 Choose a difficulty level. * of * unlocked.=Choose a difficulty level. $1 of $2 unlocked.
+Would you like to be shown what to do first?=Would you like to be shown what to do first?
 Choose what to practice. * of * obstacles unlocked.=Choose what to practice. $1 of $2 obstacles unlocked.
 Choose a speed, in steps a second.=Choose a speed, in steps a second.
 

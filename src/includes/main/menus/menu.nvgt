@@ -284,7 +284,15 @@ if (mode == "practice")
 // Escaping the obstacle menu stays on the mode menu (stage 0); otherwise straight to the run.
 string practice_type;
 int practice_speed;
-if (!choose_practice(practice_type, practice_speed)) continue;
+// Then whether to be shown first; escaping that steps back to the practice menus.
+int demo = -1;
+while (demo < 0)
+{
+if (!choose_practice(practice_type, practice_speed)) break;
+demo = choose_practice_demo();
+}
+if (demo < 0) continue;
+practice_demo_wanted = demo == 1; // practice_demo.nvgt
 // A practice run: its chosen speed, the one obstacle, and practice_lives that never end it (a last-life blow is a practice death).
 practicing = true;
 practice_choice = practice_type;
@@ -387,6 +395,7 @@ timed_run = false; // back at the game menu, no run is timed
 free_run = false; // or free
 rhythmic_steps = false; // or rhythmic
 hardcore_run = false; // or hardcore (hardcore.nvgt)
+practice_demo_wanted = false; // or a practice demo (practice_demo.nvgt)
 reset_autopilot(); // and no autopilot (autopilot.nvgt)
 }
 /* Restart game: starts a fresh copy of the game and closes this one. Compiled, it runs
@@ -555,6 +564,18 @@ return -1;
 schedule brings them in, not alphabetical; the speed is a fixed one or rising. Escape or back on the speed menu steps
 back to the obstacles, and on the obstacles back to the mode menu, all silently. Fills practice_type and practice_speed
 and returns true, or returns false when backed out. */
+/* After the practice speed: "Would you like to be shown what to do first?", Yes then No, the cursor on No. Returns 1 for
+yes, 0 for no, or -1 for escape, which steps back to the practice menus silently. */
+int choose_practice_demo()
+{
+setupmenu();
+m.intro_text = "Would you like to be shown what to do first?";
+m.add_item("Yes", "yes");
+m.add_item("No", "no");
+int mres = m.run(1, false, true);
+if (mres < 0) return -1;
+return m.selected_item_id == "yes" ? 1 : 0;
+}
 int last_practice_choice = -1; // the last obstacle picked, focused next time until the game closes, as last_difficulty is
 bool choose_practice(string &out practice_type, int &out practice_speed)
 {
