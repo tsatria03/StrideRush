@@ -1,3 +1,6 @@
+New in 3.9.
+Made it so the player shop's buying menus now offer only as many as you can afford, before buy all.
+Added selling to the player shop, chosen as you enter it, where you sell what you carry back for half of its price, which modes.ini can change.
 New in 3.8.
 Made it so the difficulty menu now tells you your best distance on each open level, or in a timed run your best finish, for the steps and survival you chose.
 Made it so a hardcore run's results now end with your hardcore best distance on that level, saying when the run set a new record.

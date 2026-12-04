@@ -13,7 +13,7 @@ Every blow hits twice as hard as in a standard run on the same level, rhythmic f
 
 The player shop.
 
-In a hardcore run the player shop sells only attack and max health points, ammo packs and hand teleporters, and you can spend only the gold coins you find in that run, starting from none, so your saved coins can't be brought in. Gold packs pay twice as much toward that run's shop, while your saved coins get what a standard run would have paid, and spending in a hardcore run never takes anything from them. Max health also raises your current health, so it's the one way to win health back.
+In a hardcore run the player shop sells only attack and max health points, ammo packs and hand teleporters, and you can spend only the gold coins you find in that run, starting from none, so your saved coins can't be brought in, and selling there pays into that run's gold too. Gold packs pay twice as much toward that run's shop, while your saved coins get what a standard run would have paid, and spending in a hardcore run never takes anything from them. Max health also raises your current health, so it's the one way to win health back.
 
 Starting values and multipliers.
 

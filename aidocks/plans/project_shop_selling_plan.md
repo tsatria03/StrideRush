@@ -1,6 +1,6 @@
 ---
 name: project_shop_selling_plan
-description: SETTLED (2026-12-03, 3.9's 1st entry, 3 sections): selling in the player shop, buy or sell on entering, sell_percent in modes.ini (50, 1 to 100); Q&A log
+description: COMPLETE (2026-12-03, 3.9's 1st and 2nd entries, 3 sections): selling in the player shop, buy or sell on entering, sell_percent in modes.ini (50, 1 to 100); Q&A log
 metadata:
   type: project
 ---
@@ -42,3 +42,4 @@ Section 2 BUILT (2026-12-03, on 2e52fef): shop_sell() (tabs only for what you ca
 - The dev: "the packs menu for the buyer should work like the seller where it's based on how many gold you have." shop_pack_menu() now lists only the sizes you can afford (then buy all), as the sell menu lists only what you carry; its can't-afford error stays as a guard. Changelog wording for it decided in section 3.
 - Test 1 passed (the buy amounts only up to what you can afford). The dev: "the buy packs will be a seprat change log entry. in the dock section".
 - Tests 2 and 3 passed (2026-12-03): the sell tabs only for what's carried, at half price, the sell amounts up to what's carried; a sale's coins added exactly, sell all's dialog and the step back. Section 2 COMPLETE.
+Section 3 BUILT (2026-12-03, on 0ef72d1): player_shop.txt (the buy or sell question, buying's packs as far as you can afford, escape back to buy or sell, a Selling something part), hardcore_runs.txt (sales pay into the run's gold), game_values.txt (sell_percent); "New in 3.9." with two entries, the buy amounts one on top as the dev asked; build/version.txt 3.9; the todo item finished. PLAN COMPLETE (2026-12-03).
