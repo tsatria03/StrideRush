@@ -24,7 +24,7 @@ Keys set by the dev (2026-11-01). Every action is rebindable through SimpleFight
 - Escape or P: pause, which opens a pause menu. The pause menu does NOT hold settings (changed 2026-11-01; see F2).
 - Buffer keys (CaveDefender's, kept as-is): comma and period for messages, the brackets for categories, Shift with either pair for first and last, Shift+M mute, Shift+C copy, Alt+Shift+C review, Shift+B buffer menu, Shift+backslash export.
 - F1 (during a game): open the view-key-bindings screen, the same one as the settings Keyboard tab's "View current keyboard bindings". It pauses the run while open (settled 2026-11-01).
-- F2 (during a game): open the settings panel, SimpleFighter-style tabs. No Alt-letter shortcuts. During a run it shows only the Game, Menu and Speech tabs; General, Keyboard and Sound are hidden, exactly like SimpleFighter's settingsmenu(true). Viewing key bindings mid-run is F1's job (settled 2026-11-01).
+- F2 (during a game): open the settings panel, SimpleFighter-style tabs. No Alt-letter shortcuts. During a run it shows only the Game, Menu and Speech tabs (since then also Volume, and from 2026-12-03 Sound with only the behind pitch and HRTF, the dev's request); General, Keyboard and Sound are hidden, exactly like SimpleFighter's settingsmenu(true). Viewing key bindings mid-run is F1's job (settled 2026-11-01).
 - L: lives readout, how many lives you have (dev, 2026-11-01). H is UNUSED; it was the health/lives key, replaced by L. There's no separate health, only lives.
 - Z: distance traveled readout (moved from Q, dev, 2026-11-02).
 - C: current speed readout, spoken as the step time in ms (moved from E, dev, 2026-11-02).

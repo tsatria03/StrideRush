@@ -53,7 +53,7 @@ No test suite or linter. **The dev runs and builds the game, never Claude**: don
 - **Nothing gets built until its sounds exist.** Rescan `sdr/sounds/` before a build section ([[feedback_sounds_before_features]]).
 - **`dummy.load("dummy")` must run before `sound_global_hrtf` is set.** It isn't dead code ([[project_nvgt_hrtf_dummy_sound]]).
 - **Offline only**, except the updater's download ([[project_tech_decisions]]); the GitHub repo must stay public.
-- **Keys are never rebindable during a run.** Mid-run, F1 views bindings and F2 opens settings with only Game, Menu and Speech tabs ([[project_controls_plan]]).
+- **Keys are never rebindable during a run.** Mid-run, F1 views bindings and F2 opens settings with only the Game, Menu, Sound (behind pitch and HRTF only), Speech and Volume tabs ([[project_controls_plan]]).
 - **Docks are live.** Player-facing changes get an `sdr/docks/lang/english/main/changelog.txt` entry, newest on top; 20 entries for a major version, 10 for a minor; no version numbers inside entries, the readme or the todo list ([[feedback_changelog_rules]]). Finished todo items move to its finished section, newest first ([[feedback_docks_later]]). Dock lines stay at or under 1024 characters ([[feedback_dock_line_length_1024]]). The game documents in `sdr/docks/lang/english/game/` follow [[project_readme_split_plan]]'s format and never spoil achievements ([[feedback_no_achievement_spoilers]]).
 
 ## Working style (triggers)
