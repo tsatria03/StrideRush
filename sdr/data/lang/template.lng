@@ -899,6 +899,14 @@ You're now exiting the player shop.=You're now exiting the player shop.
 What would you like to buy?=What would you like to buy?
 character=character
 *, costs *. You can buy *. Description: *=$1, costs $2. You can buy $3. Description: $4
+Error! You have no gold coins to buy * with!=Error! You have no gold coins to buy $1 with!
+Error! You can't afford 1 *!=Error! You can't afford 1 $1!
+You have nothing to sell.=You have nothing to sell.
+What would you like to sell?=What would you like to sell?
+*, sells for *. You have *. Description: *=$1, sells for $2. You have $3. Description: $4
+* menu. You have * to sell.=$1 menu. You have $2 to sell.
+Sell * * for *=Sell $1 $2 for $3
+Sell all * for *=Sell all $1 for $2
 Adds 1 damage to every hit from any weapon.=Adds 1 damage to every hit from any weapon.
 Takes 1 off every blow to your health.=Takes 1 off every blow to your health.
 Adds 1 to your full and current health.=Adds 1 to your full and current health.
@@ -936,6 +944,7 @@ character upgrades=character upgrades
 * menu. You have * available to spend.=$1 menu. You have $2 available to spend.
 Buy * * for *=Buy $1 $2 for $3
 Buy all * for *=Buy all $1 for $2
+Error! You can't afford * *!=Error! You can't afford $1 $2!
 * point=$1 point
 
 // Statistics menu

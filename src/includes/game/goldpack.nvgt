@@ -40,6 +40,18 @@ player_coins -= cost;
 stat_add("coins_spent", cost);
 writegame();
 }
+/* A shop sale's coins: where the run spends from, so a standard endless run's saved coins, or a hardcore, free or debug
+run's own; never counted as coins earned. */
+void sell_coins(int64 amount)
+{
+if (!saved_coins_run() or hardcore_run)
+{
+run_coins += amount;
+return;
+}
+player_coins += amount;
+writegame();
+}
 // "1,250 gold coins", or "1 gold coin".
 string coins_text(int64 amount)
 {

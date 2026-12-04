@@ -102,10 +102,136 @@ continue;
 shop_pack_menu(item, price);
 }
 }
-// Selling, built in its own section next: for now, nothing to sell.
+/* Selling: a tabbed menu like buying's, but only what you carry that the shop sells (never character points, gold packs
+or keys), each line "hand teleporter, sells for 750 gold coins. You have 2. Description: ...", a tab with nothing to
+sell left out. With nothing at all on the way in, "You have nothing to sell." and back to the buy or sell menu; once
+the last thing is sold, back there silently. Escape steps back to it. */
 void shop_sell()
 {
-shop_error("You have nothing to sell.");
+int saved_tab = 0;
+int saved_pos = -1;
+bool first = true;
+while (true)
+{
+string[][] tab_ids(shop_tab_names.length());
+int[][] tab_prices(shop_tab_names.length());
+shop_sell_contents(tab_ids, tab_prices);
+bool sellable = false;
+for (uint k = 1; k < tab_ids.length(); k++) if (tab_ids[k].length() > 0) sellable = true;
+if (!sellable)
+{
+if (first) shop_error("You have nothing to sell.");
+return;
+}
+setupmenu();
+m.intro_text = first ? "What would you like to sell?" : "";
+m.tab_caption = "Category";
+// Written out one by one, so the language template finds the names; kinds holds each tab's place in shop_tab_names.
+int[] tabs, kinds;
+if (tab_ids[1].length() > 0)
+{
+tabs.insert_last(m.add_tab("helpers"));
+kinds.insert_last(1);
+}
+if (tab_ids[2].length() > 0)
+{
+tabs.insert_last(m.add_tab("items"));
+kinds.insert_last(2);
+}
+if (tab_ids[3].length() > 0)
+{
+tabs.insert_last(m.add_tab("powerups"));
+kinds.insert_last(3);
+}
+if (tab_ids[4].length() > 0)
+{
+tabs.insert_last(m.add_tab("specials"));
+kinds.insert_last(4);
+}
+for (uint t = 0; t < tabs.length(); t++)
+{
+int k = kinds[t];
+for (uint i = 0; i < tab_ids[k].length(); i++)
+{
+string id = tab_ids[k][i];
+m.add_item_to_tab(tabs[t], item_display_name(id) + ", sells for " + coins_text(tab_prices[k][i]) + ". You have " + thousands_text(item_count(id)) + ". Description: " + shop_description(id), id);
+}
+}
+if (saved_tab >= int(tabs.length())) saved_tab = 0;
+if (saved_tab > 0) m.set_active_tab_silent(saved_tab);
+int mres = first ? m.run(-1, true, false) : m.run(saved_pos, false, saved_pos >= 0);
+first = false;
+if (mres < 0) return;
+saved_tab = m.selected_tab;
+if (saved_tab < 0 or saved_tab >= int(tabs.length())) saved_tab = 0;
+saved_pos = mres;
+int kind = kinds[saved_tab];
+int at = tab_ids[kind].find(m.selected_item_id);
+if (at < 0) continue;
+shop_sell_pack_menu(tab_ids[kind][at], tab_prices[kind][at]);
+}
+}
+// What can be sold, by tab in shop_tab_names' order (the character tab always empty): what you carry, at sell_price().
+void shop_sell_contents(string[][]@ ids, int[][]@ prices)
+{
+shop_sell_add(ids[1], prices[1], shop_helper_ids, shop_helper_prices);
+shop_sell_add(ids[2], prices[2], shop_item_ids, shop_item_prices);
+shop_sell_add(ids[3], prices[3], shop_powerup_ids, shop_powerup_prices);
+shop_sell_add(ids[4], prices[4], shop_special_ids, shop_special_prices);
+}
+void shop_sell_add(string[]@ ids, int[]@ prices, const string[]@ shop_ids, int[]@ shop_prices)
+{
+for (uint i = 0; i < shop_ids.length(); i++)
+{
+if (item_count(shop_ids[i]) < 1) continue;
+ids.insert_last(shop_ids[i]);
+prices.insert_last(sell_price(shop_prices[i]));
+}
+}
+// What selling one gives back: sell_percent of its price (tuning.nvgt, modes.ini), rounded down, never under 1 coin.
+int sell_price(int price)
+{
+int back = int(int64(price) * sell_percent / 100);
+return back < 1 ? 1 : back;
+}
+/* One thing's sell menu: "Hand teleporter menu. You have 2 to sell.", the pack sizes up to what you carry, then sell
+all. A sale comes off the inventory (give_item(), which switches a helper off or takes a shield off with the last one),
+its coins go where the run spends from (sell_coins()), and it says "You sold 2 hand teleporters for 1,500 gold coins."
+as the menu comes back, or in a dialog once the last one is gone. */
+void shop_sell_pack_menu(const string&in item, int price)
+{
+string name = item_display_name(item);
+string news = "";
+int focus = -1;
+while (true)
+{
+int have = item_count(item);
+setupmenu();
+m.intro_text = learn_upper_first(name) + " menu. You have " + thousands_text(have) + " to sell.";
+m.first_speech = news;
+for (uint i = 0; i < shop_pack_sizes.length(); i++)
+{
+int size = shop_pack_sizes[i];
+if (size > have) break;
+m.add_item("Sell " + thousands_text(size) + " " + shop_item_words(name, size) + " for " + coins_text(int64(size) * price), "" + size);
+}
+m.add_item("Sell all " + shop_item_words(name, 2) + " for " + coins_text(int64(have) * price), "all");
+int mres = m.run(focus, false, focus >= 0 and news == "");
+if (mres < 0) return;
+focus = mres;
+int amount = m.selected_item_id == "all" ? have : int(parse_int(m.selected_item_id));
+if (amount > have) amount = have;
+int64 gain = int64(amount) * price;
+give_item(item, -amount);
+sell_coins(gain);
+shop_purchase_sounds(gain);
+news = "You sold " + thousands_text(amount) + " " + shop_item_words(name, amount) + " for " + coins_text(gain) + ".";
+if (item_count(item) < 1)
+{
+dlgmessage_return(news);
+return;
+}
+}
 }
 /* Each tab's things and prices, in shop_tab_names' order; the character tab has the shield stats only while you have a
 shield, and a hardcore run's character and items tabs only what hardcore_sells() (hardcore.nvgt). */
@@ -190,6 +316,7 @@ m.first_speech = news; // a purchase is said once, and the intro stays as it is
 for (uint i = 0; i < shop_pack_sizes.length(); i++)
 {
 int size = shop_pack_sizes[i];
+if (int64(size) > can_buy) break; // only what you can afford, as selling lists only what you carry
 m.add_item("Buy " + thousands_text(size) + " " + shop_item_words(name, size) + " for " + coins_text(int64(size) * price), "" + size);
 }
 m.add_item("Buy all " + shop_item_words(name, 2) + " for " + coins_text(can_buy * price), "all");
