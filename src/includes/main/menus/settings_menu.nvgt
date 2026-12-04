@@ -6,7 +6,7 @@ open something of their own (reset, the sound device, the voice, the key screens
 rebuilds the window afterwards, so the unsaved ticks are carried in locals across the rebuild. */
 void settingsmenu(bool ingame = false)
 {
-bool new_ask = ask_quit_on_escape, new_wrap = menuwrap, new_letter = first_letter, new_position = speak_menu_position, new_scroll = side_scrolling, new_fade = fademode == 1, new_behind = behind_pitch, new_hrtf = hrtf, new_loop = loop_previews, new_variants = variant_descriptions, new_clear = show_clear_options, new_copy = show_copy_options, new_export = show_export_options, new_updates = auto_check_updates, new_death_results = show_death_results, new_practice_retry = show_practice_retry, new_vibration = joystick_vibration, new_mute_audio = mute_audio_unfocused, new_mute_speech = mute_speech_unfocused, new_gives = item_give_sounds, new_rewrite_modes = rewrite_modes_ini, new_collect = item_collect_speech, new_pause_unfocused = pause_unfocused;
+bool new_ask = ask_quit_on_escape, new_wrap = menuwrap, new_letter = first_letter, new_position = speak_menu_position, new_scroll = side_scrolling, new_fade = fademode == 1, new_behind = behind_pitch, new_hrtf = hrtf, new_loop = loop_previews, new_variants = variant_descriptions, new_clear = show_clear_options, new_copy = show_copy_options, new_export = show_export_options, new_updates = auto_check_updates, new_death_results = show_death_results, new_practice_retry = show_practice_retry, new_vibration = joystick_vibration, new_mute_audio = mute_audio_unfocused, new_mute_speech = mute_speech_unfocused, new_gives = item_give_sounds, new_rewrite_modes = rewrite_modes_ini, new_collect = item_collect_speech, new_pause_unfocused = pause_unfocused, new_demo_options = show_demo_options;
 // The volume sliders, in dB from min_volume to 0, shown as 0 to 100 percent.
 int new_amb_vol = ambience_volume, new_char_vol = character_volume, new_step_vol = footstep_volume, new_mus_vol = music_volume, new_heart_vol = heartbeat_volume, new_menu_vol = menumusvolume, new_master_vol = master_volume;
 int new_gender = character_gender, new_health_fmt = health_format, new_shield_fmt = shield_format; // the readout formats (lives.nvgt's format_readout())
@@ -88,6 +88,8 @@ int death_results_box = setform.create_checkbox("Show session results after dyin
 setform.assign_to_tab(death_results_box, tabs, tab_game);
 int practice_retry_box = setform.create_checkbox("Show retry options after a practice death", new_practice_retry);
 setform.assign_to_tab(practice_retry_box, tabs, tab_game);
+int demo_options_box = setform.create_checkbox("Show retry options after a practice demo", new_demo_options);
+setform.assign_to_tab(demo_options_box, tabs, tab_game);
 if (!ingame)
 {
 // The Joystick tab, before Keyboard, built the same way: rebind first, then view.
@@ -195,6 +197,7 @@ if (updates_box != -1) new_updates = setform.is_checked(updates_box);
 if (rewrite_modes_box != -1) new_rewrite_modes = setform.is_checked(rewrite_modes_box);
 new_death_results = setform.is_checked(death_results_box);
 new_practice_retry = setform.is_checked(practice_retry_box);
+new_demo_options = setform.is_checked(demo_options_box);
 if (vibration_box != -1) new_vibration = setform.is_checked(vibration_box);
 int gender_now = setform.get_list_position(gender_list);
 if (gender_now >= 0) new_gender = gender_now;
@@ -241,6 +244,7 @@ if (!ingame) auto_check_updates = new_updates;
 if (!ingame) rewrite_modes_ini = new_rewrite_modes;
 show_death_results = new_death_results;
 show_practice_retry = new_practice_retry;
+show_demo_options = new_demo_options;
 if (!ingame) joystick_vibration = new_vibration;
 character_gender = new_gender;
 health_format = new_health_fmt;
@@ -291,6 +295,7 @@ new_updates = auto_check_updates;
 new_rewrite_modes = rewrite_modes_ini;
 new_death_results = show_death_results;
 new_practice_retry = show_practice_retry;
+new_demo_options = show_demo_options;
 new_vibration = joystick_vibration;
 new_gender = character_gender;
 new_health_fmt = health_format;
@@ -379,7 +384,8 @@ mute_speech_unfocused = true;
 ask_quit_on_escape = true;
 pause_unfocused = true;
 show_death_results = false;
-show_practice_retry = false;
+show_practice_retry = true;
+show_demo_options = true;
 joystick_vibration = true;
 character_gender = 0;
 health_format = 0;

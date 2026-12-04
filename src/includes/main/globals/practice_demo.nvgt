@@ -8,35 +8,74 @@ bool practice_demo_wanted = false; // chosen for this practice, kept by restarts
 bool practice_demo_active = false; // showing now
 bool practice_demo_seen = false; // shown this run, so the hints stay off
 int practice_demo_done = 0; // passes, or good steps, shown so far
+bool practice_demo_ready = false; // the count is reached; it ends once you're safely past (practice_demo_check())
 // From start_run(), once practice_run is set and before reset_run() draws the weapon: every new or restarted run.
 void practice_demo_begin()
 {
 practice_demo_active = practice_run and practice_demo_wanted;
 practice_demo_seen = false;
 practice_demo_done = 0;
+practice_demo_ready = false;
 if (!practice_demo_active) return;
 autopilot_level = 0; // none: it never makes a mistake
 speak_buffer("Watch how it's done.", "practice");
 }
+/* Once a step from step_check() (game.nvgt): with the count reached, the demo ends only once you're on the ground, standing
+and off any ledge, so a hazard's or floor breaker's ledge is behind you before the menu or your turn. */
+void practice_demo_check()
+{
+if (!practice_demo_active or !practice_demo_ready) return;
+if (!is_grounded() or is_ducked() or on_ledge(me.x)) return;
+practice_demo_ready = false;
+practice_demo_end();
+}
 // From stat_add(): a clean pass shown, the choice's own goal, or any obstacle in a choice with none.
 void practice_demo_pass(const string&in key)
 {
-if (!practice_demo_active or practice_choice == "rhythmic_steps_empty") return; // that one counts good steps (practice_demo_step())
+if (!practice_demo_active or practice_demo_ready or practice_choice == "rhythmic_steps_empty") return; // that one counts good steps (practice_demo_step())
 int i = practice_choices.find(practice_choice);
 bool counts = (i >= 0 and practice_goal_stats[i] != "") ? (key == practice_goal_stats[i] or key == practice_goal_stats2[i]) : timed_pass_stats.find(key) >= 0;
 if (!counts) return;
 practice_demo_done += 1;
-if (practice_demo_done >= practice_demo_count) practice_demo_end();
+if (practice_demo_done >= practice_demo_count) practice_demo_ready = true;
 }
 // From rhythm_lesson_step() (steps.nvgt): a good step shown in rhythmic steps, empty.
 void practice_demo_step()
 {
+if (practice_demo_ready) return;
 practice_demo_done += 1;
-if (practice_demo_done >= practice_demo_steps) practice_demo_end();
+if (practice_demo_done >= practice_demo_steps) practice_demo_ready = true;
 }
-// The demo is over: "Your turn." with what to do, and your own weapon drawn where the choice has weapons, since the demo used the sword.
+/* The demo is over. With the Game tab's "Show retry options after a practice demo" on, the run pauses and asks "Would you like it
+shown again?": Yes shows it again from the start of its count, No hands it over, and Cancel or escape says "canceled"
+and leaves for the game menu, as quit run does. Then "Your turn." with what to do, and your own weapon drawn where the
+choice has weapons, since the demo used the sword. */
 void practice_demo_end()
 {
+if (show_demo_options)
+{
+pause_game();
+setupmenu();
+m.intro_text = "Would you like it shown again?";
+m.add_item("Yes", "yes");
+m.add_item("No", "no");
+m.add_item("Cancel", "cancel");
+int mres = m.run();
+if (mres < 0 or m.selected_item_id == "cancel")
+{
+speak("canceled");
+resume_game();
+leave_run(false); // back to the game menu (pause_menu.nvgt)
+return;
+}
+resume_game();
+if (m.selected_item_id == "yes")
+{
+practice_demo_done = 0; // another round, the demo still playing
+speak_buffer("Watch how it's done.", "practice");
+return;
+}
+}
 practice_demo_active = false;
 practice_demo_seen = true;
 ap_picks.delete_all();

@@ -576,6 +576,7 @@ Obstacle unlocked: * are now available for practice.=Obstacle unlocked: $1 are n
 
 // Practice demo
 Watch how it's done.=Watch how it's done.
+Would you like it shown again?=Would you like it shown again?
 Your turn. Step in time with the belt.=Your turn. Step in time with the belt.
 Your turn. Step in time and get past whatever comes.=Your turn. Step in time and get past whatever comes.
 Your turn. Get past whatever comes.=Your turn. Get past whatever comes.
@@ -864,6 +865,7 @@ Ask to quit the run when pressing escape=Ask to quit the run when pressing escap
 Pause the run when the game is not in focus=Pause the run when the game is not in focus
 Show session results after dying=Show session results after dying
 Show retry options after a practice death=Show retry options after a practice death
+Show retry options after a practice demo=Show retry options after a practice demo
 Enable joystick vibration=Enable joystick vibration
 View current joystick bindings=View current joystick bindings
 View current keyboard bindings=View current keyboard bindings
