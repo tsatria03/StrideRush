@@ -24,7 +24,8 @@ if (!ingame) setform.add_list_item(tabs, "Keyboard");
 setform.add_list_item(tabs, "Menu");
 setform.add_list_item(tabs, "Sound"); // from F2 too, with only the behind pitch and HRTF
 setform.add_list_item(tabs, "Speech");
-setform.add_list_item(tabs, "Volume"); // last, and there from F2 too
+setform.add_list_item(tabs, "Volume"); // there from F2 too
+if (!ingame) setform.add_list_item(tabs, "Window"); // last: what the game does while another window has the focus
 int tab_general = ingame ? -1 : 0;
 int tab_game = ingame ? 0 : 1;
 int tab_joystick = ingame ? -1 : 2;
@@ -33,6 +34,7 @@ int tab_menu = ingame ? 1 : 4;
 int tab_sound = ingame ? 2 : 5;
 int tab_speech = ingame ? 3 : 6;
 int tab_volumes = ingame ? 4 : 7;
+int tab_window = ingame ? -1 : 8;
 int language_list = -1;
 string[] language_choices = {"fallback"};
 int mute_audio_box = -1, vibration_box = -1, joy_rebind_btn = -1, joy_view_btn = -1, reset_btn = -1, view_btn = -1, rebind_btn = -1, fade_box = -1, hrtf_box = -1, device_btn = -1, loop_box = -1, menu_vol_slider = -1, master_vol_slider = -1, updates_box = -1, rewrite_modes_box = -1, behind_box = -1;
@@ -79,11 +81,13 @@ int gives_box = setform.create_checkbox("Enable item giving sounds", new_gives);
 setform.assign_to_tab(gives_box, tabs, tab_game);
 int ask_box = setform.create_checkbox("Ask to quit the run when pressing escape", new_ask);
 setform.assign_to_tab(ask_box, tabs, tab_game);
-int pause_unfocused_box = setform.create_checkbox("Pause the run when the game is not in focus", new_pause_unfocused);
-setform.assign_to_tab(pause_unfocused_box, tabs, tab_game);
 // The two death settings after the Escape question, both off by default.
-int death_results_box = setform.create_checkbox("Show session results after dying", new_death_results);
+int death_results_box = -1; // from the main menu only
+if (!ingame)
+{
+death_results_box = setform.create_checkbox("Show session results after dying", new_death_results);
 setform.assign_to_tab(death_results_box, tabs, tab_game);
+}
 int practice_retry_box = -1, demo_options_box = -1; // the two retry options: from the main menu only
 if (!ingame)
 {
@@ -128,12 +132,16 @@ if (!ingame)
 clear_box = setform.create_checkbox("Show clear options in menus", new_clear);
 setform.assign_to_tab(clear_box, tabs, tab_menu);
 }
-int copy_box = setform.create_checkbox("Show copy options in menus", new_copy);
+int copy_box = -1, export_box = -1; // from the main menu only
+if (!ingame)
+{
+copy_box = setform.create_checkbox("Show copy options in menus", new_copy);
 setform.assign_to_tab(copy_box, tabs, tab_menu);
-int export_box = setform.create_checkbox("Show export options in menus", new_export);
+export_box = setform.create_checkbox("Show export options in menus", new_export);
 setform.assign_to_tab(export_box, tabs, tab_menu);
+}
 /* The Sound tab: the behind pitch and HRTF, from F2 too; then from the main menu only volume fading, the learn sounds
-menu's looping, muting when the game isn't in focus, and the device button last. */
+menu's looping, and the device button last. */
 behind_box = setform.create_checkbox("Enable behind pitch decrease", new_behind);
 setform.assign_to_tab(behind_box, tabs, tab_sound);
 hrtf_box = setform.create_checkbox("Enable global HRTF support", new_hrtf); // takes effect for sounds from then on
@@ -144,16 +152,19 @@ fade_box = setform.create_checkbox("Enable global volume fading", new_fade);
 setform.assign_to_tab(fade_box, tabs, tab_sound);
 loop_box = setform.create_checkbox("Enable looping of previewed sounds", new_loop);
 setform.assign_to_tab(loop_box, tabs, tab_sound);
-mute_audio_box = setform.create_checkbox("Mute audio when the game is not in focus", new_mute_audio);
-setform.assign_to_tab(mute_audio_box, tabs, tab_sound);
 device_btn = setform.create_button("Select sound &device. Currently set to " + soundcard);
 setform.assign_to_tab(device_btn, tabs, tab_sound);
 }
-int mute_speech_box = -1; // the Speech tab, from the main menu only
+int mute_speech_box = -1, pause_unfocused_box = -1;
 if (!ingame)
 {
-mute_speech_box = setform.create_checkbox("Mute speech when the game is not in focus", new_mute_speech);
-setform.assign_to_tab(mute_speech_box, tabs, tab_speech);
+// The Window tab, from the main menu only: muting audio and speech, and pausing a run, while another window has the focus.
+mute_audio_box = setform.create_checkbox("Mute audio when the window is not in focus", new_mute_audio);
+setform.assign_to_tab(mute_audio_box, tabs, tab_window);
+mute_speech_box = setform.create_checkbox("Mute speech when the window is not in focus", new_mute_speech);
+setform.assign_to_tab(mute_speech_box, tabs, tab_window);
+pause_unfocused_box = setform.create_checkbox("Pause the game when the window is not in focus", new_pause_unfocused);
+setform.assign_to_tab(pause_unfocused_box, tabs, tab_window);
 }
 int voice_btn = setform.create_button("&Configure voice");
 setform.assign_to_tab(voice_btn, tabs, tab_speech);
@@ -192,7 +203,7 @@ wait(5);
 setform.monitor();
 // Keep the unsaved ticks and the open tab, so a rebuild after a sub-screen shows them as they were.
 new_ask = setform.is_checked(ask_box);
-new_pause_unfocused = setform.is_checked(pause_unfocused_box);
+if (pause_unfocused_box != -1) new_pause_unfocused = setform.is_checked(pause_unfocused_box);
 new_wrap = setform.is_checked(wrap_box);
 new_letter = setform.is_checked(letter_box);
 new_position = setform.is_checked(position_box);
@@ -207,11 +218,11 @@ if (hrtf_box != -1) new_hrtf = setform.is_checked(hrtf_box);
 if (loop_box != -1) new_loop = setform.is_checked(loop_box);
 if (variants_box != -1) new_variants = setform.is_checked(variants_box);
 if (clear_box != -1) new_clear = setform.is_checked(clear_box);
-new_copy = setform.is_checked(copy_box);
-new_export = setform.is_checked(export_box);
+if (copy_box != -1) new_copy = setform.is_checked(copy_box);
+if (export_box != -1) new_export = setform.is_checked(export_box);
 if (updates_box != -1) new_updates = setform.is_checked(updates_box);
 if (rewrite_modes_box != -1) new_rewrite_modes = setform.is_checked(rewrite_modes_box);
-new_death_results = setform.is_checked(death_results_box);
+if (death_results_box != -1) new_death_results = setform.is_checked(death_results_box);
 if (practice_retry_box != -1) new_practice_retry = setform.is_checked(practice_retry_box);
 if (demo_options_box != -1) new_demo_options = setform.is_checked(demo_options_box);
 if (vibration_box != -1) new_vibration = setform.is_checked(vibration_box);
