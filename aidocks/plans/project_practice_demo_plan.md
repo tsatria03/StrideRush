@@ -56,3 +56,8 @@ Section 2 BUILT (2026-12-03, on cc93241): practice_demo_end() asks "Would you li
 - The dev: "the show retry options after a practice death should be on by default too". show_practice_retry true (dec.nvgt, reset settings); its own entry and the readme in section 3.
 - Entry agreed ("yes"): "Made it so the retry options after a practice death are now on by default, for new players and after you reset your settings." Section 3 writes three entries (3.9 at 5 of 10).
 Section 3 BUILT (2026-12-03, on 46f0a30): practice_runs.txt (the question after the speed, a Being shown what to do part, never naming the autopilot; dying now with the retry menu by default), the readme's Game tab line, game_values.txt (the two values); three entries (3.9 at 5 of 10); the todo item finished, reworded without the autopilot. PLAN COMPLETE (2026-12-03).
+
+## Follow-up: skip practice demo (2026-12-03, 3.9's 10th entry)
+
+Claude suggested it as 3.9's last entry; the dev: "Yes. It would say skip practice demo". BUILT: the pause menu's "skip practice demo" after resume run, only while a demo plays (pause_menu.nvgt); practice_demo_skip() sets practice_demo_ready and practice_demo_skipping, so practice_demo_check() hands over once you're safely past, with no show-again menu; practice_runs.txt and the entry: "Added skip practice demo to the pause menu while you're being shown what to do in practice, handing the run to you as soon as you're safely past." (3.9 FULL at 10 of 10).
+- Test passed (2026-12-03): skip practice demo in the pause menu during a spikes demo, the handover once past, the item gone after.

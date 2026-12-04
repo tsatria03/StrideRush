@@ -88,6 +88,7 @@ The dev asked for 2 more suggestions after hardcore and free run hardcore.
 ## For 3.9 (offered 2026-12-03)
 The dev asked for up to 5; Claude offered 4, none needing sounds, none on the declined list.
 ALL FOUR LIKED (dev, 2026-12-03: "I like all 4. you can add them to the todo list."), copied to the todo list's open section; each becomes a plan when started.
+Selling (3) and the practice demo (4) built in 3.9; the dev saved the other two, pause menu results (1) and deaths by cause (2), for a later version (2026-12-03), still on the todo list.
 1. Pause menu results for every endless and timed run: view session results today only in classic endless (pause_menu.nvgt, stats_counting); rhythmic and timed runs would get their own result lines mid-run.
 2. Deaths by cause: lifetime statistics counting what ended each run (hazards, mines, a barrier, a fall off the belt and so on), so you can hear what keeps getting you; none kept today beyond the last run's death outcome.
 3. Selling in the player shop: sell items you carry back for part of their price, such as half, in an endless run; a way to turn spares into attack or max health, hardcore's sale list too.

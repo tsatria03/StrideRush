@@ -63,6 +63,7 @@ The [[name]] links across these memories resolve to aidocks/general/<name>.md or
 - [List modified files](general/feedback_list_modified_files.md) — end editing turns with a condensed "Files changed:" (files grouped by reason with counts, not one line each), the git change count since the last commit, and a relaunch note
 - [Don't run or build the game](general/feedback_dont_run_or_build_the_game.md) — never launch or compile; the dev verifies
 - [Verify code while fixing](general/feedback_verify_code_while_fixing.md) — locate by symbol, confirm the finding, flag adjacent bugs
+- [History after commit](general/feedback_history_after_commit.md) — add a full version's history section only after the dev commits its last entry (2026-12-03)
 - [No release records](general/feedback_no_release_records.md) — never record tags or GitHub releases (from 2026-12-02; tags noted through 3.5 stay as history); read build/version.txt and git tags for the current version
 - [Check git log](general/feedback_check_git_log_for_commits.md) — always check the latest commit before each section and at the start of every coding message (2026-11-28); the dev commits between turns; never commit unless asked; never split commits unless the dev says so (2026-11-30)
 - [Tag full versions](general/feedback_tag_full_versions.md) — the dev makes every tag (from 2026-12-02); Claude never tags, only says a full block is ready and adds its version history section, tag-free

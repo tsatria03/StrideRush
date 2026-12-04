@@ -9,6 +9,7 @@ bool practice_demo_active = false; // showing now
 bool practice_demo_seen = false; // shown this run, so the hints stay off
 int practice_demo_done = 0; // passes, or good steps, shown so far
 bool practice_demo_ready = false; // the count is reached; it ends once you're safely past (practice_demo_check())
+bool practice_demo_skipping = false; // skip practice demo was chosen: no show-again menu as it ends
 // From start_run(), once practice_run is set and before reset_run() draws the weapon: every new or restarted run.
 void practice_demo_begin()
 {
@@ -16,6 +17,7 @@ practice_demo_active = practice_run and practice_demo_wanted;
 practice_demo_seen = false;
 practice_demo_done = 0;
 practice_demo_ready = false;
+practice_demo_skipping = false;
 if (!practice_demo_active) return;
 autopilot_level = 0; // none: it never makes a mistake
 speak_buffer("Watch how it's done.", "practice");
@@ -28,6 +30,12 @@ if (!practice_demo_active or !practice_demo_ready) return;
 if (!is_grounded() or is_ducked() or on_ledge(me.x)) return;
 practice_demo_ready = false;
 practice_demo_end();
+}
+// The pause menu's skip practice demo: it ends as soon as you're safely past what it's dealing with, straight to your turn.
+void practice_demo_skip()
+{
+practice_demo_skipping = true;
+practice_demo_ready = true;
 }
 // From stat_add(): a clean pass shown, the choice's own goal, or any obstacle in a choice with none.
 void practice_demo_pass(const string&in key)
@@ -52,7 +60,7 @@ and leaves for the game menu, as quit run does. Then "Your turn." with what to d
 choice has weapons, since the demo used the sword. */
 void practice_demo_end()
 {
-if (show_demo_options)
+if (show_demo_options and !practice_demo_skipping)
 {
 pause_game();
 setupmenu();
@@ -77,6 +85,7 @@ return;
 }
 }
 practice_demo_active = false;
+practice_demo_skipping = false;
 practice_demo_seen = true;
 ap_picks.delete_all();
 speak_buffer(practice_demo_turn_line(), "practice");

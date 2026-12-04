@@ -71,6 +71,7 @@ while (true)
 setupmenu();
 m.intro_text = lead == "" ? "Pause menu." : lead + " Pause menu.";
 m.add_item("resume run", "resume");
+if (practice_demo_active) m.add_item("skip practice demo", "skip_demo"); // only while a practice demo plays (practice_demo.nvgt)
 // The session results, with copying and exporting them, in a menu of their own, only while stats count (a classic endless run).
 if (stats_counting) m.add_item("view session results", "results");
 m.add_item("view session statuses", "statuses"); // every kind of run, the status readouts in one list
@@ -90,6 +91,14 @@ if (choice == "results")
 {
 open_session_results(true);
 continue;
+}
+// Skip practice demo: resumes, and the demo hands over once you're safely past, with no show-again menu.
+if (choice == "skip_demo")
+{
+practice_demo_skip();
+temp.play_stationary(get_pack_sound("main/misc/global/*resume*"), false);
+resume_game();
+return;
 }
 // Escape resumes, the same as choosing resume run.
 if (mres < 0 or choice == "resume")

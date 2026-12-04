@@ -803,6 +803,7 @@ Choose a speed, in steps a second.=Choose a speed, in steps a second.
 Pause menu.=Pause menu.
 * Pause menu.=$1 Pause menu.
 resume run=resume run
+skip practice demo=skip practice demo
 view session results=view session results
 view session statuses=view session statuses
 restart run=restart run
