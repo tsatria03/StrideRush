@@ -1,3 +1,5 @@
+New in 4.0.
+Made it so the setting to show clear options in menus is now off by default, for new players and after you reset your settings.
 New in 3.9.
 Added skip practice demo to the pause menu while you're being shown what to do in practice, handing the run to you as soon as you're safely past.
 Added a window tab to the settings menu, holding whether the game goes silent, stops speaking or pauses while you're in another window.
