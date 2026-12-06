@@ -20,7 +20,7 @@ It switches out of a lane before a barrier, a worn trampoline, a wind or a vehic
 
 Your hands.
 
-It picks up items in its lane, unlocks a real door with a key and opens it, switches off force fields, grabs and climbs ladders hand over hand, opens and rebuilds floor breakers, and claps to scare animals away, but never claps with an insect about, since a clap sets one off. It leaves a fake door alone, and a real door it has no key for.
+It picks up items in its lane, unlocks a real door with a key and opens it, switches off force fields, grabs and climbs ladders hand over hand, opens and rebuilds floor breakers, grabs a pipe's wrench and screws the pipe in, the right way round for the run, and claps to scare animals away, but never claps with an insect about, since a clap sets one off. It leaves a fake door alone, and a real door it has no key for.
 Any helpers you've switched on keep doing their jobs alongside it.
 
 Weapons.

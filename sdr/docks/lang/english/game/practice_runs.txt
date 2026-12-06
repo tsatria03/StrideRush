@@ -9,7 +9,7 @@ Practice run is in play game. Choose an obstacle, listed in the order they join 
 Hazards, spikes, mines, projectiles, force fields, animals, insects.
 Fake walls, real walls, mixed walls.
 Fake doors, real doors, mixed doors, fake doors and walls.
-Floor breakers, barriers, winds, vehicles, aircrafts.
+Floor breakers, pipes, pipes, reverse, barriers, winds, vehicles, aircrafts.
 Trampolines, combinations, mixed obstacles.
 Rhythmic steps, rhythmic steps, obstacles.
 

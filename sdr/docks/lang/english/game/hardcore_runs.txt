@@ -11,6 +11,7 @@ What changes.
 You get one life, and no life capsules, steel shields, health potions or hand gliders ever turn up on the belt. Everything else still comes: obstacles, ammo packs, gold packs, keys, hand teleporters, powerups, slides and trampolines.
 Every blow hits twice as hard as in a standard run on the same level, rhythmic falls and trips too, so on easy a spike takes 24 of your 200 health instead of 12, and on chaos a barrier takes 160 instead of 80. Anything you break with weapons, fake walls, fake doors, vehicles, aircraft and insects, is twice as tough, and the plain floor between obstacles is a quarter shorter, so things come closer together. Hazards and floor breakers end the run either way, as always.
 No obstacle plays its countdown, the warning notes in the steps before it, so you have to time everything by the obstacle's own sounds as it gets closer. The timing itself doesn't change: you still have the same steps to jump, crouch, switch lanes or use your hands, an animal still runs off if you clap in those steps, and every countdown can still be heard in learn sounds in the game menu.
+Pipes turn the other way: you screw them in counterclockwise, such as up, left, down, right, and turning one clockwise makes the wrench slip, as the pipes document explains.
 
 The player shop.
 
@@ -19,7 +20,7 @@ In a hardcore run the player shop sells only attack and max health points, ammo 
 Starting values and multipliers.
 
 If you've changed what runs start with in modes.ini, a hardcore run uses only your full health, gun reserves, drawn weapon, attack, max health, ammo packs, gold packs and hand teleporters, always with one life, and leaves out the rest.
-How much harder a hardcore run hits, how much tougher its obstacles are, how much closer they come, how much more its gold packs pay and whether the warning notes play are set in modes.ini too, beside the standard runs' own, as the game values document explains.
+How much harder a hardcore run hits, how much tougher its obstacles are, how much closer they come, how much more its gold packs pay, whether the warning notes play and which way pipes turn are set in modes.ini too, beside the standard runs' own, as the game values document explains.
 
 Records.
 

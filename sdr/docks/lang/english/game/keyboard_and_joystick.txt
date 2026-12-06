@@ -15,6 +15,7 @@ Right arrow: With rhythmic steps, steps with your right foot.
 Letter A: Uses your left hand, to switch off a force field, open a door or pick up an item.
 Letter D: Uses your right hand, to switch off a force field, open a door or pick up an item.
 Both hand keys together, A and D: Claps, to scare away an animal. With nothing for your hands to do, a single hand makes a whoosh and a clap is just a clap.
+At a pipe, holding its wrench: your jump keys turn it up, your crouch keys down, and your left and right lane, foot and hand keys left and right, a quarter turn at a time, as the pipes document explains.
 Shift plus tab or letter I: Moves to the previous item in your inventory.
 Tab or letter O: Moves to the next item in your inventory.
 Enter or letter U: Uses the item you're on in your inventory, such as opening an ammo pack, unlocking a door with a key, switching a shield on or off, using a life capsule, a health potion or a teleporter.

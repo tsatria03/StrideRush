@@ -5,7 +5,7 @@ A gold pack helper opens your gold packs for you, so your gold coins come in wit
 How a gold pack helper works.
 
 While it's on, it opens every gold pack you carry as soon as you have one, just as using them yourself would, and you hear the total, such as "You got 482 gold coins."
-It waits while a door carries you, while you climb a ladder or repair a floor breaker, and on a slide, the same times you can't use your inventory yourself, and catches up as soon as you're free.
+It waits while a door carries you, while you climb a ladder, repair a floor breaker or screw in a pipe, and on a slide, the same times you can't use your inventory yourself, and catches up as soon as you're free.
 In an endless run, a gold pack pays less early on and more as the belt speeds up, as described under gold packs, and a gold pack helper opens each pack straight away. So you might keep it off at the start of a run, saving your packs for later, and switch it on once you're near your level's top speed.
 
 Using one.

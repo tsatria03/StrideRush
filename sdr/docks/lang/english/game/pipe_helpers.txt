@@ -1,0 +1,31 @@
+Pipe helpers.
+
+A pipe helper screws in pipes for you, from grabbing the wrench to the last turn. It's a special you buy in the player shop for 5,000 gold coins.
+
+How a pipe helper works.
+
+While it's on, it grabs a pipe's wrench as soon as a hand could. Once you reach the pipe, it turns the wrench the right way round at the fastest pace your level allows, the same pace as a ladder's rungs:
+
+Easy: one quarter turn every 0.2 seconds.
+Medium: one quarter turn every 0.25 seconds.
+Hard: one quarter turn every 0.3 seconds.
+Insane: one quarter turn every 0.35 seconds.
+Chaos: one quarter turn every 0.4 seconds.
+
+It never slips, and in a hardcore run it turns the wrench counterclockwise, as you would. You'll hear the wrench grabbed, each turn and the pipe settling into place, just as if you'd done it yourself. Your own keys do nothing at the pipe while it works, so a stray press can't make the wrench slip.
+It waits during a slide or a trampoline flight, since either one carries you past the pipe safely.
+
+Using one.
+
+Choose it in your inventory and use it to switch it on or off, and you'll hear its sound and be told which. Your inventory also says whether it's on, such as "pipe helper, on." You can still screw in pipes by hand while it's off.
+
+Pipe helpers in a run.
+
+A pipe helper is never used up. It lasts for the rest of the run, even if you lose a life, and extra copies don't make it any stronger. It's gone when the run ends, along with the rest of your inventory.
+Every pipe it fixes counts in your statistics, just as if you'd done it yourself.
+
+Pipe helpers in practice and free runs.
+
+Pipe helpers aren't available in practice or timed runs.
+
+In a free run, you can give, set or take pipe helpers from modify player inventory, so you can try one without spending anything.

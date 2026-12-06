@@ -24,7 +24,7 @@ A token that couldn't do anything stays in your inventory. A Sturdy Shield token
 
 Powerup tokens in a run.
 
-You can carry as many as you can afford. Like everything in your inventory, they're gone when the run ends, and you can't use one while a door, a ladder, a floor breaker or a slide is holding you.
+You can carry as many as you can afford. Like everything in your inventory, they're gone when the run ends, and you can't use one while a door, a ladder, a floor breaker, a pipe or a slide is holding you.
 Using one doesn't count toward your powerup statistics.
 
 Powerup tokens in practice and free runs.

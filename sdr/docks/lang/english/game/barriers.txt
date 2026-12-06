@@ -20,6 +20,6 @@ Dodging one counts toward barriers dodged in your statistics, and one that reach
 
 Barriers in practice and free runs.
 
-Barriers has its own practice choice, where they come in random lanes and sometimes side by side. It opens once you've repaired 5 floor breakers while practicing them, and dodging past 5 barriers while practicing opens winds.
+Barriers has its own practice choice, where they come in random lanes and sometimes side by side. It opens once you've screwed in 5 pipes while practicing pipes, reverse, and dodging past 5 barriers while practicing opens winds.
 
 In a free run, add barriers from add obstacles in the console, and choose their lane: random lanes, as usual, your own lane, or the left, middle or right lane. With a chosen lane, barriers come one at a time, never side by side.

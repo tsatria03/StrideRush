@@ -1,0 +1,33 @@
+Pipes.
+
+Pipes leak across the whole belt, so switching lanes won't help. The way past a pipe is to grab the wrench and screw it back in, turning it a quarter at a time in the right direction at a steady pace. Get it wrong and the water gets you.
+
+How a pipe works.
+
+A pipe plays the same five-cue countdown as most obstacles, with two notes at once, and you hear its leak getting closer as it comes.
+Press either hand during its countdown to grab the wrench. You run on to the step before the pipe, where the belt holds you while you work. While you're there, you can't jump, crouch, switch lanes, use your weapons or your inventory, since your keys turn the wrench instead.
+If you reach a pipe without grabbing the wrench, it bursts, blasting water in your face.
+
+Turning the wrench.
+
+Each press turns the wrench a quarter of the way round, and four presses make a full turn. Up is any key you jump with, down any key you crouch with, left any left lane, foot or hand key, and right any right one, so the arrow keys and W, A, S and D all work, and so does the d-pad on a joystick.
+You can start on any direction, then each press after that has to be the next one clockwise, such as up, right, down, left. In a hardcore run you turn it the other way, counterclockwise, such as up, left, down, right.
+Harder levels need more turns: 1 or 2 full turns on easy, 2 or 3 on medium, 2 to 4 on hard, 3 or 4 on insane and 3 to 5 on chaos. When the pipe is tight, its leak stops, you hear it settle into place, and the belt lets you go once that sound has finished.
+
+Slips and bursts.
+
+The wrench slips if you press the wrong direction, or press too soon after your last turn, sooner than a ladder's fastest pace for your level. A slip sprays you with water, taking 15 of your health on easy up to 25 on chaos, and the full turn you were partway through starts over from its first direction, while full turns you've already made stay made. For half a second after a slip, the wrench won't move at all, so pressing faster only wastes time.
+The pipe bursts if you take too long before a press, longer than a ladder's slowest pace for your level, from 2 seconds on easy down to 1 second on chaos. A burst is a much bigger blast of water in your face, taking 30 of your health on easy up to 50 on chaos, and its leak stops, so you run on with the pipe left unfixed.
+A steel shield takes either blow instead of your health, and in a hardcore run both hit twice as hard. A pipe never ends your run by itself, but a slip or a burst can take your last life.
+On a slide or a trampoline flight, a pipe passes you by harmlessly.
+
+Pipes in a run.
+
+Pipes join an endless run once the belt reaches 4 steps a second, in any environment that has them. They never come as part of a combination. In a hardcore run, you turn them counterclockwise, and like every obstacle they play no warning notes.
+Fixing one counts toward pipes fixed in your statistics, every slip counts toward wrench slips, and every burst toward times hit by burst pipes.
+
+Pipes in practice and free runs.
+
+Pipes has two practice choices: pipes, where you turn the wrench clockwise, and pipes, reverse, where you turn it counterclockwise, as a hardcore run does. Pipes opens once you've repaired 5 floor breakers while practicing them, screwing in 5 pipes while practicing pipes opens pipes, reverse, and screwing in 5 while practicing pipes, reverse opens barriers. Only a pipe you fix without the wrench slipping counts. If a pipe's blow takes your last life in practice, the death message tells you whether the pipe burst, you turned the wrench too fast or you turned it the wrong way, and how to do better.
+
+In a free run, add pipes from add obstacles in the console. With no deaths, a blow that would have taken your last life sends another pipe down the belt.
