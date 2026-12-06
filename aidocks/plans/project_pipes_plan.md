@@ -1,6 +1,6 @@
 ---
 name: project_pipes_plan
-description: SETTLED (2026-12-06, 4.0, 6 sections, 7 entries): pipes, a belt-wide leak grabbed with a hand in the countdown and screwed clockwise with the direction actions; slips spray (25), stalling or running into it bursts (50); pipe helper; Q&A log
+description: COMPLETE (2026-12-06, 4.0's 5th to 11th entries, 6 sections): pipes, a belt-wide leak grabbed with a hand in the countdown and screwed clockwise with the direction actions; slips spray (25), stalling or running into it bursts (50); pipe helper; Q&A log
 metadata:
   type: project
 ---
@@ -143,3 +143,6 @@ Section 4 TESTED (2026-12-06): the shop listing and descriptions, the helper and
 
 Section 5 BUILT (2026-12-06): 11 achievements in achievements.ini (206 to 217), pipes_10/100/500 after floor_breakers_500, pipes_run_3/5/10 after floor_breakers_run_10, pipe_bursts_10/100/500 and wrench_slips_50/500 after floor_breaker_falls_500; stat_unit() in achievements_menu.nvgt names pipes_fixed (pipe fixed), caught_pipes (pipe burst) and wrench_slips (wrench slip).
 Section 5 TESTED (2026-12-06): the achievements menu and its wording, and Tight Seal earned in a chaos endless run. The dev: "It's perfect!"
+
+Section 6 BUILT (2026-12-06): pipes.txt and pipe_helpers.txt (new); ammo and gold pack helpers, autopilot, barriers, difficulty, free runs, hardcore runs, inventory, keyboard and joystick, master helpers and deluxe (ten helpers, 21,250 less), movement, player shop, powerup tokens, power crystals, practice runs, rhythmic steps, slides, statistics and trampolines updated; the eight entries (entry 2 reworded for the two choices: "Added two practice choices after floor breakers, pipes and pipes, reverse, which turn the wrench clockwise and counterclockwise, and which you can be shown how to do first like any other."), 4.0 at 12 of 20; the todo item finished. PLAN COMPLETE.
+The dev: "Please merge the achievement and statistic entries". Now one entry: "Added pipes fixed, wrench slips and times hit by burst pipes to your statistics, along with 11 achievements for pipes." Seven pipes entries; 4.0 at 11 of 20.
