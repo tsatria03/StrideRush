@@ -640,6 +640,7 @@ if (practice_type == "mixed_walls") return "mixed_walls"; // fake and real walls
 if (practice_type == "trampolines") return "practice_trampolines"; // a trampoline every other spawn, obstacles between (spawner.nvgt)
 if (practice_type == "mixed_obstacles" or practice_type == "rhythmic_steps_obstacles") return "practice_mixed"; // every kind at random (spawner.nvgt)
 if (practice_type == "rhythmic_steps_empty") return "nothing"; // an empty belt, a walking lesson
+if (practice_type == "pipes_reverse") return "pipes"; // pipes, turned the other way (pipes_clockwise(), hardcore.nvgt)
 return practice_type;
 }
 /* DEBUG OPTION: the spawn list's choices for the debug setup, as spoken labels and the spawn ids start_run() takes, in the

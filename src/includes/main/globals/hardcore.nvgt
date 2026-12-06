@@ -38,9 +38,12 @@ bool warning_cues_on()
 {
 return warning_cues[hardcore_run ? 1 : 0] == 1;
 }
-// Whether this run's pipes screw in clockwise: pipe_clockwise's first number, or its second in a hardcore run (tuning.nvgt).
+/* Whether this run's pipes screw in clockwise: pipe_clockwise's first number, or its second in a hardcore run (tuning.nvgt).
+Practice's pipes choice is always clockwise and pipes, reverse always counterclockwise. */
 bool pipes_clockwise()
 {
+if (practice_run and practice_choice == "pipes") return true;
+if (practice_run and practice_choice == "pipes_reverse") return false;
 return pipe_clockwise[hardcore_run ? 1 : 0] == 1;
 }
 /* The hardcore records, per level, classic and rhythmic steps apart: runs played and the best distance in steps, at

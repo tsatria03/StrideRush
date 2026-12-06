@@ -36,6 +36,7 @@ int screw_last_dir = -1; // 0 up, 1 right, 2 down, 3 left; -1 none yet
 double screw_deadline = 0; // on runtimer
 double screw_last_at = 0; // on runtimer, when the last good turn went in
 double screw_slip_until = 0; // on runtimer: presses do nothing until then, after a slip
+bool screw_slipped = false; // the wrench has slipped on this pipe, so its fix isn't a clean pass (stat_add())
 bool placing = false; // tight, and its place clip still playing
 int place_slot = -1; // that clip in pipepool
 
@@ -61,6 +62,7 @@ pp.env = current_env;
 int level = scaling_level() < 0 ? 0 : scaling_level(); // easy's turns with no level (difficulty.nvgt)
 pp.presses = random(wrench_turns_min[level], wrench_turns_max[level]) * 4; // whole turns only
 pp.countdown_start = x - countdown;
+practice_hint("pipes", -1, x); // practice_hints.nvgt, a practice run only
 pipepool.play_2d(get_pack_sound(pipe_folder(pp) + "*spawn*"), 0, me.x, 0, x, false);
 pp.loopslot = pipepool.play_2d(get_pack_sound(pipe_folder(pp) + "*loop*"), 0, me.x, 0, x, true); // one of the loops, kept for its whole life
 for (uint i = 0; i < pipes.length(); i++)
@@ -121,6 +123,7 @@ screw_turns = 0;
 screw_last_dir = -1;
 placing = false;
 screw_slip_until = 0;
+screw_slipped = false;
 screw_deadline = runtimer.elapsed + ladder_rung_time();
 screw_last_at = runtimer.elapsed;
 }
@@ -159,7 +162,8 @@ bool rushed = screw_turns > 0 and runtimer.elapsed - screw_last_at < ladder_rung
 if (wrong or rushed)
 {
 screw_slip_until = runtimer.elapsed + pipe_slip_cooldown;
-slip_wrench(screw_pipe);
+screw_slipped = true;
+slip_wrench(screw_pipe, rushed and !wrong ? "rushed" : "wrong");
 return;
 }
 screw_last_dir = dir;
@@ -192,13 +196,14 @@ return;
 }
 if (runtimer.elapsed >= screw_deadline) burst_pipe(screw_pipe);
 }
-// The wrench slips: a spray and a blow, the turn not counted. Counted as a wrench slip, never as caught by pipes.
-void slip_wrench(pipe@ pp)
+/* The wrench slips: a spray and a blow, the turn not counted. Counted as a wrench slip, never as caught by pipes. how is
+"wrong" (a direction other than the next) or "rushed" (too soon), for a practice death's line (practice_hints.nvgt). */
+void slip_wrench(pipe@ pp, const string&in how)
 {
 stat_add("wrench_slips");
 timed_hit(); // a timed run's hit takes time (timerun.nvgt)
 last_caught = "pipe_sprays";
-last_caught_kind = "";
+last_caught_kind = how;
 practice_hints_restart(); // practice_hints.nvgt
 pipe_blow(get_pack_sound(pipe_folder(pp) + "*spray*"), pipe_slip_damage);
 }

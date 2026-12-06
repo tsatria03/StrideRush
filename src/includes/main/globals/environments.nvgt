@@ -55,6 +55,7 @@ return get_pack_sound_folders(trap_folder(env, type) + "*").length() > 0;
 string practice_trap_type(const string&in choice)
 {
 if (choice == "fake_doors" or choice == "real_doors" or choice == "mixed_doors") return "doors";
+if (choice == "pipes_reverse") return "pipes";
 return choice;
 }
 /* The environment a run starts in: a debug run's chosen one if the debug

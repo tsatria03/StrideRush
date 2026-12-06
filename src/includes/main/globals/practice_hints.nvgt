@@ -74,6 +74,9 @@ else if (last_caught == "doors" and last_caught_kind == "real") how = "You crash
 else if (last_caught == "doors") how = "You crashed into a fake door. It won't open, so break it with your weapons.";
 else if (last_caught == "barriers") how = "A barrier hit you. If you're in its lane, switch to another lane before it reaches you.";
 else if (last_caught == "floor_breakers" and last_caught_kind == "repair") how = "The repair gave way and you fell. Use the other hand for every piece, at a steady pace.";
+else if (last_caught == "pipes") how = "The pipe burst in your face. Grab the wrench with a hand during its countdown, then keep turning it " + (pipes_clockwise() ? "clockwise" : "counterclockwise") + " without stopping.";
+else if (last_caught == "pipe_sprays" and last_caught_kind == "rushed") how = "You turned the wrench too fast, so it slipped and the pipe sprayed you. Wait a moment between turns, at a steady pace.";
+else if (last_caught == "pipe_sprays") how = "You turned the wrench the wrong way, so it slipped and the pipe sprayed you. Turn it " + (pipes_clockwise() ? "clockwise" : "counterclockwise") + ", one quarter at a time.";
 else if (last_caught == "floor_breakers") how = "You fell into a floor breaker. Open the corridor with a hand before you reach it, then rebuild the hole with alternating hands.";
 else if (last_caught == "vehicles") how = "A " + (last_caught_kind == "" ? "car" : last_caught_kind) + " hit you. Shoot it while it's in your lane, or switch lanes after its last move so it drives past.";
 else if (last_caught == "vehicle_shots") how = "A " + (last_caught_kind == "" ? "car" : last_caught_kind) + " shot you. Step out of its lane when it fires, then shoot it while it's in yours.";
@@ -116,6 +119,7 @@ if (kind == "fake_doors") return "A fake door has appeared. It won't open, so br
 if (kind == "real_doors") return "A real door has appeared. Use a key from your inventory to unlock it, then open it with a hand.";
 if (kind == "keys") return "A key has appeared" + where + ". Move into its lane and use a hand to grab it.";
 if (kind == "floor_breakers") return "A floor breaker has appeared. Open the corridor with a hand before you reach it, then rebuild the hole with alternating hands.";
+if (kind == "pipes") return "A pipe has appeared. Grab the wrench with a hand during its countdown, then turn it " + (pipes_clockwise() ? "clockwise" : "counterclockwise") + " at a steady pace.";
 if (kind == "vehicles") return "A " + animal + " has appeared" + where + ". Shoot it while it's in your lane, or switch lanes after its last move so it drives past.";
 if (kind == "aircrafts") return "A " + animal + " has appeared" + where + ". Jump and hit it with your weapons while it's in your lane, and be in another lane when it lands.";
 if (kind == "barriers") return "A barrier has appeared" + where + ". If you're in that lane, switch to another lane before it reaches you.";
@@ -134,6 +138,7 @@ if (practice_choice == "trampolines") return kind.find("trampoline") >= 0;
 if (practice_choice == "real_walls") return kind == "ladders";
 if (practice_choice == "mixed_walls") return kind == "walls" or kind == "ladders";
 if (practice_choice == "fake_doors_and_walls") return kind == "walls" or kind == "fake_doors";
+if (practice_choice == "pipes_reverse") return kind == "pipes";
 return kind == practice_choice;
 }
 void practice_hint(const string&in kind, int lane, double x, const string&in animal = "")

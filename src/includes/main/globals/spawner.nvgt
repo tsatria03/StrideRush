@@ -261,9 +261,9 @@ if (type != "" and spawn_only == "all" and random(1, 100) <= combo_percent() and
 return type;
 }
 bool practice_mix_door_next = false; // mixed obstacles: the key was just placed, so its real door comes next
-// The kinds mixed obstacles picks from, each once, those the current environment has sounds for (17 at most, with floor breakers, vehicles and aircrafts).
+// The kinds mixed obstacles picks from, each once, those the current environment has sounds for (18 at most, with floor breakers, pipes, vehicles and aircrafts).
 // Its kinds that need only their own sounds; practice_env_ok() (practice.nvgt) reads them too, so the mix only moves where one of them is.
-string[] practice_mix_plain = {"hazards", "spikes", "mines", "projectiles", "force_fields", "animals", "insects", "walls", "fake_doors", "barriers", "winds", "trampolines", "floor_breakers", "vehicles", "aircrafts"};
+string[] practice_mix_plain = {"hazards", "spikes", "mines", "projectiles", "force_fields", "animals", "insects", "walls", "fake_doors", "barriers", "winds", "trampolines", "floor_breakers", "pipes", "vehicles", "aircrafts"};
 string[] practice_mix_kinds()
 {
 string[] kinds;
