@@ -1,4 +1,11 @@
 New in 4.0.
+Made it so when the wrench slips on a pipe, the turn you were partway through starts over from its first press, while the full turns you already made stay done.
+Added a pipes section to modes.ini, where you can change how many turns each level's pipes take, how much a spray and a burst hurt, and how long the wrench stays still after a slip.
+Added pipes to free runs, from add obstacles in the console, and the autopilot now fixes pipes too.
+Added a pipe helper to the player shop's helpers, which grabs the wrench and screws in pipes for you while it's on, and both master helpers now do its job too.
+Added pipes fixed, wrench slips and times hit by burst pipes to your statistics, along with 11 achievements for pipes.
+Added two practice choices after floor breakers, pipes and pipes, reverse, which turn the wrench clockwise and counterclockwise, and which you can be shown how to do first like any other.
+Added pipes, leaking across the whole belt, which you fix by grabbing the wrench with either hand during the countdown and turning it clockwise with the arrows at a steady pace, or the other way in hardcore runs, while a wrong or rushed turn sprays you with water and a pipe you stall on or run into bursts in your face.
 Made it so the practice choice for walking in rhythm on an empty belt is now just called rhythmic steps.
 Added cats to the animals, with their own calls, which you scare away with a clap like birds and dogs.
 Made it so hardcore runs no longer play the warning notes before each obstacle, so you have to time everything by its own sounds, which you can change in modes.ini.
