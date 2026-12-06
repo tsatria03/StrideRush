@@ -159,7 +159,7 @@ wait_for_pool(p); // the blow's hit, if it's still going
 in a free run, what caught you comes again (free_requeue()). */
 if (no_deaths())
 {
-if (free_run and last_caught != "belt_fall" and last_caught != "stumble" and last_caught != "trip") free_requeue(last_caught == "hazard_ledge" ? "hazards" : (last_caught == "floor_breaker_ledge" ? "floor_breakers" : last_caught)); // freebelt.nvgt; a slip sends back what you slipped into, and your own steps send nothing (steps.nvgt)
+if (free_run and last_caught != "belt_fall" and last_caught != "stumble" and last_caught != "trip") free_requeue(last_caught == "hazard_ledge" ? "hazards" : (last_caught == "floor_breaker_ledge" ? "floor_breakers" : (last_caught == "pipe_sprays" ? "pipes" : last_caught))); // freebelt.nvgt; a slip sends back what you slipped into, a spray its pipe, and your own steps send nothing (steps.nvgt)
 }
 else
 {

@@ -91,7 +91,7 @@ Q16 (Claude): entries 1, 3 and 7 reworded for the burst (below), 2, 4, 5 and 6 u
 - Safety net: not for pipes (a burst is a blow, not a fall).
 - Achievements (206 to 217): pipes_fixed lifetime Leak Stopper 10, Plumber 100, Master Plumber 500; session Tight Seal 3, Pipe Dream 5, Watertight 10; caught_pipes lifetime Burst Main 10, Flood Zone 100, Waterlogged 500; wrench_slips lifetime Slippery Grip 50, Soaked to the Bone 500.
 
-## Entries (4.0, 3 to 10 of 20)
+## Entries (4.0, 4 to 12 of 20)
 
 1. Added pipes, leaking across the whole belt, which you fix by grabbing the wrench with either hand during the countdown and turning it clockwise with the arrows at a steady pace, or the other way in hardcore runs, while a wrong or rushed turn sprays you with water and a pipe you stall on or run into bursts in your face.
 2. Added a pipes practice choice after floor breakers, which you can be shown how to do first like any other.
@@ -100,6 +100,7 @@ Q16 (Claude): entries 1, 3 and 7 reworded for the burst (below), 2, 4, 5 and 6 u
 5. Added pipes to free runs, from add obstacles in the console, and the autopilot now fixes pipes too.
 6. Added 11 achievements for pipes.
 7. Added a pipes section to modes.ini, where you can change how many turns each level's pipes take, how much a spray and a burst hurt, and how long the wrench stays still after a slip.
+8. Made it so when the wrench slips on a pipe, the turn you were partway through starts over from its first press, while the full turns you already made stay done.
 
 ## Section plan (SETTLED 2026-12-06)
 
@@ -130,3 +131,8 @@ Q18 (Claude): the chain floor breakers, pipes, pipes reverse, barriers: floor br
 A18 (dev): "yes that works." Section 2 BUILT (2026-12-06): practice_choices gains "pipes" and "pipes_reverse" after floor_breakers (26 in every parallel list), practice_noun "pipes, reverse", practice_pipes_check() (saved, run after the fake doors and walls check), practice_spawn_id and practice_trap_type map pipes_reverse to pipes, pipes in practice_mix_plain, pipes_clockwise() fixed by the two choices, the pipes hint and two death lines (burst, spray) saying the run's direction; a clean pass is a fix with no slip on that pipe (screw_slipped, checked in stat_add(), so the statistics count every fix while practice, the demo and timed runs count only clean ones); stat_keys pipes_fixed, caught_pipes, wrench_slips; statistics lines pipes fixed, times hit by burst pipes, wrench slips; pipes_fixed in timed_pass_stats.
 The dev: "Please add that." Practice death lines for a spray now say which slip: last_caught_kind "rushed" ("You turned the wrench too fast...") or "wrong" ("You turned the wrench the wrong way... Turn it clockwise/counterclockwise, one quarter at a time.").
 Section 2 TESTED (2026-12-06): the practice menu, pipes (clean passes only), pipes reverse with the death lines, statistics, mixed obstacles and the real locks after the temporary unlock came out.
+
+Section 3 BUILT (2026-12-06): free_obstacle_ids, names and singulars gain pipes (traps tab, between mines and projectiles), the console's removal clears them, and a no-deaths free run sends back the pipe that sprayed you (pipe_sprays to pipes in free_requeue()). The autopilot grabs the wrench in the countdown (ap_cue_due "pipe") and, at a pipe, makes one roll a turn (ap_does("screw", false)) once ladder_rung_min_time() + ap_hand_pace has passed and any slip cooldown is over: the next turn the run's way round (pipes_clockwise()), or on a fumble the opposite direction, a real slip. The practice demo needs nothing more: it shows pipes through the autopilot, and step_check() doesn't run the demo's hand-over while you're held.
+Section 3 TESTED (2026-12-06): free runs and the autopilot, and the practice demo for pipes and pipes, reverse.
+The dev (after section 3 tested): "Would it be more realistic if a pipe reset if you messed up? ... Shouldn't it reset the screw so you need to press up again?" Claude: reset the current full turn (finished turns kept) or the whole pipe; recommended the current turn. The dev: "It should reset the current turn." Built: screw_turn_start; a slip drops the partial turn and expects its first direction again. The autopilot follows through screw_last_dir.
+The turn reset passed. The dev: "make this a seprat entry in the dock section". Entry 8 added to the list (4.0 at 12 of 20 once section 6 writes them).

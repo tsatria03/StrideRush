@@ -219,8 +219,9 @@ best = ahead;
 best_lane = lane;
 }
 /* The hands, at most one press every ap_hand_gap ms, through hand_press() as your keys go: climbing a ladder or
-rebuilding a floor breaker with alternating hands at a steady pace (ap_hand_pace past the fastest allowed), grabbing a
-ladder, opening a floor breaker's corridor, a force field's switch, unlocking a real door with a key and opening it,
+rebuilding a floor breaker with alternating hands at a steady pace (ap_hand_pace past the fastest allowed), turning a
+pipe's wrench the run's way round at that pace through pipe_turn(), a fumble turning it the wrong way so the wrench
+slips, grabbing a ladder, opening a floor breaker's corridor, taking a pipe's wrench, a force field's switch, unlocking a real door with a key and opening it,
 picking up an item in your lane, and clapping an animal away, but never with an insect about, which a clap provokes.
 A fake door, or a real one it has no key for, is never touched, since a hand on it would only jam or be denied, and
 while one is in reach it picks nothing up either, since the door would take the press. */
@@ -236,6 +237,17 @@ return;
 if (repairing)
 {
 if (!helper_working("floor_helper") and (repair_laid == 0 or runtimer.elapsed - repair_last_at >= ladder_rung_min_time() + ap_hand_pace) and ap_does("repair")) hand_press(repair_last_hand == 1, repair_last_hand != 1);
+return;
+}
+// At a pipe: one roll per turn, once the pace allows it and any slip has settled (pipe.nvgt).
+if (screwing)
+{
+if (placing or runtimer.elapsed < screw_slip_until) return;
+if (screw_turns > 0 and runtimer.elapsed - screw_last_at < ladder_rung_min_time() + ap_hand_pace) return;
+int step = pipes_clockwise() ? 1 : 3; // the run's way round (hardcore.nvgt)
+int next_dir = screw_last_dir < 0 ? 0 : (screw_last_dir + step) % 4;
+if (ap_does("screw", false)) pipe_turn(next_dir);
+else pipe_turn((next_dir + 2) % 4); // a fumble: the wrench turned the wrong way, and it slips
 return;
 }
 if (ap_hand_timer.elapsed < ap_hand_gap) return;
@@ -270,6 +282,11 @@ for (uint i = 0; i < floor_breakers.length(); i++)
 {
 floor_breaker@ f = floor_breakers[i];
 if (@f != null and !f.spent and !f.opened and me.x >= hand_window_start(f.x, f.countdown_start) and f.x - me.x >= 1 and ap_cue_due("floor", f.x, hand_window_start(f.x, f.countdown_start), f.x - 1)) press = true;
+}
+for (uint i = 0; i < pipes.length(); i++)
+{
+pipe@ pp = pipes[i];
+if (@pp != null and !pp.spent and !pp.grabbed and me.x >= hand_window_start(pp.x, pp.countdown_start) and pp.x - me.x >= 1 and ap_cue_due("pipe", pp.x, hand_window_start(pp.x, pp.countdown_start), pp.x - 1)) press = true;
 }
 forcefield@ field = forcefield_in_reach();
 if (@field != null and ap_cue_due("field", field.x, hand_window_start(field.x, field.countdown_start), field.x - 1)) press = true;

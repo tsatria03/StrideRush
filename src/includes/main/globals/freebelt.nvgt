@@ -106,9 +106,9 @@ bool free_door_next = false; // a real door's key was just placed, so the door c
 int free_door_hp = 0;
 int free_hp_next = 0; // the next placed breakable obstacle's set health, or 0
 // Each group's kinds, alphabetical by their spoken names, with their singulars.
-const string[] free_obstacle_ids = {"aircrafts", "animals", "barriers", "combinations", "fake_doors", "walls", "floor_breakers", "force_fields", "hazards", "insects", "mines", "projectiles", "real_doors", "ladders", "spikes", "trampolines", "vehicles", "winds"};
-const string[] free_obstacle_names = {"aircrafts", "animals", "barriers", "combinations", "fake doors", "fake walls", "floor breakers", "force fields", "hazards", "insects", "mines", "projectiles", "real doors", "real walls", "spikes", "trampolines", "vehicles", "winds"};
-const string[] free_obstacle_singulars = {"aircraft", "animal", "barrier", "combination", "fake door", "fake wall", "floor breaker", "force field", "hazard", "insect", "mine", "projectile", "real door", "real wall", "spike", "trampoline", "vehicle", "wind"};
+const string[] free_obstacle_ids = {"aircrafts", "animals", "barriers", "combinations", "fake_doors", "walls", "floor_breakers", "force_fields", "hazards", "insects", "mines", "pipes", "projectiles", "real_doors", "ladders", "spikes", "trampolines", "vehicles", "winds"};
+const string[] free_obstacle_names = {"aircrafts", "animals", "barriers", "combinations", "fake doors", "fake walls", "floor breakers", "force fields", "hazards", "insects", "mines", "pipes", "projectiles", "real doors", "real walls", "spikes", "trampolines", "vehicles", "winds"};
+const string[] free_obstacle_singulars = {"aircraft", "animal", "barrier", "combination", "fake door", "fake wall", "floor breaker", "force field", "hazard", "insect", "mine", "pipe", "projectile", "real door", "real wall", "spike", "trampoline", "vehicle", "wind"};
 const string[] free_item_ids = {"ammo_packs", "gold_packs", "hand_gliders", "hand_teleporters", "health_potions", "keys", "life_capsules", "steel_shields"};
 const string[] free_item_names = {"ammo packs", "gold packs", "hand gliders", "hand teleporters", "health potions", "keys", "life capsules", "steel shields"};
 const string[] free_item_singulars = {"ammo pack", "gold pack", "hand glider", "hand teleporter", "health potion", "key", "life capsule", "steel shield"};
@@ -328,6 +328,7 @@ else if (type == "walls") destroy_all_walls();
 else if (type == "ladders") destroy_all_ladders();
 else if (type == "fake_doors" or type == "real_doors") destroy_all_doors(); // one list holds both kinds of door
 else if (type == "floor_breakers") destroy_all_floor_breakers();
+else if (type == "pipes") destroy_all_pipes();
 else if (type == "barriers") destroy_all_barriers();
 else if (type == "winds") destroy_all_winds();
 else if (type == "vehicles") destroy_all_vehicles();

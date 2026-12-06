@@ -9,7 +9,8 @@ tight. Its layered countdown (traps/pipes/countdown) runs up to the pipe until y
   clockwise (up, right, down, left), or counterclockwise where pipes_clockwise() says so, by default in hardcore, within ladder_rung_min_time() to ladder_rung_time() of the last. Jumping, crouching,
   lane keys, hands, weapons and inventory do nothing else there.
 - Slipping: a wrong direction, counterclockwise included, or a press sooner than ladder_rung_min_time(): a spray and a
-  blow of pipe_slip_damage. It doesn't count; the direction to press stays the same, and for pipe_slip_cooldown after
+  blow of pipe_slip_damage. The wrench loses its grip, so the full turn you were partway through starts again from its
+  first direction, while full turns already made stay made; and for pipe_slip_cooldown after
   it every press does nothing, so a burst of presses is one spray, not many.
 - Bursting: reaching it without the wrench, or too long before a press: hit and a blow of pipe_burst_damage, its leak
   stops and you run on, the pipe left unfixed.
@@ -33,6 +34,7 @@ bool screwing = false; // held at a pipe with the wrench, from the hold until pl
 pipe@ screw_pipe = null;
 int screw_turns = 0; // good quarter turns so far
 int screw_last_dir = -1; // 0 up, 1 right, 2 down, 3 left; -1 none yet
+int screw_turn_start = -1; // the direction the full turn in progress began with
 double screw_deadline = 0; // on runtimer
 double screw_last_at = 0; // on runtimer, when the last good turn went in
 double screw_slip_until = 0; // on runtimer: presses do nothing until then, after a slip
@@ -121,6 +123,7 @@ screwing = true;
 @screw_pipe = pp;
 screw_turns = 0;
 screw_last_dir = -1;
+screw_turn_start = -1;
 placing = false;
 screw_slip_until = 0;
 screw_slipped = false;
@@ -163,9 +166,16 @@ if (wrong or rushed)
 {
 screw_slip_until = runtimer.elapsed + pipe_slip_cooldown;
 screw_slipped = true;
+// The full turn in progress is lost: its first direction is the one to press again.
+if (screw_turns % 4 > 0)
+{
+screw_turns -= screw_turns % 4;
+screw_last_dir = (screw_turn_start + 4 - step) % 4;
+}
 slip_wrench(screw_pipe, rushed and !wrong ? "rushed" : "wrong");
 return;
 }
+if (screw_turns % 4 == 0) screw_turn_start = dir; // a new full turn begins
 screw_last_dir = dir;
 screw_turns += 1;
 screw_last_at = runtimer.elapsed;
