@@ -1,12 +1,12 @@
 ####These are the things that need to be finished for future versions of the game.
 
 **Unfinished. Add pipes that you need to screw in to fix water leaks.
-**Unfinished. Disable warning cues for all obstacles in the hardcore mode so players will have to time it right for when they come.
 **Unfinished. Add view session results to the pause menu in rhythmic endless runs and timed runs, showing that run's own results so far.
 **Unfinished. Add deaths by cause to your lifetime statistics, counting what ended your runs, such as hazards, mines or falling off the belt.
 
 ##These are the things that are already finished from earlier versions of the game.
 
+**Finished. Disable warning cues for all obstacles in the hardcore mode so players will have to time it right for when they come.
 **Finished. Add a way to be shown what to do in practice before you try it yourself.
 **Finished. Add a way to sell the items you carry back in the player shop for part of their price.
 **Finished. Add a hardcore option to endless runs, with one life and no life capsules, steel shields or health potions on any level, and records of its own.
