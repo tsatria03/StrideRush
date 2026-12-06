@@ -1,6 +1,6 @@
 ---
 name: project_hardcore_cues_plan
-description: SETTLED (2026-12-05, 4.0, 2 sections): hardcore runs play no obstacle warning cues by default, standard keeps them, a modes.ini pair restores either; Q&A log
+description: COMPLETE (2026-12-05, 4.0's 2nd entry, 2 sections): hardcore runs play no obstacle warning cues by default, standard keeps them, a modes.ini pair restores either; Q&A log
 metadata:
   type: project
 ---
@@ -32,3 +32,4 @@ A3 (dev): "I fully agree." PLAN SETTLED (2026-12-05).
 2. Docs: hardcore_runs.txt.
 
 Section 1 BUILT and TESTED (2026-12-05): warning_cues {1, 0} in tuning.nvgt, warning_cues_on() in hardcore.nvgt, the check first in play_countdown(), modes.ini (284 keys), game_values.txt, the changelog entry (4.0, 2 of 20). The dev played hardcore on every level: no notes, the obstacles' own sounds kept.
+Section 2 BUILT (2026-12-05): hardcore_runs.txt, a What changes line (no countdowns, timing unchanged, clapping still works, learn sounds still plays them) and the modes.ini line naming the notes. PLAN COMPLETE.
