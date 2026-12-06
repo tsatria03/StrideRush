@@ -115,7 +115,7 @@ free_spacing_min_times and free_spacing_max_times: the least milliseconds of flo
 
 Difficulty.
 
-What each level changes, and the values that scale the whole game. Most are lists by level. The four multipliers and warning_cues are two numbers each, the first for standard runs, which is every run that isn't hardcore, and the second for hardcore runs. A level starts at its start time, speeds up to its top step time, and takes its percent of every blow, while its item percent scales how often survival items, slides, trampolines and hand gliders come. hp_spread gives every health that grows with speed, a fake wall's, a fake door's, a vehicle's, an aircraft's or an insect's, some variety around the middle for that speed.
+What each level changes, and the values that scale the whole game. Most are lists by level. The four multipliers, warning_cues and pipe_clockwise are two numbers each, the first for standard runs, which is every run that isn't hardcore, and the second for hardcore runs. A level starts at its start time, speeds up to its top step time, and takes its percent of every blow, while its item percent scales how often survival items, slides, trampolines and hand gliders come. hp_spread gives every health that grows with speed, a fake wall's, a fake door's, a vehicle's, an aircraft's or an insect's, some variety around the middle for that speed.
 
 damage_multipliers: every blow's damage after the level's percent, each from 0.1 to 10.
 difficulty_combo_percents: the percent of obstacles that come as a combination, by level, each from 0 to 100.
@@ -128,6 +128,7 @@ difficulty_unlock_runs: counted runs on a level that open the next one, from 0 t
 gold_multipliers: what a gold pack pays toward the run's own shop, a hardcore run's saved coins getting the standard one, each from 0.1 to 10.
 hp_multipliers: the health of whatever you break with weapons, each from 0.1 to 10.
 hp_spread: the percent a fake wall's, fake door's, vehicle's, aircraft's or insect's health may be above or below the middle for its speed, from 0 to 100.
+pipe_clockwise: which way pipes screw in, 1 clockwise and 0 counterclockwise, each from 0 to 1.
 spacing_multipliers: the plain floor between obstacles, below 1 closer together, each from 0.1 to 10.
 warning_cues: whether the warning notes play in the steps before each obstacle, 1 on and 0 off, each from 0 to 1.
 
@@ -172,6 +173,15 @@ Floor breakers.
 A floor breaker opens a hole across the belt that you rebuild piece by piece with your hands. Both values are lists by level.
 
 floor_pieces_min and floor_pieces_max: the fewest pieces to rebuild a floor breaker, by level, and the most pieces, each number from 1 to 100.
+
+Pipes.
+
+A pipe leaks across the whole belt until you grab the wrench and screw it in, one quarter turn a press. The turn counts are lists by level, each full turn four presses; how long each press may take is the ladder's, from the ladders section.
+
+pipe_burst_damage: the damage of a pipe bursting, from 0 to 10,000.
+pipe_slip_cooldown: milliseconds after a slip when presses do nothing, so pressing fast can't spray you again and again, from 0 to 10,000.
+pipe_slip_damage: the damage of the spray when the wrench slips, from 0 to 10,000.
+wrench_turns_min and wrench_turns_max: the fewest full turns to screw in a pipe, each four presses, by level, and the most full turns, each number from 1 to 25.
 
 Vehicles.
 
@@ -237,7 +247,7 @@ Schedule.
 
 On easy to insane, kinds of obstacles and items join a run one by one as the belt speeds up, while chaos has everything from its first step. Hazards, spikes, mines, health potions, life capsules, steel shields and keys are always there.
 
-schedule_join_times: milliseconds between steps where each kind joins, on easy to insane, for projectiles, force fields, animals, walls, ammo packs, fake doors, hand teleporters, barriers, powerups, slides, winds, trampolines, ladders, floor breakers, vehicles, insects, aircrafts and hand gliders, in that order, each from 10 to 2000.
+schedule_join_times: milliseconds between steps where each kind joins, on easy to insane, for projectiles, force fields, animals, walls, ammo packs, fake doors, hand teleporters, barriers, powerups, slides, winds, trampolines, ladders, floor breakers, vehicles, insects, aircrafts, hand gliders and pipes, in that order, each from 10 to 2000.
 
 Timed runs.
 

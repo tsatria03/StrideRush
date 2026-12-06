@@ -79,10 +79,10 @@ Q16 (Claude): entries 1, 3 and 7 reworded for the burst (below), 2, 4, 5 and 6 u
 - A new obstacle type "pipes" (obstacle_types), belt-wide; joins at step time 250 in schedule_types, chaos from the start; not in combinations; carried() passes it harmlessly. Its countdown plays as any obstacle's (play_countdown(), so not in hardcore by default).
 - Grab: a hand press, either hand, in its hand window (hand_window_start()), playing grab. Reaching the pipe without grabbing is a burst.
 - Hold: once grabbed, the belt holds you on the step before it (as a floor breaker's edge); jump, duck, lanes, weapons and items do nothing there.
-- Screw: directions read from actions: up jump, down duck, left lane_left, foot_left or hand_left, right lane_right, foot_right or hand_right. The first press, any direction, within ladder_rung_time() of the hold; each after it the next clockwise (up, right, down, left) within ladder_rung_min_time() to ladder_rung_time() of the last (by level, easy's in practice and debug). Each good press plays a random screw and is one quarter turn; wrench_presses_min=3,4,4,5,6 to wrench_presses_max=4,5,6,6,8 (random per pipe by level).
+- Screw: directions read from actions: up jump, down duck, left lane_left, foot_left or hand_left, right lane_right, foot_right or hand_right. The first press, any direction, within ladder_rung_time() of the hold; each after it the next clockwise (up, right, down, left) within ladder_rung_min_time() to ladder_rung_time() of the last (by level, easy's in practice and debug). Each good press plays a random screw and is one quarter turn; wrench_turns_min=1,2,2,3,3 to wrench_turns_max=2,3,4,4,5 full turns (random per pipe by level), four presses each; pipe_slip_cooldown=500 after a slip.
 - Slip: a counterclockwise or other wrong direction, or a press under ladder_rung_min_time(): a random spray, pipe_slip_damage=25 through take_damage(); not counted, the arrow to press stays the same.
 - Burst: no press within ladder_rung_time() (first or later), or reaching it ungrabbed: hit, pipe_burst_damage=50 through take_damage(), the loop stops, you run on, the pipe spent unfixed.
-- Fixed: place1, wait, place2, wait, place3, each wait place_gap_time=280 scaled by current_step_time() over the run's start step time; the hold ends after place3.
+- Fixed: one place clip, played through; the hold ends when it finishes (no timer).
 - [pipes] in modes.ini: wrench_presses_min, wrench_presses_max, pipe_slip_damage, pipe_burst_damage, place_gap_time; [schedule] gains pipes; [helpers] gains pipe_helper=0:false.
 - Statistics: pipes_fixed (practice goal), wrench_slips, caught_pipes (times hit by burst pipes).
 - Practice: "pipes" after floor_breakers in practice_choices; floor breakers' passes open it, its passes open barriers; a clean pass is a pipe fixed with no slip; hints and the demo as the other choices.
@@ -93,13 +93,13 @@ Q16 (Claude): entries 1, 3 and 7 reworded for the burst (below), 2, 4, 5 and 6 u
 
 ## Entries (4.0, 3 to 10 of 20)
 
-1. Added pipes, leaking across the whole belt, which you fix by grabbing the wrench with either hand during the countdown and turning it clockwise with the arrows at a steady pace, while a wrong or rushed turn sprays you with water and a pipe you stall on or run into bursts in your face.
+1. Added pipes, leaking across the whole belt, which you fix by grabbing the wrench with either hand during the countdown and turning it clockwise with the arrows at a steady pace, or the other way in hardcore runs, while a wrong or rushed turn sprays you with water and a pipe you stall on or run into bursts in your face.
 2. Added a pipes practice choice after floor breakers, which you can be shown how to do first like any other.
 3. Added pipes fixed, wrench slips and times hit by burst pipes to your statistics.
 4. Added a pipe helper to the player shop's helpers, which grabs the wrench and screws in pipes for you while it's on, and both master helpers now do its job too.
 5. Added pipes to free runs, from add obstacles in the console, and the autopilot now fixes pipes too.
 6. Added 11 achievements for pipes.
-7. Added a pipes section to modes.ini, where you can change how many presses each level's pipes take, how much a spray and a burst hurt, and how quickly a fixed pipe settles into place.
+7. Added a pipes section to modes.ini, where you can change how many turns each level's pipes take, how much a spray and a burst hurt, and how long the wrench stays still after a slip.
 
 ## Section plan (SETTLED 2026-12-06)
 
@@ -109,3 +109,16 @@ Q16 (Claude): entries 1, 3 and 7 reworded for the burst (below), 2, 4, 5 and 6 u
 4. The pipe helper and the master helpers. Entry 4.
 5. The 11 achievements. Entry 6.
 6. Docs: pipes.txt (new), practice_runs, statistics, player_shop, free_runs, autopilot, game_values (generated), the todo list's finished section.
+
+Section 1 BUILT (2026-12-06): game/pipe.nvgt (screwing, pipe_input() first among the frame's inputs, pipe_turn() for the autopilot to call, pipe_update(), pipe_check(), burst_pipe(), slip_wrench()); screwing joins repairing in every hold check (autopilot, inventory, weapons, steps, lane, player, game); hand_press(): nothing while screwing, grab_pipe() after floor breakers; pipepool, destroy_all_pipes(), obstacle_types, place_obstacle(), schedule (250, last), debug shields; end causes "pipes" and "pipe_sprays"; [pipes] (289 keys); entries 1 and 7 (4.0 at 5 of 20).
+The dev (2026-12-06): "Please take the change log entries out. YOu were supposed to save that for the docks section." Entries 1 and 7 removed; all seven go in section 6.
+The dev (testing section 1): "Please add a 500ms cooldown for screwing pipes. RIght now I'm able to spam the screwing keys, and therefore I can keep getting sprayed". Claude: the ladder's too-fast check is the same ladder_rung_min_time() pipes use, but a ladder's rush ends the climb, while a slip lets you carry on, so presses repeat; proposed presses doing nothing for 500 ms after a slip. The dev: "Yes. Add the 500ms cooldown. And the config value." Built: pipe_slip_cooldown=500 in [pipes] (290 keys), screw_slip_until in pipe.nvgt. The burst deadline keeps running through it.
+Test 1 (a clean fix) passed. The dev: "Please make it so the min screws is 4, not 3". wrench_presses_min is now 4,4,4,5,6 (easy always 4, one full turn).
+The dev (after test 2, slips and the cooldown, passed): "I feel like having 4 quarter screws, aka 1 full turn is way too easy, especially when you can do it super fast." Full turns now, four presses each. Claude proposed easy 2 to 4 up to chaos 4 to 6 with the shortest holds (chaos up to 9.6 s); the dev: "easy can be between 1 and 2 turns". Claude: wrench_turns_min=1,2,2,3,3 and wrench_turns_max=2,3,4,4,5 (chaos at least 4.8 to 8 s). The dev: "Yes. Of course." Built: wrench_presses_* renamed wrench_turns_* (1 to 25), presses = turns * 4.
+The dev (2026-12-06): "hardcore will require you to screw the pipes in reverse order. The turns will be the same otherwise." So in a hardcore run the next press is counterclockwise (up, left, down, right), and clockwise is the slip.
+Q17 (Claude): a standard and hardcore pair in [difficulty], beside warning_cues: pipe_clockwise=1,0 (1 clockwise, 0 counterclockwise), the same 0 to 1 ints kind, so players can change either; the autopilot and the pipe helper follow it. Recommended.
+A17 (dev): "That works." Built: pipe_clockwise {1, 0} in tuning.nvgt and [difficulty], pipes_clockwise() in hardcore.nvgt, pipe_turn() stepping +1 or +3. The autopilot (section 3) and the pipe helper (section 4) read pipes_clockwise().
+The dev: the hardcore reverse merges into another entry. Claude: entry 1, adding "or the other way in hardcore runs"; entry 7 stays (pipe_clockwise lives in [difficulty], not the pipes section). The dev: "yes". hardcore_runs.txt gets a line in section 6.
+Test 3 (bursts) passed. The dev: "I also deleted the place sounds. Now we only have 1 true place sound. Please get rid of the custom timers you put for it. YOu can just make it play the full length of the new sound." Built: place.ogg plays once, the hold ends when pipepool says it has stopped; place_gap_time and place_gap() removed; entry 7 now ends "how long the wrench stays still after a slip".
+Test 5 (hardcore counterclockwise) passed. The dev: "please add an option in practice runs for reverse pipes. It should be pipes, and pipes, reverse." For section 2: two practice choices, "pipes" (clockwise) and "pipes, reverse" (counterclockwise, whatever pipe_clockwise says); the chain and the entry wording to settle then. Also asked, outside this plan: "rename rhythmic steps, empty to just say rhythmic steps" (done, with its own entry).
+Test 6 (W, D, S, A and the new grab1-2 and hit1-2 clips) passed; the rename showed correctly. The dev: "when it bursts, it blasts water in your face, but the sounds have a much bigger impact compared to the spraying sounds." For pipes.txt: a slip is a spray, a burst a much bigger blast of water in your face. Sounds now: spawn1-2, loop1-2, grab1-2, screw1-2, spray1-3, hit1-2, place. Section 1 TESTED (2026-12-06).
