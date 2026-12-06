@@ -26,7 +26,7 @@ runs; session_new_best marks the last run as having set its level's best, for it
 classic_best_<level> and session_new_best. */
 int[] classic_best = {0, 0, 0, 0, 0};
 bool session_new_best = false;
-// Which kind caught you, where a type has kinds: "real" or "fake" for doors, "bird" or "dog" for animals, for the practice death dialog.
+// Which kind caught you, where a type has kinds: "real" or "fake" for doors, "bird", "cat" or "dog" for animals, for the practice death dialog.
 string last_caught_kind = "";
 
 int64 stat_value(dictionary@ stats, const string&in key)

@@ -238,7 +238,7 @@ learn_sort_sounds(cues.sounds);
 if (cues.sounds.length() > 0) place.subs.insert_last(cues); // only with a countdown in it
 learn_category obstacles("traps");
 for (uint i = 0; i < types.length(); i++) obstacles.subs.insert_last(learn_folder_category(learn_type_name(types[i]), env_root + "traps/" + types[i] + "/general", ""));
-// npc inside traps, as its folder is (traps/npc): the npc kinds, animals split into birds and dogs.
+// npc inside traps, as its folder is (traps/npc): the npc kinds, animals split into birds, cats and dogs.
 learn_category npc("npc");
 for (uint i = 0; i < npcs.length(); i++) npc.subs.insert_last(learn_folder_category(learn_type_name(npcs[i]), type_path(env_root, npcs[i]) + "general", ""));
 learn_sort_categories(npc.subs);
@@ -250,7 +250,7 @@ for (uint i = 0; i < moves.length(); i++) transitions.subs.insert_last(learn_fol
 learn_sort_categories(transitions.subs);
 if (transitions.subs.length() > 0) place.subs.insert_last(transitions);
 /* Transports, as their folder is: each transport type the game knows (transport_types), such as vehicles, a kind of
-its own per folder (cars), each kind's themes inside, like animals' birds and dogs. */
+its own per folder (cars), each kind's themes inside, like animals' birds, cats and dogs. */
 learn_category transports("transports");
 for (uint i = 0; i < transport_types.length(); i++)
 {
@@ -382,7 +382,7 @@ if (variant_descriptions and cat.sounds[index].files.length() > 1) label += ". T
 return label;
 }
 /* The category for the folders under path. A folder holding sound files is a theme, and its sounds join this list. A
-folder holding only more folders is a group of its own, its own category: animals' birds and dogs, vehicles' cars, so a
+folder holding only more folders is a group of its own, its own category: animals' birds, cats and dogs, vehicles' cars, so a
 new kind, or any grouped folder later, gets its own menu. kind picks the weapon swaps ("artillery" or "melee"). */
 learn_category@ learn_folder_category(const string&in name, const string&in path, const string&in kind)
 {

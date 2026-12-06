@@ -1,5 +1,5 @@
 /* Animals: a belt-wide trap that only a clap clears. Each theme folder in game/environments/<env>/traps/npc/animals/general is a
-kind (birds, dogs), and each folder inside a kind is one animal. An animal plays its spawn clip at its tile, then its
+kind (birds, cats, dogs), and each folder inside a kind is one animal. An animal plays its spawn clip at its tile, then its
 loop (every theme has its own call), with the layered animals countdown. Clapping (both hands together, with nothing
 else for the hands to do) inside its hand window, the same window as a force field's switch, scares the nearest animal
 away: a random scare clip at its tile (scare, not flight, since not every animal flies), and its loop stops. Reaching
@@ -25,13 +25,11 @@ int loopslot = -1;
 animal@[] animals(0);
 
 /* countdown comes from the spawner like any trap's; it sets the countdown and the clap window. kind is the random kind
-folder the spawner picked (birds, dogs and so on), so every kind gets an equal share however many animals it has; the
-"animals, birds" and "animals, dogs" debug options force
-theirs. Then one animal of that kind is picked, and its theme is the path below the animal folder ("dogs/dog2"). */
+folder the spawner picked (birds, cats, dogs and so on), so every kind gets an equal share however many animals it has;
+an "animals, <kind>" debug option, spawn_only "animals_" plus the kind folder, forces its own. Then one animal of that kind is picked, and its theme is the path below the animal folder ("dogs/dog2"). */
 void spawn_animal(double bx, string kind, int countdown)
 {
-if (spawn_only == "animals_birds") kind = "birds";
-else if (spawn_only == "animals_dogs") kind = "dogs";
+if (spawn_only.find_first("animals_") == 0) kind = spawn_only.substr(8); // "animals_cats" is cats
 string[] kinds_animals = get_pack_sound_folders(animal_folder(current_env) + kind + "/*");
 if (kinds_animals.length() == 0) return; // no animals of that kind
 practice_hint("animals", -1, bx, animal_singular(kind)); // "birds" says "A bird has appeared." (practice_hints.nvgt)

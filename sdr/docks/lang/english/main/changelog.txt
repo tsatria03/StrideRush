@@ -1,4 +1,5 @@
 New in 4.0.
+Added cats to the animals, with their own calls, which you scare away with a clap like birds and dogs.
 Made it so hardcore runs no longer play the warning notes before each obstacle, so you have to time everything by its own sounds, which you can change in modes.ini.
 Made it so the setting to show clear options in menus is now off by default, for new players and after you reset your settings.
 New in 3.9.

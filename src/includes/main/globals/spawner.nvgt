@@ -144,8 +144,8 @@ next_type = keys_available() ? "keys" : "";
 next_countdown = next_type == "" ? 0 : countdown_steps();
 return true;
 }
-// "animals, birds" and "animals, dogs": every spawn an animal of that kind (spawn_animal() picks it).
-if (spawn_only == "animals_birds" or spawn_only == "animals_dogs")
+// "animals, birds", "animals, cats" and every other kind: every spawn an animal of that kind (spawn_animal() picks it).
+if (spawn_only.find_first("animals_") == 0)
 {
 next_type = "animals";
 next_countdown = countdown_steps();
