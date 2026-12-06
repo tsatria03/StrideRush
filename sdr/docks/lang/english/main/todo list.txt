@@ -2,12 +2,12 @@
 
 **Unfinished. Add mini bonus rounds where you go at top speed, and collect as many items as you can for up to 30 seconds.
 **Unfinished. Add password protected doors that you must type codes in order to pass. A slip of paper with the code is required.
-**Unfinished. Add pipes that you need to screw in to fix water leaks.
 **Unfinished. Add view session results to the pause menu in rhythmic endless runs and timed runs, showing that run's own results so far.
 **Unfinished. Add deaths by cause to your lifetime statistics, counting what ended your runs, such as hazards, mines or falling off the belt.
 
 ##These are the things that are already finished from earlier versions of the game.
 
+**Finished. Add pipes that you need to screw in to fix water leaks.
 **Finished. Disable warning cues for all obstacles in the hardcore mode so players will have to time it right for when they come.
 **Finished. Add a way to be shown what to do in practice before you try it yourself.
 **Finished. Add a way to sell the items you carry back in the player shop for part of their price.
