@@ -264,6 +264,14 @@ timed_unlock_runs: timed runs on a level that open the next one, from 0 to 1000.
 timed_warn_rearm_seconds: seconds the clock must climb above a warning before it can play again, from 1 to 3600.
 timed_warn_seconds: seconds left on the clock when a warning plays, five numbers, highest first, each from 1 to 3600.
 
+Obstacle passes.
+
+The sound you hear for every obstacle you pass starts at its normal pitch and climbs steadily the longer you keep passing them, until it reaches its cap, and comes down a little every time something catches you, then climbs on from there. It never climbs in a practice run.
+
+hit_pitch_drop: cents it comes down each time you're caught, 1200 back to normal and 0 never, from 0 to 1200.
+pass_pitch_cap: cents the pass sound rises at most, 1200 an octave and 0 flat, from 0 to 1200.
+pass_pitch_time: milliseconds of passing obstacles to reach that rise, from 1000 to 3,600,000.
+
 Practice.
 
 Practice runs, where you drill one obstacle at a time, the counts that open the next ones, and how often rhythmic practice cheers you on.
