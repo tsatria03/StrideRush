@@ -117,10 +117,10 @@ rhythm_grace_spent = false;
 clear_rhythm_pace();
 }
 /* Stepping pauses in the air (a jump or a trampoline flight), crouched, on a slide or a glide, carried through a real
-door, on a ladder, repairing a floor breaker, and standing still in a free run; the belt carries you as before. */
+door, on a ladder, repairing a floor breaker, screwing in a pipe, and standing still in a free run; the belt carries you as before. */
 bool rhythm_paused()
 {
-return !is_grounded() or is_ducked() or sliding or door_moving or climbing or repairing or free_standing();
+return !is_grounded() or is_ducked() or sliding or door_moving or climbing or repairing or screwing or free_standing();
 }
 /* Every run frame, before step_check(): a trip's lock running out, a slip's drag starting, a missed beat, then the feet.
 Both feet on one frame count as one step, with the foot that isn't the last one. While stepping is paused, presses do

@@ -1,0 +1,263 @@
+/* Pipes: a belt-wide leak you screw back in with a wrench. Sounds from game/environments/<env>/traps/pipes/general/<theme>:
+spawn (one of spawn1 and spawn2) as it appears, its leak loop (one of loop1 and loop2) as you near it, grab as you take the
+wrench, a screw at random for each good turn, a spray at random when the wrench slips, hit when it bursts, and place once it's
+tight. Its layered countdown (traps/pipes/countdown) runs up to the pipe until you grab.
+- Grabbing: a hand press, either hand, in its hand window (hand_window_start()) takes the wrench. You run on to the step
+  before the pipe, where the belt holds you (step_check() waits while screwing).
+- Screwing: wrench_turns_min to wrench_turns_max full turns by level, four presses each, a quarter turn a press, read from the direction
+  actions (pipe_direction()): the first any direction within ladder_rung_time() of reaching it, each after it the next
+  clockwise (up, right, down, left), or counterclockwise where pipes_clockwise() says so, by default in hardcore, within ladder_rung_min_time() to ladder_rung_time() of the last. Jumping, crouching,
+  lane keys, hands, weapons and inventory do nothing else there.
+- Slipping: a wrong direction, counterclockwise included, or a press sooner than ladder_rung_min_time(): a spray and a
+  blow of pipe_slip_damage. It doesn't count; the direction to press stays the same, and for pipe_slip_cooldown after
+  it every press does nothing, so a burst of presses is one spray, not many.
+- Bursting: reaching it without the wrench, or too long before a press: hit and a blow of pipe_burst_damage, its leak
+  stops and you run on, the pipe left unfixed.
+- Fixed: place plays, and the belt lets you go once it has finished.
+- On a slide or a good trampoline's flight it passes harmlessly (carried()). Not in combinations.
+Same entity pattern as the other traps: null-slot removal, reused slots, and only destroy_all_pipes() shrinks the array. */
+sound_pool pipepool;
+class pipe
+{
+double x; // the pipe's tile; you're held on the one before
+string theme;
+string env;
+int presses; // the quarter turns it needs, four for each full turn picked at spawn
+double countdown_start;
+bool grabbed = false;
+bool spent = false;
+int loopslot = -1;
+}
+pipe@[] pipes(0);
+bool screwing = false; // held at a pipe with the wrench, from the hold until place finishes or a burst
+pipe@ screw_pipe = null;
+int screw_turns = 0; // good quarter turns so far
+int screw_last_dir = -1; // 0 up, 1 right, 2 down, 3 left; -1 none yet
+double screw_deadline = 0; // on runtimer
+double screw_last_at = 0; // on runtimer, when the last good turn went in
+double screw_slip_until = 0; // on runtimer: presses do nothing until then, after a slip
+bool placing = false; // tight, and its place clip still playing
+int place_slot = -1; // that clip in pipepool
+
+// From reset_player() and cancel_movement(): not at any pipe.
+void reset_screw()
+{
+screwing = false;
+@screw_pipe = null;
+screw_turns = 0;
+screw_last_dir = -1;
+placing = false;
+}
+string pipe_folder(pipe@ pp)
+{
+return trap_folder(pp.env, "pipes") + pp.theme + "/";
+}
+void spawn_pipe(double x, string theme, int countdown)
+{
+pipe pp;
+pp.x = x;
+pp.theme = theme;
+pp.env = current_env;
+int level = scaling_level() < 0 ? 0 : scaling_level(); // easy's turns with no level (difficulty.nvgt)
+pp.presses = random(wrench_turns_min[level], wrench_turns_max[level]) * 4; // whole turns only
+pp.countdown_start = x - countdown;
+pipepool.play_2d(get_pack_sound(pipe_folder(pp) + "*spawn*"), 0, me.x, 0, x, false);
+pp.loopslot = pipepool.play_2d(get_pack_sound(pipe_folder(pp) + "*loop*"), 0, me.x, 0, x, true); // one of the loops, kept for its whole life
+for (uint i = 0; i < pipes.length(); i++)
+{
+if (@pipes[i] == null)
+{
+@pipes[i] = pp;
+return;
+}
+}
+pipes.insert_last(pp);
+}
+/* From hand_press(): a hand press in a pipe's window takes the wrench (the nearest, if ever two). Taken while already
+standing before it, the screwing starts at once. True if one was grabbed, so the press does nothing else. */
+bool grab_pipe()
+{
+pipe@ target = null;
+for (uint i = 0; i < pipes.length(); i++)
+{
+if (@pipes[i] == null) continue;
+pipe@ pp = pipes[i];
+if (pp.spent or pp.grabbed or me.x < hand_window_start(pp.x, pp.countdown_start) or pp.x - me.x < 1) continue;
+if (@target == null or pp.x < target.x) @target = pp;
+}
+if (@target == null) return false;
+target.grabbed = true;
+pipepool.play_stationary(get_pack_sound(pipe_folder(target) + "*grab*"), false);
+if (me.x == target.x - 1) start_screw(target);
+return true;
+}
+// Runs once per step, right after the move: before a grabbed pipe the belt holds you; reaching one ungrabbed bursts it.
+void pipe_check()
+{
+for (uint i = 0; i < pipes.length(); i++)
+{
+if (@pipes[i] == null) continue;
+pipe@ pp = pipes[i];
+if (!pp.spent and carried() and (me.x == pp.x - 1 or me.x == pp.x))
+{
+if (me.x == pp.x) pp.spent = true; // past it on a slide or a flight: it passes harmlessly
+continue;
+}
+if (!pp.spent and pp.grabbed and me.x == pp.x - 1 and !screwing) start_screw(pp);
+else if (!pp.spent and me.x == pp.x)
+{
+burst_pipe(pp); // you ran into it without the wrench
+if (!running) return;
+}
+if (me.x > pp.x + spawn_distance()) remove_pipe(i);
+}
+}
+void start_screw(pipe@ pp)
+{
+cancel_movement(); // off the ground or crouched, you're at the pipe now
+screwing = true;
+@screw_pipe = pp;
+screw_turns = 0;
+screw_last_dir = -1;
+placing = false;
+screw_slip_until = 0;
+screw_deadline = runtimer.elapsed + ladder_rung_time();
+screw_last_at = runtimer.elapsed;
+}
+/* The direction pressed this frame, from the actions: 0 up (jump), 1 right (lane, foot or hand right), 2 down (duck),
+3 left (lane, foot or hand left); -1 for none, or more than one at once, which does nothing. Each action is read once. */
+int pipe_direction()
+{
+bool up = controls.action_triggered("jump");
+bool down = controls.action_triggered("duck");
+bool lane_l = controls.action_triggered("lane_left"), foot_l = controls.action_triggered("foot_left"), hand_l = controls.action_triggered("hand_left");
+bool lane_r = controls.action_triggered("lane_right"), foot_r = controls.action_triggered("foot_right"), hand_r = controls.action_triggered("hand_right");
+bool left = lane_l or foot_l or hand_l, right = lane_r or foot_r or hand_r;
+int count = (up ? 1 : 0) + (right ? 1 : 0) + (down ? 1 : 0) + (left ? 1 : 0);
+if (count != 1) return -1;
+if (up) return 0;
+if (right) return 1;
+if (down) return 2;
+return 3;
+}
+/* Every run frame, first among the inputs (run_loop()): while screwing, your direction keys turn the wrench, read here so
+nothing else acts on them. Once the place clip has begun, presses do nothing. */
+void pipe_input()
+{
+if (!screwing or !you_play()) return; // the autopilot turns it itself (autopilot.nvgt)
+int dir = pipe_direction();
+if (dir < 0 or placing) return;
+pipe_turn(dir);
+}
+// One press of a direction while screwing, yours or the autopilot's: the next quarter turn, or a slip.
+void pipe_turn(int dir)
+{
+if (!screwing or placing or runtimer.elapsed < screw_slip_until) return; // still recovering from a slip
+int step = pipes_clockwise() ? 1 : 3; // a quarter on round the circle, or a quarter back (hardcore.nvgt)
+bool wrong = screw_last_dir >= 0 and dir != (screw_last_dir + step) % 4; // only the next one this run's way turns it
+bool rushed = screw_turns > 0 and runtimer.elapsed - screw_last_at < ladder_rung_min_time();
+if (wrong or rushed)
+{
+screw_slip_until = runtimer.elapsed + pipe_slip_cooldown;
+slip_wrench(screw_pipe);
+return;
+}
+screw_last_dir = dir;
+screw_turns += 1;
+screw_last_at = runtimer.elapsed;
+pipepool.play_stationary(get_pack_sound(pipe_folder(screw_pipe) + "*screw*"), false);
+if (screw_turns >= screw_pipe.presses)
+{
+// Tight: its leak stops, and place plays through before you go on (pipe_update()).
+stat_add("pipes_fixed"); // the statistics, the achievements and the practice goal
+screw_pipe.spent = true;
+stop_pipe_loop(screw_pipe);
+placing = true;
+place_slot = pipepool.play_stationary(get_pack_sound(pipe_folder(screw_pipe) + "*place*"), false);
+return;
+}
+screw_deadline = runtimer.elapsed + ladder_rung_time();
+}
+/* Every frame from run_loop(): too long before a press and the pipe bursts; once it's tight, the belt lets you go when
+place has finished. */
+void pipe_update()
+{
+if (!screwing) return;
+if (placing)
+{
+if (place_slot > -1 and pipepool.sound_is_playing(place_slot)) return;
+reset_screw();
+steptimer.restart();
+return;
+}
+if (runtimer.elapsed >= screw_deadline) burst_pipe(screw_pipe);
+}
+// The wrench slips: a spray and a blow, the turn not counted. Counted as a wrench slip, never as caught by pipes.
+void slip_wrench(pipe@ pp)
+{
+stat_add("wrench_slips");
+timed_hit(); // a timed run's hit takes time (timerun.nvgt)
+last_caught = "pipe_sprays";
+last_caught_kind = "";
+practice_hints_restart(); // practice_hints.nvgt
+pipe_blow(get_pack_sound(pipe_folder(pp) + "*spray*"), pipe_slip_damage);
+}
+/* The pipe bursts in your face: hit and a blow, its leak stops and it's left unfixed, and the belt lets you go. In the
+statistics, times hit by burst pipes (caught_pipes). */
+void burst_pipe(pipe@ pp)
+{
+pp.spent = true;
+stop_pipe_loop(pp);
+if (screwing)
+{
+reset_screw();
+steptimer.restart();
+}
+stat_caught("pipes");
+pipe_blow(get_pack_sound(pipe_folder(pp) + "*hit*"), pipe_burst_damage);
+}
+// A spray's or a burst's blow, its clip with it; a fatal one ends the run as any obstacle's.
+void pipe_blow(string clip, int damage)
+{
+int blow = take_damage(damage); // a worn shield, else your health
+if (blow == blow_fatal)
+{
+reset_screw();
+p.play_stationary(clip, false);
+end_run_hit();
+return;
+}
+pipepool.play_stationary(clip, false);
+if (blow != blow_shielded) play_voice("hit");
+}
+// The pipe's countdown, once per step: until you have the wrench.
+void pipe_countdown()
+{
+for (uint i = 0; i < pipes.length(); i++)
+{
+if (@pipes[i] == null or pipes[i].spent or pipes[i].grabbed) continue;
+play_countdown(pipepool, "pipes", pipes[i].x, pipes[i].countdown_start, pipes[i].env);
+}
+}
+void stop_pipe_loop(pipe@ pp)
+{
+if (pp.loopslot > -1) pipepool.destroy_sound(pp.loopslot);
+pp.loopslot = -1;
+}
+void remove_pipe(uint i)
+{
+if (i >= pipes.length() or @pipes[i] == null) return;
+stop_pipe_loop(pipes[i]);
+@pipes[i] = null;
+}
+// The only place allowed to shrink the array.
+void destroy_all_pipes()
+{
+for (uint i = 0; i < pipes.length(); i++)
+{
+if (@pipes[i] == null) continue;
+stop_pipe_loop(pipes[i]);
+}
+pipes.resize(0);
+reset_screw();
+}

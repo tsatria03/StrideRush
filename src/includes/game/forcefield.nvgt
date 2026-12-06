@@ -113,7 +113,7 @@ if (!left and !right) return;
 hand_press(left, right);
 }
 /* What a press of either hand, or both, does, in this order: climbing, grabbing a ladder, repairing, opening a floor
-breaker's corridor, a force field's switch, a door, an item, or else a woosh or a clap. From hand_check() for your keys,
+breaker's corridor, nothing at a pipe, grabbing a pipe's wrench, a force field's switch, a door, an item, or else a woosh or a clap. From hand_check() for your keys,
 and from the autopilot's hands (autopilot.nvgt), so its presses are exactly yours. */
 void hand_press(bool left, bool right)
 {
@@ -136,6 +136,13 @@ if (!helper_working("floor_helper")) repair_hand(left, right); // likewise for t
 return;
 }
 if (open_floor_breaker(left, right))
+{
+rhythm_action(true);
+return;
+}
+// At a pipe your hands are left and right on the wrench (pipe_input()); a press in a pipe's window grabs it (pipe.nvgt).
+if (screwing) return;
+if (grab_pipe())
 {
 rhythm_action(true);
 return;

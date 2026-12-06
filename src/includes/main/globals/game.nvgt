@@ -218,6 +218,7 @@ focus_mute_check(); // silent while the game isn't in focus, if that's set (soun
 focus_pause_check(); // and the run frozen meanwhile, if that's set (pause_menu.nvgt)
 joystick_run_frame(); // the left stick's presses, before anything reads input (joystick.nvgt)
 autopilot_update(); // the autopilot's play, before anything acts on input (autopilot.nvgt)
+pipe_input(); // at a pipe your direction keys turn the wrench, read before anything else can act on them (pipe.nvgt)
 // Jump and crouch first, so a jump pressed on the same frame as a step counts before that step's hazard check.
 jump_check();
 duck_check();
@@ -249,6 +250,8 @@ ladder_update(); // every frame: too long on a rung and the ladder collapses (la
 if (!running) break;
 floor_breaker_update(); // every frame: too long at a floor breaker's edge and you fall (floor_breaker.nvgt)
 if (!running) break;
+pipe_update(); // every frame: too long at a pipe and it bursts, and a fixed pipe's place clips (pipe.nvgt)
+if (!running) break;
 timed_update(); // every frame: a timed run's clocks, its warnings, time's up and the finish line (timerun.nvgt)
 if (!running) break;
 run_audio_check(); // every frame: the next track when one ends, and the ambience's switch and crossfade
@@ -258,8 +261,8 @@ run_input();
 }
 void step_check()
 {
-// A ladder holds you where you are while you climb (ladder.nvgt), and a floor breaker's edge while you repair it, a free run until you start running (freerun.nvgt), and a rhythmic drag until you're back in step (steps.nvgt).
-if (climbing or repairing or free_standing() or rhythm_held())
+// A ladder holds you where you are while you climb (ladder.nvgt), a floor breaker's edge while you repair it, a pipe while you screw it in (pipe.nvgt), a free run until you start running (freerun.nvgt), and a rhythmic drag until you're back in step (steps.nvgt).
+if (climbing or repairing or screwing or free_standing() or rhythm_held())
 {
 steptimer.restart();
 return;
@@ -276,6 +279,8 @@ practice_demo_check(); // a practice demo ending once you're safely past (practi
 hazard_check();
 if (!running) return;
 floor_breaker_check(); // floor_breaker.nvgt: the edge holds you, or the hole takes you
+if (!running) return;
+pipe_check(); // pipe.nvgt: a grabbed pipe holds you, an ungrabbed one bursts
 if (!running) return;
 spike_check();
 if (!running) return;
@@ -324,6 +329,7 @@ projectile_countdown();
 wall_countdown();
 ladder_countdown(); // ladder.nvgt
 floor_breaker_countdown(); // floor_breaker.nvgt
+pipe_countdown(); // pipe.nvgt
 barrier_countdown();
 wind_countdown();
 vehicle_countdown(); // vehicle.nvgt, only in your lane
@@ -353,13 +359,13 @@ int run_start_step_time = max_step_time; // the speed this run started at (start
 /* Anything already on the belt, and the next spawn, were placed for the old speed: slowing down leaves them far too many
 tiles off, a long wait. So once the speed has settled (debug_speed_settle ms with no speed key), the belt is cleared and
 spawning starts again from you at the new speed, as a run's start does; only on the ground and not riding a door,
-ladder, floor breaker's edge, slide or flight, so nothing is cut off mid-way. */
+ladder, floor breaker's edge, pipe, slide or flight, so nothing is cut off mid-way. */
 bool debug_speed_pending = false;
 timer debug_speed_timer;
 void debug_rebuild_belt()
 {
 if (!debug_speed_pending or debug_speed_timer.elapsed < debug_speed_settle) return;
-if (!is_grounded() or door_moving or climbing or repairing or sliding) return;
+if (!is_grounded() or door_moving or climbing or repairing or screwing or sliding) return;
 debug_speed_pending = false;
 clear_run_objects();
 reset_pairs(); // combo.nvgt

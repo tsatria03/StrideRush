@@ -93,6 +93,7 @@ mode_int(f, "difficulty", "difficulty_unlock_runs", difficulty_unlock_runs, 0, 1
 mode_doubles(f, "difficulty", "gold_multipliers", gold_multipliers, 0.1, 10);
 mode_doubles(f, "difficulty", "hp_multipliers", hp_multipliers, 0.1, 10);
 mode_int(f, "difficulty", "hp_spread", hp_spread, 0, 100);
+mode_ints(f, "difficulty", "pipe_clockwise", pipe_clockwise, 0, 1);
 mode_doubles(f, "difficulty", "spacing_multipliers", spacing_multipliers, 0.1, 10);
 mode_ints(f, "difficulty", "warning_cues", warning_cues, 0, 1);
 // [combinations]
@@ -117,6 +118,11 @@ mode_ints_pair(f, "ladders", "ladder_rungs_min", "ladder_rungs_max", ladder_rung
 mode_int(f, "ladders", "ladder_wall_gap", ladder_wall_gap, 1, 50);
 // [floor_breakers]
 mode_ints_pair(f, "floor_breakers", "floor_pieces_min", "floor_pieces_max", floor_pieces_min, floor_pieces_max, 1, 100);
+// [pipes]
+mode_int(f, "pipes", "pipe_burst_damage", pipe_burst_damage, 0, 10000);
+mode_int(f, "pipes", "pipe_slip_cooldown", pipe_slip_cooldown, 0, 10000);
+mode_int(f, "pipes", "pipe_slip_damage", pipe_slip_damage, 0, 10000);
+mode_ints_pair(f, "pipes", "wrench_turns_min", "wrench_turns_max", wrench_turns_min, wrench_turns_max, 1, 25);
 // [vehicles]
 mode_int(f, "vehicles", "vehicle_aim_delay", vehicle_aim_delay, 0, 10000);
 mode_int(f, "vehicles", "vehicle_beat_time", vehicle_beat_time, 50, 10000);

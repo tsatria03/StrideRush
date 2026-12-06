@@ -121,7 +121,7 @@ return (x - me.x) * current_step_time() - steptimer.elapsed;
 // A jump as your jump key allows one.
 bool ap_can_jump()
 {
-return is_grounded() and !door_moving and !sliding and !climbing and !repairing;
+return is_grounded() and !door_moving and !sliding and !climbing and !repairing and !screwing;
 }
 /* Jumps and crouches, each at a moment picked for it. A crouch for a projectile from 150 to 1100 ms before it arrives,
 for an insect 150 to 500 (a later crouch leaves longer to hit it while it hovers), so it's still crouched when it
@@ -323,7 +323,7 @@ random from ap_return_min to ap_return_max each time), as long as the middle and
 int ap_return_wait = ap_return_min;
 void ap_lanes()
 {
-if (door_moving or climbing or repairing or rhythm_footing_lost()) return;
+if (door_moving or climbing or repairing or screwing or rhythm_footing_lost()) return;
 if (ap_lane_timer.elapsed < ap_lane_gap) return;
 if (is_grounded() and on_ledge(me.x)) return;
 int target = current_lane;
@@ -508,7 +508,7 @@ int hp = 1;
 void ap_weapons()
 {
 if (practice_weapons_off() or current_weapon < 0) return;
-if (door_moving or sliding or climbing or repairing or rhythm_footing_lost()) return;
+if (door_moving or sliding or climbing or repairing or screwing or rhythm_footing_lost()) return;
 if (!ap_uses(current_weapon))
 {
 ap_draw(weapon_names.find("sword"), true); // its melee weapon, as on switching to auto control mid-run
@@ -975,7 +975,7 @@ weapons' (ap_ammo()). The rest, most urgent first:
 timer ap_item_timer;
 void ap_items()
 {
-if (door_moving or sliding or climbing or repairing or rhythm_footing_lost()) return;
+if (door_moving or sliding or climbing or repairing or screwing or rhythm_footing_lost()) return;
 if (ap_item_timer.elapsed < ap_item_gap) return;
 double now = runtimer.elapsed;
 double failed_at = -1;

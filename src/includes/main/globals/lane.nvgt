@@ -20,7 +20,7 @@ current_lane = lane_middle;
 void lane_input()
 {
 if (!you_play()) return; // the autopilot changes lanes itself (autopilot.nvgt)
-if (repairing) return; // at a floor breaker's edge the lane keys do nothing
+if (repairing or screwing) return; // at a floor breaker's edge or a pipe the lane keys do nothing
 if (climbing)
 {
 // No lanes on a ladder: a lane key makes you fall off it (ladder.nvgt).
