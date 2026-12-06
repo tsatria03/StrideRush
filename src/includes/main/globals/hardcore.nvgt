@@ -33,6 +33,11 @@ double survival_multiplier(double[]@ multipliers)
 {
 return multipliers[hardcore_run ? 1 : 0];
 }
+// Whether this run plays the warning notes: warning_cues' first number, or its second in a hardcore run (tuning.nvgt).
+bool warning_cues_on()
+{
+return warning_cues[hardcore_run ? 1 : 0] == 1;
+}
 /* The hardcore records, per level, classic and rhythmic steps apart: runs played and the best distance in steps, at
 any ending, a quit or restart too, as the other endless records count. In lifetime statistics after the rhythmic
 records and cleared with them; saved in saves/game.srf as hardcore_<record>_<level>. */

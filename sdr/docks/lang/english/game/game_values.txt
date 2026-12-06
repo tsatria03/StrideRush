@@ -115,7 +115,7 @@ free_spacing_min_times and free_spacing_max_times: the least milliseconds of flo
 
 Difficulty.
 
-What each level changes, and the values that scale the whole game. Most are lists by level. The four multipliers are two numbers each, the first for standard runs, which is every run that isn't hardcore, and the second for hardcore runs. A level starts at its start time, speeds up to its top step time, and takes its percent of every blow, while its item percent scales how often survival items, slides, trampolines and hand gliders come. hp_spread gives every health that grows with speed, a fake wall's, a fake door's, a vehicle's, an aircraft's or an insect's, some variety around the middle for that speed.
+What each level changes, and the values that scale the whole game. Most are lists by level. The four multipliers and warning_cues are two numbers each, the first for standard runs, which is every run that isn't hardcore, and the second for hardcore runs. A level starts at its start time, speeds up to its top step time, and takes its percent of every blow, while its item percent scales how often survival items, slides, trampolines and hand gliders come. hp_spread gives every health that grows with speed, a fake wall's, a fake door's, a vehicle's, an aircraft's or an insect's, some variety around the middle for that speed.
 
 damage_multipliers: every blow's damage after the level's percent, each from 0.1 to 10.
 difficulty_combo_percents: the percent of obstacles that come as a combination, by level, each from 0 to 100.
@@ -129,6 +129,7 @@ gold_multipliers: what a gold pack pays toward the run's own shop, a hardcore ru
 hp_multipliers: the health of whatever you break with weapons, each from 0.1 to 10.
 hp_spread: the percent a fake wall's, fake door's, vehicle's, aircraft's or insect's health may be above or below the middle for its speed, from 0 to 100.
 spacing_multipliers: the plain floor between obstacles, below 1 closer together, each from 0.1 to 10.
+warning_cues: whether the warning notes play in the steps before each obstacle, 1 on and 0 off, each from 0 to 1.
 
 Combinations.
 

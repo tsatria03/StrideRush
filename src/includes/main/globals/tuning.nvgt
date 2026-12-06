@@ -71,6 +71,9 @@ double[] damage_multipliers = {1, 2};
 double[] hp_multipliers = {1, 2};
 double[] spacing_multipliers = {1, 0.75};
 double[] gold_multipliers = {1, 2};
+/* Whether the warning notes, each obstacle's countdown cues, play (play_countdown(), spawner.nvgt), standard then hardcore,
+1 on and 0 off; the obstacles' own sounds and the timing they count down to never change. */
+int[] warning_cues = {1, 0};
 /* Survival items by level: life capsules, steel shields and health potions spawn at this percent of their _chance rates,
 pairs' second items too; debug runs at 100. Below these, taking every hit costs more than the items give back. */
 int[] difficulty_item_percents = {25, 20, 15, 10, 5};

@@ -94,6 +94,7 @@ mode_doubles(f, "difficulty", "gold_multipliers", gold_multipliers, 0.1, 10);
 mode_doubles(f, "difficulty", "hp_multipliers", hp_multipliers, 0.1, 10);
 mode_int(f, "difficulty", "hp_spread", hp_spread, 0, 100);
 mode_doubles(f, "difficulty", "spacing_multipliers", spacing_multipliers, 0.1, 10);
+mode_ints(f, "difficulty", "warning_cues", warning_cues, 0, 1);
 // [combinations]
 mode_int(f, "combinations", "combo_gap_crouch", combo_gap_crouch, 0, 10000);
 mode_int(f, "combinations", "combo_gap_hands", combo_gap_hands, 0, 10000);

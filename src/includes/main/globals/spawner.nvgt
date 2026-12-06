@@ -510,9 +510,11 @@ the type's countdown/warn1 to warn5, in the obstacle's own environment, so the s
 warn5 ("act now"). Five countdown steps hear 1 to 5; three hear 3 to 5; one hears only 5. Each cue plays in 2d (never
 stationary) at the tile you've just stepped onto, not at the obstacle. Each type's countdown function calls this once
 per step for each of its obstacles. A cue is exempt from the behind-pitch drop: at high speeds the next step comes while
-it's still playing, which would put it behind you and lower its pitch partway through (play_cue()). */
+it's still playing, which would put it behind you and lower its pitch partway through (play_cue()). None play when
+warning_cues turns them off for this run (warning_cues_on(), hardcore.nvgt), by default in hardcore runs. */
 void play_countdown(sound_pool@ pool, string type, double ox, double countdown_start, const string&in env)
 {
+if (!warning_cues_on()) return; // timing by the obstacles' own sounds alone
 if (sliding) return; // no warnings on a slide: everything passes through you harmlessly
 if (flying and ox < flight_land_x) return; // nor for anything a trampoline flight carries you over; past the landing they count down (trampoline.nvgt)
 int steps_left = int(ox - me.x);

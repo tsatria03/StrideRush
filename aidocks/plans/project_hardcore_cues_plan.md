@@ -30,3 +30,5 @@ A3 (dev): "I fully agree." PLAN SETTLED (2026-12-05).
 
 1. Code: warning_cues ints (0 to 1, default 1,0) in modes_table.py [difficulty]; regen.py into tuning.nvgt, modes.nvgt and modes.ini; game_values_doc.py line; play_countdown() returns at once when warning_cues for this survival is 0 (survival index as survival_multiplier(): hardcore_run picks the second). Changelog entry above.
 2. Docs: hardcore_runs.txt.
+
+Section 1 BUILT and TESTED (2026-12-05): warning_cues {1, 0} in tuning.nvgt, warning_cues_on() in hardcore.nvgt, the check first in play_countdown(), modes.ini (284 keys), game_values.txt, the changelog entry (4.0, 2 of 20). The dev played hardcore on every level: no notes, the obstacles' own sounds kept.
