@@ -11,13 +11,13 @@ Fake walls, real walls, mixed walls.
 Fake doors, real doors, mixed doors, fake doors and walls.
 Floor breakers, barriers, winds, vehicles, aircrafts.
 Trampolines, combinations, mixed obstacles.
-Rhythmic steps, empty, rhythmic steps, obstacles.
+Rhythmic steps, rhythmic steps, obstacles.
 
 Then choose a speed of 2, 2.5, 3.3, 5 or 10 steps a second, or rising, and whether you'd like to be shown what to do first, where no starts the run straight away.
 
 Being shown what to do.
 
-If you choose to be shown first, the run starts with "Watch how it's done.", and what you chose is played out for you 5 times, or for 50 good steps in rhythmic steps, empty, while your own movement and action keys do nothing and no hints play. Pause, quit and the readouts still work, and nothing shown counts toward opening the next choice.
+If you choose to be shown first, the run starts with "Watch how it's done.", and what you chose is played out for you 5 times, or for 50 good steps in rhythmic steps, while your own movement and action keys do nothing and no hints play. Pause, quit and the readouts still work, and nothing shown counts toward opening the next choice.
 Once it's safely past the last one, off any ledge, you're asked "Would you like it shown again?": yes shows it again, no hands the run to you with "Your turn." and what to do, such as "Jump over the hazards.", and cancel or escape takes you back to the game menu. Turn off show retry options after a practice demo in the game tab of the settings menu to go straight to your turn. To skip the rest of it, choose skip practice demo in the pause menu, and it hands the run to you as soon as you're safely past, without asking. Either way, no hints play for the rest of the run, except in mixed obstacles, and restarting the run shows it again.
 
 How a practice run works.
@@ -40,12 +40,12 @@ While you practice, each thing is described in the practice buffer as it appears
 Unlocking obstacles.
 
 At first, only hazards are open, and each obstacle after them opens once you've got past 5 of the one before it, while practicing that one. Each obstacle's document says what opens it. Jumping over your first 5 hazards also opens endless run.
-The two rhythmic steps choices sit outside that chain. Rhythmic steps, empty opens with rhythmic steps in endless runs, once you've got through a real door in 5 medium endless runs, and rhythmic steps, obstacles opens after you take 50 good steps in rhythmic steps, empty, added up over all your runs of it.
+The two rhythmic steps choices sit outside that chain. The rhythmic steps choice opens with rhythmic steps in endless runs, once you've got through a real door in 5 medium endless runs, and rhythmic steps, obstacles opens after you take 50 good steps in the rhythmic steps choice, added up over all your runs of it.
 Only getting past the right way counts, so a hit or a fall doesn't, but your count adds up over all your practice runs and deaths, and doesn't need to be in a row. The practice menu says each obstacle is available, or how many more of the one before it you need, and choosing a locked one tells you the same. Each time you open something, you hear a sound and are told what you've unlocked. Your unlocks are saved, and clearing your stats or progress never takes them away.
 Practice runs never change your statistics or earn achievements.
 
 Practicing rhythmic steps.
 
 Every other practice choice uses classic steps, but the last two put you on rhythmic steps, where you take every step yourself, as described under rhythmic steps.
-Rhythmic steps, empty is a walking lesson on an empty belt, with no weapons drawn. As you start, the practice buffer tells you to step with one foot, then the other, in time with the belt, and the first 5 times you miss a beat, get dragged, win your place back, stumble or trip in a run, it tells you what happened and what to do. Every 5 good steps you take in step, you hear a word of encouragement and your count so far, and at 50 the closing line says the hints are done. Steps that catch a scuff or win your place back don't count.
+The rhythmic steps choice is a walking lesson on an empty belt, with no weapons drawn. As you start, the practice buffer tells you to step with one foot, then the other, in time with the belt, and the first 5 times you miss a beat, get dragged, win your place back, stumble or trip in a run, it tells you what happened and what to do. Every 5 good steps you take in step, you hear a word of encouragement and your count so far, and at 50 the closing line says the hints are done. Steps that catch a scuff or win your place back don't count.
 Rhythmic steps, obstacles brings every kind of obstacle at random, as mixed obstacles does, while you step, with each kind described the first time it appears, and no reminders about your stepping. A fall off the back, a stumble or a trip that takes your last life is a practice death like any other, with its own message.

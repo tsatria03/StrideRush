@@ -34,14 +34,14 @@ bool practice_weapons_off()
 {
 return practice_run and practice_weapon_choices.find(practice_choice) < 0;
 }
-// Hazards are always open; rhythmic steps, empty with rhythmic steps in endless runs; any other choice once the one before has its passes.
+// Hazards are always open; rhythmic steps (rhythmic_steps_empty) with rhythmic steps in endless runs; any other choice once the one before has its passes.
 bool practice_unlocked(int i)
 {
 if (i <= 0) return true;
 if (practice_choices[i] == "rhythmic_steps_empty") return difficulty_runs[1] >= difficulty_unlock_runs; // 5 counted medium classic endless runs (steps.nvgt)
 return practice_passes[i - 1] >= practice_goal_count(i - 1);
 }
-// The passes choice i needs to open the next one: practice_unlock_count, or practice_rhythm_steps good steps for rhythmic steps, empty.
+// The passes choice i needs to open the next one: practice_unlock_count, or practice_rhythm_steps good steps for the rhythmic steps choice.
 int practice_goal_count(int i)
 {
 return practice_choices[i] == "rhythmic_steps_empty" ? practice_rhythm_steps : practice_unlock_count;
@@ -65,7 +65,7 @@ return practice_unlocked(1);
 string practice_noun(int i)
 {
 if (practice_choices[i] == "walls") return "fake walls";
-if (practice_choices[i] == "rhythmic_steps_empty") return "rhythmic steps, empty";
+if (practice_choices[i] == "rhythmic_steps_empty") return "rhythmic steps";
 if (practice_choices[i] == "rhythmic_steps_obstacles") return "rhythmic steps, obstacles";
 return practice_choices[i].replace("_", " ", true);
 }
@@ -78,7 +78,7 @@ return learn_upper_first(practice_noun(i));
 "after you jump over 2 more hazards" once that one is open and started ("1 more hazard" for 1). */
 string practice_lock_reason(int i)
 {
-// Rhythmic steps, empty opens with rhythmic steps in endless runs: "after you get through a real door in 3 more medium endless runs".
+// The rhythmic steps choice opens with rhythmic steps in endless runs: "after you get through a real door in 3 more medium endless runs".
 if (practice_choices[i] == "rhythmic_steps_empty")
 {
 int have = difficulty_runs[1];
@@ -90,7 +90,7 @@ bool started = practice_unlocked(g) and practice_passes[g] > 0;
 int left = started ? practice_goal_count(g) - practice_passes[g] : practice_goal_count(g);
 string noun = left == 1 ? practice_goal_singulars[g] : practice_noun(g);
 if (practice_choices[g] == "trampolines" and left != 1) noun = "trampoline flights"; // its goal is flights, not trampolines
-if (practice_choices[g] == "rhythmic_steps_empty") noun = (left == 1 ? "good step" : "good steps") + " in rhythmic steps, empty"; // "after you take 30 more good steps in rhythmic steps, empty"
+if (practice_choices[g] == "rhythmic_steps_empty") noun = (left == 1 ? "good step" : "good steps") + " in rhythmic steps"; // "after you take 30 more good steps in rhythmic steps"
 return "after you " + practice_goal_verbs[g] + " " + left + (started ? " more " : " ") + noun;
 }
 /* A choice's line in the practice menu, as difficulty_line() puts a level's: "Hazards. Available." or "Spikes. Unlocked

@@ -559,7 +559,6 @@ button *=button $1
 
 // Practice runs
 fake walls=fake walls
-rhythmic steps, empty=rhythmic steps, empty
 rhythmic steps, obstacles=rhythmic steps, obstacles
 after you get through a real door in * more medium endless run=after you get through a real door in $1 more medium endless run
 after you get through a real door in * more medium endless runs=after you get through a real door in $1 more medium endless runs

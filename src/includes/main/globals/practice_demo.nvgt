@@ -1,7 +1,7 @@
 /* The practice demo: chosen after the practice speed (choose_practice_demo(), menu.nvgt), the run starts with the
 autopilot playing (autopilot_active(), autopilot.nvgt) at none, so it never fails, while your gameplay keys do nothing
 and no practice hints play. It ends after practice_demo_count clean passes of the choice's goal, any obstacle in a
-choice with none, or practice_demo_steps good steps in rhythmic steps, empty; then "Your turn." and what to do, and the run is yours,
+choice with none, or practice_demo_steps good steps in the rhythmic steps choice; then "Your turn." and what to do, and the run is yours,
 with no hints for the rest of it but in mixed obstacles. Its passes never count toward unlocks. Restart run shows it
 again; a practice death sets you down without it. The player never hears it called the autopilot. */
 bool practice_demo_wanted = false; // chosen for this practice, kept by restarts; cleared back at the game menu
@@ -47,7 +47,7 @@ if (!counts) return;
 practice_demo_done += 1;
 if (practice_demo_done >= practice_demo_count) practice_demo_ready = true;
 }
-// From rhythm_lesson_step() (steps.nvgt): a good step shown in rhythmic steps, empty.
+// From rhythm_lesson_step() (steps.nvgt): a good step shown in the rhythmic steps choice.
 void practice_demo_step()
 {
 if (practice_demo_ready) return;

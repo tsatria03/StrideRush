@@ -56,8 +56,8 @@ int rhythm_back_peak = 0; // the furthest back this slip
 int rhythm_good_count = 0; // good steps since the slip, or since a stumble or trip during it
 bool rhythm_stepped = false; // a good step since the last beat
 double rhythm_locked_until = -1; // a trip's lock on your feet, -1 for none
-int rhythm_lesson_steps = 0; // good steps this run in rhythmic steps, empty, for its encouragement and closing line
-bool rhythm_start_hint_due = false; // a new run: rhythmic steps, empty says its first hint once stepping can start
+int rhythm_lesson_steps = 0; // good steps this run in the rhythmic steps choice, for its encouragement and closing line
+bool rhythm_start_hint_due = false; // a new run: the rhythmic steps choice says its first hint once stepping can start
 bool rhythm_grace_spent = false; // a free action's grace already given since your last step (rhythm_action())
 double rhythm_trip_guard_until = -1; // after a trip's lock, no new trip until then; stepping too fast just plays no footstep
 // A fall's or trip's share of your full health from percents, for the run's level (a free run's own), the last with none.
@@ -244,7 +244,7 @@ rhythm_run_steps++; // steprecords.nvgt
 if (rhythm_slip == 0)
 {
 // Only a step taken in step counts for the lesson; one that wins your place back or catches a scuff doesn't.
-practice_pass("rhythm_good_steps"); // rhythmic steps, empty's goal (practice.nvgt)
+practice_pass("rhythm_good_steps"); // the rhythmic steps choice's goal (practice.nvgt)
 rhythm_lesson_step();
 }
 if (rhythm_slip == 0) return;
@@ -308,7 +308,7 @@ rhythm_grace_spent = true;
 }
 clear_rhythm_pace();
 }
-/* Rhythmic steps, empty's walking lesson: each of its six hints the first practice_hint_limit times in a run, in the
+/* The rhythmic steps choice's walking lesson: each of its six hints the first practice_hint_limit times in a run, in the
 practice buffer, naming actions, never keys. Nothing in any other run. */
 void rhythm_hint(const string&in kind, const string&in line)
 {
@@ -319,7 +319,7 @@ if (said >= practice_hint_limit) return;
 practice_hint_counts.set("rhythm_" + kind, said + 1);
 speak_buffer(line, "practice");
 }
-/* Each good step taken in step in rhythmic steps, empty: every 5th in the run says one of rhythm_cheers at random, never
+/* Each good step taken in step in the rhythmic steps choice: every 5th in the run says one of rhythm_cheers at random, never
 the same one twice running, such as "Good job, that's 10 good steps.", and the
 practice_rhythm_steps one says practice's closing line (practice_say_closing(), practice_hints.nvgt), after any unlock
 line, ending the run's hints and encouragement. */
