@@ -180,6 +180,10 @@ mode_ints(f, "timed_runs", "timed_start_seconds", timed_start_seconds, 1, 3600);
 mode_int(f, "timed_runs", "timed_unlock_runs", timed_unlock_runs, 0, 1000);
 mode_int(f, "timed_runs", "timed_warn_rearm_seconds", timed_warn_rearm_seconds, 1, 3600);
 mode_ints(f, "timed_runs", "timed_warn_seconds", timed_warn_seconds, 1, 3600);
+// [obstacle_passes]
+mode_int(f, "obstacle_passes", "hit_pitch_drop", hit_pitch_drop, 0, 1200);
+mode_int(f, "obstacle_passes", "pass_pitch_cap", pass_pitch_cap, 0, 1200);
+mode_int(f, "obstacle_passes", "pass_pitch_time", pass_pitch_time, 1000, 3600000);
 // [practice]
 mode_int(f, "practice", "practice_demo_count", practice_demo_count, 1, 100);
 mode_int(f, "practice", "practice_demo_steps", practice_demo_steps, 1, 10000);

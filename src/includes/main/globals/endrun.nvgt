@@ -144,6 +144,7 @@ a landing; return to game menu, or Escape ("canceled"), ends the run as quit run
 in the settings, the menu is skipped and closing the dialog retries. */
 void practice_death(double past_x, const string&in fall_clip, bool death_voice = false)
 {
+drop_pass_pitch(); // as any blow does (stats.nvgt)
 joystick_rumble(rumble_death); // the same as a real death
 pause_timers();
 pause_pools(true);

@@ -24,6 +24,7 @@ through p and calls end_run_hit(), as a fatal hit always has. Unscaled, the leve
 step's fall, stumble or trip, whose share of your full health is already set by level (steps.nvgt). */
 int take_damage(int damage, bool scaled = true)
 {
+drop_pass_pitch(); // caught: the pass sound comes down (stats.nvgt)
 if (scaled) damage = level_damage(damage); // the level's share first: 60 percent on easy up to the full amount on chaos (difficulty.nvgt)
 if (shield_absorb(damage))
 {

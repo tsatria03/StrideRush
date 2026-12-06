@@ -44,6 +44,8 @@ if (!(key == "pipes_fixed" and screw_slipped)) // a pipe fixed after a slip coun
 practice_demo_pass(key); // a demo's pass (practice_demo.nvgt)
 practice_pass(key);
 timed_pass(key); // a timed run's clean pass adds time (timerun.nvgt)
+// Every obstacle passed, by anyone in any run: obspass, unless the Game tab's checkbox is off, at the streak's pitch.
+if (obstacle_pass_sounds and timed_pass_stats.find(key) >= 0) p.play_stationary_extended(get_pack_sound("main/misc/global/*obspass*"), false, 0, 0, 0, pass_pitch(), false);
 }
 if (!stats_counting) return;
 session_stats.set(key, stat_value(session_stats, key) + amount);
@@ -57,6 +59,45 @@ timed_hit(); // a timed run's hit takes time (timerun.nvgt)
 last_caught = type;
 last_caught_kind = ""; // a door or an animal sets its kind just after
 if (type != "hazards") practice_hints_restart(); // a practice run's hints start over after a hit (practice_hints.nvgt)
+}
+/* The pass sound's climb: on runtimer, where its clock started, at the first obstacle passed, or -1 before that. A new run
+starts it over; any blow (take_damage(), a spray, a rhythmic fall or trip and a shielded blow included) and a practice
+death lower it by hit_pitch_drop cents (drop_pass_pitch()). */
+double pass_streak_start = -1;
+void reset_pass_streak()
+{
+pass_streak_start = -1;
+}
+// The cents the pass sound has climbed so far, from 0 up to pass_pitch_cap.
+double pass_cents()
+{
+if (pass_streak_start < 0 or pass_pitch_cap <= 0) return 0;
+return pass_pitch_cap * min(1.0, (runtimer.elapsed - pass_streak_start) / max(1.0, double(pass_pitch_time)));
+}
+/* Caught: the climb comes down hit_pitch_drop cents, never below its normal pitch, by moving its clock on, so it carries on
+climbing from there. Down to nothing, it starts over, and the next pass plays at its normal pitch again. */
+void drop_pass_pitch()
+{
+if (pass_streak_start < 0) return;
+double left = pass_cents() - hit_pitch_drop;
+if (left <= 0)
+{
+reset_pass_streak();
+return;
+}
+pass_streak_start = runtimer.elapsed - left / pass_pitch_cap * pass_pitch_time;
+}
+/* The pass sound's pitch: 100 for the first pass, then pass_pitch_cap cents higher spread evenly over pass_pitch_time,
+and no higher, as 100 * 2^(cents / 1200). Always 100 in a practice run, so you learn its normal sound. */
+double pass_pitch()
+{
+if (practice_run) return 100;
+if (pass_streak_start < 0)
+{
+pass_streak_start = runtimer.elapsed;
+return 100;
+}
+return 100 * pow(2.0, pass_cents() / 1200.0);
 }
 // top_speed keeps its highest value in the lifetime instead of a total; every other stat adds up.
 bool stat_is_highest(const string&in key)

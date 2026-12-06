@@ -62,6 +62,7 @@ if(st.d.exists("item_give_sounds"))
 {
 item_give_sounds=st.read_bool("item_give_sounds");
 }
+if(st.d.exists("obstacle_pass_sounds")) obstacle_pass_sounds=st.read_bool("obstacle_pass_sounds");
 if(st.d.exists("loop_previews"))
 {
 loop_previews=st.read_bool("loop_previews");
@@ -360,6 +361,7 @@ st.add("hrtf",hrtf);
 st.add("behind_pitch",behind_pitch);
 st.add("item_collect_speech",item_collect_speech);
 st.add("item_give_sounds",item_give_sounds);
+st.add("obstacle_pass_sounds",obstacle_pass_sounds);
 st.add("loop_previews",loop_previews);
 st.add("variant_descriptions",variant_descriptions);
 st.add("show_clear_options",show_clear_options);

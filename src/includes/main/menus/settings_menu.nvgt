@@ -6,7 +6,7 @@ open something of their own (reset, the sound device, the voice, the key screens
 rebuilds the window afterwards, so the unsaved ticks are carried in locals across the rebuild. */
 void settingsmenu(bool ingame = false)
 {
-bool new_ask = ask_quit_on_escape, new_wrap = menuwrap, new_letter = first_letter, new_position = speak_menu_position, new_scroll = side_scrolling, new_fade = fademode == 1, new_behind = behind_pitch, new_hrtf = hrtf, new_loop = loop_previews, new_variants = variant_descriptions, new_clear = show_clear_options, new_copy = show_copy_options, new_export = show_export_options, new_updates = auto_check_updates, new_death_results = show_death_results, new_practice_retry = show_practice_retry, new_vibration = joystick_vibration, new_mute_audio = mute_audio_unfocused, new_mute_speech = mute_speech_unfocused, new_gives = item_give_sounds, new_rewrite_modes = rewrite_modes_ini, new_collect = item_collect_speech, new_pause_unfocused = pause_unfocused, new_demo_options = show_demo_options;
+bool new_ask = ask_quit_on_escape, new_wrap = menuwrap, new_letter = first_letter, new_position = speak_menu_position, new_scroll = side_scrolling, new_fade = fademode == 1, new_behind = behind_pitch, new_hrtf = hrtf, new_loop = loop_previews, new_variants = variant_descriptions, new_clear = show_clear_options, new_copy = show_copy_options, new_export = show_export_options, new_updates = auto_check_updates, new_death_results = show_death_results, new_practice_retry = show_practice_retry, new_vibration = joystick_vibration, new_mute_audio = mute_audio_unfocused, new_mute_speech = mute_speech_unfocused, new_gives = item_give_sounds, new_pass_sounds = obstacle_pass_sounds, new_rewrite_modes = rewrite_modes_ini, new_collect = item_collect_speech, new_pause_unfocused = pause_unfocused, new_demo_options = show_demo_options;
 // The volume sliders, in dB from min_volume to 0, shown as 0 to 100 percent.
 int new_amb_vol = ambience_volume, new_char_vol = character_volume, new_step_vol = footstep_volume, new_mus_vol = music_volume, new_heart_vol = heartbeat_volume, new_menu_vol = menumusvolume, new_master_vol = master_volume;
 int new_gender = character_gender, new_health_fmt = health_format, new_shield_fmt = shield_format; // the readout formats (lives.nvgt's format_readout())
@@ -79,6 +79,8 @@ int collect_box = setform.create_checkbox("Enable item giving announcements", ne
 setform.assign_to_tab(collect_box, tabs, tab_game);
 int gives_box = setform.create_checkbox("Enable item giving sounds", new_gives);
 setform.assign_to_tab(gives_box, tabs, tab_game);
+int pass_sounds_box = setform.create_checkbox("Enable obstacle passing sounds", new_pass_sounds);
+setform.assign_to_tab(pass_sounds_box, tabs, tab_game);
 int ask_box = setform.create_checkbox("Ask to quit the run when pressing escape", new_ask);
 setform.assign_to_tab(ask_box, tabs, tab_game);
 // The two death settings after the Escape question, both off by default.
@@ -214,6 +216,7 @@ if (mute_speech_box != -1) new_mute_speech = setform.is_checked(mute_speech_box)
 if (behind_box != -1) new_behind = setform.is_checked(behind_box);
 new_collect = setform.is_checked(collect_box);
 new_gives = setform.is_checked(gives_box);
+new_pass_sounds = setform.is_checked(pass_sounds_box);
 if (hrtf_box != -1) new_hrtf = setform.is_checked(hrtf_box);
 if (loop_box != -1) new_loop = setform.is_checked(loop_box);
 if (variants_box != -1) new_variants = setform.is_checked(variants_box);
@@ -281,6 +284,7 @@ behind_pitch = new_behind;
 apply_behind_pitch();
 item_collect_speech = new_collect;
 item_give_sounds = new_gives;
+obstacle_pass_sounds = new_pass_sounds;
 hrtf = new_hrtf;
 sound_global_hrtf = hrtf; // at once, playing sounds included (the engine checks it every audio buffer), from F2 too
 if (!ingame)
@@ -312,6 +316,7 @@ new_mute_speech = mute_speech_unfocused;
 new_behind = behind_pitch;
 new_collect = item_collect_speech;
 new_gives = item_give_sounds;
+new_pass_sounds = obstacle_pass_sounds;
 new_hrtf = hrtf;
 new_loop = loop_previews;
 new_variants = variant_descriptions;
@@ -423,6 +428,7 @@ behind_pitch = true;
 apply_behind_pitch();
 item_collect_speech = false;
 item_give_sounds = true;
+obstacle_pass_sounds = true;
 hrtf = true;
 sound_global_hrtf = hrtf;
 loop_previews = false;
