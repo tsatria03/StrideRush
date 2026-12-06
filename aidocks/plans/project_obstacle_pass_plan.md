@@ -1,6 +1,6 @@
 ---
 name: project_obstacle_pass_plan
-description: SETTLED (2026-12-06, 4.0, 2 sections): obspass.ogg plays for every obstacle passed successfully, practice runs included; Q&A log
+description: COMPLETE (2026-12-06, 4.0's 12th and 13th entries, 2 sections): obspass.ogg plays for every obstacle passed successfully, practice runs included; Q&A log
 metadata:
   type: project
 ---
@@ -47,3 +47,7 @@ The dev tested it ("I like it so far"), then asked about climbing with belt spee
 Test 2 passed. The dev: "I decided I do not like it resetting the pitch every time you do not pass something. Instead of resetting, it should lower it by the same number that is used to increase it." Claude: the rise is by time, so offered a fixed cents drop, undoing the last pass, or a time drop. The dev wanted the undo, asked its size (2 to 16 cents, mostly inaudible), then: "I like all of the ideas, but I wish it was configurable. I especially like the configurable flat cent drop." Claude: one value, pass_pitch_drop=100 (0 never, 1200 the old full reset), undo left out. The dev: "yes". Built: drop_pass_pitch() moves the clock on by the dropped share of pass_pitch_time; down to 0 it starts over. A new run still starts over.
 The dev: "This name is not clear enough. It makes me think the pitch will drop if you pass an obstical. Please rename it." pass_pitch_drop renamed hit_pitch_drop.
 Test 3 (the drop) passed: "I quite like the new pitch calculation method." Section 1 TESTED (2026-12-06): the setting, practice at normal pitch, the climb and the hit drop.
+
+Section 2 BUILT (2026-12-06): the dev asked that "the game docks should mention the obsticals pass sound where possible", then "Only mention it in the files that matter": readme.txt (game tab), endless_runs.txt (a pass sound section), timed_runs, free_runs, practice_runs and hardcore_runs (a line each), not the obstacle documents; the entry, reworded for the drop: "Added a sound when you pass an obstacle, in every kind of run, practice included, rising in pitch the longer you keep passing them and coming down a little each time something catches you, which you can turn off in the game tab of the settings menu." 4.0 at 12 of 20. PLAN COMPLETE.
+The dev: "it says rizing in pitch, but practice does not have that." Entry now: "Added a sound when you pass an obstacle, in every kind of run, practice included, which rises in pitch the longer you keep passing them and comes down a little each time something catches you, though it stays at its normal pitch in practice, and which you can turn off in the game tab of the settings menu."
+The dev: "better to split the entry because there's now a setting to turn it off." Two entries: "Added a setting to the game tab to turn the sound for passing an obstacle on or off, on by default." on top of "Added a sound when you pass an obstacle, in every kind of run, practice included, which rises in pitch the longer you keep passing them and comes down a little each time something catches you, though it stays at its normal pitch in practice." 4.0 at 13 of 20.

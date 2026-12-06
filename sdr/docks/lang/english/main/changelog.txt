@@ -1,4 +1,6 @@
 New in 4.0.
+Added a setting to the game tab to turn the sound for passing an obstacle on or off, on by default.
+Added a sound when you pass an obstacle, in every kind of run, practice included, which rises in pitch the longer you keep passing them and comes down a little each time something catches you, though it stays at its normal pitch in practice.
 Made it so when the wrench slips on a pipe, the turn you were partway through starts over from its first press, while the full turns you already made stay done.
 Added a pipes section to modes.ini, where you can change how many turns each level's pipes take, how much a spray and a burst hurt, and how long the wrench stays still after a slip.
 Added pipes to free runs, from add obstacles in the console, and the autopilot now fixes pipes too.

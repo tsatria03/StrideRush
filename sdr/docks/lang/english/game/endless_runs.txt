@@ -11,6 +11,11 @@ How an endless run works.
 You start with 1 life and 200 health, in a random environment, at your level's starting speed. Every 10 seconds you get a little faster, until you reach your level's top speed. As you speed up, new kinds of obstacle and item join, and a real door marks the start of each faster stretch.
 The run ends when you lose your last life, or straight away if you fall into a hazard or a floor breaker.
 
+The pass sound.
+
+Every obstacle you get past plays the pass sound, whoever gets you past it, you, a helper or a slide. Your first pass plays it at its normal pitch, and it climbs steadily the longer you keep going, reaching an octave higher after 5 minutes and staying there. Each time something catches you, a shield's blow included, it comes down a semitone and climbs on from there, so you can hear how your run is going. Every run starts it at its normal pitch again.
+You can turn the pass sound off in the game tab of the settings menu, and its climb can be changed in modes.ini, as the game values document explains.
+
 Gold coins and the player shop.
 
 Gold packs turn up along the way in an endless run, and opening them gives you gold coins, which are saved from one run to the next. Press Y to hear how many you have, and slash or F8 to spend them in the player shop, which pauses the run while you're inside. The gold packs and player shop documents explain both.

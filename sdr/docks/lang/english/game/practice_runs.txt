@@ -26,6 +26,7 @@ The belt stays at the speed you chose for the whole run, and only that obstacle 
 Rising starts at 2 steps a second and speeds up every 5 seconds, twice as fast as an endless run, until it reaches 10 steps a second about 3 and a half minutes in, then stays there. If you die, you try again at the speed you'd reached, while restarting the run starts you from 2 again.
 You start with 1 life and 1 steel shield in your inventory, except when practicing hazards or floor breakers, since a shield can't save you from either. Nothing else turns up on the belt except the keys for real doors, and no slides, and no trampolines unless you're practicing them. A practice run moves between environments too, but only ones that have the obstacle you're practicing.
 You only have weapons when practicing insects, fake walls, mixed walls, fake doors, mixed doors, fake doors and walls, vehicles, aircrafts, combinations, trampolines, mixed obstacles or rhythmic steps, obstacles, and then your guns never run out of reserve rounds.
+Every obstacle you get past plays the pass sound, always at its normal pitch, so you learn how it sounds before it starts climbing in other runs, and being shown what to do plays it too.
 
 Dying in practice.
 

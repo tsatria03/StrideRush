@@ -11,6 +11,7 @@ What changes.
 You get one life, and no life capsules, steel shields, health potions or hand gliders ever turn up on the belt. Everything else still comes: obstacles, ammo packs, gold packs, keys, hand teleporters, powerups, slides and trampolines.
 Every blow hits twice as hard as in a standard run on the same level, rhythmic falls and trips too, so on easy a spike takes 24 of your 200 health instead of 12, and on chaos a barrier takes 160 instead of 80. Anything you break with weapons, fake walls, fake doors, vehicles, aircraft and insects, is twice as tough, and the plain floor between obstacles is a quarter shorter, so things come closer together. Hazards and floor breakers end the run either way, as always.
 No obstacle plays its countdown, the warning notes in the steps before it, so you have to time everything by the obstacle's own sounds as it gets closer. The timing itself doesn't change: you still have the same steps to jump, crouch, switch lanes or use your hands, an animal still runs off if you clap in those steps, and every countdown can still be heard in learn sounds in the game menu.
+The pass sound still plays for every obstacle you get past, and still climbs, so it's how you know you made it.
 Pipes turn the other way: you screw them in counterclockwise, such as up, left, down, right, and turning one clockwise makes the wrench slip, as the pipes document explains.
 
 The player shop.

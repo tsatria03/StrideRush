@@ -44,6 +44,7 @@ Modify spacing chooses how far apart things come on the belt: very close, with o
 Modify step mode chooses classic steps or rhythmic steps, as described under rhythmic steps, standing still or running. A new free run starts on the steps you chose for it, and a replay keeps your choice.
 Modify survival chooses standard or hardcore. Hardcore brings a hardcore run's multipliers and its smaller player shop, while the console still gives you anything you like, so you can, say, watch the autopilot try it. The rules change from that moment, the obstacles and gold packs after it following them, and your lives stay as they are; a hardcore free run starts with one life, and a replay keeps your choice.
 Modify environment chooses an environment to stay in, or random, modify running speed chooses your speed, from a fixed 2 to 10 steps a second, which ignores the difficulty, normal, which speeds up as an endless run does up to the level's top, slowing to it at once if you're already faster, or rising, which climbs from 2 to 10 steps a second, modify footsteps chooses heard or silent footsteps, though a ledge's steps are always heard, modify heartbeat chooses a heard or silent heartbeat, and modify practice hints chooses silent or spoken hints for whatever you've added.
+Every obstacle you get past plays the pass sound, whether you or the autopilot gets you past it, climbing in pitch as it does in an endless run, as the endless runs document describes.
 
 Your gold, health, lives, items and specials.
 
