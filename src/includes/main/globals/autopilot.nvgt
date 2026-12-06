@@ -242,10 +242,9 @@ return;
 // At a pipe: one roll per turn, once the pace allows it and any slip has settled (pipe.nvgt).
 if (screwing)
 {
-if (placing or runtimer.elapsed < screw_slip_until) return;
+if (helper_working("pipe_helper") or placing or runtimer.elapsed < screw_slip_until) return; // the pipe helper turns it (specials.nvgt)
 if (screw_turns > 0 and runtimer.elapsed - screw_last_at < ladder_rung_min_time() + ap_hand_pace) return;
-int step = pipes_clockwise() ? 1 : 3; // the run's way round (hardcore.nvgt)
-int next_dir = screw_last_dir < 0 ? 0 : (screw_last_dir + step) % 4;
+int next_dir = pipe_next_dir(); // the run's way round (pipe.nvgt)
 if (ap_does("screw", false)) pipe_turn(next_dir);
 else pipe_turn((next_dir + 2) % 4); // a fumble: the wrench turned the wrong way, and it slips
 return;

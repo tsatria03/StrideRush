@@ -150,12 +150,18 @@ return 3;
 nothing else acts on them. Once the place clip has begun, presses do nothing. */
 void pipe_input()
 {
-if (!screwing or !you_play()) return; // the autopilot turns it itself (autopilot.nvgt)
+if (!screwing or !you_play() or helper_working("pipe_helper")) return; // the autopilot turns it itself (autopilot.nvgt), and the pipe helper (specials.nvgt)
 int dir = pipe_direction();
 if (dir < 0 or placing) return;
 pipe_turn(dir);
 }
-// One press of a direction while screwing, yours or the autopilot's: the next quarter turn, or a slip.
+// The direction the next good turn needs: any to start (up), then one on round the run's way from the last.
+int pipe_next_dir()
+{
+if (screw_last_dir < 0) return 0;
+return (screw_last_dir + (pipes_clockwise() ? 1 : 3)) % 4;
+}
+// One press of a direction while screwing, yours, the autopilot's or the pipe helper's: the next quarter turn, or a slip.
 void pipe_turn(int dir)
 {
 if (!screwing or placing or runtimer.elapsed < screw_slip_until) return; // still recovering from a slip

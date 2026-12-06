@@ -274,8 +274,9 @@ if (id == "force_field_helper") return translate("Switches off force fields whil
 if (id == "gold_pack_helper") return translate("Opens your gold packs while it's on.");
 if (id == "item_helper") return translate("Picks up items in your lane while it's on.");
 if (id == "ladder_helper") return translate("Grabs and climbs real walls' ladders while it's on.");
-if (id == "master_helper") return translate("Does the jobs of all nine other helpers at once while it's on.");
+if (id == "master_helper") return translate("Does the jobs of all ten other helpers at once while it's on.");
 if (id == "master_helper_deluxe") return translate("Does every job the master helper does while it's on, and picks up items in every lane, not just yours.");
+if (id == "pipe_helper") return translate("Grabs the wrench and screws in pipes while it's on.");
 if (id == "powerup_helper") return translate("Collects every powerup while it's on, whether you're on the ground or in the air.");
 if (id == "ammo_pack") return translate("Adds 5 to 10 bullets to the gun you're holding when you open it.");
 if (id == "health_potion") return translate("Heals 5 to 10 percent of your full health.");

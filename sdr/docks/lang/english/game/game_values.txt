@@ -70,6 +70,7 @@ item_helper: item helpers, the count from 0 to 1000.
 ladder_helper: ladder helpers, the count from 0 to 1000.
 master_helper: master helpers, the count from 0 to 1000.
 master_helper_deluxe: master helper deluxes, the count from 0 to 1000.
+pipe_helper: pipe helpers, the count from 0 to 1000.
 powerup_helper: powerup helpers, the count from 0 to 1000.
 
 Belt.
@@ -394,7 +395,7 @@ The player shop's prices, in gold coins, each list in the order the shop shows i
 
 sell_percent: the percent of its price you get back for selling something in the player shop, from 1 to 100.
 shop_character_prices: gold coins a point, five numbers, attack, defence, max health, max shield strength and shield defence, each from 0 to 100,000,000.
-shop_helper_prices: eleven numbers, ammo pack, animal, door, floor, force field, gold pack, item, ladder, master, master deluxe and powerup helpers, each from 0 to 100,000,000.
+shop_helper_prices: twelve numbers, ammo pack, animal, door, floor, force field, gold pack, item, ladder, master, master deluxe, pipe and powerup helpers, each from 0 to 100,000,000.
 shop_item_prices: six numbers, ammo pack, hand glider, hand teleporter, health potion, life capsule and steel shield, each from 0 to 100,000,000.
 shop_powerup_prices: nine numbers, the Golden Touch, Long Crouch, Moon Jump tokens, the power crystal, then the Quick Swings, Rapid Fire, Slow Motion, Sturdy Shield and Tough Hide tokens, each from 0 to 100,000,000.
 shop_special_prices: two numbers, safety net and trampoline, each from 0 to 100,000,000.

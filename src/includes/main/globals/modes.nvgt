@@ -59,6 +59,7 @@ mode_count_switch(f, "helpers", "item_helper", start_item_helpers, start_item_he
 mode_count_switch(f, "helpers", "ladder_helper", start_ladder_helpers, start_ladder_helper_on, 0, 1000);
 mode_count_switch(f, "helpers", "master_helper", start_master_helpers, start_master_helper_on, 0, 1000);
 mode_count_switch(f, "helpers", "master_helper_deluxe", start_master_helper_deluxes, start_master_helper_deluxe_on, 0, 1000);
+mode_count_switch(f, "helpers", "pipe_helper", start_pipe_helpers, start_pipe_helper_on, 0, 1000);
 mode_count_switch(f, "helpers", "powerup_helper", start_powerup_helpers, start_powerup_helper_on, 0, 1000);
 // [belt]
 mode_int_pair(f, "belt", "min_step_time", "max_step_time", min_step_time, max_step_time, 10, 2000);

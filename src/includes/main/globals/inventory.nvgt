@@ -77,6 +77,8 @@ if (start_master_helpers > 0) give_item("master_helper", start_master_helpers);
 if (start_master_helpers > 0 and start_master_helper_on) set_helper("master_helper", true);
 if (start_master_helper_deluxes > 0) give_item("master_helper_deluxe", start_master_helper_deluxes);
 if (start_master_helper_deluxes > 0 and start_master_helper_deluxe_on) set_helper("master_helper_deluxe", true);
+if (start_pipe_helpers > 0) give_item("pipe_helper", start_pipe_helpers);
+if (start_pipe_helpers > 0 and start_pipe_helper_on) set_helper("pipe_helper", true);
 if (start_powerup_helpers > 0) give_item("powerup_helper", start_powerup_helpers);
 if (start_powerup_helpers > 0 and start_powerup_helper_on) set_helper("powerup_helper", true);
 invpos = 0;
