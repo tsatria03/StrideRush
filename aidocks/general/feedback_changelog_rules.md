@@ -43,3 +43,5 @@ NO ENTRY FOR SMALL WORDING TWEAKS (dev, 2026-11-14: "This does not need a change
 NO ENTRY FOR GAME FOLDER DOCKS (dev, 2026-11-19: "No change log required for game folder docks."): adding, splitting, moving into or rewording documents in docks/lang/<language>/game needs no changelog entry (as with keyboard_and_joystick.txt, moved out of the readme). Only a feature's own entry mentions its document, if at all.
 
 Entries wait for the docs section (dev, 2026-12-06, after Claude wrote two pipes entries in section 1: "Please take the change log entries out. YOu were supposed to save that for the docks section."). In a multi-section build with a docs section, every changelog entry is written in that docs section, even when the section plan ties an entry to an earlier code section; the code sections add none.
+
+The dev's own closing entry (3.0's and 4.0's last line, the latter added by the dev on 2026-12-06): "Updated the todo list file with the latest bug fix and feature improvements made to the game." sits at the bottom of a version's block, its oldest line, and counts toward the 20 or 10. "Updated" is the dev's fifth opening for it; leave it where the dev puts it.
