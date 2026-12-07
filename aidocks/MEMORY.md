@@ -98,6 +98,7 @@ The [[name]] links across these memories resolve to aidocks/general/<name>.md or
 - [Presets need a driving need](general/feedback_presets_need_driving_need.md) — no presets or type abstractions without a real pain point
 
 ## Plans
+- [More pause results plan](plans/project_pause_results_more_plan.md) — SETTLED, 2 sections, not built (2026-12-07, for 4.2): view session results in the pause menu of rhythmic endless and timed runs, with copy and export there and after, their own results so far; the last todo item; Q&A log
 - [Deaths by cause plan](plans/project_deaths_by_cause_plan.md) — COMPLETE (2026-12-07, 4.2's 1st to 3rd entries, 2 sections): lifetime counts of what ended your endless runs, every cause shown, plus two wind fixes, from the todo list; Q&A log
 - [Door code format plan](plans/project_code_format_plan.md) — COMPLETE (2026-12-07, 4.1's 10th entry, 2 sections): a Game tab door code format list (single digits, paired digits, whole numbers) for how a small paper's code is read; Q&A log
 - [Passcode doors plan](plans/project_passcode_doors_plan.md) — COMPLETE (2026-12-06, 4.1's 1st to 9th entries, 7 sections): code locked doors beside key locked ones, opened by typing a small paper's code into a timed keypad box; secret until built; Q&A log
