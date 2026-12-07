@@ -348,6 +348,8 @@ int[] code_digits_max = {2, 3, 4, 5, 6};
 int practice_code_digits = 2;
 int[] keypad_times = {15000, 12000, 10000, 8000, 6000};
 int practice_keypad_time = 20000;
+// The gap between the digits when the door helper or the autopilot enters a code for you.
+int keypad_auto_gap = 150;
 /* Wall hp scales with speed: its center runs from wall_min_hp at max_step_time (500 ms) up to wall_max_hp at
 min_step_time (50 ms), and each wall rolls a random hp within hp_spread percent either side of that center, never
 below wall_min_hp or above wall_max_hp. So 50 to 60 at the start, about 200 to 300 at 300 ms, and 400 to 500 at top

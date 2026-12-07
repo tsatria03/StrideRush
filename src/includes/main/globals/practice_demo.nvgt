@@ -23,11 +23,14 @@ autopilot_level = 0; // none: it never makes a mistake
 speak_buffer("Watch how it's done.", "practice");
 }
 /* Once a step from step_check() (game.nvgt): with the count reached, the demo ends only once you're on the ground, standing
-and off any ledge, so a hazard's or floor breaker's ledge is behind you before the menu or your turn. */
+and off any ledge, so a hazard's or floor breaker's ledge is behind you before the menu or your turn, and once nothing
+is carrying or holding you: a real door's carry ends with its close behind you, and a ladder, a floor breaker's repair or
+a pipe's wrench is finished. */
 void practice_demo_check()
 {
 if (!practice_demo_active or !practice_demo_ready) return;
 if (!is_grounded() or is_ducked() or on_ledge(me.x)) return;
+if (door_moving or climbing or repairing or screwing) return;
 practice_demo_ready = false;
 practice_demo_end();
 }

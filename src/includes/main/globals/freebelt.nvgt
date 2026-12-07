@@ -17,7 +17,7 @@ int count; // a batch: how many are left; a continuous rule: its share
 int full = 0; // a batch's count as added, for a replay
 int hp = 0; // a set health for breakable kinds, or 0
 int lane = free_lane_random; // a lane kind's lane: random, your lane, or lane_left to lane_right
-int pair = -1; // combinations: a chosen pair's number (combo_pair_first(), combo.nvgt), or -1 for random pairs
+int pair = -1; // combinations: a chosen pair's number (combo_pair_first(), combo.nvgt), or -1 for random pairs; real doors: free_door_key, free_door_code, or -1 for either
 }
 /* The chosen pair of the combinations being placed (combo_pair_first(), combo.nvgt: even numbers the normal order, odd the
 reverse), or a random one: -1 in either order, free_pair_random_normal or free_pair_random_reverse in one; set beside
@@ -25,6 +25,10 @@ free_hp_next. */
 int free_pair_next = -1;
 const int free_pair_random_normal = -2;
 const int free_pair_random_reverse = -3;
+/* Real doors ride in the same field: key locked, code locked, or -1 for either, rolled at the free run difficulty's
+code_locked_percents (roll_code_lock(), spawner.nvgt). */
+const int free_door_key = -4;
+const int free_door_code = -5;
 // A pair's spoken name from the obstacle singulars, first part first, such as "force field, fake wall".
 string free_pair_name(int pair)
 {
@@ -35,6 +39,8 @@ return first + ", " + second;
 // An entry's kind as said in confirmations and view current setup, its pair first when one was chosen.
 string free_entry_name(const string&in type, const string&in group, int pair, int amount = 2)
 {
+if (type == "real_doors" and pair == free_door_key) return amount == 1 ? "key locked door" : "key locked doors"; // "5 key locked doors added."
+if (type == "real_doors" and pair == free_door_code) return amount == 1 ? "code locked door" : "code locked doors";
 string name = free_kind_name(type, group, amount);
 if (pair == free_pair_random_normal) return "normal " + name; // "5 normal combinations added."
 if (pair == free_pair_random_reverse) return "reverse " + name;
@@ -192,7 +198,7 @@ if (type == "powerups") return powerups_available();
 if (type == "slides") return slides_available();
 if (type == "combinations") return practice_env_ok(current_env, "combinations"); // some pair with both kinds here (practice.nvgt)
 if (type == "ladders") return ladders_ready();
-if (type == "real_doors") return doors_available() and keys_available();
+if (type == "real_doors") return doors_available() and door_items_available(); // a key or a paper before each (spawner.nvgt)
 if (type == "fake_doors") return doors_available();
 return get_pack_sound_folders(type_folder(type) + "*").length() > 0;
 }
@@ -221,8 +227,8 @@ if (type != "" and !free_kind_available(type, e.group)) type = "";
 if (type == "combinations" and e.pair >= 0 and !combo_pair_ready(e.pair)) type = ""; // a chosen pair waits for an environment that can make it
 return type;
 }
-/* From choose_free_run() in spawner.nvgt: what the next spawn is, or "" for nothing yet. A real door comes as its key,
-then the door. */
+/* From choose_free_run() in spawner.nvgt: what the next spawn is, or "" for nothing yet. A real door comes as its key or
+paper, then the door. */
 string free_next_type()
 {
 free_hp_next = 0;
@@ -281,8 +287,10 @@ if (type == "real_doors")
 free_door_next = true;
 free_door_hp = free_hp_next;
 free_hp_next = 0;
-free_lane_next = free_lane_random; // a real door's key keeps its random lane
-return "keys"; // its key first, in a random lane
+free_lane_next = free_lane_random; // a real door's key or paper keeps its random lane
+int lock = free_pair_next == free_door_key ? 0 : (free_pair_next == free_door_code ? 1 : -1); // either rolls
+free_pair_next = -1;
+return door_item_type(lock); // its key or paper first, in a random lane (spawner.nvgt)
 }
 return type;
 }
@@ -326,7 +334,13 @@ else if (type == "animals") destroy_all_animals();
 else if (type == "insects") destroy_all_insects();
 else if (type == "walls") destroy_all_walls();
 else if (type == "ladders") destroy_all_ladders();
-else if (type == "fake_doors" or type == "real_doors") destroy_all_doors(); // one list holds both kinds of door
+else if (type == "fake_doors") destroy_all_doors(); // one list holds both kinds of door
+else if (type == "real_doors")
+{
+destroy_all_doors();
+destroy_all_papers(); // their papers go with them, and their queued locks (spawner.nvgt)
+clear_door_locks();
+}
 else if (type == "floor_breakers") destroy_all_floor_breakers();
 else if (type == "pipes") destroy_all_pipes();
 else if (type == "barriers") destroy_all_barriers();
@@ -524,6 +538,21 @@ return false;
 }
 free_kind_focus.set("combination tab", m.selected_tab == 1 ? "reverse" : "normal");
 free_kind_focus.set("combination", m.selected_item_id);
+pair = int(parse_int(m.selected_item_id));
+}
+if (type == "real_doors")
+{
+// Which lock: key locked, code locked, or either, each door rolled at the free run difficulty's chance.
+setupmenu();
+m.intro_text = "Choose the kind of real door.";
+m.add_item("key locked", "" + free_door_key);
+m.add_item("code locked", "" + free_door_code);
+m.add_item("either", "-1");
+if (m.run() < 0)
+{
+speak("canceled");
+return false;
+}
 pair = int(parse_int(m.selected_item_id));
 }
 int count = free_ask_number("Add " + what, "How many?", 1, free_max_amount);

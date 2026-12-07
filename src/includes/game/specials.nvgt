@@ -1,7 +1,7 @@
 /* The player shop's specials: inventory items that are only ever bought, or given in a free run, never found on the belt.
 The use key, repeating while held like any item's, starts a slide or a good trampoline's flight, and switches a helper on or off. A helper lasts the whole run,
 through lost lives. The item helper takes every item in your lane as soon as a hand could; the door helper unlocks a real
-door with your first key once it's in key reach, then opens it as soon as a hand could. With no key it tries a locked door once, as a hand would. It leaves fake doors alone. The force field helper presses a
+door with your first key, or a code locked one with your small paper's code, once it's in key reach, then opens it as soon as a hand could. With no key or paper it tries a locked door once, as a hand would. It leaves fake doors alone. The force field helper presses a
 field's switch, and the animal helper claps at an animal, as soon as a hand could. The ladder helper grabs a ladder and
 the floor helper opens a floor breaker the same way, then each climbs or repairs with alternating hands at the fastest
 pace the level allows, while your own hands do nothing there; the pipe helper takes a pipe's wrench the same way and
@@ -114,6 +114,7 @@ bool every_lane = helper_active("master_helper_deluxe"); // every lane, not just
 pick_up_ammopack(every_lane);
 pick_up_goldpack(every_lane);
 pick_up_key(every_lane);
+pick_up_paper(every_lane);
 pick_up_shield(every_lane);
 pick_up_capsule(every_lane);
 pick_up_potion(every_lane);
@@ -150,7 +151,7 @@ int opened = use_goldpacks(); // goldpack.nvgt
 for (int i = 0; i < opened; i++) item_used("gold_pack");
 }
 }
-// The next door ahead, if it's real: unlocked with your first key once in key reach, then opened in its hand window.
+// The next door ahead, if it's real: unlocked with your first key, or a code locked one with your paper's code, once in key reach, then opened in its hand window.
 void door_helper_update()
 {
 door@ next = null;
@@ -161,10 +162,24 @@ if (@next == null or doors[i].x < next.x) @next = doors[i];
 }
 if (@next == null or !next.real) return;
 bool in_hand_window = me.x >= hand_window_start(next.x, next.countdown_start);
+if (next.locked and next.code_locked)
+{
+// A code locked door: the code from your paper once it's in key reach, never wrong; no paper, it tries the door once.
+if (!next.code_tried and item_count("small_paper") > 0)
+{
+if (next.x - me.x <= key_reach()) auto_enter_code(next, true); // door.nvgt
+}
+else if (in_hand_window and !next.helper_denied)
+{
+next.helper_denied = true;
+open_door();
+}
+return;
+}
 if (next.locked)
 {
 string held = first_key_item();
-if (held != "" and !next.code_locked)
+if (held != "")
 {
 if (next.x - me.x <= key_reach() and use_key(held)) item_used(held);
 }

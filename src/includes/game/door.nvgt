@@ -232,8 +232,14 @@ play_pad(d, "enter");
 if (typed.length() >= d.code.length()) break;
 }
 resume_timers();
+finish_door_code(d, !timed_out and typed == d.code, timed_out);
+}
+/* The keypad's end, typed or entered for you: a paper goes either way. Right, success and grant play together and the
+door is unlocked; wrong or out of time, fail plays and the door stays locked. */
+void finish_door_code(door@ d, bool right, bool timed_out)
+{
 door_paper_done(d);
-if (!timed_out and typed == d.code)
+if (right)
 {
 d.locked = false;
 play_pad(d, "success");
@@ -243,6 +249,23 @@ return;
 }
 play_pad(d, "fail");
 speak_buffer(timed_out ? "You ran out of time." : "That code is wrong.", "doors");
+}
+/* The door helper (specials.nvgt) and the autopilot (autopilot.nvgt) entering a code locked door's code from your paper,
+with no keypad: the paper's use, then the run waits while an enter plays for each digit, keypad_auto_gap apart, and the
+keypad ends right, or wrong when the autopilot slips. */
+void auto_enter_code(door@ d, bool right)
+{
+d.code_tried = true;
+paperpool.play_stationary(get_pack_sound(paper_folder + "*use*"), false);
+pause_timers(); // pause_menu.nvgt
+for (uint i = 0; i < d.code.length(); i++)
+{
+wait(keypad_auto_gap);
+play_pad(d, "enter");
+}
+wait(keypad_auto_gap);
+resume_timers();
+finish_door_code(d, right, false);
 }
 // A code locked door is done with a small paper: one leaves your inventory, silently, if you have one.
 void door_paper_done(door@ d)

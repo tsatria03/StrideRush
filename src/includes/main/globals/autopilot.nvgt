@@ -188,6 +188,7 @@ bool ap_item_in_reach()
 for (uint i = 0; i < ammopacks.length(); i++) if (@ammopacks[i] != null and ap_item_ready(ammopacks[i].x, ammopacks[i].lane, ammopacks[i].countdown_start, ammopacks[i].spent)) return true;
 for (uint i = 0; i < goldpacks.length(); i++) if (@goldpacks[i] != null and ap_item_ready(goldpacks[i].x, goldpacks[i].lane, goldpacks[i].countdown_start, goldpacks[i].spent)) return true;
 for (uint i = 0; i < doorkeys.length(); i++) if (@doorkeys[i] != null and ap_item_ready(doorkeys[i].x, doorkeys[i].lane, doorkeys[i].countdown_start, doorkeys[i].spent)) return true;
+for (uint i = 0; i < papers.length(); i++) if (@papers[i] != null and ap_item_ready(papers[i].x, papers[i].lane, papers[i].countdown_start, papers[i].spent)) return true;
 for (uint i = 0; i < shields.length(); i++) if (@shields[i] != null and ap_item_ready(shields[i].x, shields[i].lane, shields[i].countdown_start, shields[i].spent)) return true;
 for (uint i = 0; i < capsules.length(); i++) if (@capsules[i] != null and ap_item_ready(capsules[i].x, capsules[i].lane, capsules[i].countdown_start, capsules[i].spent)) return true;
 for (uint i = 0; i < potions.length(); i++) if (@potions[i] != null and ap_item_ready(potions[i].x, potions[i].lane, potions[i].countdown_start, potions[i].spent)) return true;
@@ -203,6 +204,7 @@ int lane = -1;
 for (uint i = 0; i < ammopacks.length(); i++) if (@ammopacks[i] != null) ap_seek(ammopacks[i].x, ammopacks[i].lane, ammopacks[i].spent, best, lane);
 for (uint i = 0; i < goldpacks.length(); i++) if (@goldpacks[i] != null) ap_seek(goldpacks[i].x, goldpacks[i].lane, goldpacks[i].spent, best, lane);
 for (uint i = 0; i < doorkeys.length(); i++) if (@doorkeys[i] != null) ap_seek(doorkeys[i].x, doorkeys[i].lane, doorkeys[i].spent, best, lane);
+for (uint i = 0; i < papers.length(); i++) if (@papers[i] != null) ap_seek(papers[i].x, papers[i].lane, papers[i].spent, best, lane);
 for (uint i = 0; i < shields.length(); i++) if (@shields[i] != null) ap_seek(shields[i].x, shields[i].lane, shields[i].spent, best, lane);
 for (uint i = 0; i < capsules.length(); i++) if (@capsules[i] != null) ap_seek(capsules[i].x, capsules[i].lane, capsules[i].spent, best, lane);
 for (uint i = 0; i < potions.length(); i++) if (@potions[i] != null) ap_seek(potions[i].x, potions[i].lane, potions[i].spent, best, lane);
@@ -221,9 +223,9 @@ best_lane = lane;
 /* The hands, at most one press every ap_hand_gap ms, through hand_press() as your keys go: climbing a ladder or
 rebuilding a floor breaker with alternating hands at a steady pace (ap_hand_pace past the fastest allowed), turning a
 pipe's wrench the run's way round at that pace through pipe_turn(), a fumble turning it the wrong way so the wrench
-slips, grabbing a ladder, opening a floor breaker's corridor, taking a pipe's wrench, a force field's switch, unlocking a real door with a key and opening it,
+slips, grabbing a ladder, opening a floor breaker's corridor, taking a pipe's wrench, a force field's switch, unlocking a real door with a key or a code locked one with its paper's code (door.nvgt) and opening it,
 picking up an item in your lane, and clapping an animal away, but never with an insect about, which a clap provokes.
-A fake door, or a real one it has no key for, is never touched, since a hand on it would only jam or be denied, and
+A fake door, or a real one it has no key or paper for, is never touched, since a hand on it would only jam or be denied, and
 while one is in reach it picks nothing up either, since the door would take the press. */
 timer ap_hand_timer;
 void ap_hands()
@@ -258,6 +260,19 @@ if (@doors[i] == null or !door_standing(doors[i]) or doors[i].x - me.x < 1) cont
 if (@next == null or doors[i].x < next.x) @next = doors[i];
 }
 bool door_in_window = @next != null and me.x >= hand_window_start(next.x, next.countdown_start);
+/* A code locked door: the code from its paper, at a moment like a key's. Each digit is a chance to slip
+(ap_does("code")), and any slip makes the code wrong, so longer codes go wrong more often. */
+if (@next != null and next.real and next.locked and next.code_locked and !next.code_tried and item_count("small_paper") > 0 and next.x - me.x <= key_reach() and (me.x >= ap_cue("code", next.x, next.x - key_reach(), next.x - 2) or ap_time_to(next.x) <= ap_late * 2))
+{
+bool right = true;
+for (uint i = 0; i < next.code.length(); i++)
+{
+if (!ap_does("code", false)) right = false;
+}
+auto_enter_code(next, right); // door.nvgt
+ap_hand_timer.restart();
+return;
+}
 if (@next != null and next.real and next.locked and !next.code_locked)
 {
 string held = first_key_item();
@@ -819,6 +834,7 @@ if (rd >= 0 and rd - me.x <= t.ahead) return true;
 for (uint i = 0; i < ammopacks.length(); i++) if (@ammopacks[i] != null and ap_item_before(ammopacks[i].x, ammopacks[i].lane, ammopacks[i].spent, t.ahead)) return true;
 for (uint i = 0; i < goldpacks.length(); i++) if (@goldpacks[i] != null and ap_item_before(goldpacks[i].x, goldpacks[i].lane, goldpacks[i].spent, t.ahead)) return true;
 for (uint i = 0; i < doorkeys.length(); i++) if (@doorkeys[i] != null and ap_item_before(doorkeys[i].x, doorkeys[i].lane, doorkeys[i].spent, t.ahead)) return true;
+for (uint i = 0; i < papers.length(); i++) if (@papers[i] != null and ap_item_before(papers[i].x, papers[i].lane, papers[i].spent, t.ahead)) return true;
 for (uint i = 0; i < shields.length(); i++) if (@shields[i] != null and ap_item_before(shields[i].x, shields[i].lane, shields[i].spent, t.ahead)) return true;
 for (uint i = 0; i < capsules.length(); i++) if (@capsules[i] != null and ap_item_before(capsules[i].x, capsules[i].lane, capsules[i].spent, t.ahead)) return true;
 for (uint i = 0; i < potions.length(); i++) if (@potions[i] != null and ap_item_before(potions[i].x, potions[i].lane, potions[i].spent, t.ahead)) return true;

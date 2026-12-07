@@ -619,8 +619,8 @@ free_tab_item(settings_labels, settings_ids, "modify death mode", "death");
 if (env_names().length() > 1) free_tab_item(settings_labels, settings_ids, "modify environment", "env"); // nothing to choose with only one
 free_tab_item(settings_labels, settings_ids, "modify footsteps", "footsteps");
 free_tab_item(settings_labels, settings_ids, "modify heartbeat", "heartbeat");
-free_tab_item(settings_labels, settings_ids, "modify running difficulty", "difficulty"); // the run's own difficulty, apart from the autopilot's
 free_tab_item(settings_labels, settings_ids, "modify practice hints", "hints");
+free_tab_item(settings_labels, settings_ids, "modify running difficulty", "difficulty"); // the run's own difficulty, apart from the autopilot's
 free_tab_item(settings_labels, settings_ids, "modify running speed", "speed");
 free_tab_item(settings_labels, settings_ids, "modify spacing", "spacing");
 free_tab_item(settings_labels, settings_ids, "modify step mode", "steps");

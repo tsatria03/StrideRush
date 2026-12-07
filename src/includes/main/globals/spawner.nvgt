@@ -323,7 +323,7 @@ bool roll_code_lock()
 {
 if (spawn_only == "real_doors_code" or spawn_only == "real_doors_code_spread") return true;
 if (spawn_only == "practice_doors") return random(1, 2) == 1; // mixed doors: either kind
-if (spawn_only != "all") return false;
+if (spawn_only != "all" and spawn_only != "free") return false; // a free run's either rolls like the real game, at its difficulty
 int level = scaling_level() < 0 ? 0 : scaling_level(); // difficulty.nvgt
 return random(1, 100) <= code_locked_percents[level];
 }
