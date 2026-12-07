@@ -5,7 +5,7 @@ right. Arriving on its tile on the ground,
 or landing on it from a jump, breaks it, and weapons break it when it's the nearest target. A clean jump over it misses
 it, and its loop fades out behind you.
 Each paper's code is made by the spawner when it queues the paper for its code locked door (spawner.nvgt), so the paper
-and its door always share it. Using the paper reads the code. Same entity pattern as keys: null-slot removal, reused
+and its door always share it. Using the paper reads the code, or near its door opens the keypad (door.nvgt). Same entity pattern as keys: null-slot removal, reused
 slots, and only destroy_all_papers() shrinks the array. */
 sound_pool paperpool;
 const string paper_folder = "game/equipments/items/common/small_paper/";
@@ -86,7 +86,7 @@ focus_item("small_paper"); // the inventory moves onto what you just picked up (
 speak_collect(item_display_name("small_paper"));
 return true;
 }
-// The use key on a paper: its use sound and its code, such as "The door code is 35." or "The door code is 4 7 2 9."
+// A paper read away from its door (use_paper(), door.nvgt): its use sound and its code, such as "The door code is 35." or "The door code is 4 7 2 9."
 void read_paper()
 {
 paperpool.play_stationary(get_pack_sound(paper_folder + "*use*"), false);

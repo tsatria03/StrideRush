@@ -36,6 +36,8 @@ bool real = false;
 bool locked = false; // a real door starts locked until a key unlocks it (U), or its code is typed if it's code locked
 bool code_locked = false; // a real door locked by a code, from a small paper, instead of a key (paper.nvgt)
 string code; // a code locked door's digits, the same as its paper's
+bool code_tried = false; // its keypad has been used, right or wrong: there's only one try
+bool paper_done = false; // a small paper has gone with it: used at its keypad, or dropped once you're past it
 int hp = 0;
 double countdown_start;
 bool opened = false; // a real door opened by hand
@@ -139,6 +141,113 @@ void jam_door(door@ d)
 {
 doorpool.play_stationary_extended(get_pack_sound(door_sound_folder(d) + "*jam*"), false, 0, 0, 0, d.pitch, false);
 speak_buffer("This door is jammed.", "doors");
+}
+/* The use key on a small paper (inventory.nvgt): within key_reach() of a code locked door that's still locked and whose
+keypad hasn't been used, it plays the paper's use and opens that door's keypad; anywhere else it reads the code
+(read_paper(), paper.nvgt). */
+void use_paper()
+{
+door@ target = code_door_in_reach();
+if (@target == null)
+{
+read_paper();
+return;
+}
+paperpool.play_stationary(get_pack_sound(paper_folder + "*use*"), false);
+enter_door_code(target);
+}
+// The nearest standing code locked door within key_reach() that's still locked and untried, or null.
+door@ code_door_in_reach()
+{
+int reach = key_reach();
+door@ target = null;
+for (uint i = 0; i < doors.length(); i++)
+{
+if (@doors[i] == null) continue;
+door@ d = doors[i];
+double ahead = d.x - me.x;
+if (!door_standing(d) or !d.code_locked or !d.locked or d.code_tried or ahead < 1 or ahead > reach) continue;
+if (@target == null or d.x < target.x) @target = d;
+}
+return target;
+}
+// A door's keypad sounds, in its theme's pad folder beside main.
+string door_pad_folder(door@ d)
+{
+return door_folder(d.env) + d.theme + "/pad/";
+}
+// One of the keypad's clips (enter, fail, success), centered, at the door's pitch.
+void play_pad(door@ d, const string&in clip)
+{
+doorpool.play_stationary_extended(get_pack_sound(door_pad_folder(d) + "*" + clip + "*"), false, 0, 0, 0, d.pitch, false);
+}
+// How long the keypad gives you, in ms: keypad_times by level (easy's with no level) times standard or hardcore's multiplier, or practice_keypad_time.
+int keypad_time()
+{
+if (practice_run) return practice_keypad_time;
+int level = scaling_level() < 0 ? 0 : scaling_level(); // difficulty.nvgt
+return int(keypad_times[level] * survival_multiplier(keypad_time_multipliers)); // hardcore.nvgt
+}
+// The number row's and the numpad's digit keys, 0 to 9 in order.
+const int[] row_digit_keys = {KEY_0, KEY_1, KEY_2, KEY_3, KEY_4, KEY_5, KEY_6, KEY_7, KEY_8, KEY_9};
+const int[] pad_digit_keys = {KEY_NUMPAD_0, KEY_NUMPAD_1, KEY_NUMPAD_2, KEY_NUMPAD_3, KEY_NUMPAD_4, KEY_NUMPAD_5, KEY_NUMPAD_6, KEY_NUMPAD_7, KEY_NUMPAD_8, KEY_NUMPAD_9};
+// The digit pressed this frame on either, or -1.
+int keypad_digit()
+{
+for (uint i = 0; i < row_digit_keys.length(); i++)
+{
+if (key_pressed(row_digit_keys[i]) or key_pressed(pad_digit_keys[i])) return int(i);
+}
+return -1;
+}
+/* The keypad: its own loop, so the run stands still while it's open (its timers paused as the pause menu pauses them,
+the belt's sounds left playing). Only the digit keys do anything: each plays a random enter, and nothing can be erased
+or pasted. It submits by itself once the code's length is typed, or ends when keypad_time() runs out. One try: either
+way a paper goes. Right, success and grant play together and the door is unlocked, for a hand to open as any real door;
+wrong or out of time, fail plays and the door stays locked, so you crash into it when you reach it. */
+void enter_door_code(door@ d)
+{
+d.code_tried = true;
+pause_timers(); // pause_menu.nvgt
+speak("Door code.", true);
+speak("Enter the door code.", false);
+string typed = "";
+int limit = keypad_time();
+timer clock;
+bool timed_out = false;
+while (true)
+{
+wait(5);
+if (clock.elapsed >= limit)
+{
+timed_out = true;
+break;
+}
+int digit = keypad_digit();
+if (digit < 0) continue;
+typed += digit;
+play_pad(d, "enter");
+if (typed.length() >= d.code.length()) break;
+}
+resume_timers();
+door_paper_done(d);
+if (!timed_out and typed == d.code)
+{
+d.locked = false;
+play_pad(d, "success");
+doorpool.play_stationary_extended(get_pack_sound(door_sound_folder(d) + "*grant*"), false, 0, 0, 0, d.pitch, false);
+speak_buffer("The door is unlocked.", "doors");
+return;
+}
+play_pad(d, "fail");
+speak_buffer(timed_out ? "You ran out of time." : "That code is wrong.", "doors");
+}
+// A code locked door is done with a small paper: one leaves your inventory, silently, if you have one.
+void door_paper_done(door@ d)
+{
+if (d.paper_done) return;
+d.paper_done = true;
+if (item_count("small_paper") > 0) give_item("small_paper", -1);
 }
 /* U on a key: the first half of opening a real door. Unlocks the nearest locked real door within
 key_reach(), whatever weapon you hold: the key's use and the door's grant play centered. Refused, keeping the key: a fake door in reach jams,
@@ -265,6 +374,7 @@ for (uint i = 0; i < doors.length(); i++)
 {
 if (@doors[i] == null) continue;
 door@ d = doors[i];
+if (d.code_locked and !d.paper_done and me.x > d.x) door_paper_done(d); // past it however you got by, its paper goes too
 if (carried() and me.x == d.x and door_standing(d))
 {
 d.crashed = true; // a fake door passed through on a slide (real ones wait for it to end) (slide.nvgt)

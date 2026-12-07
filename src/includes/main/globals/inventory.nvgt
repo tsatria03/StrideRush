@@ -210,7 +210,7 @@ else if (is_key_item(item))
 {
 if (use_key(item)) item_used(item);
 }
-else if (item == "small_paper") read_paper(); // paper.nvgt: it stays until its door is done with it
+else if (item == "small_paper") use_paper(); // door.nvgt: the keypad near its door, otherwise it reads the code
 else if (item == "steel_shield") toggle_shield(); // it stays in the inventory until it breaks
 else if (item == "life_capsule")
 {
