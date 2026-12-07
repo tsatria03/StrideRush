@@ -171,6 +171,8 @@ add_count_line(lines, stats, lifetime, "ladders broken", "ladders_broken");
 add_count_line(lines, stats, lifetime, "ladder falls", "ladder_falls");
 add_count_line(lines, stats, lifetime, "fake doors broken", "fake_doors_broken");
 add_count_line(lines, stats, lifetime, "real doors opened", "real_doors_opened");
+add_count_line(lines, stats, lifetime, "door codes entered", "door_codes_entered"); // code locked doors (door.nvgt)
+add_count_line(lines, stats, lifetime, "door codes failed", "door_codes_failed");
 add_count_line(lines, stats, lifetime, "floor breakers repaired", "floor_breakers_repaired");
 add_count_line(lines, stats, lifetime, "pipes fixed", "pipes_fixed");
 add_count_line(lines, stats, lifetime, "vehicles destroyed", "vehicles_destroyed");

@@ -239,6 +239,7 @@ door is unlocked; wrong or out of time, fail plays and the door stays locked. */
 void finish_door_code(door@ d, bool right, bool timed_out)
 {
 door_paper_done(d);
+stat_add(right ? "door_codes_entered" : "door_codes_failed"); // the statistics and the achievements, whoever entered it
 if (right)
 {
 d.locked = false;
