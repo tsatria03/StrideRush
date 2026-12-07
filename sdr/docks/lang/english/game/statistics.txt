@@ -10,7 +10,7 @@ Each stat is a short label and its value, such as "steps ran, 87", or "total ste
 
 What's counted.
 
-Between them, the lists cover your steps, running time, top speed and lane changes, every kind of obstacle you've got past and how often each one caught you, the damage you've taken and the lives you've lost, the times your wrench slipped at a pipe, each item you've picked up, broken and used, the gold coins you've earned and spent, the powerups you've collected, and your melee swings, gunshots and gun reloads. Each obstacle's and item's document names the stats it counts toward.
+Between them, the lists cover your steps, running time, top speed and lane changes, every kind of obstacle you've got past and how often each one caught you, the damage you've taken and the lives you've lost, the times your wrench slipped at a pipe, each item you've picked up, broken and used, the gold coins you've earned and spent, the powerups you've collected, your bonus rounds, the bonus items you've collected and your best bonus round, and your melee swings, gunshots and gun reloads. Each obstacle's and item's document names the stats it counts toward.
 Your stats are saved whenever an endless run ends, however it ends.
 
 Timed run records.

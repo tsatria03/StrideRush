@@ -1,6 +1,6 @@
 ---
 name: project_bonus_rounds_plan
-description: SETTLED (2026-12-06, 4.0, 5 sections, 4 entries): bonus rounds in endless runs, top speed, items only, by hand, after real doors then on a timer; a player's request; Q&A log
+description: COMPLETE (2026-12-06, 4.0's 14th to 17th entries, 5 sections): bonus rounds in endless runs, top speed, items only, by hand, after real doors then on a timer; a player's request; Q&A log
 metadata:
   type: project
 ---
@@ -82,3 +82,5 @@ Section 3 TESTED (2026-12-06): the statistics (top speed unaffected) and the ach
 
 Section 4 BUILT (2026-12-06): the console's belt tab has start bonus round after clear specials, once you're running and while no round is on or due; it sets bonus_due, so the round starts as soon as you're free and says its own line; bonus_update() runs in free runs with no rolls; the round's top speed is the free run's level's, or 20 steps a second with none.
 Section 4 TESTED (2026-12-06): the console's start bonus round.
+
+Section 5 BUILT (2026-12-06): bonus_rounds.txt (new); endless_runs, statistics, player_shop, hand_gliders, free_runs, rhythmic_steps and hardcore_runs updated; the four entries (4.0 at 17 of 20); the todo item finished. PLAN COMPLETE.

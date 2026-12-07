@@ -7,6 +7,4 @@ metadata:
 
 Rescanned 2026-12-06 (after pipes, 4.0 at 11 of 20). Delete a line once its feature is built.
 
-- main/misc/global/bonusget.ogg: plays when a bonus round starts (dev, 2026-12-06). For the todo item "mini bonus rounds where you go at top speed, and collect as many items as you can for up to 30 seconds."
-- main/misc/global/bonuspass.ogg: plays when a bonus round is over (dev, 2026-12-06).
 - game/equipments/items/common/small_paper/: break, get1-2, loop1-2, use; laid out like the other belt items (keys, ammo packs). For the todo item "password protected doors that you must type codes in order to pass. A slip of paper with the code is required." get (picked up), loop (on the belt) and break (run over or hit) as every belt item's; use.ogg plays when you read the paper, which gives a randomly generated 3 to 6 digit code (dev, 2026-12-06).

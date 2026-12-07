@@ -15,6 +15,7 @@ Using one.
 Choose it in your inventory and use it while you're on the ground. You'll hear the glider take off, and for 2 to 4 seconds it carries you along at twice your speed, until you hear it land. It works in every environment, even one with no slides.
 A glide rides exactly like a slide, as the slides document explains: your footsteps and heartbeat go quiet, you can switch lanes but not jump, crouch, use your hands, your inventory or your weapons, obstacles pass straight through you, any item that reaches you in your lane is caught, and nothing waits right after you land.
 You can't start one while you're in the air from a jump or a trampoline flight, which tells you "You're already in the air.", or while a slide or another glide is carrying you. Either way, the glider stays in your inventory for later.
+You can't use one during a bonus round either, since a glide would collect the round's items for you, which tells you "You can't glide during a bonus round.", and bonus rounds never bring one.
 
 Hand gliders in a run.
 

@@ -1,0 +1,33 @@
+Bonus rounds.
+
+A bonus round is a short break from the obstacles in an endless run: for 30 seconds the belt races along at your level's top speed with nothing on it but items, and you grab as many as you can.
+
+When one comes.
+
+Each time you get through a real door in an endless run, there's a 1 in 4 chance a bonus round follows. Once you're past your level's last real door, at its top speed, the same chance comes up about every 50 seconds instead, so bonus rounds keep coming however long you last.
+A bonus round waits until you're on the ground and nothing is holding or carrying you, such as a door, a ladder, a floor breaker, a pipe, a slide or a glide, then starts. They never come in practice or timed runs.
+
+How a bonus round works.
+
+It starts with its own sound and "Bonus round! Collect as many items as you can in 30 seconds!" in the misc buffer. Everything that was coming is cleared from the belt, and the belt jumps to your level's top speed, from 5 steps a second on easy up to 20 on chaos.
+Your footsteps and heartbeat go silent for the round, and with rhythmic steps you stop stepping and the belt carries you along, so you can put everything into collecting.
+An item comes about once a second, each in a random lane: ammo packs, gold packs, steel shields, life capsules, health potions and hand teleporters. In a hardcore run only ammo packs, gold packs and hand teleporters come. There are no obstacles, so nothing can hurt you.
+Collect items the usual way: get into an item's lane and press either hand in the last few steps before you reach it. Everything you collect is yours to keep for the rest of the run.
+
+The rules.
+
+The round is yours alone. No helper works during it, not even a master helper, and they all carry on as soon as it's over. The player shop hides its helpers and items tabs while one is on, and you can't use a hand glider, since a glide would collect the items for you, which tells you "You can't glide during a bonus round."
+
+When it's over.
+
+After 30 seconds, it ends with its own sound and how many of the items that came you collected, such as "Bonus round over! You collected 18 of 27 items!" Items stop coming a few seconds before the end, so that every one that came had time to reach you.
+The belt is cleared again, your speed goes back to where it was before the round, and the obstacles start coming from scratch, so nothing is waiting for you right at the end. Your footsteps, heartbeat and steps come back, and the belt's speed-ups carry on from where they paused. The round's top speed never counts as your own top speed.
+
+Records.
+
+Your statistics count bonus rounds played, bonus items collected, your best bonus round, the most items you've collected in one, and perfect bonus rounds, where you collected every item that came. Items you collect also count as picked up, as any item does.
+How often bonus rounds come, how long they last and how often their items come can be changed in modes.ini, as the game values document explains.
+
+Bonus rounds in free runs.
+
+A free run never brings a bonus round by itself. Choose start bonus round in the console's belt tab once you're running, and one starts as soon as you're free, by the same rules. Its top speed follows your running difficulty, or 20 steps a second with none.

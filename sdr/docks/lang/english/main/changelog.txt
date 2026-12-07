@@ -1,4 +1,8 @@
 New in 4.0.
+Added a bonus rounds section to modes.ini, where you can change how often they come, how long they last and how often items come in them.
+Added start bonus round to the free run console, so you can play a bonus round whenever you like.
+Added bonus rounds played, bonus items collected and your best bonus round to your statistics, along with 4 achievements for bonus rounds.
+Added bonus rounds to endless runs, which can start after you get through a real door, or now and then once you're past the last one, taking you to your level's top speed for 30 seconds with only items on the belt, so you can grab as many as you can.
 Added a setting to the game tab to turn the sound for passing an obstacle on or off, on by default.
 Added a sound when you pass an obstacle, in every kind of run, practice included, which rises in pitch the longer you keep passing them and comes down a little each time something catches you, though it stays at its normal pitch in practice.
 Made it so when the wrench slips on a pipe, the turn you were partway through starts over from its first press, while the full turns you already made stay done.

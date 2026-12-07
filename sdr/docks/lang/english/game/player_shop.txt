@@ -28,6 +28,7 @@ Shield defence: 200 gold coins. Takes 1 off every blow to your shield, and is on
 Helpers.
 
 Helpers do the work of your hands for you, and each one has its own document under game in the documentation menu, named after it, such as animal helpers. Like specials, they're only ever bought, and they wait in your inventory until you switch them on.
+During a bonus round, no helper works, and the shop hides its helpers and items tabs, as the bonus rounds document explains.
 
 Ammo pack helper: 2,250 gold coins. Opens your ammo packs into the gun you're holding.
 Animal helper: 3,000 gold coins. Claps to scare away animals.
