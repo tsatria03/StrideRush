@@ -218,6 +218,7 @@ mode_int(f, "doors", "door_damage", door_damage, 0, 10000);
 mode_int_pair(f, "doors", "door_min_hp", "door_max_hp", door_min_hp, door_max_hp, 1, 1000000);
 mode_int(f, "doors", "door_section_ms", door_section_ms, 10, 500);
 mode_int(f, "doors", "key_reach_time", key_reach_time, 100, 60000);
+mode_double(f, "doors", "keypad_dial_multiplier", keypad_dial_multiplier, 1, 10);
 mode_ints(f, "doors", "keypad_times", keypad_times, 1000, 600000);
 // [walls]
 mode_int(f, "walls", "wall_damage", wall_damage, 0, 10000);

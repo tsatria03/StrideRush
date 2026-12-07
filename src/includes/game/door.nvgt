@@ -202,9 +202,30 @@ if (key_pressed(row_digit_keys[i]) or key_pressed(pad_digit_keys[i])) return int
 }
 return -1;
 }
+/* A controller's dial on the keypad, read each keypad frame: 0 for up (the d-pad or the left stick), 1 for down, 2 for
+the A button, -1 for nothing or no controller. */
+int keypad_dial_press()
+{
+if (@joy == null or !joy.active) return -1;
+joystick_run_frame(); // the stick's presses for this frame (joystick.nvgt)
+int[]@ pressed = joy.buttons_pressed();
+joy.buttons_released();
+int press = -1;
+for (uint i = 0; i < pressed.length(); i++)
+{
+if (pressed[i] == 11) press = 0;
+else if (pressed[i] == 12) press = 1;
+else if (pressed[i] == 0) press = 2;
+}
+if (press < 0 and stick_pressed[0]) press = 0;
+if (press < 0 and stick_pressed[1]) press = 1;
+return press;
+}
 /* The keypad: its own loop, so the run stands still while it's open (its timers paused as the pause menu pauses them,
 the belt's sounds left playing). Only the digit keys do anything: each plays a random enter, and nothing can be erased
-or pasted. It submits by itself once the code's length is typed, or ends when keypad_time() runs out. One try: either
+or pasted. On a controller, the dial: up and down turn it through 0 to 9 and round again, each digit spoken, and A
+enters the one it's on, the dial going back to 0; its first use multiplies the keypad's whole time by
+keypad_dial_multiplier. It submits by itself once the code's length is typed, or ends when keypad_time() runs out. One try: either
 way a paper goes. Right, success and grant play together and the door is unlocked, for a hand to open as any real door;
 wrong or out of time, fail plays and the door stays locked, so you crash into it when you reach it. */
 void enter_door_code(door@ d)
@@ -217,6 +238,13 @@ string typed = "";
 int limit = keypad_time();
 timer clock;
 bool timed_out = false;
+int dial = 0;
+bool dialing = false;
+if (@joy != null and joy.active)
+{
+joy.buttons_pressed(); // the press that opened the keypad isn't a dial press
+joy.buttons_released();
+}
 while (true)
 {
 wait(5);
@@ -226,6 +254,22 @@ timed_out = true;
 break;
 }
 int digit = keypad_digit();
+int press = keypad_dial_press();
+if (press >= 0 and !dialing)
+{
+dialing = true;
+limit = int(limit * keypad_dial_multiplier);
+}
+if (press == 0 or press == 1)
+{
+dial = (dial + (press == 0 ? 1 : 9)) % 10;
+speak("" + dial, true);
+}
+else if (press == 2)
+{
+digit = dial;
+dial = 0;
+}
 if (digit < 0) continue;
 typed += digit;
 play_pad(d, "enter");
