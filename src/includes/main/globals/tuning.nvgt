@@ -143,11 +143,12 @@ pipe_hold_start to 0 dB and the leak falls to pipe_leak_end. At the pipe the lea
 while the hold is at 0 dB and back up to 0 dB as the hold reaches its floor. */
 int pipe_hold_start = -20;
 int pipe_leak_end = -20;
-/* The screw sounds' pitch at a pipe (pipe.nvgt), in cents above normal, as the obstacle pass sound's: each good quarter
-turn pipe_screw_pitch_step higher, up to pipe_screw_pitch_cap; a slip lowers it pipe_screw_pitch_drop, never below normal. */
-int pipe_screw_pitch_step = 25;
-int pipe_screw_pitch_cap = 400;
-int pipe_screw_pitch_drop = 50;
+/* A pipe's pitch while you work at it (pipe.nvgt), its screw sounds' and its leak's, in cents above normal, as the
+obstacle pass sound's: each good quarter turn pipe_pitch_step higher, up to pipe_pitch_cap; a slip lowers it
+pipe_pitch_drop, never below normal. */
+int pipe_pitch_step = 25;
+int pipe_pitch_cap = 400;
+int pipe_pitch_drop = 50;
 /* Vehicles: closing vehicle_speed_factor times as fast as a still obstacle, a lane toward yours every vehicle_beat_time;
 in your lane, bursts of vehicle_burst_shots shots vehicle_shot_gap apart, then vehicle_burst_pause; each shot a tile
 every vehicle_shot_tile_time, vehicle_shot_damage if it reaches you in its lane; a ram of vehicle_ram_damage; hp half a

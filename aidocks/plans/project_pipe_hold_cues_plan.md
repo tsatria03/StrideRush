@@ -1,6 +1,6 @@
 ---
 name: project_pipe_hold_cues_plan
-description: SETTLED, 5 sections (1 to 4 built and passed), in progress (2026-12-07, for 4.2): the hold loop's volume falling with good turns and rising with waiting and slips, and the screw sounds' pitch climbing in cents with good turns and dropping on slips; follows the pipe touches; Q&A log
+description: SETTLED, 6 sections (1 to 5 built and passed), in progress (2026-12-07, for 4.2): the hold loop's volume falling with good turns and rising with waiting and slips, and the screw sounds' pitch climbing in cents with good turns and dropping on slips; follows the pipe touches; Q&A log
 metadata:
   type: project
 ---
@@ -57,7 +57,8 @@ Sections:
 2. The screw pitch.
 3. The crossfade on an early grab (added 2026-12-07): the leak fading out and the hold fading in over the walk from the grab to the step before the pipe, the leak stopping there; the entry "Made it so grabbing a pipe's wrench early now fades its leak out as its holding sound fades in while you walk up to it.", 4.2's 10th.
 4. The seesaw at the pipe (added 2026-12-07): the leak playing on under the hold, mirroring it, -20 dB at full hold up to 0 dB at the hold's floor; folded into the hold's entry.
-5. Docks (the gush and trickle picture in pipes.txt): pipes.txt, game_values.txt's six values, and the two entries, 4.2's 8th and 9th: "Made it so a pipe's holding sound now gets quieter with each good turn, and louder the longer you wait or when the wrench slips, with values in modes.ini to change how much." and "Made it so a pipe's screw sounds now rise in pitch as you tighten it and drop when the wrench slips, with values in modes.ini to change how much."
+5. The leak's pitch (added 2026-12-07): the leak at the screws' pitch while you work, the three values renamed pipe_pitch_step, pipe_pitch_cap and pipe_pitch_drop.
+6. Docks (the gush and trickle picture in pipes.txt; the earlier proposed entries reworded to cover the seesaw and the leak's pitch, at the dev's word): pipes.txt, game_values.txt's six values, and the two entries, 4.2's 8th and 9th: "Made it so a pipe's holding sound now gets quieter with each good turn, and louder the longer you wait or when the wrench slips, with values in modes.ini to change how much." and "Made it so a pipe's screw sounds now rise in pitch as you tighten it and drop when the wrench slips, with values in modes.ini to change how much."
 
 ## Build notes
 
@@ -82,3 +83,6 @@ Claude proposed a seesaw at the pipe: the leak kept playing, at pipe_leak_end (-
 Section 4 BUILT (2026-12-07, not yet tested): start_screw() no longer stops the leak, setting it to pipe_leak_end under the hold at 0; pipe_hold_volume() mirrors it each frame, pipe_leak_end times (1 - hold / pipe_hold_floor); set_pipe_leak_volume() (its distance fade kept and applied at once, only on a 0.1 dB change) serves this and pipe_crossfade(); both stop together as the pipe goes tight or bursts (stop_pipe_loop()).
 Section 4 tests: PASSED ("Passed."). Section 4 COMPLETE.
 The dev then: "One more thing. The backround main loop sound should increase in pitch while you are working. Use the same method as the screw pitch if possible." Under discussion; section 4 to be committed first.
+Committed 2f5632a. Claude offered A, the leak sharing the screws' pitch (recommended), or B, its own three values. Dev: "I commited. Also, if we do option A< we might have to change the value names since it now means 2 things." Claude proposed pipe_pitch_step, pipe_pitch_cap and pipe_pitch_drop, renamed in place since 4.2 hasn't shipped them. Dev: "Yes. For the dock section, reword the earlier proposed entries."
+Section 5 BUILT (2026-12-07, not yet tested): tuning.nvgt, modes.nvgt and modes.ini renamed to pipe_pitch_step 25, pipe_pitch_cap 400, pipe_pitch_drop 50; pipe.nvgt's screw_cents became pipe_cents and pipe_screw_pitch() pipe_pitch(); set_pipe_leak_pitch() sets the leak's start_pitch and its handle's pitch after every good turn and slip, so the leak climbs and drops with the screws; each pipe's leak starts at normal pitch, unchanged during the walk up.
+Section 5 tests: PASSED ("the entire test passed"). Section 5 COMPLETE.
