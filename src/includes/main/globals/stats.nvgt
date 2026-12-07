@@ -112,13 +112,28 @@ void stat_highest(const string&in key, int64 value)
 if (!stats_counting) return;
 if (value > stat_value(session_stats, key)) session_stats.set(key, value);
 }
-// Every lifetime key: the stats, then runs played and the runs on each difficulty.
+/* Deaths by cause, lifetime only: every cause run_end_cause can hold, in the hit lines' obstacle order with each one's
+own ways of dying beside it, the rhythmic ones last. Each is counted as deaths_<cause>, and every death as deaths. */
+const string[] death_causes = {"hazards", "hazard_ledge", "spikes", "mines", "projectiles", "force_fields", "animals", "insects", "insect_clap", "barriers", "winds", "walls", "real_walls", "ladder_collapse", "ladder_fall", "doors", "floor_breakers", "floor_breaker_ledge", "pipes", "pipe_sprays", "vehicles", "vehicle_shots", "aircrafts", "aircraft_shots", "belt_fall", "stumble", "trip"};
+// Every lifetime key: the stats, then runs played and the runs on each difficulty, then the deaths by cause.
 string[] lifetime_stat_keys()
 {
 string[] keys = stat_keys;
 keys.insert_last("runs_played");
 for (uint i = 0; i < difficulty_names.length(); i++) keys.insert_last("runs_" + difficulty_names[i]);
+keys.insert_last("deaths");
+for (uint i = 0; i < death_causes.length(); i++) keys.insert_last("deaths_" + death_causes[i]);
 return keys;
+}
+/* An endless run that ended in a death, classic or rhythmic, standard or hardcore: its cause counted in the lifetime
+(end_run_stats(), and end_rhythm_records() in steprecords.nvgt). A quit or restart leaves run_end_cause empty. */
+void count_death_cause()
+{
+if (run_end_cause == "") return;
+lifetime_stats.set("deaths", stat_value(lifetime_stats, "deaths") + 1);
+if (death_causes.find(run_end_cause) < 0) return;
+string key = "deaths_" + run_end_cause;
+lifetime_stats.set(key, stat_value(lifetime_stats, key) + 1);
 }
 // From start_run(), once the run's difficulty is set: an endless run starts a fresh session.
 void start_run_stats()
@@ -161,6 +176,7 @@ else lifetime_stats.set(key, old + value);
 lifetime_stats.set("runs_played", stat_value(lifetime_stats, "runs_played") + 1);
 string runs_key = "runs_" + last_run_difficulty;
 lifetime_stats.set(runs_key, stat_value(lifetime_stats, runs_key) + 1);
+count_death_cause();
 last_played_date = get_date(true, false); // "Friday, November 6, 2026"
 last_played_time = get_time(true, false); // "3:07 PM"
 writegame();

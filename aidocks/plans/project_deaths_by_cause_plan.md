@@ -35,3 +35,15 @@ Dev: "I agree. Not every set of stats need achievments." Settled.
 
 1. Counting and lines: a lifetime count per cause (and a total) added when an endless run, classic or rhythmic, standard or hardcore, ends in a death (run_end_cause not ""), saved with the lifetime statistics, cleared, copied and exported with them; "total deaths" then the 26 "total deaths by " + end_cause_text() lines after the hit lines in lifetime_stat_lines(), the obstacle order, the rhythmic causes last. This opens 4.2.
 2. Docks: statistics.txt, the todo item to finished, the changelog entry as approved under "New in 4.2.", build/version.txt to 4.2.
+
+## Build notes
+
+Section 1 BUILT (2026-12-07, not yet tested): stats.nvgt's death_causes (27, in the hit lines' order with each obstacle's own ways of dying beside it, the rhythmic belt_fall, stumble and trip last), their keys deaths and deaths_<cause> in lifetime_stat_keys() so they save and clear with the lifetime; count_death_cause() from end_run_stats() (classic endless) and end_rhythm_records() (rhythmic endless, not timed), skipping a quit or restart (run_end_cause ""); stats_menu.nvgt's add_death_lines() after the hit lines, lifetime only: "total deaths", then "total deaths by " + end_cause_text() for each cause, even at 0.
+Claude found two old bugs while listing the causes: a fatal wind (stat_caught("winds")) set run_end_cause "winds", which end_cause_text() didn't know, so the death outcome said "none"; and winds were missing from the hit lines, though caught_winds was counted. Fixed: end_cause_text() says "a wind hit", and "times hit by winds" sits after barriers in the hit lines. So 27 causes, not 26.
+Section 1 tests: 1 of 3 (a classic endless death counted in total deaths and its cause, the lines and the winds hit line shown) PASSED. 2 of 3 (a rhythmic fall off the belt counted; a quit counts nothing) PASSED. 3 of 3 (a wind death says "a wind hit" and counts) PASSED. Section 1 COMPLETE.
+
+## Proposed changelog entries (4.2, decided in the docks section)
+
+- Added deaths by cause to your lifetime statistics, counting how many of your endless runs ended in each way, from falling into a hazard to falling off the back of the belt, on classic or rhythmic steps. (approved)
+- Fixed a bug where an endless run ended by a wind said its death outcome was none. (found in section 1; wording to decide)
+- Fixed a bug where your statistics never showed how many times winds hit you, though they were counted. (found in section 1; wording to decide)
