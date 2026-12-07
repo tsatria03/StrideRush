@@ -29,6 +29,7 @@ bool grabbed = false;
 bool spent = false;
 int loopslot = -1;
 int holdslot = -1; // hold, looping from the grab until the pipe is tight, bursts or passes
+double grab_x = -1; // where you grabbed it, for the walk up's crossfade (pipe_crossfade())
 }
 pipe@[] pipes(0);
 bool screwing = false; // held at a pipe with the wrench, from the hold until place finishes or a burst
@@ -96,10 +97,11 @@ if (@target == null or pp.x < target.x) @target = pp;
 if (@target == null) return false;
 target.grabbed = true;
 pipepool.play_stationary(get_pack_sound(pipe_folder(target) + "*grab*"), false);
-target.holdslot = pipepool.play_stationary(get_pack_sound(pipe_folder(target) + "*hold*"), true); // until something happens to the pipe
-if (target.loopslot > -1) pipepool.destroy_sound(target.loopslot); // the hold takes over from the leak
-target.loopslot = -1;
-if (me.x == target.x - 1) start_screw(target);
+// Grabbed early, the hold comes in quietly and the leak plays on, crossfading as you walk up (pipe_crossfade()).
+bool early = me.x < target.x - 1;
+target.grab_x = me.x;
+target.holdslot = pipepool.play_stationary_extended(get_pack_sound(pipe_folder(target) + "*hold*"), true, 0, 0, early ? pipe_hold_start : 0, 100, false); // until something happens to the pipe
+if (!early) start_screw(target);
 return true;
 }
 // Runs once per step, right after the move: before a grabbed pipe the belt holds you; reaching one ungrabbed bursts it.
@@ -130,6 +132,10 @@ if (me.x > pp.x + spawn_distance()) remove_pipe(i);
 void start_screw(pipe@ pp)
 {
 cancel_movement(); // off the ground or crouched, you're at the pipe now
+// The hold takes over: the leak stops, and the hold is at full volume.
+if (pp.loopslot > -1) pipepool.destroy_sound(pp.loopslot);
+pp.loopslot = -1;
+if (pp.holdslot > -1) pipepool.update_sound_start_values(pp.holdslot, 0, 0, 100);
 screwing = true;
 @screw_pipe = pp;
 screw_turns = 0;
@@ -306,7 +312,39 @@ void pipe_loop_sounds()
 {
 for (uint i = 0; i < pipes.length(); i++)
 {
-if (@pipes[i] != null) set_pipe_loop_reach(pipes[i]);
+if (@pipes[i] == null) continue;
+set_pipe_loop_reach(pipes[i]);
+pipe_crossfade(pipes[i]);
+}
+}
+/* A pipe grabbed early, while you walk up to it: the share of the walk from grab_x to the step before the pipe, smoothed
+between steps by the step timer, takes the hold from pipe_hold_start up to 0 dB and the leak down to pipe_leak_end.
+start_screw() stops the leak as you arrive. */
+void pipe_crossfade(pipe@ pp)
+{
+if (!pp.grabbed or pp.spent or (screwing and screw_pipe is pp)) return;
+double walk = (pp.x - 1) - pp.grab_x;
+if (walk <= 0) return;
+double step_share = double(steptimer.elapsed) / current_step_time();
+if (step_share > 1) step_share = 1;
+double done = (me.x - pp.grab_x + step_share) / walk;
+if (done < 0) done = 0;
+if (done > 1) done = 1;
+if (pp.holdslot > -1 and pp.holdslot < int(pipepool.items.length()))
+{
+float hold = float(pipe_hold_start * (1 - done));
+float now = pipepool.items[pp.holdslot].start_volume;
+if (hold - now >= 0.1 or now - hold >= 0.1) pipepool.update_sound_start_values(pp.holdslot, 0, hold, 100);
+}
+if (pp.loopslot > -1 and pp.loopslot < int(pipepool.items.length()))
+{
+float leak = float(pipe_leak_end * done);
+float now = pipepool.items[pp.loopslot].start_volume;
+if (leak - now >= 0.1 or now - leak >= 0.1)
+{
+pipepool.items[pp.loopslot].start_volume = leak;
+pipepool.update_sound_positioning_values(pp.loopslot, -1, pipepool.items[pp.loopslot].volume_step, true); // its distance fade kept, applied at once
+}
 }
 }
 /* One leak loop's fade, applied to its volume at once: only when it differs (as it starts, and after a speed change

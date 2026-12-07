@@ -125,9 +125,11 @@ mode_ints_pair(f, "floor_breakers", "floor_pieces_min", "floor_pieces_max", floo
 mode_int(f, "pipes", "pipe_burst_damage", pipe_burst_damage, 0, 10000);
 mode_int(f, "pipes", "pipe_hold_floor", pipe_hold_floor, -100, 0);
 mode_int(f, "pipes", "pipe_hold_slip", pipe_hold_slip, 0, 40);
+mode_int(f, "pipes", "pipe_hold_start", pipe_hold_start, -100, 0);
 mode_int(f, "pipes", "pipe_hold_step", pipe_hold_step, 0, 20);
 mode_double(f, "pipes", "pipe_loop_reach", pipe_loop_reach, 1, 10);
 mode_int(f, "pipes", "pipe_slip_cooldown", pipe_slip_cooldown, 0, 10000);
+mode_int(f, "pipes", "pipe_leak_end", pipe_leak_end, -100, 0);
 mode_int(f, "pipes", "pipe_screw_pitch_cap", pipe_screw_pitch_cap, 0, 1200);
 mode_int(f, "pipes", "pipe_screw_pitch_drop", pipe_screw_pitch_drop, 0, 1200);
 mode_int(f, "pipes", "pipe_screw_pitch_step", pipe_screw_pitch_step, 0, 200);
