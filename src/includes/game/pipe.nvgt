@@ -40,6 +40,7 @@ double screw_deadline = 0; // on runtimer
 double screw_last_at = 0; // on runtimer, when the last good turn went in
 double screw_slip_until = 0; // on runtimer: presses do nothing until then, after a slip
 bool screw_slipped = false; // the wrench has slipped on this pipe, so its fix isn't a clean pass (stat_add())
+int screw_cents = 0; // the screw sounds' pitch above normal, in cents (pipe_screw_pitch())
 double hold_level = 0; // the hold's volume from your turns and slips, in dB, before the waiting swell (pipe_hold_volume())
 bool placing = false; // tight, and its place clip still playing
 int place_slot = -1; // that clip in pipepool
@@ -138,6 +139,7 @@ placing = false;
 screw_slip_until = 0;
 screw_slipped = false;
 hold_level = 0; // the hold starts each pipe at its full volume
+screw_cents = 0; // and the screws at their normal pitch
 screw_deadline = runtimer.elapsed + ladder_rung_time();
 screw_last_at = runtimer.elapsed;
 }
@@ -184,6 +186,7 @@ if (wrong or rushed)
 screw_slip_until = runtimer.elapsed + pipe_slip_cooldown;
 screw_slipped = true;
 hold_level = hold_level + pipe_hold_slip > 0 ? 0 : hold_level + pipe_hold_slip; // the hold jumps up, never above 0
+screw_cents = screw_cents - pipe_screw_pitch_drop < 0 ? 0 : screw_cents - pipe_screw_pitch_drop; // and the screws drop, never below normal
 // The full turn in progress is lost: its first direction is the one to press again.
 if (screw_turns % 4 > 0)
 {
@@ -198,7 +201,8 @@ screw_last_dir = dir;
 screw_turns += 1;
 screw_last_at = runtimer.elapsed;
 hold_level = hold_level - pipe_hold_step < pipe_hold_floor ? pipe_hold_floor : hold_level - pipe_hold_step; // quieter with each good turn, down to the floor
-pipepool.play_stationary(get_pack_sound(pipe_folder(screw_pipe) + "*screw*"), false);
+screw_cents = screw_cents + pipe_screw_pitch_step > pipe_screw_pitch_cap ? pipe_screw_pitch_cap : screw_cents + pipe_screw_pitch_step; // each screw higher, up to the cap
+pipepool.play_stationary_extended(get_pack_sound(pipe_folder(screw_pipe) + "*screw*"), false, 0, 0, 0, pipe_screw_pitch(), false);
 if (screw_turns >= screw_pipe.presses)
 {
 // Tight: its leak stops, and place plays through before you go on (pipe_update()).
@@ -274,6 +278,11 @@ for (uint i = 0; i < pipes.length(); i++)
 if (@pipes[i] == null or pipes[i].spent or pipes[i].grabbed) continue;
 play_countdown(pipepool, "pipes", pipes[i].x, pipes[i].countdown_start, pipes[i].env);
 }
+}
+// screw_cents as a pitch: 100 times 2 to the power of cents / 1200, as the obstacle pass sound's (stats.nvgt).
+double pipe_screw_pitch()
+{
+return 100 * pow(2.0, screw_cents / 1200.0);
 }
 /* Every frame while you're held at a pipe: the hold at hold_level, swelling smoothly back toward 0 dB as the time since
 your last good turn runs toward screw_deadline, so it's at full volume as the pipe bursts; the next good turn drops it

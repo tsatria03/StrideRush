@@ -128,6 +128,9 @@ mode_int(f, "pipes", "pipe_hold_slip", pipe_hold_slip, 0, 40);
 mode_int(f, "pipes", "pipe_hold_step", pipe_hold_step, 0, 20);
 mode_double(f, "pipes", "pipe_loop_reach", pipe_loop_reach, 1, 10);
 mode_int(f, "pipes", "pipe_slip_cooldown", pipe_slip_cooldown, 0, 10000);
+mode_int(f, "pipes", "pipe_screw_pitch_cap", pipe_screw_pitch_cap, 0, 1200);
+mode_int(f, "pipes", "pipe_screw_pitch_drop", pipe_screw_pitch_drop, 0, 1200);
+mode_int(f, "pipes", "pipe_screw_pitch_step", pipe_screw_pitch_step, 0, 200);
 mode_int(f, "pipes", "pipe_slip_damage", pipe_slip_damage, 0, 10000);
 mode_ints_pair(f, "pipes", "wrench_turns_min", "wrench_turns_max", wrench_turns_min, wrench_turns_max, 1, 25);
 // [vehicles]
