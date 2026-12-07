@@ -1,4 +1,6 @@
 New in 4.2.
+Made it so a pipe's leak is now heard from further away as it comes, with a pipe loop reach value in modes.ini to change how far it carries.
+Made it so a pipe now plays a holding sound while you have its wrench, looping until the pipe is tight or bursts.
 Made it so the results after a timed or rhythmic run can now be copied or exported, as an endless run's can.
 Added view session results to the pause menu in rhythmic endless runs and timed runs, showing that run's own results so far.
 Fixed a bug where your statistics never showed how many times winds hit you, even though they were counted.
