@@ -4,8 +4,8 @@ Pipes leak across the whole belt, so switching lanes won't help. The way past a 
 
 How a pipe works.
 
-A pipe plays the same five-cue countdown as most obstacles, with two notes at once, and you hear its leak getting closer as it comes.
-Press either hand during its countdown to grab the wrench. You run on to the step before the pipe, where the belt holds you while you work. While you're there, you can't jump, crouch, switch lanes, use your weapons or your inventory, since your keys turn the wrench instead.
+A pipe plays the same five-cue countdown as most obstacles, with two notes at once, and you hear its leak getting closer as it comes, from further off than most obstacles.
+Press either hand during its countdown to grab the wrench, and you hear yourself holding it until the pipe is tight or bursts. You run on to the step before the pipe, where the belt holds you while you work. While you're there, you can't jump, crouch, switch lanes, use your weapons or your inventory, since your keys turn the wrench instead.
 If you reach a pipe without grabbing the wrench, it bursts, blasting water in your face.
 
 Turning the wrench.
