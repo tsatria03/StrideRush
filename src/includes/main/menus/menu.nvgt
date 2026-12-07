@@ -626,10 +626,10 @@ return true;
 }
 return false;
 }
-/* A practice choice as the spawner's spawn_only. Fake doors are the plain obstacle type; real doors are a key then its
-real door, in turn, as the debug run's real doors spawn; mixed doors are the practice mix of real doors, each with its
-key, and fake ones (practice_doors_type() in spawner.nvgt); and barriers use the real game's lane rule, sometimes two
-side by side. */
+/* A practice choice as the spawner's spawn_only. Fake doors are the plain obstacle type; real doors, key locked and code
+locked, are a key or a paper then its real door, in turn, as the debug run's real doors spawn; mixed doors are the
+practice mix of real doors of both kinds, each with its key or paper, and fake ones (practice_doors_type() in
+spawner.nvgt); and barriers use the real game's lane rule, sometimes two side by side. */
 string practice_spawn_id(const string&in practice_type)
 {
 if (practice_type == "mixed_doors") return "practice_doors";
@@ -659,6 +659,8 @@ add_spawn_choice(labels, ids, obstacle_types[i] == "ladders" ? "real walls" : le
 // Fake and real walls at random, half and half.
 add_spawn_choice(labels, ids, "mixed walls", "mixed_walls");
 add_spawn_choice(labels, ids, "fake doors and walls", "fake_doors_and_walls");
+// Practice's mixed doors: key locked, code locked and fake doors at random (practice_doors_type(), spawner.nvgt).
+add_spawn_choice(labels, ids, "mixed doors", "practice_doors");
 // Animals of one kind only, one choice per kind folder in the default environment; "all" still mixes every kind.
 string[] animal_kinds = get_pack_sound_folders(animal_folder("default") + "*");
 for (uint i = 0; i < animal_kinds.length(); i++) add_spawn_choice(labels, ids, "animals, " + animal_kinds[i], "animals_" + animal_kinds[i]);

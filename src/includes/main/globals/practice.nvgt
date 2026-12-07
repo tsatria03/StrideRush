@@ -3,16 +3,16 @@ the others opens after practice_unlock_count clean passes of the one before it, 
 obstacle, through the same stat_add() hooks the statistics use, so a clean pass means the same thing here as in an
 endless run's statistics. Endless run opens together with spikes. The passes add up across runs and practice deaths, are
 saved in saves/game.srf, and clearing game progresses keeps them. */
-const string[] practice_choices = {"hazards", "spikes", "mines", "projectiles", "force_fields", "animals", "insects", "walls", "real_walls", "mixed_walls", "fake_doors", "real_doors", "mixed_doors", "fake_doors_and_walls", "floor_breakers", "pipes", "pipes_reverse", "barriers", "winds", "vehicles", "aircrafts", "trampolines", "combinations", "mixed_obstacles", "rhythmic_steps_empty", "rhythmic_steps_obstacles"};
+const string[] practice_choices = {"hazards", "spikes", "mines", "projectiles", "force_fields", "animals", "insects", "walls", "real_walls", "mixed_walls", "fake_doors", "real_doors", "real_doors_code", "mixed_doors", "fake_doors_and_walls", "floor_breakers", "pipes", "pipes_reverse", "barriers", "winds", "vehicles", "aircrafts", "trampolines", "combinations", "mixed_obstacles", "rhythmic_steps_empty", "rhythmic_steps_obstacles"};
 /* Each choice's goal: the stat key (or either of two) a clean pass adds to, and how the lock line says it. Mixed obstacles
 and the last choice open nothing, so they have no goal. The two rhythmic choices come last, on rhythmic steps (steps.nvgt):
 the empty one opens with rhythmic steps in endless runs, outside the chain, and its goal is good steps,
 practice_rhythm_steps of them, which open the obstacles one. */
-const string[] practice_goal_stats = {"hazards_jumped", "spikes_jumped", "mines_jumped", "projectiles_ducked", "force_fields_switched_off", "animals_scared", "insects_killed", "walls_broken", "real_walls_climbed", "walls_broken", "fake_doors_broken", "real_doors_opened", "real_doors_opened", "walls_broken", "floor_breakers_repaired", "pipes_fixed", "pipes_fixed", "barriers_dodged", "winds_dodged", "vehicles_destroyed", "aircrafts_destroyed", "trampoline_flights", "combinations_cleared", "", "rhythm_good_steps", ""};
-const string[] practice_goal_stats2 = {"", "", "", "", "", "", "", "", "", "real_walls_climbed", "", "", "fake_doors_broken", "fake_doors_broken", "", "", "", "", "", "vehicles_dodged", "aircrafts_dodged", "", "", "", "", ""}; // mixed walls: a fake wall broken or a real one climbed; mixed doors: a real door opened or a fake door broken; fake doors and walls: a fake wall or a fake door broken; vehicles and aircrafts: destroyed or dodged
-const string[] practice_goal_verbs = {"jump over", "jump over", "jump over", "duck under", "switch off", "scare off", "kill", "break", "climb", "get through", "break", "open", "get through", "break", "repair", "screw in", "screw in", "dodge past", "dodge", "get past", "get past", "take", "clear", "", "take", ""};
-const string[] practice_goal_singulars = {"hazard", "spike", "mine", "projectile", "force field", "animal", "insect", "fake wall", "real wall", "mixed wall", "fake door", "real door", "mixed door", "fake door or wall", "floor breaker", "pipe", "pipe", "barrier", "wind", "vehicle", "aircraft", "trampoline flight", "combination", "mixed obstacle", "good step", "obstacle"};
-int[] practice_passes = {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}; // one per practice_choices entry, saved as practice_passes_<choice>
+const string[] practice_goal_stats = {"hazards_jumped", "spikes_jumped", "mines_jumped", "projectiles_ducked", "force_fields_switched_off", "animals_scared", "insects_killed", "walls_broken", "real_walls_climbed", "walls_broken", "fake_doors_broken", "real_doors_opened", "real_doors_opened", "real_doors_opened", "walls_broken", "floor_breakers_repaired", "pipes_fixed", "pipes_fixed", "barriers_dodged", "winds_dodged", "vehicles_destroyed", "aircrafts_destroyed", "trampoline_flights", "combinations_cleared", "", "rhythm_good_steps", ""};
+const string[] practice_goal_stats2 = {"", "", "", "", "", "", "", "", "", "real_walls_climbed", "", "", "", "fake_doors_broken", "fake_doors_broken", "", "", "", "", "", "vehicles_dodged", "aircrafts_dodged", "", "", "", "", ""}; // mixed walls: a fake wall broken or a real one climbed; mixed doors: a real door opened or a fake door broken; fake doors and walls: a fake wall or a fake door broken; vehicles and aircrafts: destroyed or dodged
+const string[] practice_goal_verbs = {"jump over", "jump over", "jump over", "duck under", "switch off", "scare off", "kill", "break", "climb", "get through", "break", "open", "open", "get through", "break", "repair", "screw in", "screw in", "dodge past", "dodge", "get past", "get past", "take", "clear", "", "take", ""};
+const string[] practice_goal_singulars = {"hazard", "spike", "mine", "projectile", "force field", "animal", "insect", "fake wall", "real wall", "mixed wall", "fake door", "key locked door", "code locked door", "mixed door", "fake door or wall", "floor breaker", "pipe", "pipe", "barrier", "wind", "vehicle", "aircraft", "trampoline flight", "combination", "mixed obstacle", "good step", "obstacle"};
+int[] practice_passes = {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}; // one per practice_choices entry, saved as practice_passes_<choice>
 string practice_choice = ""; // the practice run's choice, such as "mixed_doors", set by play_game()
 bool practice_rising = false; // the speed menu's "rising": the belt speeds up from 2 to 10 steps a second (speedup_check())
 bool practice_unlocks_checked = false; // the one-time returning player check has run for this save
@@ -26,6 +26,7 @@ bool practice_insects_checked = false; // the one-time insects check (practice_i
 bool practice_aircrafts_checked = false; // the one-time aircrafts check (practice_aircrafts_check()) has run for this save
 bool practice_fake_mix_checked = false; // the one-time fake doors and walls check (practice_fake_mix_check()) has run for this save
 bool practice_pipes_checked = false; // the one-time pipes check (practice_pipes_check()) has run for this save
+bool practice_code_doors_checked = false; // the one-time code locked doors check (practice_code_doors_check()) has run for this save
 
 /* The choices that keep their weapons: the ones that can bring an insect, a wall, a fake door, a vehicle or an aircraft (fake doors and walls, combinations, trampolines
 and mixed obstacles can too). Every other practice run draws no weapon, and the number row, fire, reload and ammo check
@@ -69,7 +70,16 @@ if (practice_choices[i] == "walls") return "fake walls";
 if (practice_choices[i] == "rhythmic_steps_empty") return "rhythmic steps";
 if (practice_choices[i] == "rhythmic_steps_obstacles") return "rhythmic steps, obstacles";
 if (practice_choices[i] == "pipes_reverse") return "pipes, reverse";
+if (practice_choices[i] == "real_doors") return "real doors, key locked";
+if (practice_choices[i] == "real_doors_code") return "real doors, code locked";
 return practice_choices[i].replace("_", " ", true);
+}
+// A choice's obstacles in a sentence, plural: "key locked doors" for real doors, key locked, otherwise its noun.
+string practice_goal_plural(int i)
+{
+if (practice_choices[i] == "real_doors") return "key locked doors";
+if (practice_choices[i] == "real_doors_code") return "code locked doors";
+return practice_noun(i);
 }
 // "spikes" as the menu says it: "Spikes", "Mixed doors", "Fake walls".
 string practice_display_name(int i)
@@ -90,7 +100,7 @@ return "after you get through a real door in " + need + (have > 0 ? " more " : "
 int g = i - 1;
 bool started = practice_unlocked(g) and practice_passes[g] > 0;
 int left = started ? practice_goal_count(g) - practice_passes[g] : practice_goal_count(g);
-string noun = left == 1 ? practice_goal_singulars[g] : practice_noun(g);
+string noun = left == 1 ? practice_goal_singulars[g] : practice_goal_plural(g);
 if (practice_choices[g] == "trampolines" and left != 1) noun = "trampoline flights"; // its goal is flights, not trampolines
 if (practice_choices[g] == "rhythmic_steps_empty") noun = (left == 1 ? "good step" : "good steps") + " in rhythmic steps"; // "after you take 30 more good steps in rhythmic steps"
 return "after you " + practice_goal_verbs[g] + " " + left + (started ? " more " : " ") + noun;
@@ -269,6 +279,15 @@ if (f >= 0 and practice_passes[f] >= practice_unlock_count)
 practice_passes[practice_choices.find("pipes")] = practice_unlock_count;
 practice_passes[practice_choices.find("pipes_reverse")] = practice_unlock_count;
 }
+writegame();
+}
+// Code locked doors came in between key locked doors and mixed doors: a save with key locked doors' passes done gets theirs.
+void practice_code_doors_check()
+{
+if (practice_code_doors_checked) return;
+practice_code_doors_checked = true;
+int k = practice_choices.find("real_doors");
+if (k >= 0 and practice_passes[k] >= practice_unlock_count) practice_passes[practice_choices.find("real_doors_code")] = practice_unlock_count;
 writegame();
 }
 // Can a practice run of this choice be in this environment: its obstacle there, or for combinations, both of some pair's.

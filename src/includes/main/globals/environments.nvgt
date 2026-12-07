@@ -51,10 +51,10 @@ bool env_has_type(const string&in env, const string&in type)
 {
 return get_pack_sound_folders(trap_folder(env, type) + "*").length() > 0;
 }
-// A practice choice's trap folder: the three door choices all live in doors, everything else in its own name.
+// A practice choice's trap folder: the four door choices all live in doors, everything else in its own name.
 string practice_trap_type(const string&in choice)
 {
-if (choice == "fake_doors" or choice == "real_doors" or choice == "mixed_doors") return "doors";
+if (choice == "fake_doors" or choice == "real_doors" or choice == "real_doors_code" or choice == "mixed_doors") return "doors";
 if (choice == "pipes_reverse") return "pipes";
 return choice;
 }

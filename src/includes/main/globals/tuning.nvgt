@@ -345,7 +345,7 @@ practice. With no level, easy's. */
 int[] code_locked_percents = {20, 30, 40, 50, 60};
 int[] code_digits_min = {2, 2, 3, 4, 5};
 int[] code_digits_max = {2, 3, 4, 5, 6};
-int practice_code_digits = 3;
+int practice_code_digits = 2;
 int[] keypad_times = {15000, 12000, 10000, 8000, 6000};
 int practice_keypad_time = 20000;
 /* Wall hp scales with speed: its center runs from wall_min_hp at max_step_time (500 ms) up to wall_max_hp at

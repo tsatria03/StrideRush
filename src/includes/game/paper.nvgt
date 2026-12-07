@@ -35,6 +35,7 @@ sp.x = px;
 sp.countdown_start = px - countdown;
 sp.code = code;
 sp.lane = lane < 0 ? random(lane_left, lane_right) : lane;
+practice_hint("papers", sp.lane, px); // practice_hints.nvgt, a practice run only
 // The wildcard picks at random between its two loops.
 sp.loopslot = paperpool.play_2d(get_pack_sound(paper_folder + "*loop*"), 0, me.x, lane_across(sp.lane, px), px, true);
 place_lane_sound(paperpool, sp.loopslot, sp.lane, sp.x);

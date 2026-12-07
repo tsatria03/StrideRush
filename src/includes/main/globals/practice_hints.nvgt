@@ -17,9 +17,9 @@ bool practice_hints_done = false; // the closing line has played: no more hints 
 double practice_last_hint_at = -1000000; // on runtimer
 double practice_unlock_said_at = -1000000; // on runtimer, from practice_pass()
 dictionary practice_mix_seen; // mixed obstacles: the kinds met this run (practice_mix_count)
-const int practice_mix_count = 17; // every kind mixed obstacles can bring, trampolines counted as one
+const int practice_mix_count = 18; // every kind mixed obstacles can bring, trampolines counted as one, key and code locked doors as two
 
-/* A hit (stat_caught() in stats.nvgt, hazards left out) or a missed key (keys.nvgt) in a practice run: the hints start over,
+/* A hit (stat_caught() in stats.nvgt, hazards left out) or a missed key or paper (keys.nvgt, paper.nvgt) in a practice run: the hints start over,
 and the closing line comes again after five more. The timing guards stay, so a hint just after still waits its turn. */
 void practice_hints_restart()
 {
@@ -30,13 +30,13 @@ practice_goal_placed = 0;
 practice_closing_x = -1;
 practice_hints_done = false;
 }
-/* Mixed obstacles: a kind met this run at tile x (trampolines of any kind as one, keys not a kind of their own); once all
+/* Mixed obstacles: a kind met this run at tile x (trampolines of any kind as one, keys and papers not kinds of their own); once all
 practice_mix_count have been met, the closing line waits for that one to pass you. */
 void practice_mix_meet(const string&in kind, double x)
 {
 if (!practice_mix_choice() or practice_hints_done or practice_closing_x >= 0) return;
 string k = kind.find("trampoline") >= 0 ? "trampolines" : kind;
-if (k == "keys") return;
+if (k == "keys" or k == "papers") return;
 practice_mix_seen.set(k, true);
 if (int(practice_mix_seen.get_keys().length()) >= practice_mix_count) practice_closing_x = x;
 }
@@ -70,7 +70,8 @@ else if (last_caught == "walls") how = "You crashed into a fake wall. Break it w
 else if (last_caught == "real_walls") how = "You crashed into a real wall. Grab its ladder with a hand as you reach it, then climb it hand over hand.";
 else if (last_caught == "ladder_collapse") how = "The ladder collapsed on you. Grab it with a hand as you reach it, then use the other hand on every rung without stopping.";
 else if (last_caught == "ladder_fall") how = "You fell off the ladder. Never switch lanes while you're climbing.";
-else if (last_caught == "doors" and last_caught_kind == "real") how = "You crashed into a real door. Use a key from your inventory to unlock it, then open it with a hand.";
+else if (last_caught == "doors" and last_caught_kind == "real") how = "You crashed into a key locked door. Use a key from your inventory to unlock it, then open it with a hand.";
+else if (last_caught == "doors" and last_caught_kind == "code") how = "You crashed into a code locked door. Read your small paper for its code, then use the paper near the door and type the code before time runs out.";
 else if (last_caught == "doors") how = "You crashed into a fake door. It won't open, so break it with your weapons.";
 else if (last_caught == "barriers") how = "A barrier hit you. If you're in its lane, switch to another lane before it reaches you.";
 else if (last_caught == "floor_breakers" and last_caught_kind == "repair") how = "The repair gave way and you fell. Use the other hand for every piece, at a steady pace.";
@@ -116,8 +117,10 @@ if (kind == "insects") return "A " + animal + " has appeared. Crouch as it reach
 if (kind == "walls") return "A fake wall has appeared. Break it with your weapons before you reach it.";
 if (kind == "ladders") return "A real wall has appeared. Grab its ladder with a hand as you reach it, then climb it hand over hand.";
 if (kind == "fake_doors") return "A fake door has appeared. It won't open, so break it with your weapons.";
-if (kind == "real_doors") return "A real door has appeared. Use a key from your inventory to unlock it, then open it with a hand.";
+if (kind == "real_doors") return "A key locked door has appeared. Use a key from your inventory to unlock it, then open it with a hand.";
+if (kind == "real_doors_code") return "A code locked door has appeared. Read your small paper for its code, then use the paper near the door and type the code.";
 if (kind == "keys") return "A key has appeared" + where + ". Move into its lane and use a hand to grab it.";
+if (kind == "papers") return "A small paper has appeared" + where + ". Move into its lane and use a hand to grab it.";
 if (kind == "floor_breakers") return "A floor breaker has appeared. Open the corridor with a hand before you reach it, then rebuild the hole with alternating hands.";
 if (kind == "pipes") return "A pipe has appeared. Grab the wrench with a hand during its countdown, then turn it " + (pipes_clockwise() ? "clockwise" : "counterclockwise") + " at a steady pace.";
 if (kind == "vehicles") return "A " + animal + " has appeared" + where + ". Shoot it while it's in your lane, or switch lanes after its last move so it drives past.";
@@ -133,7 +136,7 @@ return "";
 // Does a placed kind count toward the practiced choice's closing line? Combinations count pairs instead (practice_pair_placed()).
 bool practice_goal_kind(const string&in kind)
 {
-if (practice_choice == "mixed_doors") return kind == "real_doors" or kind == "fake_doors";
+if (practice_choice == "mixed_doors") return kind == "real_doors" or kind == "real_doors_code" or kind == "fake_doors";
 if (practice_choice == "trampolines") return kind.find("trampoline") >= 0;
 if (practice_choice == "real_walls") return kind == "ladders";
 if (practice_choice == "mixed_walls") return kind == "walls" or kind == "ladders";

@@ -100,7 +100,7 @@ if (practice_choice == "mixed_obstacles") return "Your turn. Get past whatever c
 if (practice_choice == "trampolines") return "Your turn. Ride the trampolines.";
 int i = practice_choices.find(practice_choice);
 if (i < 0 or practice_goal_verbs[i] == "") return "Your turn. Get past whatever comes.";
-return "Your turn. " + learn_upper_first(practice_goal_verbs[i]) + " the " + practice_noun(i) + ".";
+return "Your turn. " + learn_upper_first(practice_goal_verbs[i]) + " the " + practice_goal_plural(i) + ".";
 }
 // Practice hints after a demo: none for the rest of the run, but mixed obstacles keep theirs.
 bool practice_demo_quiet()

@@ -78,20 +78,22 @@ if (spawn_only == "practice_mixed") return practice_mixed_type();
 if (spawn_only == "practice_trampolines") return practice_trampolines_type(available);
 return roll_item_or_obstacle(available);
 }
-/* Mixed doors: real and fake doors half and half, with a key always placed just before each real door. It doesn't wait
-for the speed marks, which a fixed-speed practice run never reaches. */
+/* Mixed doors: real and fake doors half and half, the real ones key locked or code locked half and half, with a key or a
+paper always placed just before each real door. It doesn't wait for the speed marks, which a fixed-speed practice run
+never reaches. */
 string practice_doors_type()
 {
 string type;
-if (!key_before_door) type = "real_doors"; // the key was just placed: its door comes next
-else if (keys_available() and random(1, 2) == 1) type = "keys";
+if (!key_before_door) type = "real_doors"; // the key or paper was just placed: its door comes next
+else if (door_items_available() and random(1, 2) == 1) type = door_item_type();
 else type = "fake_doors";
-key_before_door = type != "keys";
+key_before_door = type != "keys" and type != "papers";
 if (!doors_available()) type = "";
 return type;
 }
-/* Mixed obstacles: an equal pick among the kinds this environment has (practice_mix_kinds()); a real door comes as its
-key, then the door on the next spawn; a combination as a random pair; a trampoline as any of the four. */
+/* Mixed obstacles: an equal pick among the kinds this environment has (practice_mix_kinds()); a key locked or code
+locked door comes as its key or paper, then the door on the next spawn; a combination as a random pair; a trampoline as
+any of the four. */
 string practice_mixed_type()
 {
 if (practice_mix_door_next)
@@ -102,9 +104,9 @@ return "real_doors";
 string[] kinds = practice_mix_kinds();
 string type = kinds.length() > 0 ? kinds[random(0, kinds.length() - 1)] : "";
 if (type == "combinations" and !choose_combo()) type = "";
-if (type == "real_doors")
+if (type == "real_doors" or type == "real_doors_code")
 {
-type = "keys";
+type = door_item_type(type == "real_doors_code" ? 1 : 0);
 practice_mix_door_next = true;
 }
 return type;
@@ -271,7 +273,7 @@ if (type != "" and spawn_only == "all" and random(1, 100) <= combo_percent() and
 return type;
 }
 bool practice_mix_door_next = false; // mixed obstacles: the key was just placed, so its real door comes next
-// The kinds mixed obstacles picks from, each once, those the current environment has sounds for (18 at most, with floor breakers, pipes, vehicles and aircrafts).
+// The kinds mixed obstacles picks from, each once, those the current environment has sounds for (19 at most, with floor breakers, pipes, vehicles, aircrafts and code locked doors).
 // Its kinds that need only their own sounds; practice_env_ok() (practice.nvgt) reads them too, so the mix only moves where one of them is.
 string[] practice_mix_plain = {"hazards", "spikes", "mines", "projectiles", "force_fields", "animals", "insects", "walls", "fake_doors", "barriers", "winds", "trampolines", "floor_breakers", "pipes", "vehicles", "aircrafts"};
 string[] practice_mix_kinds()
@@ -283,6 +285,7 @@ if (get_pack_sound_folders(type_folder(practice_mix_plain[i]) + "*").length() > 
 }
 if (ladders_ready()) kinds.insert_last("ladders");
 if (doors_available() and keys_available()) kinds.insert_last("real_doors");
+if (doors_available() and papers_available()) kinds.insert_last("real_doors_code");
 kinds.insert_last("combinations"); // choose_combo() finds a pair the environment can make, or the spawn is skipped
 return kinds;
 }
@@ -302,10 +305,10 @@ bool door_items_available()
 return keys_available() or papers_available();
 }
 /* What comes before the next real door, queuing its lock: "papers" for a code locked door, with a new code for both the
-paper and the door, otherwise "keys". */
-string door_item_type()
+paper and the door, otherwise "keys". lock is 1 for code locked, 0 for key locked, or -1 to roll (roll_code_lock()). */
+string door_item_type(int lock = -1)
 {
-bool code = roll_code_lock();
+bool code = lock < 0 ? roll_code_lock() : lock == 1;
 if (code and !papers_available()) code = false;
 if (!code and !keys_available()) code = papers_available();
 door_locks.insert_last(code ? "code" : "key");
@@ -314,11 +317,12 @@ door_codes.insert_last(door_code);
 if (code) paper_codes.insert_last(door_code);
 return code ? "papers" : "keys";
 }
-/* Whether the next real door is code locked: always for the code locked debug choices, never for the key locked ones,
-and in the real game at the level's code_locked_percents (easy's with no level). */
+/* Whether the next real door is code locked: always for the code locked choices, never for the key locked ones, half the
+time in mixed doors, and in the real game at the level's code_locked_percents (easy's with no level). */
 bool roll_code_lock()
 {
 if (spawn_only == "real_doors_code" or spawn_only == "real_doors_code_spread") return true;
+if (spawn_only == "practice_doors") return random(1, 2) == 1; // mixed doors: either kind
 if (spawn_only != "all") return false;
 int level = scaling_level() < 0 ? 0 : scaling_level(); // difficulty.nvgt
 return random(1, 100) <= code_locked_percents[level];
@@ -552,7 +556,7 @@ string theme = themes[random(0, themes.length() - 1)];
 if (type == "real_doors" or type == "fake_doors")
 {
 spawn_door(x, theme, type == "real_doors", countdown);
-practice_hint(type, -1, x); // practice_hints.nvgt, a practice run only
+practice_hint(type == "real_doors" and last_door_code_locked ? "real_doors_code" : type, -1, x); // practice_hints.nvgt, a practice run only
 return;
 }
 if (type == "hazards") spawn_hazard(x, theme, countdown);

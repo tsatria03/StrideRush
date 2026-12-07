@@ -48,6 +48,7 @@ bool closed = false; // a real door's close has played behind you
 int loopslot = -1;
 }
 door@[] doors(0);
+bool last_door_code_locked = false; // the door spawn_door() just placed was code locked, for its practice hint (spawner.nvgt)
 // True while an opened real door is carrying you through it: footsteps, jumping, crouching, hands and weapons are off.
 bool door_moving = false;
 int door_moveslot = -1;
@@ -73,6 +74,7 @@ d.pair = placing_pair;
 d.real = real;
 d.locked = real;
 if (real) d.code_locked = take_door_lock(d.code); // the lock queued with its key or paper (spawner.nvgt)
+last_door_code_locked = d.code_locked;
 d.pitch = real ? 100 : fake_door_pitches[random(0, fake_door_pitches.length() - 1)];
 d.hp = free_obstacle_hp(wall_spawn_hp(door_min_hp, door_max_hp)); // speed-scaled like walls but tougher, or a free run's set health (only fake doors can be broken)
 d.countdown_start = dx - countdown;
@@ -388,7 +390,7 @@ d.crashed = true;
 stop_door(d);
 // A fatal crash plays the door's hit through p, at its pitch, and no player hit; end_run_hit() plays the death.
 stat_caught("doors"); // the statistics: what caught you, and what ended the run if it's fatal
-last_caught_kind = d.real ? "real" : "fake"; // a practice death names it (practice_hints.nvgt)
+last_caught_kind = d.real ? (d.code_locked ? "code" : "real") : "fake"; // a practice death names it (practice_hints.nvgt)
 pair_part_hit(d.pair);
 int blow = take_damage(door_damage); // a worn shield, else your health
 if (blow == blow_fatal)
