@@ -1,0 +1,39 @@
+---
+name: project_code_format_plan
+description: SETTLED, 2 sections, not built (2026-12-07, 4.1's 10th and last entry): a door code format setting in the Game tab, choosing how a small paper's code is read; Q&A log
+metadata:
+  type: project
+---
+
+# Door code format plan
+
+The dev, 2026-12-07: "Last 4.1 change. please add a door code formatter to the game settings. Here are some sample formats. 2 digits: 1 5, 15. 3 digits: 1 5 0, 150. 4 digits: 1 5 3 2, 15 32, 1532. We can discuss/plan this first."
+
+## How it works today
+
+spoken_code() in game/paper.nvgt (code locked doors, [[project_passcode_doors_plan]]): read_paper() says "The door code is " + spoken_code(carried_code) + "." A code of up to 3 digits is read as a number ("35"), 4 or more a digit at a time ("4 7 2 9"), and a short code starting with 0 a digit at a time, so the 0 isn't lost ("0 5"). Codes are 2 to 6 digits.
+
+The Game tab's format lists (settings_menu.nvgt): Character gender, then Health format and Shield format, each choice with an example ("Percentage. Example, 80 percent."), saved like the other settings.
+
+## Open questions (one at a time)
+
+1. The choices and the default.
+2. Pairs for odd lengths (3 and 5 digits).
+3. Groups that start with 0.
+4. Where the list goes, and anything else it changes (the docks).
+
+## Q&A log
+
+Q1 (2026-12-07): The choices and the default? Claude offered Automatic (today's rule), Single digits, Pairs and Whole number, Automatic first and the default. Dev: "What is the automatic mode? Is that predetermined in the code?" Claude: yes, spoken_code()'s fixed rule by length, from the dev's section 1 request. Dev: "I think by default, it should read one digit at a time. Please change that in the code first." Done: spoken_code() now always reads a digit at a time ("4 7 2 9"). Settled: the default is single digits, and Automatic is dropped, leaving Single digits, Pairs and Whole number (to confirm with Q2).
+
+Q2 (2026-12-07): Pairs for odd lengths? Claude offered A, pairs from the front with the last digit alone (3 digits "15 0", 5 digits "15 32 7"), and B, from the back with the first alone ("1 50", "1 53 27"); recommended A, since a code is read and typed from the front. Dev: "I like A." Settled: A; even lengths "15", "15 32", "15 32 74".
+
+Q3 (2026-12-07): A 0 starting a group, which a screen reader drops ("05" heard as "5")? Claude recommended: in Pairs, a pair starting with 0 read as its two digits ("1505" as "15 0 5"), the other pairs kept; in Whole number, a code starting with 0 read a digit at a time ("0 5 3 2"), a 0 elsewhere fine ("1050"); not changing the codes themselves. Dev: "Yes. agreed" Settled.
+
+Q4 (2026-12-07): Where, the docs and the entry? Claude proposed "Door code format" in the Game tab after Shield format, with Single digits. Example, 1 5 3 2. / Pairs. Example, 15 32. / Whole number. Example, 1532., single digits the default, saved like the other settings (shown in F2's Game tab mid-run too); small_papers.txt and, if it names the Game tab's options, the readme; the entry "Added a door code format list to the game tab of the settings menu, so a small paper's code can be read a digit at a time, in pairs or as a whole number, with a digit at a time as the default."
+Dev: "It will go before health format." Settled: after Character gender, before Health format; the rest as proposed.
+
+## THE PLAN IS SETTLED (2026-12-07)
+
+1. The setting: a code_format setting (0 single digits, 1 pairs, 2 whole number) saved in settings.srf, the Game tab list "Door code format" between Character gender and Health format, and spoken_code() reading by it (pairs from the front, the last digit alone on odd lengths; a pair starting with 0 as two digits; a whole number starting with 0 a digit at a time).
+2. Docs: small_papers.txt's reading and the setting, the readme's settings section if it lists the Game tab's options, the language files, and the changelog entry as 4.1's 10th, which fills 4.1.

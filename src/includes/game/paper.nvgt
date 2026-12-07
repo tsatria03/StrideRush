@@ -87,17 +87,15 @@ focus_item("small_paper"); // the inventory moves onto what you just picked up (
 speak_collect(item_display_name("small_paper"));
 return true;
 }
-// A paper read away from its door (use_paper(), door.nvgt): its use sound and its code, such as "The door code is 35." or "The door code is 4 7 2 9."
+// A paper read away from its door (use_paper(), door.nvgt): its use sound and its code, such as "The door code is 4 7 2 9."
 void read_paper()
 {
 paperpool.play_stationary(get_pack_sound(paper_folder + "*use*"), false);
 speak_buffer("The door code is " + spoken_code(carried_code) + ".", "items");
 }
-/* A code as it's read: up to 3 digits as a number ("35"), longer ones a digit at a time ("4 7 2 9"). A short code
-starting with 0 is read a digit at a time too, so the 0 isn't lost ("0 5"). */
+// A code as it's read: a digit at a time ("4 7 2 9"), so a 0 anywhere is never lost.
 string spoken_code(const string&in digits)
 {
-if (digits.length() <= 3 and digits.substr(0, 1) != "0") return digits;
 string spaced = "";
 for (uint i = 0; i < digits.length(); i++)
 {
