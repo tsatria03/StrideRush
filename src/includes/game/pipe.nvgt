@@ -1,6 +1,6 @@
 /* Pipes: a belt-wide leak you screw back in with a wrench. Sounds from game/environments/<env>/traps/pipes/general/<theme>:
-spawn (one of spawn1 and spawn2) as it appears, its leak loop (one of loop1 and loop2) as you near it, grab as you take the
-wrench, a screw at random for each good turn, a spray at random when the wrench slips, hit when it bursts, and place once it's
+spawn (one of spawn1 and spawn2) as it appears, its leak loop as you near it, grab as you take the wrench, then hold looping
+while you have it, until the pipe is tight, bursts or passes, a screw at random for each good turn, a spray at random when the wrench slips, hit when it bursts, and place once it's
 tight. Its layered countdown (traps/pipes/countdown) runs up to the pipe until you grab.
 - Grabbing: a hand press, either hand, in its hand window (hand_window_start()) takes the wrench. You run on to the step
   before the pipe, where the belt holds you (step_check() waits while screwing).
@@ -28,6 +28,7 @@ double countdown_start;
 bool grabbed = false;
 bool spent = false;
 int loopslot = -1;
+int holdslot = -1; // hold, looping from the grab until the pipe is tight, bursts or passes
 }
 pipe@[] pipes(0);
 bool screwing = false; // held at a pipe with the wrench, from the hold until place finishes or a burst
@@ -67,6 +68,7 @@ pp.countdown_start = x - countdown;
 practice_hint("pipes", -1, x); // practice_hints.nvgt, a practice run only
 pipepool.play_2d(get_pack_sound(pipe_folder(pp) + "*spawn*"), 0, me.x, 0, x, false);
 pp.loopslot = pipepool.play_2d(get_pack_sound(pipe_folder(pp) + "*loop*"), 0, me.x, 0, x, true); // one of the loops, kept for its whole life
+set_pipe_loop_reach(pp); // heard at its reach from its first moment, not only from the next step
 for (uint i = 0; i < pipes.length(); i++)
 {
 if (@pipes[i] == null)
@@ -92,6 +94,7 @@ if (@target == null or pp.x < target.x) @target = pp;
 if (@target == null) return false;
 target.grabbed = true;
 pipepool.play_stationary(get_pack_sound(pipe_folder(target) + "*grab*"), false);
+target.holdslot = pipepool.play_stationary(get_pack_sound(pipe_folder(target) + "*hold*"), true); // until something happens to the pipe
 if (me.x == target.x - 1) start_screw(target);
 return true;
 }
@@ -104,7 +107,11 @@ if (@pipes[i] == null) continue;
 pipe@ pp = pipes[i];
 if (!pp.spent and carried() and (me.x == pp.x - 1 or me.x == pp.x))
 {
-if (me.x == pp.x) pp.spent = true; // past it on a slide or a flight: it passes harmlessly
+if (me.x == pp.x)
+{
+pp.spent = true; // past it on a slide or a flight: it passes harmlessly
+stop_pipe_hold(pp);
+}
 continue;
 }
 if (!pp.spent and pp.grabbed and me.x == pp.x - 1 and !screwing) start_screw(pp);
@@ -202,6 +209,7 @@ screw_deadline = runtimer.elapsed + ladder_rung_time();
 place has finished. */
 void pipe_update()
 {
+pipe_loop_sounds();
 if (!screwing) return;
 if (placing)
 {
@@ -260,10 +268,36 @@ if (@pipes[i] == null or pipes[i].spent or pipes[i].grabbed) continue;
 play_countdown(pipepool, "pipes", pipes[i].x, pipes[i].countdown_start, pipes[i].env);
 }
 }
+/* Every frame: each leak loop fades at the belt's rate divided by pipe_loop_reach, as a mover's does (mover_volume_step(),
+decpool.nvgt), so the leak is heard sooner and stronger as you near it; set every frame, since retune_belt_falloff()
+resets every sound's fade when the speed changes. */
+void pipe_loop_sounds()
+{
+for (uint i = 0; i < pipes.length(); i++)
+{
+if (@pipes[i] != null) set_pipe_loop_reach(pipes[i]);
+}
+}
+/* One leak loop's fade, applied to its volume at once: only when it differs (as it starts, and after a speed change
+resets it), since a fade set without applying it would only be heard at the next step's listener move, a sudden jump. */
+void set_pipe_loop_reach(pipe@ pp)
+{
+if (belt_volume_step <= 0 or pp.loopslot < 0 or pp.loopslot >= int(pipepool.items.length())) return;
+float step = mover_volume_step(pipe_loop_reach);
+if (pipepool.items[pp.loopslot].volume_step == step) return;
+pipepool.update_sound_positioning_values(pp.loopslot, -1, step, true);
+}
+// Its leak loop and, if you have the wrench, its hold: both stop once it's tight, bursts or goes.
 void stop_pipe_loop(pipe@ pp)
 {
 if (pp.loopslot > -1) pipepool.destroy_sound(pp.loopslot);
 pp.loopslot = -1;
+stop_pipe_hold(pp);
+}
+void stop_pipe_hold(pipe@ pp)
+{
+if (pp.holdslot > -1) pipepool.destroy_sound(pp.holdslot);
+pp.holdslot = -1;
 }
 void remove_pipe(uint i)
 {

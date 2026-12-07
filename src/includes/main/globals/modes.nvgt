@@ -123,6 +123,7 @@ mode_int(f, "ladders", "ladder_wall_gap", ladder_wall_gap, 1, 50);
 mode_ints_pair(f, "floor_breakers", "floor_pieces_min", "floor_pieces_max", floor_pieces_min, floor_pieces_max, 1, 100);
 // [pipes]
 mode_int(f, "pipes", "pipe_burst_damage", pipe_burst_damage, 0, 10000);
+mode_double(f, "pipes", "pipe_loop_reach", pipe_loop_reach, 1, 10);
 mode_int(f, "pipes", "pipe_slip_cooldown", pipe_slip_cooldown, 0, 10000);
 mode_int(f, "pipes", "pipe_slip_damage", pipe_slip_damage, 0, 10000);
 mode_ints_pair(f, "pipes", "wrench_turns_min", "wrench_turns_max", wrench_turns_min, wrench_turns_max, 1, 25);
