@@ -1,6 +1,6 @@
 ---
 name: project_pipe_hold_cues_plan
-description: SETTLED, 6 sections (1 to 5 built and passed), in progress (2026-12-07, for 4.2): the hold loop's volume falling with good turns and rising with waiting and slips, and the screw sounds' pitch climbing in cents with good turns and dropping on slips; follows the pipe touches; Q&A log
+description: COMPLETE (2026-12-07, 4.2's 8th to 10th entries, 6 sections) (2026-12-07, for 4.2): the hold loop's volume falling with good turns and rising with waiting and slips, and the screw sounds' pitch climbing in cents with good turns and dropping on slips; follows the pipe touches; Q&A log
 metadata:
   type: project
 ---
@@ -86,3 +86,5 @@ The dev then: "One more thing. The backround main loop sound should increase in 
 Committed 2f5632a. Claude offered A, the leak sharing the screws' pitch (recommended), or B, its own three values. Dev: "I commited. Also, if we do option A< we might have to change the value names since it now means 2 things." Claude proposed pipe_pitch_step, pipe_pitch_cap and pipe_pitch_drop, renamed in place since 4.2 hasn't shipped them. Dev: "Yes. For the dock section, reword the earlier proposed entries."
 Section 5 BUILT (2026-12-07, not yet tested): tuning.nvgt, modes.nvgt and modes.ini renamed to pipe_pitch_step 25, pipe_pitch_cap 400, pipe_pitch_drop 50; pipe.nvgt's screw_cents became pipe_cents and pipe_screw_pitch() pipe_pitch(); set_pipe_leak_pitch() sets the leak's start_pitch and its handle's pitch after every good turn and slip, so the leak climbs and drops with the screws; each pipe's leak starts at normal pitch, unchanged during the walk up.
 Section 5 tests: PASSED ("the entire test passed"). Section 5 COMPLETE.
+
+Section 6, docks (2026-12-07): committed c4e9782 first. Claude reworded the three entries to fold in the seesaw and the leak's pitch; dev: "Yes. everything's good." Written as 4.2's 8th to 10th, the crossfade on top: the hold's volume with the leak coming back, the pitch of the screws and the leak, the crossfade on an early grab; 4.2 FULL at 10 of 10. pipes.txt tells it as a trickle and a gush (the countdown line, the grab with the early crossfade, a new paragraph on the gush easing back, the pitch rising, waiting and slips, and tight sealing both); game_values.txt gains pipe_hold_floor, pipe_hold_slip, pipe_hold_start, pipe_hold_step, pipe_leak_end, pipe_pitch_cap, pipe_pitch_drop and pipe_pitch_step. COMPLETE.

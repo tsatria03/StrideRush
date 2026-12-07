@@ -182,7 +182,15 @@ Pipes.
 A pipe leaks across the whole belt until you grab the wrench and screw it in, one quarter turn a press. The turn counts are lists by level, each full turn four presses; how long each press may take is the ladder's, from the ladders section.
 
 pipe_burst_damage: the damage of a pipe bursting, from 0 to 10,000.
+pipe_hold_floor: the quietest the gush gets as you turn the wrench, in decibels, from -100 to 0.
+pipe_hold_slip: decibels the gush jumps up when the wrench slips, from 0 to 40.
+pipe_hold_start: the gush's volume as you grab the wrench early, in decibels, rising to full as you reach the pipe, from -100 to 0.
+pipe_hold_step: decibels the gush eases back with each good quarter turn, from 0 to 20.
+pipe_leak_end: the trickle's volume as you reach the pipe after an early grab, and under the gush at its loudest, in decibels, from -100 to 0.
 pipe_loop_reach: how far a pipe's leak carries, its fade divided by this, so higher is heard from further away, from 1 to 10.
+pipe_pitch_cap: the highest the screws and the trickle climb, in cents above their normal pitch, from 0 to 1200.
+pipe_pitch_drop: cents the screws and the trickle drop when the wrench slips, never below normal, from 0 to 1200.
+pipe_pitch_step: cents the screws and the trickle rise with each good quarter turn, from 0 to 200.
 pipe_slip_cooldown: milliseconds after a slip when presses do nothing, so pressing fast can't spray you again and again, from 0 to 10,000.
 pipe_slip_damage: the damage of the spray when the wrench slips, from 0 to 10,000.
 wrench_turns_min and wrench_turns_max: the fewest full turns to screw in a pipe, each four presses, by level, and the most full turns, each number from 1 to 25.

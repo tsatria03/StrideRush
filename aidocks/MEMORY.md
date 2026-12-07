@@ -98,7 +98,7 @@ The [[name]] links across these memories resolve to aidocks/general/<name>.md or
 - [Presets need a driving need](general/feedback_presets_need_driving_need.md) — no presets or type abstractions without a real pain point
 
 ## Plans
-- [Pipe hold cues plan](plans/project_pipe_hold_cues_plan.md) — SETTLED, 3 sections, not built (2026-12-07, for 4.2): the hold's volume down with good turns and up with waiting and slips, the screws' pitch up in cents with good turns and down on slips; Q&A log
+- [Pipe hold cues plan](plans/project_pipe_hold_cues_plan.md) — COMPLETE (2026-12-07, 4.2's 8th to 10th entries, 6 sections): the hold's volume down with good turns and up with waiting and slips, the leak mirroring it, the screws' and leak's pitch up in cents with good turns and down on slips, the crossfade on an early grab; Q&A log
 - [Pipe touches plan](plans/project_pipe_touches_plan.md) — COMPLETE (2026-12-07, 4.2's 6th and 7th entries, 3 sections): the hold loop while you have a pipe's wrench, and the leak heard from further off (pipe_loop_reach); Q&A log
 - [More pause results plan](plans/project_pause_results_more_plan.md) — COMPLETE (2026-12-07, 4.2's 4th and 5th entries, 2 sections): view session results in the pause menu of rhythmic endless and timed runs, with copy and export there and after, their own results so far; the last todo item; Q&A log
 - [Deaths by cause plan](plans/project_deaths_by_cause_plan.md) — COMPLETE (2026-12-07, 4.2's 1st to 3rd entries, 2 sections): lifetime counts of what ended your endless runs, every cause shown, plus two wind fixes, from the todo list; Q&A log

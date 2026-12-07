@@ -1,4 +1,7 @@
 New in 4.2.
+Made it so grabbing a pipe's wrench early now fades its leak down as its holding sound fades in while you walk up to it, with values in modes.ini to change how far.
+Made it so a pipe's screw sounds and its leak now rise in pitch as you tighten it and drop when the wrench slips, with values in modes.ini to change how much.
+Made it so a pipe's holding sound now gets quieter with each good turn, letting its leak come back up underneath, and louder the longer you wait or when the wrench slips, with values in modes.ini to change how much.
 Made it so a pipe's leak is now heard from further away as it comes, with a pipe loop reach value in modes.ini to change how far it carries.
 Made it so a pipe now plays a holding sound while you have its wrench, looping until the pipe is tight or bursts.
 Made it so the results after a timed or rhythmic run can now be copied or exported, as an endless run's can.
