@@ -1,12 +1,12 @@
 ---
 name: feedback_push_tagged_commits
-description: Claude doesn't push anymore (from 2026-12-02, the dev makes every tag); the dev pushes; never force push
+description: Claude may push tags, forced or not (dev, 2026-12-06), e.g. after moving a tag the dev asked to move; branches stay the dev's to push; Claude still never makes a new tag
 metadata:
   type: feedback
 ---
 
-Claude doesn't push to GitHub. The only pushes it was allowed, main up to a tagged commit and a moved tag, went with tagging, which the dev now does themselves ([[feedback_tag_full_versions]]).
+Claude may push tags to GitHub, with or without --force. Branches (main) are still the dev's to push, and Claude still never creates a tag on its own ([[feedback_tag_full_versions]]).
 
-**Why:** the dev (2026-12-02): "I'll make all of the tags from now on." The earlier permission (2026-11-28: "You are allowed to force push and or normal push, but only for tagged commits.") came with Claude tagging.
+**Why:** the dev (2026-12-06), after asking Claude to move V4.00 onto the newer docs commit: "You are allowed to push tags, forceful or otherwise." Earlier history: 2026-11-28 allowed pushes only for tagged commits; 2026-12-02 took pushing away when the dev took over tagging.
 
-**How to apply:** commit only when asked, and leave every push to the dev. Never force push anything. If the dev asks for a push outright, that one push is fine.
+**How to apply:** when the dev asks to move or fix a tag, move it with git tag -f and push it (git push --force origin <tag>), then confirm with git ls-remote. Don't push main or other branches unless the dev asks for that push outright.

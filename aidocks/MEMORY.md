@@ -68,7 +68,7 @@ The [[name]] links across these memories resolve to aidocks/general/<name>.md or
 - [No release records](general/feedback_no_release_records.md) — never record tags or GitHub releases (from 2026-12-02; tags noted through 3.5 stay as history); read build/version.txt and git tags for the current version
 - [Check git log](general/feedback_check_git_log_for_commits.md) — always check the latest commit before each section and at the start of every coding message (2026-11-28); the dev commits between turns; never commit unless asked; never split commits unless the dev says so (2026-11-30)
 - [Tag full versions](general/feedback_tag_full_versions.md) — the dev makes every tag (from 2026-12-02); Claude never tags, only says a full block is ready and adds its version history section, tag-free
-- [Push tagged commits](general/feedback_push_tagged_commits.md) — Claude doesn't push anymore (2026-12-02, tagging went to the dev); never force push
+- [Push tagged commits](general/feedback_push_tagged_commits.md) — Claude may push tags, forced or not (2026-12-06), such as a tag the dev asked to move; branches stay the dev's to push; Claude never makes new tags
 - [Stage commits before big changes](general/feedback_stage_commits_before_big_changes.md) — flag a commit break point before a risky stage; before a big commit, say how many changes git shows and what they are
 - [CLAUDE.md length](general/feedback_claudemd_length.md) — lean dispatcher under 10,000 chars (40,000 until 2026-11-10); detail goes in aidocks
 - [Commit messages from the changelog](general/feedback_commit_messages_from_changelog.md) — the dev uses a feature's changelog entry as its commit message; suggest it when flagging a commit point; don't rewrite old commits unless asked
