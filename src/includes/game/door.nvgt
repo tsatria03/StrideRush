@@ -19,6 +19,12 @@ string door_folder(const string&in env)
 {
 return trap_folder(env, "doors");
 }
+/* A door's own sounds, in its theme's main folder (open, move, close, hit and the rest); its keypad's are beside them in
+pad, for password doors. */
+string door_sound_folder(door@ d)
+{
+return door_folder(d.env) + d.theme + "/main/";
+}
 class door
 {
 double x;
@@ -50,7 +56,7 @@ return get_pack_sound_folders(door_folder(current_env) + "*").length() > 0;
 // Plays one of a door's clips (open, move, hit and so on) at sound_x, at the door's pitch.
 int play_door(door@ d, string clip, double sound_x, bool looping)
 {
-return doorpool.play_extended_2d(get_pack_sound(door_folder(d.env) + d.theme + "/*" + clip + "*"), 0, me.x, 0, sound_x, 0, 0, 0, 0, looping, 0, 0, 0, d.pitch);
+return doorpool.play_extended_2d(get_pack_sound(door_sound_folder(d) + "*" + clip + "*"), 0, me.x, 0, sound_x, 0, 0, 0, 0, looping, 0, 0, 0, d.pitch);
 }
 // countdown comes from the spawner: it sets the spacing, a real door's hand window and the door's countdown.
 void spawn_door(double dx, string theme, bool real, int countdown)
@@ -112,7 +118,7 @@ return true;
 }
 if (target.locked)
 {
-doorpool.play_stationary_extended(get_pack_sound(door_folder(target.env) + target.theme + "/*deny*"), false, 0, 0, 0, target.pitch, false);
+doorpool.play_stationary_extended(get_pack_sound(door_sound_folder(target) + "*deny*"), false, 0, 0, 0, target.pitch, false);
 speak_buffer("This door is locked.", "doors");
 return true;
 }
@@ -120,15 +126,15 @@ target.opened = true;
 stat_add("real_doors_opened");
 stop_door(target);
 cancel_movement(); // any jump or crouch ends silently: the door carries you from here
-doorpool.play_stationary_extended(get_pack_sound(door_folder(target.env) + target.theme + "/*open*"), false, 0, 0, 0, target.pitch, false); // stationary, centered on you
-door_moveslot = doorpool.play_stationary_extended(get_pack_sound(door_folder(target.env) + target.theme + "/*move*"), true, 0, 0, 0, target.pitch, false);
+doorpool.play_stationary_extended(get_pack_sound(door_sound_folder(target) + "*open*"), false, 0, 0, 0, target.pitch, false); // stationary, centered on you
+door_moveslot = doorpool.play_stationary_extended(get_pack_sound(door_sound_folder(target) + "*move*"), true, 0, 0, 0, target.pitch, false);
 door_moving = true;
 return true;
 }
 // A fake door can't be opened or unlocked: jam1 or jam2 plays centered, at its pitch, and nothing else happens.
 void jam_door(door@ d)
 {
-doorpool.play_stationary_extended(get_pack_sound(door_folder(d.env) + d.theme + "/*jam*"), false, 0, 0, 0, d.pitch, false);
+doorpool.play_stationary_extended(get_pack_sound(door_sound_folder(d) + "*jam*"), false, 0, 0, 0, d.pitch, false);
 speak_buffer("This door is jammed.", "doors");
 }
 /* U on a key: the first half of opening a real door. Unlocks the nearest locked real door within
@@ -160,7 +166,7 @@ if (@locked_door != null)
 {
 locked_door.locked = false;
 keypool.play_stationary(get_pack_sound(key_folder + color + "/*use*"), false);
-doorpool.play_stationary_extended(get_pack_sound(door_folder(locked_door.env) + locked_door.theme + "/*grant*"), false, 0, 0, 0, locked_door.pitch, false);
+doorpool.play_stationary_extended(get_pack_sound(door_sound_folder(locked_door) + "*grant*"), false, 0, 0, 0, locked_door.pitch, false);
 speak_buffer("The door is unlocked.", "doors");
 return true;
 }
@@ -267,7 +273,7 @@ pair_part_hit(d.pair);
 int blow = take_damage(door_damage); // a worn shield, else your health
 if (blow == blow_fatal)
 {
-p.play_stationary_extended(get_pack_sound(door_folder(d.env) + d.theme + "/*hit*"), false, 0, 0, 0, d.pitch, false);
+p.play_stationary_extended(get_pack_sound(door_sound_folder(d) + "*hit*"), false, 0, 0, 0, d.pitch, false);
 end_run_hit();
 return;
 }
