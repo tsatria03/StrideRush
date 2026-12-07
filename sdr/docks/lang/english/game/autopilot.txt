@@ -20,7 +20,7 @@ It switches out of a lane before a barrier, a worn trampoline, a wind or a vehic
 
 Your hands.
 
-It picks up items in its lane, unlocks a real door with a key and opens it, switches off force fields, grabs and climbs ladders hand over hand, opens and rebuilds floor breakers, grabs a pipe's wrench and screws the pipe in, the right way round for the run, and claps to scare animals away, but never claps with an insect about, since a clap sets one off. It leaves a fake door alone, and a real door it has no key for.
+It picks up items in its lane, unlocks a key locked door with a key, or a code locked door with its small paper's code, and opens it, switches off force fields, grabs and climbs ladders hand over hand, opens and rebuilds floor breakers, grabs a pipe's wrench and screws the pipe in, the right way round for the run, and claps to scare animals away, but never claps with an insect about, since a clap sets one off. It leaves a fake door alone, and a real door it has no key or small paper for.
 Any helpers you've switched on keep doing their jobs alongside it.
 
 Weapons.
@@ -37,7 +37,7 @@ With rhythmic steps, the autopilot takes every step itself, one foot then the ot
 
 Items.
 
-The autopilot only uses keys, ammo packs, gold packs, health potions, life capsules, steel shields, hand gliders and trampolines. It never uses a hand teleporter, which could throw it in front of danger, a helper, a powerup token or a power crystal, and a safety net catches it by itself, as it would catch you. It still picks every item up, so the rest stay in your inventory for you.
+The autopilot only uses keys, small papers, ammo packs, gold packs, health potions, life capsules, steel shields, hand gliders and trampolines. It never uses a hand teleporter, which could throw it in front of danger, a helper, a powerup token or a power crystal, and a safety net catches it by itself, as it would catch you. It still picks every item up, so the rest stay in your inventory for you.
 
 It opens gold packs as soon as it has any.
 It uses a life capsule on your last life.
@@ -57,6 +57,6 @@ Hard, from 4 in 100 up to 1 in 5.
 Insane, from 6 in 100 up to 3 in 10.
 Chaos, from 1 in 10 up to 1 in 2.
 
-After a mistake, it hesitates over that kind of action for a moment, as a person does after a fumble. At slow speeds that rarely matters, but at top speed it often means a hit.
+A code locked door's code is entered the way the door helper enters one, without the keypad, and each digit can fail, so a longer code goes wrong more often; a wrong code means a crash into that door. After a mistake, it hesitates over that kind of action for a moment, as a person does after a fumble. At slow speeds that rarely matters, but at top speed it often means a hit.
 With rhythmic steps, its steps go wrong at a fifth of those chances, in the ways yours can: a missed beat it catches, a stall that lets it be dragged, or a rush that trips it. While it's dragged, it sometimes flounders, too slow or frozen, and either snaps out of it just in time or falls off the back of the belt.
 Its difficulty is separate from the run's own, which you choose with modify running difficulty.

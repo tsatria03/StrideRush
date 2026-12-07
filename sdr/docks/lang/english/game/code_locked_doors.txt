@@ -1,0 +1,32 @@
+Code locked doors.
+
+Code locked doors are the other kind of real door. Instead of a key, each one needs a code, written on a small paper that turns up earlier in its stretch. Pick up the paper, read it to learn the code, then type the code into the door's keypad as you come up to it. Once it's unlocked, a hand opens it and it carries you through like any real door.
+
+How a code locked door works.
+
+A code locked door sounds just like a key locked door, at a real door's normal pitch, with the same countdown, and your weapons can't break it. What comes before it tells you which kind it is: a small paper rather than a key. Everything a real door does, carrying you through and marking a faster stretch, is in the key locked doors document.
+Pressing a hand on a code locked door that's still locked, or using a key on it, gets refused with "This door needs a code.", and the key stays in your inventory.
+Codes are longer the harder the level: 2 digits on easy, 2 or 3 on medium, 3 or 4 on hard, 4 or 5 on insane and 5 or 6 on chaos. A hardcore run adds one more digit, up to 6.
+
+Entering the code.
+
+Once the door is within about 2 seconds of you, choose your small paper in your inventory and use it, and the keypad opens: you hear the paper, then "Door code. Enter the door code." The run stands still while the keypad is open, but the keypad's own clock is running.
+Type the code with the number keys, on the number row or the numpad. Each digit you press clicks on the keypad. Nothing else works on the keypad: there's no erasing and no pasting, and the code is checked as soon as you've typed as many digits as it has.
+If the code is right, you hear the keypad accept it and the lock give, and "The door is unlocked." Then press either hand in the last few steps before the door to open it.
+You only get one try. A wrong code says "That code is wrong.", and running out of time says "You ran out of time." Either way the keypad closes, your paper is gone, and the door stays locked, so you'll crash into it.
+The keypad gives you 15 seconds on easy, 12 on medium, 10 on hard, 8 on insane and 6 on chaos, three quarters of that in a hardcore run, and 20 seconds in practice.
+
+Entering the code with a controller.
+
+A controller has no number keys, so the keypad has a dial. Up and down on the d-pad or the left stick turn it through 0 to 9 and round again, saying each digit, and the A button enters the digit it's on, which sends the dial back to 0. The first time you turn the dial, the keypad's time doubles, since dialing takes more presses than typing. You can mix the dial with the number keys.
+
+Code locked doors in a run.
+
+A code locked door comes in place of a key locked one, with its small paper in place of the key. On easy about 1 real door in 5 is code locked, on medium 3 in 10, on hard 2 in 5, on insane half of them and on chaos 3 in 5, and a hardcore run uses its level's share.
+Opening one counts toward real doors opened in your statistics, each code you enter toward door codes entered or door codes failed, and crashing into one toward doors crashed into.
+
+Code locked doors in practice and free runs.
+
+Real doors, code locked has its own practice choice, with only code locked doors, each with its small paper just before it, and codes of 2 digits. It opens once you've opened 5 key locked doors while practicing them, and opening 5 code locked doors while practicing opens mixed doors. Mixed doors and mixed obstacles bring them too.
+
+In a free run, add real doors from add obstacles in the console, and choose code locked or either. Either makes each door key locked or code locked at your free run's difficulty, the same share as that level. Each code locked door always brings its small paper first, then the door.

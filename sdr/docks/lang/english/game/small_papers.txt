@@ -1,0 +1,28 @@
+Small papers.
+
+Small papers carry the codes for code locked doors. One turns up before every code locked door, somewhere earlier in its stretch, and you pick it up with a hand, then read it from your inventory to learn the code.
+
+How a small paper works.
+
+You'll hear a small paper waiting in its lane as you come toward it, and one in another lane just passes you by.
+
+Picking one up.
+
+Get into its lane, then press either hand in the last few steps before you reach it to pick it up, and it goes into your inventory. If you run onto one in its lane, or land on it from a jump, it breaks and is lost, and so does shooting or swinging at it. A jump that carries you right over it just misses it.
+
+Reading one.
+
+Choose it in your inventory and use it, and you'll hear the paper and its code, such as "The door code is 35." A code of up to 3 digits is read as a number, and a longer one a digit at a time, such as "The door code is 4 7 2 9." A short code starting with 0 is read a digit at a time too, so the 0 isn't lost.
+Reading a paper doesn't use it up, so read it as often as you like. The code is kept in the items speech buffer too, but nothing else can be used while a keypad is open, so learn the code before you reach the door.
+Once its code locked door is within about 2 seconds of you, using the paper opens the door's keypad instead, and the code locked doors document explains the rest.
+
+More than one paper.
+
+If you pick up another paper before the last one's door, they stack in your inventory, such as "small papers, 2", but only the newest paper's code is right, and reading any of them gives that code.
+Each code locked door takes one paper with it: when you enter its code, right or wrong, or once you're past the door.
+
+Small papers in practice and free runs.
+
+Small papers come in practice when you practice real doors, code locked, mixed doors, mixed obstacles or rhythmic steps, obstacles, each one just before its code locked door.
+
+In a free run, every code locked door you add brings its small paper first. Papers can't be added on their own, or given from the console, since each one belongs to its door.
