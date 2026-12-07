@@ -1,3 +1,7 @@
+New in 4.2.
+Fixed a bug where your statistics never showed how many times winds hit you, even though they were counted.
+Fixed a bug where an endless run ended by a wind said its death outcome was none, instead of a wind hit.
+Added deaths by cause to your lifetime statistics, counting how many of your endless runs ended in each way, from falling into a hazard to falling off the back of the belt, on classic or rhythmic steps.
 New in 4.1.
 Added a door code format list to the game tab of the settings menu, so a small paper's code can be read a digit at a time, in pairs or as a whole number, with a digit at a time as the default.
 Added code locked door values to modes.ini, where you can change how often they come, how long their codes are and how long you get to type them.

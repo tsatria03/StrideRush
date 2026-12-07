@@ -1,6 +1,6 @@
 ---
 name: project_deaths_by_cause_plan
-description: SETTLED, 2 sections, not built (2026-12-07, for 4.2): deaths by cause in your lifetime statistics, counting what ended your runs; the todo list item; Q&A log
+description: COMPLETE (2026-12-07, 4.2's 1st to 3rd entries, 2 sections): deaths by cause in your lifetime statistics, counting what ended your runs; the todo list item; Q&A log
 metadata:
   type: project
 ---
@@ -45,5 +45,7 @@ Section 1 tests: 1 of 3 (a classic endless death counted in total deaths and its
 ## Proposed changelog entries (4.2, decided in the docks section)
 
 - Added deaths by cause to your lifetime statistics, counting how many of your endless runs ended in each way, from falling into a hazard to falling off the back of the belt, on classic or rhythmic steps. (approved)
-- Fixed a bug where an endless run ended by a wind said its death outcome was none. (found in section 1; wording to decide)
-- Fixed a bug where your statistics never showed how many times winds hit you, though they were counted. (found in section 1; wording to decide)
+- Fixed a bug where an endless run ended by a wind said its death outcome was none. (found in section 1; approved)
+- Fixed a bug where your statistics never showed how many times winds hit you, though they were counted. (found in section 1; approved)
+
+Section 2 COMPLETE (2026-12-07): the dev approved the 3 entries ("Those 3 entries sound good."), written under "New in 4.2." newest first (the winds hit lines fix, the wind death outcome fix, deaths by cause), 4.2 at 3 of 10; build/version.txt 4.2; statistics.txt's lifetime paragraph names the deaths by cause; the todo item moved to finished, first; template.lng and english.lng gain "total deaths", "total deaths by *" and "a wind hit". Deaths by cause is complete.
