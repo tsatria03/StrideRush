@@ -23,7 +23,7 @@ Gold packs turn up along the way in an endless run, and opening them gives you g
 
 Pausing and quitting.
 
-Press P for the pause menu, where you can resume, restart or quit the run, view your session statuses, or in a classic run, view your session results, the stats for the run so far, and copy them to your clipboard or export them to a file. Pressing escape asks straight away whether you want to quit, and the run stops moving while you decide. Restarting or quitting asks you first, since you'll lose the run you're on.
+Press P for the pause menu, where you can resume, restart or quit the run, view your session statuses, or view your session results, the stats for the run so far, or on rhythmic steps that run's own results so far, and copy them to your clipboard or export them to a file. Pressing escape asks straight away whether you want to quit, and the run stops moving while you decide. Restarting or quitting asks you first, since you'll lose the run you're on.
 
 When a run ends.
 

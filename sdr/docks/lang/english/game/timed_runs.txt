@@ -27,7 +27,8 @@ Press T to hear the time left on the clock and how long until you reach the fini
 
 When a run ends.
 
-When a timed run ends, you can view session results, replay the run or return to the game menu. Your results are the difficulty, how it ended, the time left on the clock or how long you lasted, and your best finish on that level, the most time you've had left at the finish line. If you've turned on session results in the game tab of the settings menu, they come up by themselves as the run ends instead, before the replay or return question.
+During a timed run, the pause menu's view session results shows your results so far: the difficulty, in progress, the time left on the clock, how long you've been running and your best finish on that level, and can copy or export them, as the statistics document explains.
+When a timed run ends, you can view session results, replay the run or return to the game menu. Your results are the difficulty, how it ended, the time left on the clock or how long you lasted, and your best finish on that level, the most time you've had left at the finish line. If you've turned on session results in the game tab of the settings menu, they come up by themselves as the run ends instead, before the replay or return question, which then offers to copy or export them.
 
 Levels and records.
 
