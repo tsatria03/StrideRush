@@ -214,6 +214,7 @@ string timed_outcome_text()
 {
 if (timed_outcome == "win") return "crossed the finish line";
 if (timed_outcome == "timeout") return "time's up";
+if (timed_outcome == "") return "in progress"; // still running, for the pause menu's results
 return "died";
 }
 // A level's best finish as a line's value: "1 minute 5 seconds left", or "none yet" before its first win.
@@ -231,7 +232,7 @@ int level = run_difficulty;
 lines.insert_last(stat_line("difficulty", difficulty_names[level]));
 if (live)
 {
-lines.insert_last(stat_line("outcome", "in progress"));
+lines.insert_last(stat_line("outcome", timed_outcome_text())); // "in progress"
 double left = timed_left_ms();
 lines.insert_last(stat_line("time left on the clock", timed_clock_phrase(left < 0 ? 0 : left)));
 lines.insert_last(stat_line("time running", timed_clock_phrase(runtimer.elapsed)));

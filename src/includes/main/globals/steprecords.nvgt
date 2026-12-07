@@ -165,7 +165,7 @@ lines.insert_last(stat_line("difficulty", difficulty_names[level]));
 if (!timed_run) lines.insert_last(stat_line("survival", survival_name())); // an endless run's (hardcore.nvgt)
 if (live and timed_run)
 {
-lines.insert_last(stat_line("outcome", "in progress"));
+lines.insert_last(stat_line("outcome", timed_outcome_text())); // "in progress" (timerun.nvgt)
 double left = timed_left_ms();
 lines.insert_last(stat_line("time left on the clock", timed_clock_phrase(left < 0 ? 0 : left)));
 lines.insert_last(stat_line("time running", timed_clock_phrase(runtimer.elapsed)));

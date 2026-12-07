@@ -3,10 +3,10 @@ there are about 50 of them. Endless runs only. The pause menu's view session res
 after_death_menu()'s reads the run's end (open_session_results(), pause_menu.nvgt). */
 void view_session_results()
 {
-string intro = "Session results menu. You can see the stats from your current run so far.";
-if (rhythmic_steps) intro = "Session results menu. You can see the results from your current rhythmic run so far.";
-else if (timed_run) intro = "Session results menu. You can see the results from your current timed run so far.";
-show_stat_lines(intro, current_result_lines(true));
+// Each intro written out whole, so the language template finds it.
+if (rhythmic_steps) show_stat_lines("Session results menu. You can see the results from your current rhythmic run so far.", current_result_lines(true));
+else if (timed_run) show_stat_lines("Session results menu. You can see the results from your current timed run so far.", current_result_lines(true));
+else show_stat_lines("Session results menu. You can see the stats from your current run so far.", current_result_lines(true));
 }
 // A run whose results the pause menu can show: a classic endless run counting its stats, or a timed or rhythmic run on a level.
 bool run_has_results()
