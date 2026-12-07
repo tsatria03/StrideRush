@@ -321,7 +321,7 @@ powerup_check();
 surface_check(); // before the footstep, so a new surface is heard on its first step
 // A throw lands with the tile's landing sound instead of a footstep, without the player's own land sound.
 if (thrown) play_landing(false);
-else if (!rhythmic_steps) play_step(); // with rhythmic steps, your feet play it (steps.nvgt)
+else if (!rhythmic_steps and !bonus_active) play_step(); // with rhythmic steps, your feet play it (steps.nvgt); a bonus round is silent underfoot (bonus.nvgt)
 hazard_countdown();
 spike_countdown();
 mine_countdown();

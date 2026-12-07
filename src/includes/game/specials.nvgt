@@ -26,6 +26,7 @@ return at >= 0 and helpers_on[at];
 // Whether a helper's job is being done: by that helper, the master helper or the master helper deluxe. helper_active() is its own setting.
 bool helper_working(const string&in item)
 {
+if (bonus_active) return false; // every helper rests during a bonus round, so the items are yours to grab (bonus.nvgt)
 return helper_active(item) or helper_active("master_helper") or helper_active("master_helper_deluxe");
 }
 void set_helper(const string&in item, bool on)

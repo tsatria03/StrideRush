@@ -220,7 +220,8 @@ if (use_potion()) item_used(item); // refused at full health, so the potion is k
 }
 else if (item == "hand_glider")
 {
-if (use_glider()) item_used(item); // refused in the air, so the glider is kept (glider.nvgt)
+if (bonus_active) speak_buffer("You can't glide during a bonus round.", "items"); // it would catch the round's items for you (bonus.nvgt)
+else if (use_glider()) item_used(item); // refused in the air, so the glider is kept (glider.nvgt)
 }
 else if (item == "hand_teleporter")
 {

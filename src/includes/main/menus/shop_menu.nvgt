@@ -54,17 +54,21 @@ setupmenu();
 m.intro_text = first ? "What would you like to buy?" : ""; // coming back, only the line you're on
 m.tab_caption = "Category";
 /* Written out one by one, in order, so the language template finds the names. kinds holds each tab's place in
-shop_tab_names, since a hardcore run has only the character and items tabs (hardcore.nvgt). */
+shop_tab_names, since a hardcore run has only the character and items tabs (hardcore.nvgt), and a bonus round hides the
+helpers and items tabs (bonus.nvgt). */
 int[] tabs, kinds;
 tabs.insert_last(m.add_tab("character"));
 kinds.insert_last(0);
-if (!hardcore_run)
+if (!hardcore_run and !bonus_active)
 {
 tabs.insert_last(m.add_tab("helpers"));
 kinds.insert_last(1);
 }
+if (!bonus_active)
+{
 tabs.insert_last(m.add_tab("items"));
 kinds.insert_last(2);
+}
 if (!hardcore_run)
 {
 tabs.insert_last(m.add_tab("powerups"));
@@ -128,12 +132,12 @@ m.intro_text = first ? "What would you like to sell?" : "";
 m.tab_caption = "Category";
 // Written out one by one, so the language template finds the names; kinds holds each tab's place in shop_tab_names.
 int[] tabs, kinds;
-if (tab_ids[1].length() > 0)
+if (tab_ids[1].length() > 0 and !bonus_active) // a bonus round hides the helpers and items tabs (bonus.nvgt)
 {
 tabs.insert_last(m.add_tab("helpers"));
 kinds.insert_last(1);
 }
-if (tab_ids[2].length() > 0)
+if (tab_ids[2].length() > 0 and !bonus_active)
 {
 tabs.insert_last(m.add_tab("items"));
 kinds.insert_last(2);

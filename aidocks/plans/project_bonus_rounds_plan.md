@@ -72,3 +72,6 @@ The dev: "Please break the 1 centince rule. It should say Bonus round! Followd b
 The dev: "use exclaimmes for each centince. I mean all 4." Both sentences of both lines end in exclamation marks.
 Section 1 TESTED (2026-12-06): both debug choices, bonus rounds and bonus rounds, spread.
 The dev: "I just realized that hand gliders can help collect items for you if you are in the correct lanes. Disable that in the round." Added to section 2: a hand glider can't be used during a round (it stays in your inventory for after), and a round already waits until you're off any glide or slide (bonus_free()).
+
+Section 2 BUILT (2026-12-06): helper_working() false during a round (every helper, master helpers included); the shop's buy and sell menus leave out the helpers and items tabs; a hand glider says "You can't glide during a bonus round." and stays; heartbeat_check() and the footstep stay silent; rhythm_paused() includes a round, so the belt carries you.
+The dev asked whether trampolines collect items: no (a flight passes over items, neither taking nor breaking them; hands still grab), so no rule. Section 2 TESTED (2026-12-06): helpers, the shop tabs and gliders, and silence with the rhythmic carry.

@@ -8,9 +8,9 @@ This weapon's reserve is already full.=This weapon's reserve is already full.
 You got * rounds of ammo.=You got $1 rounds of ammo.
 
 // Bonus
-Bonus round, collect as many items as you can in * seconds.=Bonus round, collect as many items as you can in $1 seconds.
-Bonus round over, you collected * of * item.=Bonus round over, you collected $1 of $2 item.
-Bonus round over, you collected * of * items.=Bonus round over, you collected $1 of $2 items.
+Bonus round! Collect as many items as you can in * seconds!=Bonus round! Collect as many items as you can in $1 seconds!
+Bonus round over! You collected * of * item!=Bonus round over! You collected $1 of $2 item!
+Bonus round over! You collected * of * items!=Bonus round over! You collected $1 of $2 items!
 
 // Life capsules
 Gained * life.=Gained $1 life.
@@ -547,6 +547,7 @@ Your heart rate is * beats per minute.=Your heart rate is $1 beats per minute.
 // Inventory
 You don't have anything to use.=You don't have anything to use.
 Your safety net will save you from a hazard or floor breaker.=Your safety net will save you from a hazard or floor breaker.
+You can't glide during a bonus round.=You can't glide during a bonus round.
 
 // Joystick
 Joystick connected.=Joystick connected.
