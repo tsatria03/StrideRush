@@ -11,11 +11,13 @@ Added pipes to free runs, from add obstacles in the console, and the autopilot n
 Added a pipe helper to the player shop's helpers, which grabs the wrench and screws in pipes for you while it's on, and both master helpers now do its job too.
 Added pipes fixed, wrench slips and times hit by burst pipes to your statistics, along with 11 achievements for pipes.
 Added two practice choices after floor breakers, pipes and pipes, reverse, which turn the wrench clockwise and counterclockwise, and which you can be shown how to do first like any other.
-Added pipes, leaking across the whole belt, which you fix by grabbing the wrench with either hand during the countdown and turning it clockwise with the arrows at a steady pace, or the other way in hardcore runs, while a wrong or rushed turn sprays you with water and a pipe you stall on or run into bursts in your face.
+Made it so hardcore runs make you turn a pipe's wrench counterclockwise instead, so turning it clockwise makes it slip.
+Added pipes, leaking across the whole belt, which you fix by grabbing the wrench with either hand during the countdown and turning it clockwise with the arrows at a steady pace, while a wrong or rushed turn sprays you with water and a pipe you stall on or run into bursts in your face.
 Made it so the practice choice for walking in rhythm on an empty belt is now just called rhythmic steps.
 Added cats to the animals, with their own calls, which you scare away with a clap like birds and dogs.
 Made it so hardcore runs no longer play the warning notes before each obstacle, so you have to time everything by its own sounds, which you can change in modes.ini.
 Made it so the setting to show clear options in menus is now off by default, for new players and after you reset your settings.
+Updated the todo list file with the latest bug fix and feature improvements made to the game.
 New in 3.9.
 Added skip practice demo to the pause menu while you're being shown what to do in practice, handing the run to you as soon as you're safely past.
 Added a window tab to the settings menu, holding whether the game goes silent, stops speaking or pauses while you're in another window.
