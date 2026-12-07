@@ -17,6 +17,12 @@ int next_key_door = 0;
 int next_key_mark = 0;
 // The "real doors" choice and practice's mixed doors: true while the next door still needs its key placed first.
 bool key_before_door = true;
+/* Each real door's lock, decided when its key or paper is queued (door_item_type()): "key" or "code", with the code
+("" for a key), first in first out. spawn_door() takes the front one for each real door, a key lock when none is queued;
+spawn_paper() takes the front of paper_codes. A door's key can be queued before the door ahead of it spawns, hence queues. */
+string[] door_locks;
+string[] door_codes;
+string[] paper_codes;
 // Items the spawner places too: ammo packs, shields, capsules, potions, teleporters and powerups at their _chance rates, keys before each real door; listed after the obstacles in the spawn debug option.
 string[] item_types = {"ammo_packs", "gold_packs", "keys", "steel_shields", "life_capsules", "health_potions", "hand_gliders", "hand_teleporters", "powerups"};
 // "all" for the real game, or a debug, practice or free run choice; set by start_run() through set_spawn_only().
@@ -33,6 +39,7 @@ next_door_mark = ((step_time - 1) / door_section_ms) * door_section_ms; // 500 g
 next_key_door = next_door_mark;
 set_key_mark();
 key_before_door = true;
+clear_door_locks();
 practice_trampoline_turn = false; // a trampolines practice run starts with a trampoline
 practice_mix_door_next = false; // and a mixed obstacles run with no door waiting
 choose_next_obstacle();
@@ -116,17 +123,18 @@ otherwise. Practice reuses three: its real doors ("real_doors"), barriers ("barr
 ("combinations_mixed"). */
 bool choose_debug_spawn()
 {
-// "real doors": a key, then a real door, in turn, so opening one needn't wait for a speed mark.
-if (spawn_only == "real_doors")
+/* "real doors, key locked" and "real doors, code locked": a key or a paper, then a real door, in turn, so opening one
+needn't wait for a speed mark. */
+if (spawn_only == "real_doors" or spawn_only == "real_doors_code")
 {
-if (key_before_door and keys_available()) next_type = "keys";
+if (key_before_door and door_items_available()) next_type = door_item_type();
 else next_type = doors_available() ? "real_doors" : "";
-key_before_door = next_type != "keys";
+key_before_door = next_type != "keys" and next_type != "papers";
 next_countdown = countdown_steps(); // even when no door is available, unlike every other choice
 return true;
 }
-// "real doors, spread": the real doors at the speed marks and nothing in between.
-if (spawn_only == "real_doors_spread")
+// "real doors, key locked spread" and "real doors, code locked spread": the real doors at the speed marks and nothing in between.
+if (spawn_only == "real_doors_spread" or spawn_only == "real_doors_code_spread")
 {
 next_type = door_mark_type();
 next_countdown = next_type == "" ? 0 : countdown_steps();
@@ -193,7 +201,7 @@ if (key_due())
 {
 next_key_door -= door_section_ms;
 set_key_mark();
-return "keys";
+return door_item_type();
 }
 if (next_door_mark >= run_top_step_time() and step_time <= next_door_mark and doors_available())
 {
@@ -283,10 +291,63 @@ void set_key_mark()
 {
 next_key_mark = next_key_door + door_section_ms / 2 + random(0, door_section_ms / 2);
 }
-// True when the next real door's key should be placed: its door is still to come and the speed has reached its mark.
+// True when the next real door's key or paper should be placed: its door is still to come and the speed has reached its mark.
 bool key_due()
 {
-return keys_available() and next_key_door >= run_top_step_time() and step_time <= next_key_mark;
+return door_items_available() and next_key_door >= run_top_step_time() and step_time <= next_key_mark;
+}
+// True when keys or small papers can come, so a real door can have what opens it.
+bool door_items_available()
+{
+return keys_available() or papers_available();
+}
+/* What comes before the next real door, queuing its lock: "papers" for a code locked door, with a new code for both the
+paper and the door, otherwise "keys". */
+string door_item_type()
+{
+bool code = roll_code_lock();
+if (code and !papers_available()) code = false;
+if (!code and !keys_available()) code = papers_available();
+door_locks.insert_last(code ? "code" : "key");
+string door_code = code ? make_door_code() : ""; // paper.nvgt
+door_codes.insert_last(door_code);
+if (code) paper_codes.insert_last(door_code);
+return code ? "papers" : "keys";
+}
+/* Whether the next real door is code locked: always for the code locked debug choices, never for the key locked ones,
+and in the real game at the level's code_locked_percents (easy's with no level). */
+bool roll_code_lock()
+{
+if (spawn_only == "real_doors_code" or spawn_only == "real_doors_code_spread") return true;
+if (spawn_only != "all") return false;
+int level = scaling_level() < 0 ? 0 : scaling_level(); // difficulty.nvgt
+return random(1, 100) <= code_locked_percents[level];
+}
+// The front of the lock queue for a real door being placed: true if it's code locked, with its code; a key lock when none is queued.
+bool take_door_lock(string &out code)
+{
+code = "";
+if (door_locks.length() == 0) return false;
+bool locked_by_code = door_locks[0] == "code";
+code = door_codes[0];
+door_locks.remove_at(0);
+door_codes.remove_at(0);
+return locked_by_code;
+}
+// Empties the lock queues, when a run starts and whenever the belt is cleared with the doors and papers they were for.
+void clear_door_locks()
+{
+door_locks.resize(0);
+door_codes.resize(0);
+paper_codes.resize(0);
+}
+// The front of the paper queue for a paper being placed.
+string take_paper_code()
+{
+if (paper_codes.length() == 0) return make_door_code();
+string code = paper_codes[0];
+paper_codes.remove_at(0);
+return code;
 }
 /* Where a type's theme folders live in the current environment: doors in door_folder(), everything else in its
 general folder beside its countdown (trap_folder(), environments.nvgt). A type with no themes there just isn't
@@ -370,7 +431,7 @@ if (bonus_debug == 1) spawn_only = "nothing";
 else if (bonus_debug == 2) spawn_only = "all";
 /* Keys for practice's doors and mixed obstacles, the debug real doors choices, and a free run's items come one at a time
 in a random lane, never with a pair's second item, which could be any kind. */
-if (only_type == "practice_doors" or only_type == "practice_mixed" or only_type == "real_doors" or only_type == "real_doors_spread" or only_type == "free")
+if (only_type == "practice_doors" or only_type == "practice_mixed" or only_type == "real_doors" or only_type == "real_doors_spread" or only_type == "real_doors_code" or only_type == "real_doors_code_spread" or only_type == "free")
 {
 item_lane_mode = "random";
 return;
@@ -467,6 +528,12 @@ return;
 if (type == "slides")
 {
 spawn_slide(x); // slide.nvgt
+return;
+}
+// A code locked door's paper: one, in a random lane, with the code queued for it (door_item_type()).
+if (type == "papers")
+{
+spawn_paper(x, countdown, take_paper_code()); // paper.nvgt
 return;
 }
 if (item_lane_types.find(type) >= 0)

@@ -312,6 +312,7 @@ if (!running) return;
 ammopack_check();
 goldpack_check();
 key_check();
+paper_check(); // paper.nvgt
 shield_check();
 capsule_check();
 potion_check();

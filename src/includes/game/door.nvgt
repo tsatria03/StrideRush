@@ -20,7 +20,7 @@ string door_folder(const string&in env)
 return trap_folder(env, "doors");
 }
 /* A door's own sounds, in its theme's main folder (open, move, close, hit and the rest); its keypad's are beside them in
-pad, for password doors. */
+pad, for code locked doors. */
 string door_sound_folder(door@ d)
 {
 return door_folder(d.env) + d.theme + "/main/";
@@ -33,7 +33,9 @@ string env; // the environment it spawned in, for its sounds after a switch (env
 int pair = 0; // the combination it belongs to, or 0 (combo.nvgt)
 int pitch = 100;
 bool real = false;
-bool locked = false; // a real door starts locked until a key unlocks it (U)
+bool locked = false; // a real door starts locked until a key unlocks it (U), or its code is typed if it's code locked
+bool code_locked = false; // a real door locked by a code, from a small paper, instead of a key (paper.nvgt)
+string code; // a code locked door's digits, the same as its paper's
 int hp = 0;
 double countdown_start;
 bool opened = false; // a real door opened by hand
@@ -68,6 +70,7 @@ d.env = current_env;
 d.pair = placing_pair;
 d.real = real;
 d.locked = real;
+if (real) d.code_locked = take_door_lock(d.code); // the lock queued with its key or paper (spawner.nvgt)
 d.pitch = real ? 100 : fake_door_pitches[random(0, fake_door_pitches.length() - 1)];
 d.hp = free_obstacle_hp(wall_spawn_hp(door_min_hp, door_max_hp)); // speed-scaled like walls but tougher, or a free run's set health (only fake doors can be broken)
 d.countdown_start = dx - countdown;
@@ -119,7 +122,7 @@ return true;
 if (target.locked)
 {
 doorpool.play_stationary_extended(get_pack_sound(door_sound_folder(target) + "*deny*"), false, 0, 0, 0, target.pitch, false);
-speak_buffer("This door is locked.", "doors");
+speak_buffer(target.code_locked ? "This door needs a code." : "This door is locked.", "doors");
 return true;
 }
 target.opened = true;
@@ -161,6 +164,13 @@ else if (d.locked)
 if (@locked_door == null or d.x < locked_door.x) @locked_door = d;
 }
 else if (@open_door_ahead == null or d.x < open_door_ahead.x) @open_door_ahead = d;
+}
+// A code locked door refuses a key with its deny, and the key is kept.
+if (@locked_door != null and locked_door.code_locked)
+{
+doorpool.play_stationary_extended(get_pack_sound(door_sound_folder(locked_door) + "*deny*"), false, 0, 0, 0, locked_door.pitch, false);
+speak_buffer("This door needs a code.", "doors");
+return false;
 }
 if (@locked_door != null)
 {

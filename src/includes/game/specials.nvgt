@@ -164,7 +164,7 @@ bool in_hand_window = me.x >= hand_window_start(next.x, next.countdown_start);
 if (next.locked)
 {
 string held = first_key_item();
-if (held != "")
+if (held != "" and !next.code_locked)
 {
 if (next.x - me.x <= key_reach() and use_key(held)) item_used(held);
 }

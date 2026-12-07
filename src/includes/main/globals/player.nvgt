@@ -77,6 +77,7 @@ play_landing();
 ammopack_landing(); // landing on an ammo pack by mistake breaks it
 goldpack_landing();
 key_landing(); // and so does landing on a key or a shield
+paper_landing();
 shield_landing();
 capsule_landing();
 potion_landing();

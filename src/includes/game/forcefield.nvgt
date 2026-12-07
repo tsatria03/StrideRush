@@ -148,10 +148,10 @@ rhythm_action(true);
 return;
 }
 forcefield@ target = forcefield_in_reach();
-// No field counting down: the same press can act on a door, or else pick up an ammo pack, a key, a shield, a capsule, a potion, a teleporter or a glider, or does nothing.
+// No field counting down: the same press can act on a door, or else pick up an ammo pack, a key, a small paper, a shield, a capsule, a potion, a teleporter or a glider, or does nothing.
 if (@target == null)
 {
-if (open_door() or pick_up_ammopack() or pick_up_goldpack() or pick_up_key() or pick_up_shield() or pick_up_capsule() or pick_up_potion() or pick_up_teleporter() or pick_up_glider()) rhythm_action(true);
+if (open_door() or pick_up_ammopack() or pick_up_goldpack() or pick_up_key() or pick_up_paper() or pick_up_shield() or pick_up_capsule() or pick_up_potion() or pick_up_teleporter() or pick_up_glider()) rhythm_action(true);
 else empty_hand_sound(left, right);
 return;
 }

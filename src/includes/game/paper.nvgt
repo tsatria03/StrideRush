@@ -1,0 +1,200 @@
+/* Small papers: the item that carries a code locked door's code. Built like keys: a paper plays one of its loops at its
+tile, in its lane. Either hand picks it up within the same window as a key (hand_window_start()): get and the player's
+give play centered and it goes into the inventory as "small_paper"; papers stack, but only the newest one's code is
+right. Arriving on its tile on the ground,
+or landing on it from a jump, breaks it, and weapons break it when it's the nearest target. A clean jump over it misses
+it, and its loop fades out behind you.
+Each paper's code is made by the spawner when it queues the paper for its code locked door (spawner.nvgt), so the paper
+and its door always share it. Using the paper reads the code. Same entity pattern as keys: null-slot removal, reused
+slots, and only destroy_all_papers() shrinks the array. */
+sound_pool paperpool;
+const string paper_folder = "game/equipments/items/common/small_paper/";
+class smallpaper
+{
+double x;
+int lane = 1; // lane_middle until spawned, then the spawner's lane
+double countdown_start;
+string code; // the digits of its door's code, such as "4729"
+bool spent = false; // picked up, broken or jumped past: nothing more can happen to it
+int loopslot = -1;
+}
+smallpaper@[] papers(0);
+// The code on the newest paper you picked up, or "" with none: every paper reads it, and it's the only right one.
+string carried_code = "";
+
+// True when the paper's sounds exist, so the spawner can make code locked doors.
+bool papers_available()
+{
+return get_pack_sound(paper_folder + "*loop*") != "";
+}
+// countdown comes from the spawner like a key's; it sets the pickup window and the spacing.
+void spawn_paper(double px, int countdown, const string&in code, int lane = -1)
+{
+smallpaper sp;
+sp.x = px;
+sp.countdown_start = px - countdown;
+sp.code = code;
+sp.lane = lane < 0 ? random(lane_left, lane_right) : lane;
+// The wildcard picks at random between its two loops.
+sp.loopslot = paperpool.play_2d(get_pack_sound(paper_folder + "*loop*"), 0, me.x, lane_across(sp.lane, px), px, true);
+place_lane_sound(paperpool, sp.loopslot, sp.lane, sp.x);
+for (uint i = 0; i < papers.length(); i++)
+{
+if (@papers[i] == null)
+{
+@papers[i] = sp;
+return;
+}
+}
+papers.insert_last(sp);
+}
+/* A new door code: digits by level, code_digits_min to code_digits_max (easy's with no level), plus hardcore's
+code_digits_extra, at most 6; practice_code_digits in practice. Any digit 0 to 9 in any place. */
+string make_door_code()
+{
+int count = practice_code_digits;
+if (!practice_run)
+{
+int level = scaling_level() < 0 ? 0 : scaling_level(); // difficulty.nvgt
+count = random(code_digits_min[level], code_digits_max[level]) + code_digits_extra[hardcore_run ? 1 : 0];
+}
+if (count > 6) count = 6;
+if (count < 1) count = 1;
+string code = "";
+for (int i = 0; i < count; i++) code += random(0, 9);
+return code;
+}
+// Called from hand_check() when nothing else took the press. Picks up the nearest paper in its window. True if one was.
+bool pick_up_paper(bool any_lane = false)
+{
+smallpaper@ target = null;
+for (uint i = 0; i < papers.length(); i++)
+{
+if (@papers[i] == null) continue;
+smallpaper@ sp = papers[i];
+if (sp.spent or (!any_lane and sp.lane != current_lane) or me.x < hand_window_start(sp.x, sp.countdown_start) or sp.x - me.x < 1) continue;
+if (@target == null or sp.x < target.x) @target = sp;
+}
+if (@target == null) return false;
+target.spent = true;
+stop_paper(target);
+play_pickup_sound(paperpool, get_pack_sound(paper_folder + "*get*"), target.lane, target.x); // in its lane if it was taken from another (lane.nvgt)
+if (item_give_sounds) p.play_stationary(get_pack_sound("main/misc/player/global/*give*"), false);
+give_item("small_paper", 1); // papers stack, but only the newest one's code is right (carried_code)
+carried_code = target.code;
+focus_item("small_paper"); // the inventory moves onto what you just picked up (inventory.nvgt)
+speak_collect(item_display_name("small_paper"));
+return true;
+}
+// The use key on a paper: its use sound and its code, such as "The door code is 35." or "The door code is 4 7 2 9."
+void read_paper()
+{
+paperpool.play_stationary(get_pack_sound(paper_folder + "*use*"), false);
+speak_buffer("The door code is " + spoken_code(carried_code) + ".", "items");
+}
+/* A code as it's read: up to 3 digits as a number ("35"), longer ones a digit at a time ("4 7 2 9"). A short code
+starting with 0 is read a digit at a time too, so the 0 isn't lost ("0 5"). */
+string spoken_code(const string&in digits)
+{
+if (digits.length() <= 3 and digits.substr(0, 1) != "0") return digits;
+string spaced = "";
+for (uint i = 0; i < digits.length(); i++)
+{
+if (i > 0) spaced += " ";
+spaced += digits.substr(i, 1);
+}
+return spaced;
+}
+/* Runs once per step, right after the move. Arriving on a paper's tile on the ground breaks it; once you're past its
+tile still unspent, it was jumped cleanly. */
+void paper_check()
+{
+for (uint i = 0; i < papers.length(); i++)
+{
+if (@papers[i] == null) continue;
+smallpaper@ sp = papers[i];
+if (!sp.spent)
+{
+if (me.x == sp.x and is_grounded() and sp.lane == current_lane and !sliding) break_paper(sp); // not on a slide: there it's caught or passes (slide.nvgt)
+else if (me.x > sp.x)
+{
+sp.spent = true; // jumped clean over: its loop carries on and fades behind you
+practice_hints_restart(); // a missed paper starts a practice run's hints over, like a missed key (practice_hints.nvgt)
+}
+}
+if (me.x > sp.x + spawn_distance()) remove_paper(i);
+}
+}
+// Called from player_land(): landing on a paper's tile by mistake breaks it.
+void paper_landing()
+{
+for (uint i = 0; i < papers.length(); i++)
+{
+if (@papers[i] == null) continue;
+if (!papers[i].spent and me.x == papers[i].x and papers[i].lane == current_lane) break_paper(papers[i]);
+}
+}
+// Weapons break papers like keys: a bullet on its tile, or a swing when it's the nearest target.
+smallpaper@ paper_at(double x)
+{
+for (uint i = 0; i < papers.length(); i++)
+{
+if (@papers[i] != null and !papers[i].spent and papers[i].x == x and papers[i].lane == current_lane) return papers[i];
+}
+return null;
+}
+smallpaper@ paper_in_reach(int reach)
+{
+smallpaper@ target = null;
+for (uint i = 0; i < papers.length(); i++)
+{
+if (@papers[i] == null or papers[i].spent or papers[i].lane != current_lane) continue;
+double ahead = papers[i].x - me.x;
+if (ahead < 1 or ahead > reach) continue;
+if (@target == null or papers[i].x < target.x) @target = papers[i];
+}
+return target;
+}
+// A weapon hit on a paper: it breaks and is lost. Returns its x, so the weapon's hit plays there.
+double strike_paper(smallpaper@ sp)
+{
+break_paper(sp);
+return sp.x;
+}
+void break_paper(smallpaper@ sp)
+{
+sp.spent = true;
+practice_hints_restart(); // a broken paper is a missed paper (practice_hints.nvgt)
+stop_paper(sp);
+paperpool.play_stationary(get_pack_sound(paper_folder + "*break*"), false); // stationary, so the pitch never drops behind you
+}
+void stop_paper(smallpaper@ sp)
+{
+if (sp.loopslot > -1) paperpool.destroy_sound(sp.loopslot);
+sp.loopslot = -1;
+}
+void remove_paper(uint i)
+{
+if (i >= papers.length() or @papers[i] == null) return;
+stop_paper(papers[i]);
+@papers[i] = null;
+}
+// The only place allowed to shrink the array. The code you carry stays with your inventory (clear_inventory()).
+void destroy_all_papers()
+{
+for (uint i = 0; i < papers.length(); i++)
+{
+if (@papers[i] == null) continue;
+stop_paper(papers[i]);
+}
+papers.resize(0);
+}
+// Runs every frame from item_lane_sounds() (lane.nvgt): keeps each one in its lane as you move and as it nears.
+void paper_lane_sounds()
+{
+for (uint i = 0; i < papers.length(); i++)
+{
+if (@papers[i] == null or papers[i].loopslot < 0) continue;
+place_lane_sound(paperpool, papers[i].loopslot, papers[i].lane, papers[i].x);
+}
+}

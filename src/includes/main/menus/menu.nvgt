@@ -662,10 +662,12 @@ add_spawn_choice(labels, ids, "fake doors and walls", "fake_doors_and_walls");
 // Animals of one kind only, one choice per kind folder in the default environment; "all" still mixes every kind.
 string[] animal_kinds = get_pack_sound_folders(animal_folder("default") + "*");
 for (uint i = 0; i < animal_kinds.length(); i++) add_spawn_choice(labels, ids, "animals, " + animal_kinds[i], "animals_" + animal_kinds[i]);
-// Real doors aren't in the random mix (they mark speed sections), but as a debug option they can be the only thing that spawns.
-add_spawn_choice(labels, ids, "real doors", "real_doors");
-// Only the real doors at the speed marks, with nothing in between.
-add_spawn_choice(labels, ids, "real doors, spread", "real_doors_spread");
+/* Real doors aren't in the random mix (they mark speed sections), but as a debug option they can be the only thing that
+spawns, each kind with its key or paper before it; the spread ones only at the speed marks, with nothing in between. */
+add_spawn_choice(labels, ids, "real doors, code locked", "real_doors_code");
+add_spawn_choice(labels, ids, "real doors, code locked spread", "real_doors_code_spread");
+add_spawn_choice(labels, ids, "real doors, key locked", "real_doors");
+add_spawn_choice(labels, ids, "real doors, key locked spread", "real_doors_spread");
 // Bonus rounds, one after another on an empty belt, or after every real door and roll in the full game (bonus.nvgt).
 add_spawn_choice(labels, ids, "bonus rounds", "bonus_rounds");
 add_spawn_choice(labels, ids, "bonus rounds, spread", "bonus_rounds_spread");

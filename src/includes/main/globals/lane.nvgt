@@ -154,6 +154,7 @@ void item_lane_sounds()
 ammopack_lane_sounds();
 goldpack_lane_sounds();
 key_lane_sounds();
+paper_lane_sounds();
 shield_lane_sounds();
 capsule_lane_sounds();
 potion_lane_sounds();

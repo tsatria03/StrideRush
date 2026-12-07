@@ -91,9 +91,11 @@ mode_ints_pair(f, "difficulty", "difficulty_min_floor_times", "difficulty_max_fl
 mode_ints(f, "difficulty", "difficulty_start_times", difficulty_start_times, 10, 2000);
 mode_ints(f, "difficulty", "difficulty_top_step_times", difficulty_top_step_times, 10, 2000);
 mode_int(f, "difficulty", "difficulty_unlock_runs", difficulty_unlock_runs, 0, 1000);
+mode_ints(f, "difficulty", "code_digits_extra", code_digits_extra, 0, 5);
 mode_doubles(f, "difficulty", "gold_multipliers", gold_multipliers, 0.1, 10);
 mode_doubles(f, "difficulty", "hp_multipliers", hp_multipliers, 0.1, 10);
 mode_int(f, "difficulty", "hp_spread", hp_spread, 0, 100);
+mode_doubles(f, "difficulty", "keypad_time_multipliers", keypad_time_multipliers, 0.1, 10);
 mode_ints(f, "difficulty", "pipe_clockwise", pipe_clockwise, 0, 1);
 mode_doubles(f, "difficulty", "spacing_multipliers", spacing_multipliers, 0.1, 10);
 mode_ints(f, "difficulty", "warning_cues", warning_cues, 0, 1);
@@ -190,9 +192,11 @@ mode_int(f, "obstacle_passes", "hit_pitch_drop", hit_pitch_drop, 0, 1200);
 mode_int(f, "obstacle_passes", "pass_pitch_cap", pass_pitch_cap, 0, 1200);
 mode_int(f, "obstacle_passes", "pass_pitch_time", pass_pitch_time, 1000, 3600000);
 // [practice]
+mode_int(f, "practice", "practice_code_digits", practice_code_digits, 1, 6);
 mode_int(f, "practice", "practice_demo_count", practice_demo_count, 1, 100);
 mode_int(f, "practice", "practice_demo_steps", practice_demo_steps, 1, 10000);
 mode_int(f, "practice", "practice_hint_limit", practice_hint_limit, 0, 100);
+mode_int(f, "practice", "practice_keypad_time", practice_keypad_time, 1000, 600000);
 mode_int(f, "practice", "practice_lives", practice_lives, 1, 1000);
 mode_int(f, "practice", "practice_rhythm_steps", practice_rhythm_steps, 1, 10000);
 mode_int(f, "practice", "practice_rising_period", practice_rising_period, 100, 600000);
@@ -208,10 +212,13 @@ mode_int(f, "mines", "mine_arm_lead_min_tiles", mine_arm_lead_min_tiles, 0, 20);
 mode_int(f, "mines", "mine_arm_lead_time", mine_arm_lead_time, 0, 10000);
 mode_int(f, "mines", "mine_damage", mine_damage, 0, 10000);
 // [doors]
+mode_ints_pair(f, "doors", "code_digits_min", "code_digits_max", code_digits_min, code_digits_max, 1, 6);
+mode_ints(f, "doors", "code_locked_percents", code_locked_percents, 0, 100);
 mode_int(f, "doors", "door_damage", door_damage, 0, 10000);
 mode_int_pair(f, "doors", "door_min_hp", "door_max_hp", door_min_hp, door_max_hp, 1, 1000000);
 mode_int(f, "doors", "door_section_ms", door_section_ms, 10, 500);
 mode_int(f, "doors", "key_reach_time", key_reach_time, 100, 60000);
+mode_ints(f, "doors", "keypad_times", keypad_times, 1000, 600000);
 // [walls]
 mode_int(f, "walls", "wall_damage", wall_damage, 0, 10000);
 mode_int_pair(f, "walls", "wall_min_hp", "wall_max_hp", wall_min_hp, wall_max_hp, 1, 1000000);

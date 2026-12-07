@@ -104,6 +104,8 @@ destroy_all_insects(); // insect.nvgt
 destroy_all_ammopacks();
 destroy_all_goldpacks();
 destroy_all_keys();
+destroy_all_papers();
+clear_door_locks(); // spawner.nvgt: the doors these were for are gone too
 destroy_all_shields();
 destroy_all_capsules();
 destroy_all_potions();

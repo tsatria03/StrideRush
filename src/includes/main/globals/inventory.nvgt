@@ -7,6 +7,7 @@ int invpos = 0;
 void clear_inventory()
 {
 inventory.delete_all();
+carried_code = ""; // a small paper's code goes with it (paper.nvgt)
 invpos = 0;
 reset_helpers(); // specials.nvgt
 reset_shield(); // the current shield goes with the rest (shield.nvgt)
@@ -209,6 +210,7 @@ else if (is_key_item(item))
 {
 if (use_key(item)) item_used(item);
 }
+else if (item == "small_paper") read_paper(); // paper.nvgt: it stays until its door is done with it
 else if (item == "steel_shield") toggle_shield(); // it stays in the inventory until it breaks
 else if (item == "life_capsule")
 {

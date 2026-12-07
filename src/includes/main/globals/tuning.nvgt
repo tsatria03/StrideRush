@@ -77,6 +77,10 @@ int[] warning_cues = {1, 0};
 /* Which way a pipe screws in (pipe_turn(), pipe.nvgt), standard then hardcore: 1 clockwise (up, right, down, left), 0
 counterclockwise (up, left, down, right); the other way is a slip. */
 int[] pipe_clockwise = {1, 0};
+/* Code locked doors (door.nvgt), standard then hardcore: their keypad's time is multiplied by keypad_time_multipliers,
+and their codes get code_digits_extra more digits (at most 6 in all). */
+double[] keypad_time_multipliers = {1, 0.75};
+int[] code_digits_extra = {0, 1};
 /* Survival items by level: life capsules, steel shields and health potions spawn at this percent of their _chance rates,
 pairs' second items too; debug runs at 100. Below these, taking every hit costs more than the items give back. */
 int[] difficulty_item_percents = {25, 20, 15, 10, 5};
@@ -334,6 +338,16 @@ int door_damage = 70; // crashing into any door, real or fake
 at one of these pitches, never near 100, so it always sounds off. */
 int door_section_ms = 50;
 int[] fake_door_pitches = {80, 90, 110, 120};
+/* Code locked doors (paper.nvgt, door.nvgt): the percent of real doors that need a code instead of a key, by level (easy
+to chaos), with a small paper carrying the code before each; a code is code_digits_min to code_digits_max digits long by
+level, practice_code_digits in practice; the keypad gives keypad_times ms by level to type it, practice_keypad_time in
+practice. With no level, easy's. */
+int[] code_locked_percents = {20, 30, 40, 50, 60};
+int[] code_digits_min = {2, 2, 3, 4, 5};
+int[] code_digits_max = {2, 3, 4, 5, 6};
+int practice_code_digits = 3;
+int[] keypad_times = {15000, 12000, 10000, 8000, 6000};
+int practice_keypad_time = 20000;
 /* Wall hp scales with speed: its center runs from wall_min_hp at max_step_time (500 ms) up to wall_max_hp at
 min_step_time (50 ms), and each wall rolls a random hp within hp_spread percent either side of that center, never
 below wall_min_hp or above wall_max_hp. So 50 to 60 at the start, about 200 to 300 at 300 ms, and 400 to 500 at top

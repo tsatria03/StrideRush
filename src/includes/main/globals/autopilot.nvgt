@@ -258,7 +258,7 @@ if (@doors[i] == null or !door_standing(doors[i]) or doors[i].x - me.x < 1) cont
 if (@next == null or doors[i].x < next.x) @next = doors[i];
 }
 bool door_in_window = @next != null and me.x >= hand_window_start(next.x, next.countdown_start);
-if (@next != null and next.real and next.locked)
+if (@next != null and next.real and next.locked and !next.code_locked)
 {
 string held = first_key_item();
 if (held != "" and next.x - me.x <= key_reach() and (me.x >= ap_cue("key", next.x, next.x - key_reach(), next.x - 2) or ap_time_to(next.x) <= ap_late * 2) and ap_does("key") and use_key(held))

@@ -130,6 +130,7 @@ bool every_lane = helper_active("master_helper_deluxe");
 slide_caught(pick_up_ammopack(every_lane));
 slide_caught(pick_up_goldpack(every_lane));
 slide_caught(pick_up_key(every_lane));
+slide_caught(pick_up_paper(every_lane));
 slide_caught(pick_up_shield(every_lane));
 slide_caught(pick_up_capsule(every_lane));
 slide_caught(pick_up_potion(every_lane));
