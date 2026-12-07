@@ -661,6 +661,10 @@ add_spawn_choice(labels, ids, "mixed walls", "mixed_walls");
 add_spawn_choice(labels, ids, "fake doors and walls", "fake_doors_and_walls");
 // Practice's mixed doors: key locked, code locked and fake doors at random (practice_doors_type(), spawner.nvgt).
 add_spawn_choice(labels, ids, "mixed doors", "practice_doors");
+// Small papers alone, each with a new code and no door, for hearing how codes are read (paper.nvgt), with the lane items' three choices.
+add_spawn_choice(labels, ids, "small papers", "papers");
+add_spawn_choice(labels, ids, "small papers, random lanes", "papers_random");
+add_spawn_choice(labels, ids, "small papers, multiple lanes", "papers_multiple");
 // Animals of one kind only, one choice per kind folder in the default environment; "all" still mixes every kind.
 string[] animal_kinds = get_pack_sound_folders(animal_folder("default") + "*");
 for (uint i = 0; i < animal_kinds.length(); i++) add_spawn_choice(labels, ids, "animals, " + animal_kinds[i], "animals_" + animal_kinds[i]);

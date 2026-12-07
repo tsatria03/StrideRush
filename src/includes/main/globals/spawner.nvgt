@@ -149,6 +149,14 @@ next_type = "";
 next_countdown = 0;
 return true;
 }
+/* "small papers": every spawn a paper, each with a new code and no door, for reading codes, in your lane, random lanes or
+sometimes two side by side (item_lane_mode, set_spawn_only()). */
+if (spawn_only == "papers")
+{
+next_type = papers_available() ? "papers" : "";
+next_countdown = next_type == "" ? 0 : countdown_steps();
+return true;
+}
 // "keys": every spawn a key.
 if (spawn_only == "keys")
 {
@@ -440,6 +448,13 @@ if (only_type == "practice_doors" or only_type == "practice_mixed" or only_type 
 item_lane_mode = "random";
 return;
 }
+// The small papers debug choices: papers only, with their lane choice (papers aren't a lane item a pair can bring).
+if (only_type == "papers" or only_type == "papers_random" or only_type == "papers_multiple")
+{
+spawn_only = "papers";
+item_lane_mode = only_type == "papers" ? "own" : (only_type == "papers_random" ? "random" : "multiple");
+return;
+}
 for (uint i = 0; i < item_lane_types.length(); i++)
 {
 string base = item_lane_types[i];
@@ -509,6 +524,22 @@ else if (type == "health_potions") spawn_potion(x, countdown, lane);
 else if (type == "hand_gliders") spawn_glider(x, countdown, lane);
 else if (type == "hand_teleporters") spawn_teleporter(x, countdown, lane);
 }
+/* A code locked door's paper in a random lane, with the code queued for it; the small papers debug choices' own lane
+rules: your lane, or with "multiple" sometimes a second paper beside it, each with its own code. */
+void spawn_papers(double x, int countdown)
+{
+if (item_lane_mode == "own")
+{
+spawn_paper(x, countdown, take_paper_code(), current_lane); // paper.nvgt
+return;
+}
+int first = random(lane_left, lane_right);
+spawn_paper(x, countdown, take_paper_code(), first);
+if (item_lane_mode != "multiple" or random(1, 100) > item_pair_percent) return;
+int second = random(lane_left, lane_right - 1);
+if (second >= first) second += 1; // any lane but the first one's
+spawn_paper(x, countdown, take_paper_code(), second);
+}
 bool item_kind_available(string type)
 {
 if (type == "ammo_packs") return ammopacks_available();
@@ -537,7 +568,7 @@ return;
 // A code locked door's paper: one, in a random lane, with the code queued for it (door_item_type()).
 if (type == "papers")
 {
-spawn_paper(x, countdown, take_paper_code()); // paper.nvgt
+spawn_papers(x, countdown);
 return;
 }
 if (item_lane_types.find(type) >= 0)

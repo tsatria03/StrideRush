@@ -93,16 +93,36 @@ void read_paper()
 paperpool.play_stationary(get_pack_sound(paper_folder + "*use*"), false);
 speak_buffer("The door code is " + spoken_code(carried_code) + ".", "items");
 }
-// A code as it's read: a digit at a time ("4 7 2 9"), so a 0 anywhere is never lost.
+/* A code as the Game tab's door code format reads it (code_format, dec.nvgt): single digits ("1 5 3 2"), pairs from the
+front with the last digit alone on an odd length ("15 32", "15 0"), or a whole number ("1532"). A screen reader drops a
+leading 0, so a pair starting with 0 is read as its two digits ("15 0 5"), and a whole number starting with 0 a digit
+at a time ("0 5 3 2"). */
 string spoken_code(const string&in digits)
 {
-string spaced = "";
-for (uint i = 0; i < digits.length(); i++)
+if (code_format == 2 and digits.substr(0, 1) != "0") return digits;
+string spoken = "";
+uint i = 0;
+while (i < digits.length())
 {
-if (i > 0) spaced += " ";
-spaced += digits.substr(i, 1);
+if (spoken != "") spoken += " ";
+// A pair, in pairs, unless it starts with 0 or only one digit is left; otherwise one digit.
+if (code_format == 1 and i + 1 < digits.length() and digits.substr(i, 1) != "0")
+{
+spoken += digits.substr(i, 2);
+i += 2;
 }
-return spaced;
+else if (code_format == 1 and i + 1 < digits.length())
+{
+spoken += digits.substr(i, 1) + " " + digits.substr(i + 1, 1);
+i += 2;
+}
+else
+{
+spoken += digits.substr(i, 1);
+i += 1;
+}
+}
+return spoken;
 }
 /* Runs once per step, right after the move. Arriving on a paper's tile on the ground breaks it; once you're past its
 tile still unspent, it was jumped cleanly. */
