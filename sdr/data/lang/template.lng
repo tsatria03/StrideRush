@@ -453,6 +453,7 @@ add specials=add specials
 clear items=clear items
 clear obstacles=clear obstacles
 clear specials=clear specials
+start bonus round=start bonus round
 modify ammo limits=modify ammo limits
 modify ammo reserves=modify ammo reserves
 modify player gold=modify player gold

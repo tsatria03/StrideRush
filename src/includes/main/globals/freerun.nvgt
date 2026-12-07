@@ -604,6 +604,7 @@ free_tab_item(belt_labels, belt_ids, "add specials", "add_specials"); // powerup
 free_tab_item(belt_labels, belt_ids, "clear items", "clear_items");
 free_tab_item(belt_labels, belt_ids, "clear obstacles", "clear_obstacles");
 free_tab_item(belt_labels, belt_ids, "clear specials", "clear_specials");
+if (!bonus_active and !bonus_due) free_tab_item(belt_labels, belt_ids, "start bonus round", "bonus"); // bonus.nvgt, not while one is on or about to start
 if (is_gun(current_weapon)) free_tab_item(player_labels, player_ids, "modify ammo limits", "unlimited"); // the drawn gun's limited or unlimited rounds
 if (is_gun(current_weapon) and !free_reserve_unlimited[current_weapon]) free_tab_item(player_labels, player_ids, "modify ammo reserves", "ammo"); // hidden while it has unlimited rounds
 free_tab_item(player_labels, player_ids, "modify player gold", "gold"); // this run's own gold coins
@@ -667,6 +668,11 @@ else if (id == "add_specials") done = free_add("special");
 else if (id == "clear_items") done = free_clear("item");
 else if (id == "clear_obstacles") done = free_clear("obstacle");
 else if (id == "clear_specials") done = free_clear("special");
+else if (id == "bonus")
+{
+free_start_bonus(); // it says its own line as it starts (bonus.nvgt)
+done = true;
+}
 else if (id == "specials") done = free_specials_menu();
 else if (id == "stats") done = free_stats_menu();
 else if (id == "inventory") done = free_inventory_menu();

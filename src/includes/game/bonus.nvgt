@@ -63,10 +63,11 @@ bool bonus_free()
 {
 return is_grounded() and !door_moving and !climbing and !repairing and !screwing and !sliding and !flying;
 }
-// Every frame from run_loop(): the timer's rolls after the last door, a due round's start, the items, and the end.
+/* Every frame from run_loop(): the timer's rolls after the last door, a due round's start, the items, and the end. A free
+run has no rolls, only the rounds its console starts (free_start_bonus()). */
 void bonus_update()
 {
-if (!bonus_run()) return;
+if (!bonus_run() and !free_run) return;
 if (bonus_active)
 {
 if (runtimer.elapsed >= bonus_end_at)
@@ -89,7 +90,7 @@ if (bonus_debug == 1 and !bonus_due)
 if (bonus_next_roll_at < 0) bonus_next_roll_at = runtimer.elapsed + bonus_debug_gap;
 else if (runtimer.elapsed >= bonus_next_roll_at) bonus_due = true;
 }
-else if (!bonus_due and bonus_doors_done())
+else if (!bonus_due and !free_run and bonus_doors_done()) // a free run has the console's rounds only
 {
 if (bonus_next_roll_at < 0) bonus_next_roll_at = runtimer.elapsed + bonus_roll_time;
 else if (runtimer.elapsed >= bonus_next_roll_at)
@@ -169,6 +170,11 @@ if (next_key_door < next_door_mark)
 next_key_door = next_door_mark;
 set_key_mark();
 }
+}
+// The free run console's start bonus round (freerun.nvgt): one starts as soon as you're free, by the same rules.
+void free_start_bonus()
+{
+bonus_due = true;
 }
 // From stat_add(): an item picked up during a round counts toward its score.
 void bonus_item_counted(const string&in key)

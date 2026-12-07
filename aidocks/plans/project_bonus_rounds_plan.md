@@ -79,3 +79,6 @@ The dev asked whether trampolines collect items: no (a flight passes over items,
 Section 3 BUILT (2026-12-06): stat_keys bonus_rounds_played, bonus_items_collected, bonus_best_round (a highest, stat_highest()) and bonus_perfect_rounds (for Clean Sweep, also listed); counted at a round's end; statistics lines after air powerups; belt_step_time() keeps a round's borrowed top speed out of top_speed and its achievements; 4 achievements (217 to 221), bonus_round_20 session-scoped on the best round; their units.
 The dev, testing section 3: "why are bonus rounds giving hand gliders?" Claude: they were in the agreed mix, kept for after. The dev: "Please remove them. They are useless in that area." Removed from bonus_item_kinds(); six kinds now.
 Section 3 TESTED (2026-12-06): the statistics (top speed unaffected) and the achievements; the test value bonus_round_chance=100 back to 25.
+
+Section 4 BUILT (2026-12-06): the console's belt tab has start bonus round after clear specials, once you're running and while no round is on or due; it sets bonus_due, so the round starts as soon as you're free and says its own line; bonus_update() runs in free runs with no rolls; the round's top speed is the free run's level's, or 20 steps a second with none.
+Section 4 TESTED (2026-12-06): the console's start bonus round.
