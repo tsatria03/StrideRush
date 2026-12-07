@@ -72,8 +72,9 @@ setupmenu();
 m.intro_text = lead == "" ? "Pause menu." : lead + " Pause menu.";
 m.add_item("resume run", "resume");
 if (practice_demo_active) m.add_item("skip practice demo", "skip_demo"); // only while a practice demo plays (practice_demo.nvgt)
-// The session results, with copying and exporting them, in a menu of their own, only while stats count (a classic endless run).
-if (stats_counting) m.add_item("view session results", "results");
+/* The session results, with copying and exporting them, in a menu of their own: a classic endless run's statistics, or a
+timed or rhythmic run's own results so far (run_has_results(), results_menu.nvgt). */
+if (run_has_results()) m.add_item("view session results", "results");
 m.add_item("view session statuses", "statuses"); // every kind of run, the status readouts in one list
 m.add_item("restart run", "restart");
 m.add_item("quit run", "quit");
@@ -130,6 +131,8 @@ else results_menu(live);
 void show_session_statistics(bool live)
 {
 if (live) view_session_results();
+else if (rhythmic_steps) show_stat_lines("Here are your results for this rhythmic run.", rhythm_result_lines());
+else if (timed_run) show_stat_lines("Here are your results for this timed run.", timed_result_lines());
 else show_stat_lines("Session statistics menu. You can see the stats from the run you just played.", session_stat_lines());
 }
 /* The results menu, like the statistics menu: session statistics, copy and export (each unless the Menu tab hides it),

@@ -222,12 +222,22 @@ string timed_best_text(int level)
 return timed_best[level] > 0 ? timed_clock_phrase(timed_best[level]) + " left" : "none yet";
 }
 /* The results after a timed run, in the results menu's "label, value" lines: the level, the outcome, the clock
-left (a win) or the time survived, and the level's best finish, marked when this run set it. */
-string[] timed_result_lines()
+left (a win) or the time survived, and the level's best finish, marked when this run set it. live, from the pause
+menu: the run so far, "in progress", the clock left now and the time running, and the best finish as it stands. */
+string[] timed_result_lines(bool live = false)
 {
 string[] lines;
 int level = run_difficulty;
 lines.insert_last(stat_line("difficulty", difficulty_names[level]));
+if (live)
+{
+lines.insert_last(stat_line("outcome", "in progress"));
+double left = timed_left_ms();
+lines.insert_last(stat_line("time left on the clock", timed_clock_phrase(left < 0 ? 0 : left)));
+lines.insert_last(stat_line("time running", timed_clock_phrase(runtimer.elapsed)));
+lines.insert_last(stat_line("best finish", timed_best_text(level)));
+return lines;
+}
 lines.insert_last(stat_line("outcome", timed_outcome_text()));
 if (timed_outcome == "win") lines.insert_last(stat_line("time left on the clock", timed_clock_phrase(timed_end_left)));
 else lines.insert_last(stat_line("time survived", timed_clock_phrase(timed_end_time)));

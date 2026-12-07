@@ -155,13 +155,33 @@ lines.insert_last(stat_line("falls off the belt", thousands_text(rhythm_run_fall
 }
 /* The results after a rhythmic run, in the results menu's "label, value" lines. Endless: the level, how it ended, the
 distance and time running, the stepping counts, then the level's best distance, marked when this run set it. Timed:
-the level, the outcome, the clock left or the time survived, the level's best finish, then the stepping counts. */
-string[] rhythm_result_lines()
+the level, the outcome, the clock left or the time survived, the level's best finish, then the stepping counts. live,
+from the pause menu: the run so far, with "in progress" for a timed run's outcome and no death outcome or new record. */
+string[] rhythm_result_lines(bool live = false)
 {
 string[] lines;
 int level = run_difficulty;
 lines.insert_last(stat_line("difficulty", difficulty_names[level]));
 if (!timed_run) lines.insert_last(stat_line("survival", survival_name())); // an endless run's (hardcore.nvgt)
+if (live and timed_run)
+{
+lines.insert_last(stat_line("outcome", "in progress"));
+double left = timed_left_ms();
+lines.insert_last(stat_line("time left on the clock", timed_clock_phrase(left < 0 ? 0 : left)));
+lines.insert_last(stat_line("time running", timed_clock_phrase(runtimer.elapsed)));
+lines.insert_last(stat_line("best finish", rhythm_timed_best_text(level)));
+add_rhythm_run_lines(lines);
+return lines;
+}
+if (live)
+{
+lines.insert_last(stat_line("distance", rhythm_steps_text(int(me.x))));
+lines.insert_last(stat_line("time running", time_phrase(int64(runtimer.elapsed))));
+add_rhythm_run_lines(lines);
+if (hardcore_run) lines.insert_last(stat_line("hardcore best distance", rhythm_steps_text(hardcore_rhythm_best[level], true))); // hardcore.nvgt
+else lines.insert_last(stat_line("best distance", rhythm_steps_text(rhythm_best[level], true)));
+return lines;
+}
 if (timed_run)
 {
 lines.insert_last(stat_line("outcome", timed_outcome_text()));

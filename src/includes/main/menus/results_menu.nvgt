@@ -3,13 +3,29 @@ there are about 50 of them. Endless runs only. The pause menu's view session res
 after_death_menu()'s reads the run's end (open_session_results(), pause_menu.nvgt). */
 void view_session_results()
 {
-show_stat_lines("Session results menu. You can see the stats from your current run so far.", session_stat_lines(true));
+string intro = "Session results menu. You can see the stats from your current run so far.";
+if (rhythmic_steps) intro = "Session results menu. You can see the results from your current rhythmic run so far.";
+else if (timed_run) intro = "Session results menu. You can see the results from your current timed run so far.";
+show_stat_lines(intro, current_result_lines(true));
+}
+// A run whose results the pause menu can show: a classic endless run counting its stats, or a timed or rhythmic run on a level.
+bool run_has_results()
+{
+return stats_counting or (run_difficulty >= 0 and !practice_run and (timed_run or rhythmic_steps));
+}
+/* The run's own results lines, so far (live) or at its end: a rhythmic run's (steprecords.nvgt), a classic timed run's
+(timerun.nvgt), or a classic endless run's session statistics. Copy and export use them too. */
+string[] current_result_lines(bool live)
+{
+if (rhythmic_steps) return rhythm_result_lines(live);
+if (timed_run) return timed_result_lines(live);
+return session_stat_lines(live);
 }
 /* After a run ends by a death (or, in a timed run, at the finish line or time's up): in an endless run, the run's final
 lines first if the Game tab says so (end_run_stats() has measured them), then the question menu: view session results
 (the pause menu's results menu) if they didn't come up, or else copy and export (each unless the Menu tab hides it),
 then replay run and return to game menu. A timed or rhythmic run shows
-its own results instead. Each of those reopens it on the same item; escape says "canceled" and returns to the
+its own results instead, with the same view, copy and export. Each of those reopens it on the same item; escape says "canceled" and returns to the
 game menu. A run with nothing counted has only replay run and return to game menu. True to replay the run with the same
 choices. */
 bool after_death_menu()
@@ -34,8 +50,10 @@ for translation. */
 bool timed_classic = timed_run and !rhythmic_steps; // and in a timed or rhythmic run, view session results for its own results, when they didn't come up first
 bool rhythm_counted = rhythmic_steps and run_difficulty >= 0;
 bool view_shown = (endless and !results_shown) or (timed_classic and !timed_results) or (rhythm_counted and !rhythm_results);
-bool copy_shown = endless and results_shown and show_copy_options;
-bool export_shown = endless and results_shown and show_export_options;
+bool counted = endless or timed_classic or rhythm_counted;
+bool any_shown = results_shown or timed_results or rhythm_results;
+bool copy_shown = counted and any_shown and show_copy_options;
+bool export_shown = counted and any_shown and show_export_options;
 if (view_shown) m.intro_text = "What would you like to do now? You can view your session results, replay the current run, or return to the game menu.";
 else if (copy_shown and export_shown) m.intro_text = "What would you like to do now? You can copy or export your session statistics, replay the current run, or return to the game menu.";
 else if (copy_shown) m.intro_text = "What would you like to do now? You can copy your session statistics, replay the current run, or return to the game menu.";
@@ -59,12 +77,7 @@ string choice = m.selected_item_id;
 if (choice == "replay") return true;
 if (choice == "return") return false;
 focus = mres;
-if (choice == "results")
-{
-if (endless) open_session_results(false);
-else if (timed_classic) show_stat_lines("Here are your results for this timed run.", timed_result_lines());
-else show_stat_lines("Here are your results for this rhythmic run.", rhythm_result_lines());
-}
+if (choice == "results") open_session_results(false); // the results menu, each kind of run its own lines (pause_menu.nvgt)
 else if (choice == "copy") copy_session_results(false);
 else if (choice == "export") export_session_results(false);
 }
@@ -74,7 +87,7 @@ return false;
 string session_results_text(bool live)
 {
 string text = translate("Session results:") + "\r\n"; // the heading and each line in the chosen language, as the menu says them
-string[] lines = session_stat_lines(live);
+string[] lines = current_result_lines(live); // this kind of run's own results
 for (uint i = 0; i < lines.length(); i++) text += "- " + translate(lines[i]) + "\r\n";
 return text;
 }
