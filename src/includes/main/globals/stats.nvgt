@@ -39,6 +39,7 @@ return value;
 count clean passes toward the next practice obstacle and a timed run's clock, and never touch the stats. */
 void stat_add(const string&in key, int64 amount = 1)
 {
+bonus_item_counted(key); // a bonus round's score (bonus.nvgt)
 if (!(key == "pipes_fixed" and screw_slipped)) // a pipe fixed after a slip counts in the statistics, never as a clean pass (pipe.nvgt)
 {
 practice_demo_pass(key); // a demo's pass (practice_demo.nvgt)

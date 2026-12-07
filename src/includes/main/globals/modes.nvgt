@@ -180,6 +180,11 @@ mode_ints(f, "timed_runs", "timed_start_seconds", timed_start_seconds, 1, 3600);
 mode_int(f, "timed_runs", "timed_unlock_runs", timed_unlock_runs, 0, 1000);
 mode_int(f, "timed_runs", "timed_warn_rearm_seconds", timed_warn_rearm_seconds, 1, 3600);
 mode_ints(f, "timed_runs", "timed_warn_seconds", timed_warn_seconds, 1, 3600);
+// [bonus_rounds]
+mode_int(f, "bonus_rounds", "bonus_item_gap", bonus_item_gap, 100, 10000);
+mode_int(f, "bonus_rounds", "bonus_roll_time", bonus_roll_time, 10000, 600000);
+mode_int(f, "bonus_rounds", "bonus_round_chance", bonus_round_chance, 0, 100);
+mode_int(f, "bonus_rounds", "bonus_round_time", bonus_round_time, 10000, 60000);
 // [obstacle_passes]
 mode_int(f, "obstacle_passes", "hit_pitch_drop", hit_pitch_drop, 0, 1200);
 mode_int(f, "obstacle_passes", "pass_pitch_cap", pass_pitch_cap, 0, 1200);

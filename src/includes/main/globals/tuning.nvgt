@@ -228,6 +228,12 @@ cents (1200 or more back to normal, 0 never). */
 int pass_pitch_cap = 1200;
 int pass_pitch_time = 300000;
 int hit_pitch_drop = 100;
+/* Bonus rounds (bonus.nvgt): the percent chance of one after each real door you get through, then every bonus_roll_time
+once none is left to come (0 never); how long one lasts; and how often its items come. */
+int bonus_round_chance = 25;
+int bonus_roll_time = 50000;
+int bonus_round_time = 30000;
+int bonus_item_gap = 1000;
 const string[] timed_pass_stats = {"hazards_jumped", "spikes_jumped", "mines_jumped", "projectiles_ducked", "force_fields_switched_off", "animals_scared", "insects_killed", "barriers_dodged", "winds_dodged", "walls_broken", "real_walls_climbed", "fake_doors_broken", "real_doors_opened", "floor_breakers_repaired", "pipes_fixed", "vehicles_destroyed", "vehicles_dodged", "aircrafts_destroyed", "aircrafts_dodged"};
 
 // Each spike swings on its own rhythm: a random swing time between these, picked when it appears.

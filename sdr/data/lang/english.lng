@@ -6,6 +6,11 @@ This weapon doesn't take any ammo.=This weapon doesn't take any ammo.
 This weapon's reserve is already full.=This weapon's reserve is already full.
 You got * rounds of ammo.=You got $1 rounds of ammo.
 
+// Bonus
+Bonus round, collect as many items as you can in * seconds.=Bonus round, collect as many items as you can in $1 seconds.
+Bonus round over, you collected * of * item.=Bonus round over, you collected $1 of $2 item.
+Bonus round over, you collected * of * items.=Bonus round over, you collected $1 of $2 items.
+
 // Life capsules
 Gained * life.=Gained $1 life.
 Gained * lives.=Gained $1 lives.

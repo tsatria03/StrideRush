@@ -1,0 +1,167 @@
+/* Bonus rounds: in an endless run, a stretch of bonus_round_time at the level's top speed with only items on the belt, to
+grab as many as you can by hand. After each real door you get through there's a bonus_round_chance percent chance of one;
+once no real door is left to come, the same chance is rolled every bonus_roll_time instead. It waits until you're on
+the ground and free (no door, ladder, floor breaker, pipe or slide holding you), then: bonusget and its line in the misc
+buffer, the belt cleared, the speed at the level's top with the speed-ups paused, and one item every bonus_item_gap in a
+random lane. At the end: bonuspass and how many of the items that came you collected, the belt cleared again and spawning
+starting fresh from you at your old speed, so nothing is waiting right at the end. Never in practice, timed or free runs. */
+bool bonus_active = false;
+bool bonus_due = false; // a roll came up: the round starts as soon as you're free
+double bonus_end_at = 0; // on runtimer
+double bonus_next_item_at = 0; // on runtimer
+double bonus_next_roll_at = -1; // on runtimer, once no real door is left to come; -1 before then
+int bonus_items_came = 0;
+int bonus_items_got = 0;
+int bonus_saved_step_time = 0; // the speed to go back to
+/* DEBUG OPTION: 1 for "bonus rounds", 2 for "bonus rounds, spread", 0 otherwise (set_spawn_only(), spawner.nvgt). Either
+lets a debug run have rounds, and every roll comes up; the first only has rounds, each bonus_debug_gap after the last. */
+int bonus_debug = 0;
+const int bonus_debug_gap = 5000;
+// From reset_spawner(): every run starts with no round and no rolls yet.
+void reset_bonus()
+{
+bonus_active = false;
+bonus_due = false;
+bonus_next_roll_at = -1;
+bonus_items_came = 0;
+bonus_items_got = 0;
+}
+// An endless run: a level, and not practice, timed or free; or a debug run on a bonus rounds choice.
+bool bonus_run()
+{
+if (bonus_debug > 0) return true;
+return run_difficulty >= 0 and !timed_run and !practice_run and !free_run;
+}
+// A roll for a round: bonus_round_chance percent, or always with a bonus rounds debug choice.
+bool bonus_roll()
+{
+return bonus_debug > 0 or random(1, 100) <= bonus_round_chance;
+}
+// From finish_door_move() (door.nvgt): a real door got through, a chance of a round.
+void bonus_door_passed()
+{
+if (!bonus_run() or bonus_active or bonus_due) return;
+if (bonus_roll()) bonus_due = true;
+}
+// No real door is left to come in this run: the marks are past the level's top speed and none is still standing ahead.
+bool bonus_doors_done()
+{
+if (next_door_mark >= run_top_step_time() and doors_available()) return false;
+for (uint i = 0; i < doors.length(); i++)
+{
+if (@doors[i] != null and doors[i].real and !doors[i].closed) return false;
+}
+return true;
+}
+// Free to start or end a round: on the ground and nothing holding or carrying you.
+bool bonus_free()
+{
+return is_grounded() and !door_moving and !climbing and !repairing and !screwing and !sliding and !flying;
+}
+// Every frame from run_loop(): the timer's rolls after the last door, a due round's start, the items, and the end.
+void bonus_update()
+{
+if (!bonus_run()) return;
+if (bonus_active)
+{
+if (runtimer.elapsed >= bonus_end_at)
+{
+end_bonus_round();
+return;
+}
+// Items only while they can still reach you before the round ends.
+double travel = (spawn_distance() + countdown_steps()) * double(current_step_time());
+if (runtimer.elapsed >= bonus_next_item_at and runtimer.elapsed + travel < bonus_end_at)
+{
+bonus_place_item();
+bonus_next_item_at = runtimer.elapsed + bonus_item_gap;
+}
+return;
+}
+// "bonus rounds": a round a few seconds after the start, and again after each one.
+if (bonus_debug == 1 and !bonus_due)
+{
+if (bonus_next_roll_at < 0) bonus_next_roll_at = runtimer.elapsed + bonus_debug_gap;
+else if (runtimer.elapsed >= bonus_next_roll_at) bonus_due = true;
+}
+else if (!bonus_due and bonus_doors_done())
+{
+if (bonus_next_roll_at < 0) bonus_next_roll_at = runtimer.elapsed + bonus_roll_time;
+else if (runtimer.elapsed >= bonus_next_roll_at)
+{
+bonus_next_roll_at = runtimer.elapsed + bonus_roll_time;
+if (bonus_roll()) bonus_due = true;
+}
+}
+if (bonus_due and bonus_free()) start_bonus_round();
+}
+// The kinds a round brings: every belt item but keys, or in a hardcore run only the ones hardcore allows; each needs its sounds.
+string[] bonus_item_kinds()
+{
+string[] all = {"ammo_packs", "gold_packs", "steel_shields", "life_capsules", "health_potions", "hand_gliders", "hand_teleporters"};
+string[] kinds;
+for (uint i = 0; i < all.length(); i++)
+{
+if (hardcore_run and is_survival_item(all[i])) continue;
+if (item_kind_available(all[i])) kinds.insert_last(all[i]);
+}
+return kinds;
+}
+void bonus_place_item()
+{
+string[] kinds = bonus_item_kinds();
+if (kinds.length() == 0) return;
+int countdown = countdown_steps();
+spawn_item(kinds[random(0, kinds.length() - 1)], me.x + spawn_distance() + countdown, countdown, random(lane_left, lane_right));
+bonus_items_came += 1;
+}
+void start_bonus_round()
+{
+bonus_due = false;
+bonus_active = true;
+bonus_items_came = 0;
+bonus_items_got = 0;
+bonus_clear_belt();
+bonus_saved_step_time = step_time;
+step_time = run_top_step_time();
+bonus_end_at = runtimer.elapsed + bonus_round_time;
+bonus_next_item_at = runtimer.elapsed;
+p.play_stationary(get_pack_sound("main/misc/global/*bonusget*"), false);
+int seconds = int(round(bonus_round_time / 1000.0, 0));
+speak_buffer("Bonus round! Collect as many items as you can in " + seconds + " seconds!", "misc"); // two sentences, by the dev's choice
+}
+void end_bonus_round()
+{
+bonus_active = false;
+step_time = bonus_saved_step_time;
+speeduptimer.restart(); // the speed-ups carry on from where they paused
+bonus_clear_belt();
+choose_next_obstacle();
+next_spawn_x = me.x + spawn_distance() + next_countdown + floor_tiles(run_min_floor_time); // spawning fresh from you, as a run starts
+if (bonus_debug == 1) bonus_next_roll_at = runtimer.elapsed + bonus_debug_gap; // the next one a few seconds on
+else if (bonus_doors_done()) bonus_next_roll_at = runtimer.elapsed + bonus_roll_time; // the next roll a full wait away
+p.play_stationary(get_pack_sound("main/misc/global/*bonuspass*"), false);
+speak_buffer("Bonus round over! You collected " + bonus_items_got + " of " + bonus_items_came + (bonus_items_came == 1 ? " item!" : " items!"), "misc");
+}
+/* Clears the belt for a round's start or end. A real door's key, or the door itself, placed but not yet reached is given
+back to the marks, so the next door still comes with its key. */
+void bonus_clear_belt()
+{
+for (uint i = 0; i < doors.length(); i++)
+{
+if (@doors[i] != null and doors[i].real and door_standing(doors[i])) next_door_mark += door_section_ms;
+}
+clear_run_objects();
+reset_pairs(); // combo.nvgt
+if (next_key_door < next_door_mark)
+{
+next_key_door = next_door_mark;
+set_key_mark();
+}
+}
+// From stat_add(): an item picked up during a round counts toward its score.
+void bonus_item_counted(const string&in key)
+{
+if (!bonus_active) return;
+if (key.length() > 10 and key.substr(key.length() - 10) == "_picked_up") bonus_items_got += 1;
+}

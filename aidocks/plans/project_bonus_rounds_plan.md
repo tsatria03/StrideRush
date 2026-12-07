@@ -65,3 +65,10 @@ The dev asked whether 50 seconds is when one starts; Claude: how often the chanc
 4. Free runs.
 5. Docs: bonus_rounds.txt (new) and the documents it touches; the four entries; the todo item finished.
 The dev: "You might wanna split the sections if section 1 is large." Section 1 split in two: the round itself, then its rules; five sections now.
+
+Section 1 BUILT (2026-12-06): game/bonus.nvgt; bonus_door_passed() from finish_door_move(); bonus_update() each frame (rolls once bonus_doors_done(), a due round waits for bonus_free(), items while they can arrive before the end, the end); spawn_check() and speedup_check() wait during a round; bonus_clear_belt() gives a placed but unreached real door and its key back to the marks; bonus_item_counted() from stat_add() counts *_picked_up; [bonus_rounds] in modes.ini.
+The dev: "Is it possible to add a bonus round option to the debugger? ... it will not start right away. Just like in the real door option there are 2 types". Built: debug spawn choices "bonus rounds" (an empty belt, a round 5 seconds after the start and after each round) and "bonus rounds, spread" (the full game, every door and roll bringing a round); bonus_debug from set_spawn_only(). The test value bonus_round_chance=100 went back to 25.
+The dev: "Please break the 1 centince rule. It should say Bonus round! Followd by the next centence". Lines now "Bonus round! Collect as many items as you can in 30 seconds!" and "Bonus round over! You collected 12 of 27 items!"
+The dev: "use exclaimmes for each centince. I mean all 4." Both sentences of both lines end in exclamation marks.
+Section 1 TESTED (2026-12-06): both debug choices, bonus rounds and bonus rounds, spread.
+The dev: "I just realized that hand gliders can help collect items for you if you are in the correct lanes. Disable that in the round." Added to section 2: a hand glider can't be used during a round (it stays in your inventory for after), and a round already waits until you're off any glide or slide (bonus_free()).

@@ -252,6 +252,7 @@ floor_breaker_update(); // every frame: too long at a floor breaker's edge and y
 if (!running) break;
 pipe_update(); // every frame: too long at a pipe and it bursts, and a fixed pipe's place clips (pipe.nvgt)
 if (!running) break;
+bonus_update(); // every frame: a bonus round's start, its items and its end (bonus.nvgt)
 timed_update(); // every frame: a timed run's clocks, its warnings, time's up and the finish line (timerun.nvgt)
 if (!running) break;
 run_audio_check(); // every frame: the next track when one ends, and the ambience's switch and crossfade
@@ -340,6 +341,7 @@ door_countdown();
 }
 void speedup_check()
 {
+if (bonus_active) return; // a bonus round holds the level's top speed, and the speed-ups wait (bonus.nvgt)
 if (free_speedup()) return; // a free run's own speeds (freerun.nvgt)
 /* A practice run stays at its chosen speed all run, except "rising": from 2 steps a second up to practice_rising_top,
 every practice_rising_period. A practice death leaves step_time alone, so retry practice keeps the speed reached;

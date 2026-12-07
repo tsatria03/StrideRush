@@ -16,3 +16,5 @@ EXCEPTION (dev, 2026-11-06: "Yes. Achievements are the exception."): an achievem
 EXCEPTION (dev, 2026-11-12: "Yes agreed. Another multi centince exception."): a practice death's dialog is "You died.", then what caught you, then how to get past it ("You died. A spike hit you. Jump as its last countdown cue plays to sail over it."), since it's a dialog dismissed with Enter, not speech over play. Related: [[project_practice_guidance_plan]].
 
 EXCEPTION (dev, 2026-11-12, agreeing to the hint lines): a practice hint, in the practice buffer, is what appeared, then what to do ("A key has appeared in the left lane. Move into its lane and use a hand to grab it."), at most 5 per kind in a practice run. Related: [[project_practice_guidance_plan]].
+
+Exception (dev, 2026-12-06, bonus rounds): "For the buffer speeches? Please break the 1 centince rule. It should say Bonus round! Followd by the next centence". So "Bonus round! Collect as many items as you can in 30 seconds!" and "Bonus round over! You collected 12 of 27 items!" An exclamation opening a big moment is allowed; the rule still holds everywhere else unless the dev says so.
