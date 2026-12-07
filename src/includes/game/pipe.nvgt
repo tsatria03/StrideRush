@@ -1,6 +1,6 @@
 /* Pipes: a belt-wide leak you screw back in with a wrench. Sounds from game/environments/<env>/traps/pipes/general/<theme>:
 spawn (one of spawn1 and spawn2) as it appears, its leak loop as you near it, grab as you take the wrench, then hold looping
-while you have it, until the pipe is tight, bursts or passes, a screw at random for each good turn, a spray at random when the wrench slips, hit when it bursts, and place once it's
+in place of the leak while you have it, until the pipe is tight, bursts or passes, a screw at random for each good turn, a spray at random when the wrench slips, hit when it bursts, and place once it's
 tight. Its layered countdown (traps/pipes/countdown) runs up to the pipe until you grab.
 - Grabbing: a hand press, either hand, in its hand window (hand_window_start()) takes the wrench. You run on to the step
   before the pipe, where the belt holds you (step_check() waits while screwing).
@@ -40,6 +40,7 @@ double screw_deadline = 0; // on runtimer
 double screw_last_at = 0; // on runtimer, when the last good turn went in
 double screw_slip_until = 0; // on runtimer: presses do nothing until then, after a slip
 bool screw_slipped = false; // the wrench has slipped on this pipe, so its fix isn't a clean pass (stat_add())
+double hold_level = 0; // the hold's volume from your turns and slips, in dB, before the waiting swell (pipe_hold_volume())
 bool placing = false; // tight, and its place clip still playing
 int place_slot = -1; // that clip in pipepool
 
@@ -95,6 +96,8 @@ if (@target == null) return false;
 target.grabbed = true;
 pipepool.play_stationary(get_pack_sound(pipe_folder(target) + "*grab*"), false);
 target.holdslot = pipepool.play_stationary(get_pack_sound(pipe_folder(target) + "*hold*"), true); // until something happens to the pipe
+if (target.loopslot > -1) pipepool.destroy_sound(target.loopslot); // the hold takes over from the leak
+target.loopslot = -1;
 if (me.x == target.x - 1) start_screw(target);
 return true;
 }
@@ -134,6 +137,7 @@ screw_turn_start = -1;
 placing = false;
 screw_slip_until = 0;
 screw_slipped = false;
+hold_level = 0; // the hold starts each pipe at its full volume
 screw_deadline = runtimer.elapsed + ladder_rung_time();
 screw_last_at = runtimer.elapsed;
 }
@@ -179,6 +183,7 @@ if (wrong or rushed)
 {
 screw_slip_until = runtimer.elapsed + pipe_slip_cooldown;
 screw_slipped = true;
+hold_level = hold_level + pipe_hold_slip > 0 ? 0 : hold_level + pipe_hold_slip; // the hold jumps up, never above 0
 // The full turn in progress is lost: its first direction is the one to press again.
 if (screw_turns % 4 > 0)
 {
@@ -192,6 +197,7 @@ if (screw_turns % 4 == 0) screw_turn_start = dir; // a new full turn begins
 screw_last_dir = dir;
 screw_turns += 1;
 screw_last_at = runtimer.elapsed;
+hold_level = hold_level - pipe_hold_step < pipe_hold_floor ? pipe_hold_floor : hold_level - pipe_hold_step; // quieter with each good turn, down to the floor
 pipepool.play_stationary(get_pack_sound(pipe_folder(screw_pipe) + "*screw*"), false);
 if (screw_turns >= screw_pipe.presses)
 {
@@ -211,6 +217,7 @@ void pipe_update()
 {
 pipe_loop_sounds();
 if (!screwing) return;
+pipe_hold_volume();
 if (placing)
 {
 if (place_slot > -1 and pipepool.sound_is_playing(place_slot)) return;
@@ -267,6 +274,21 @@ for (uint i = 0; i < pipes.length(); i++)
 if (@pipes[i] == null or pipes[i].spent or pipes[i].grabbed) continue;
 play_countdown(pipepool, "pipes", pipes[i].x, pipes[i].countdown_start, pipes[i].env);
 }
+}
+/* Every frame while you're held at a pipe: the hold at hold_level, swelling smoothly back toward 0 dB as the time since
+your last good turn runs toward screw_deadline, so it's at full volume as the pipe bursts; the next good turn drops it
+back. Set only when it changes. */
+void pipe_hold_volume()
+{
+if (placing or @screw_pipe == null or screw_pipe.holdslot < 0 or screw_pipe.holdslot >= int(pipepool.items.length())) return;
+double span = screw_deadline - screw_last_at;
+double waited = span > 0 ? (runtimer.elapsed - screw_last_at) / span : 1;
+if (waited < 0) waited = 0;
+if (waited > 1) waited = 1;
+float vol = float(hold_level * (1 - waited));
+float now = pipepool.items[screw_pipe.holdslot].start_volume;
+if (vol - now < 0.1 and now - vol < 0.1) return;
+pipepool.update_sound_start_values(screw_pipe.holdslot, 0, vol, 100);
 }
 /* Every frame: each leak loop fades at the belt's rate divided by pipe_loop_reach, as a mover's does (mover_volume_step(),
 decpool.nvgt), so the leak is heard sooner and stronger as you near it; set every frame, since retune_belt_falloff()

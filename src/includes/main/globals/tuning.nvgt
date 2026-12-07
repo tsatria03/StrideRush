@@ -133,6 +133,11 @@ int pipe_slip_cooldown = 500; // ms after a slip when presses do nothing
 int pipe_burst_damage = 50;
 // A pipe's leak loop fades at the belt's rate divided by this, so it's heard sooner and stronger than a still obstacle's (pipe.nvgt).
 double pipe_loop_reach = 2;
+/* The hold while you have a pipe's wrench (pipe.nvgt), in dB, never above 0: each good quarter turn lowers it
+pipe_hold_step, down to pipe_hold_floor; a slip raises it pipe_hold_slip; waiting swells it back toward 0 by the burst. */
+int pipe_hold_step = 5;
+int pipe_hold_floor = -40;
+int pipe_hold_slip = 5;
 /* Vehicles: closing vehicle_speed_factor times as fast as a still obstacle, a lane toward yours every vehicle_beat_time;
 in your lane, bursts of vehicle_burst_shots shots vehicle_shot_gap apart, then vehicle_burst_pause; each shot a tile
 every vehicle_shot_tile_time, vehicle_shot_damage if it reaches you in its lane; a ram of vehicle_ram_damage; hp half a

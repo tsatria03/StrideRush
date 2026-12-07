@@ -56,3 +56,11 @@ Sections:
 1. The hold's volume.
 2. The screw pitch.
 3. Docks: pipes.txt, game_values.txt's six values, and the two entries, 4.2's 8th and 9th: "Made it so a pipe's holding sound now gets quieter with each good turn, and louder the longer you wait or when the wrench slips, with values in modes.ini to change how much." and "Made it so a pipe's screw sounds now rise in pitch as you tighten it and drop when the wrench slips, with values in modes.ini to change how much."
+
+## Build notes
+
+Section 1 BUILT (2026-12-07, not yet tested): pipe_hold_step 5, pipe_hold_floor -40, pipe_hold_slip 5 (tuning.nvgt, [pipes] in modes.nvgt and modes.ini). pipe.nvgt: hold_level (dB, reset to 0 in start_screw()), lowered by pipe_hold_step on each good quarter turn down to the floor, raised by pipe_hold_slip on a slip, never above 0; pipe_hold_volume() from pipe_update() every frame while screwing, not placing: hold_level times (1 - waited), waited the share of screw_last_at to screw_deadline gone by, so the swell reaches 0 dB at the burst and a good turn (which moves screw_last_at and the deadline) drops it back; applied through update_sound_start_values() only when it moves 0.1 dB or more. Slip cooldown presses never reach pipe_turn()'s counting, so they change nothing.
+The dev, before testing: "There's one think I forgot to mention. The main loop.ogg sound is supposed to stop playing if you grab a pipe." Done: grabbing destroys the leak loop (loopslot) as hold starts, so hold takes over from it.
+Section 1 tests: 1 of 2 (the leak stops at the grab, the hold fades with good turns) PASSED, with: "lower the step size to 4, not 5." pipe_hold_step is now 4 (tuning.nvgt and modes.ini), so the hold reaches its -40 floor after 10 good quarter turns, 2 after the screw pitch's 400 cent cap at 8.
+The dev, told the floor would then come 2 quarter turns after the pitch cap: "Actually, revert that." pipe_hold_step is back to 5, so both finish after 8 good quarter turns.
+2 of 2 (the hold swells to full at a burst, jumps on a slip, cooldown presses ignored, good turns bring it back down) PASSED. Section 1 COMPLETE.
