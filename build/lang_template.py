@@ -377,7 +377,7 @@ def scan_sound_folders(seen):
                 if parts[0] in ("audio", "platforms") or "countdown" in parts:
                     continue
                 for d in dirs:
-                    if d not in ("general", "countdown", "pad"):  # pad: a door's keypad, kept out until password doors are built, as learn sounds keeps it
+                    if d not in ("general", "countdown"):
                         names.add(d)
     for kind in ("items", "weapons"):
         base = os.path.join(SOUNDS_DIR, "equipments", kind)
@@ -385,7 +385,7 @@ def scan_sound_folders(seen):
             for group in os.listdir(base):
                 names.add(group)
                 if os.path.isdir(os.path.join(base, group)):
-                    names.update(n for n in os.listdir(os.path.join(base, group)) if n != "small_paper")  # kept out until password doors are built, as learn sounds keeps it
+                    names.update(os.listdir(os.path.join(base, group)))
     lines = []
     for name in sorted(names):
         if os.path.splitext(name)[1]:

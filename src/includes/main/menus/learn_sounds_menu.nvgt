@@ -374,9 +374,6 @@ learn_volume += change;
 preview.set_volume();
 speak("Preview volume " + learn_volume + ".");
 }
-/* Folders learn sounds leaves out wherever they are: a door theme's pad, its keypad, and the small paper item, kept quiet
-until password doors are built. */
-const string[] learn_hidden_folders = {"pad", "small_paper"};
 // The label as the list shows it, with the variants note when it applies.
 string learn_list_label(learn_category@ cat, int index)
 {
@@ -393,7 +390,6 @@ learn_category cat(name);
 string[] folders = get_pack_sound_folders(path + "/*");
 for (uint i = 0; i < folders.length(); i++)
 {
-if (learn_hidden_folders.find(folders[i]) >= 0) continue;
 string folder = path + "/" + folders[i];
 bool has_files = find_files("sounds/" + folder + "/*").length() > 0;
 if (!has_files and get_pack_sound_folders(folder + "/*").length() > 0)
@@ -413,7 +409,6 @@ void learn_collect(const string&in path, const string&in kind, learn_sound@[]@ l
 string[] folders = get_pack_sound_folders(path + "/*");
 for (uint i = 0; i < folders.length(); i++)
 {
-if (learn_hidden_folders.find(folders[i]) >= 0) continue;
 string folder = path + "/" + folders[i];
 learn_add_files(folder, folders[i], kind, list);
 learn_collect(folder, kind, list);
