@@ -56,7 +56,7 @@ int64 live_session_value(const string&in stat)
 {
 if (stat == "steps") return int64(me.x);
 if (stat == "time_running") return int64(runtimer.elapsed);
-if (stat == "top_speed") return int64(round(10000.0 / step_time, 0));
+if (stat == "top_speed") return int64(round(10000.0 / belt_step_time(), 0)); // not a bonus round's borrowed speed (bonus.nvgt)
 return stat_value(session_stats, stat);
 }
 // What an achievement is measured against now: the run so far, or the lifetime with the run so far added in.

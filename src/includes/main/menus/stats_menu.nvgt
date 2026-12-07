@@ -206,6 +206,10 @@ add_count_line(lines, stats, lifetime, "gold coins earned", "coins_earned");
 add_count_line(lines, stats, lifetime, "gold coins spent", "coins_spent");
 add_count_line(lines, stats, lifetime, "ground powerups collected", "ground_powerups_collected");
 add_count_line(lines, stats, lifetime, "air powerups collected", "air_powerups_collected"); // the flight ones
+add_count_line(lines, stats, lifetime, "bonus rounds played", "bonus_rounds_played"); // bonus.nvgt
+add_count_line(lines, stats, lifetime, "bonus items collected", "bonus_items_collected");
+add_count_line(lines, stats, lifetime, "best bonus round", "bonus_best_round"); // the most items in one
+add_count_line(lines, stats, lifetime, "perfect bonus rounds", "bonus_perfect_rounds"); // every item that came
 add_count_line(lines, stats, lifetime, "melee swings", "melee_swings");
 add_count_line(lines, stats, lifetime, "gunshots fired", "shots_fired"); // "gun" in both labels
 add_count_line(lines, stats, lifetime, "gun reloads", "reloads");

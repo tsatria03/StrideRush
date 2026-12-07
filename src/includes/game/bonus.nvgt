@@ -17,6 +17,11 @@ int bonus_saved_step_time = 0; // the speed to go back to
 lets a debug run have rounds, and every roll comes up; the first only has rounds, each bonus_debug_gap after the last. */
 int bonus_debug = 0;
 const int bonus_debug_gap = 5000;
+// The belt's own speed: during a bonus round, the one it goes back to, so the round's top speed never counts as yours.
+int belt_step_time()
+{
+return bonus_active ? bonus_saved_step_time : step_time;
+}
 // From reset_spawner(): every run starts with no round and no rolls yet.
 void reset_bonus()
 {
@@ -95,10 +100,11 @@ if (bonus_roll()) bonus_due = true;
 }
 if (bonus_due and bonus_free()) start_bonus_round();
 }
-// The kinds a round brings: every belt item but keys, or in a hardcore run only the ones hardcore allows; each needs its sounds.
+/* The kinds a round brings: every belt item but keys and hand gliders (which can't be used in a round), or in a hardcore run
+only the ones hardcore allows; each needs its sounds. */
 string[] bonus_item_kinds()
 {
-string[] all = {"ammo_packs", "gold_packs", "steel_shields", "life_capsules", "health_potions", "hand_gliders", "hand_teleporters"};
+string[] all = {"ammo_packs", "gold_packs", "steel_shields", "life_capsules", "health_potions", "hand_teleporters"};
 string[] kinds;
 for (uint i = 0; i < all.length(); i++)
 {
@@ -140,6 +146,11 @@ choose_next_obstacle();
 next_spawn_x = me.x + spawn_distance() + next_countdown + floor_tiles(run_min_floor_time); // spawning fresh from you, as a run starts
 if (bonus_debug == 1) bonus_next_roll_at = runtimer.elapsed + bonus_debug_gap; // the next one a few seconds on
 else if (bonus_doors_done()) bonus_next_roll_at = runtimer.elapsed + bonus_roll_time; // the next roll a full wait away
+// The statistics: rounds played, items collected, the best round and every perfect one, each only in an endless run.
+stat_add("bonus_rounds_played");
+if (bonus_items_got > 0) stat_add("bonus_items_collected", bonus_items_got);
+stat_highest("bonus_best_round", bonus_items_got);
+if (bonus_items_came > 0 and bonus_items_got >= bonus_items_came) stat_add("bonus_perfect_rounds");
 p.play_stationary(get_pack_sound("main/misc/global/*bonuspass*"), false);
 speak_buffer("Bonus round over! You collected " + bonus_items_got + " of " + bonus_items_came + (bonus_items_came == 1 ? " item!" : " items!"), "misc");
 }
