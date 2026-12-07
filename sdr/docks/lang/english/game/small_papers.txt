@@ -12,7 +12,7 @@ Get into its lane, then press either hand in the last few steps before you reach
 
 Reading one.
 
-Choose it in your inventory and use it, and you'll hear the paper and its code, such as "The door code is 35." A code of up to 3 digits is read as a number, and a longer one a digit at a time, such as "The door code is 4 7 2 9." A short code starting with 0 is read a digit at a time too, so the 0 isn't lost.
+Choose it in your inventory and use it, and you'll hear the paper and its code, read a digit at a time to start, such as "The door code is 1 5 3 2." The door code format in the game tab of the settings menu can read it in paired digits instead, such as "15 32", or "15 32 7" for an odd number of digits, or as a whole number, such as "1532". A 0 is never lost: in paired digits, a pair starting with 0 is read as its two digits, and a whole number starting with 0 is read a digit at a time.
 Reading a paper doesn't use it up, so read it as often as you like. The code is kept in the items speech buffer too, but nothing else can be used while a keypad is open, so learn the code before you reach the door.
 Once its code locked door is within about 2 seconds of you, using the paper opens the door's keypad instead, and the code locked doors document explains the rest.
 

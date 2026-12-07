@@ -1,6 +1,6 @@
 ---
 name: project_code_format_plan
-description: SETTLED, 2 sections, not built (2026-12-07, 4.1's 10th and last entry): a door code format setting in the Game tab, choosing how a small paper's code is read; Q&A log
+description: COMPLETE (2026-12-07, 4.1's 10th and last entry, 2 sections): a door code format setting in the Game tab, choosing how a small paper's code is read; Q&A log
 metadata:
   type: project
 ---
@@ -45,3 +45,5 @@ The dev, before testing: "is it possible to add small papers to the debug like k
 The dev: "Please add 3 options. I see 3 options for keys." So the debug list has "small papers" (your lane), "small papers, random lanes" and "small papers, multiple lanes" (ids papers, papers_random, papers_multiple), set_spawn_only() turning them into spawn_only "papers" and item_lane_mode own, random or multiple; spawn_papers() in spawner.nvgt places them (a second paper beside the first at item_pair_percent for multiple, each with its own code), and every other paper, a code locked door's, still comes alone in a random lane.
 Section 1 tests (codes set to 4 or 5 digits in modes.ini for them): 1 of 2 (the three formats and zeros, with the small papers debug choices) PASSED: "It's awesome! The code format tests passed."
 2 of 2 (saved across a relaunch, reset to single digits) PASSED. The dev then renamed the choices: "Single digits.", "Paired digits." and "Whole numbers." (pasted with 1 5 3 2 as every example, taken as a slip; the examples kept as 15 32 and 1532). Section 1 COMPLETE.
+
+Section 2 COMPLETE (2026-12-07): small_papers.txt's reading section describes single digits as the start and the door code format's paired digits and whole numbers, with the zeros rule; the readme's settings Game line names the door code format after the character gender; template.lng and english.lng gain the list's caption and three choices; the changelog's 10th 4.1 entry as approved, so 4.1 is FULL at 10 of 10.

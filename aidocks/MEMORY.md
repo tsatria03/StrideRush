@@ -98,7 +98,7 @@ The [[name]] links across these memories resolve to aidocks/general/<name>.md or
 - [Presets need a driving need](general/feedback_presets_need_driving_need.md) — no presets or type abstractions without a real pain point
 
 ## Plans
-- [Door code format plan](plans/project_code_format_plan.md) — SETTLED, 2 sections, not built (2026-12-07, 4.1's 10th entry): a Game tab door code format list (single digits, pairs, whole number) for how a small paper's code is read; Q&A log
+- [Door code format plan](plans/project_code_format_plan.md) — COMPLETE (2026-12-07, 4.1's 10th entry, 2 sections): a Game tab door code format list (single digits, paired digits, whole numbers) for how a small paper's code is read; Q&A log
 - [Passcode doors plan](plans/project_passcode_doors_plan.md) — COMPLETE (2026-12-06, 4.1's 1st to 9th entries, 7 sections): code locked doors beside key locked ones, opened by typing a small paper's code into a timed keypad box; secret until built; Q&A log
 - [Practice demo plan](plans/project_practice_demo_plan.md) — COMPLETE (2026-12-03, 3.9's 3rd to 5th entries, 3 sections): the autopilot shows a practice obstacle first; Q&A log
 - [Shop selling plan](plans/project_shop_selling_plan.md) — COMPLETE (2026-12-03, 3.9's 1st and 2nd entries, 3 sections): buy or sell in the player shop, sell_percent in modes.ini; Q&A log

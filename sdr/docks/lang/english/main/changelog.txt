@@ -1,4 +1,5 @@
 New in 4.1.
+Added a door code format list to the game tab of the settings menu, so a small paper's code can be read a digit at a time, in pairs or as a whole number, with a digit at a time as the default.
 Added code locked door values to modes.ini, where you can change how often they come, how long their codes are and how long you get to type them.
 Added a dial to a code locked door's keypad for controllers, turned with up and down and entered with the A button, which doubles the keypad's time once you use it.
 Added door codes entered and door codes failed to your statistics, along with 4 achievements for code locked doors.
