@@ -116,8 +116,9 @@ free_spacing_min_times and free_spacing_max_times: the least milliseconds of flo
 
 Difficulty.
 
-What each level changes, and the values that scale the whole game. Most are lists by level. The four multipliers, warning_cues and pipe_clockwise are two numbers each, the first for standard runs, which is every run that isn't hardcore, and the second for hardcore runs. A level starts at its start time, speeds up to its top step time, and takes its percent of every blow, while its item percent scales how often survival items, slides, trampolines and hand gliders come. hp_spread gives every health that grows with speed, a fake wall's, a fake door's, a vehicle's, an aircraft's or an insect's, some variety around the middle for that speed.
+What each level changes, and the values that scale the whole game. Most are lists by level. The five multipliers, code_digits_extra, warning_cues and pipe_clockwise are two numbers each, the first for standard runs, which is every run that isn't hardcore, and the second for hardcore runs. A level starts at its start time, speeds up to its top step time, and takes its percent of every blow, while its item percent scales how often survival items, slides, trampolines and hand gliders come. hp_spread gives every health that grows with speed, a fake wall's, a fake door's, a vehicle's, an aircraft's or an insect's, some variety around the middle for that speed.
 
+code_digits_extra: digits added to every door code, up to 6 in all, each from 0 to 5.
 damage_multipliers: every blow's damage after the level's percent, each from 0.1 to 10.
 difficulty_combo_percents: the percent of obstacles that come as a combination, by level, each from 0 to 100.
 difficulty_damage_percents: the percent of every blow's damage you take, by level, each from 0 to 1000.
@@ -129,6 +130,7 @@ difficulty_unlock_runs: counted runs on a level that open the next one, from 0 t
 gold_multipliers: what a gold pack pays toward the run's own shop, a hardcore run's saved coins getting the standard one, each from 0.1 to 10.
 hp_multipliers: the health of whatever you break with weapons, each from 0.1 to 10.
 hp_spread: the percent a fake wall's, fake door's, vehicle's, aircraft's or insect's health may be above or below the middle for its speed, from 0 to 100.
+keypad_time_multipliers: the time a code locked door's keypad gives you, each from 0.1 to 10.
 pipe_clockwise: which way pipes screw in, 1 clockwise and 0 counterclockwise, each from 0 to 1.
 spacing_multipliers: the plain floor between obstacles, below 1 closer together, each from 0.1 to 10.
 warning_cues: whether the warning notes play in the steps before each obstacle, 1 on and 0 off, each from 0 to 1.
@@ -285,9 +287,11 @@ Practice.
 
 Practice runs, where you drill one obstacle at a time, the counts that open the next ones, and how often rhythmic practice cheers you on.
 
+practice_code_digits: the digits in a code locked door's code in practice, from 1 to 6.
 practice_demo_count: the clean passes you're shown before your turn when you choose to be shown what to do first, from 1 to 100.
 practice_demo_steps: the good steps you're shown first in the rhythmic steps practice choice, from 1 to 10,000.
 practice_hint_limit: spoken hints for each kind in a practice run, and how many must pass before the closing line, from 0 to 100.
+practice_keypad_time: milliseconds a code locked door's keypad gives you in practice, from 1000 to 600,000.
 practice_lives: lives a practice run starts with and gets back after each death, from 1 to 1000.
 practice_rhythm_steps: good steps that open the next rhythmic practice, from 1 to 10,000.
 practice_rising_period: milliseconds between each speed-up in a rising practice run, from 100 to 600,000.
@@ -313,12 +317,16 @@ mine_damage: a mine, from 0 to 10,000.
 
 Doors.
 
-Real doors are unlocked with a key and opened by hand, while fake doors play at an odd pitch and are broken with weapons, their health growing with the belt's speed.
+Real doors are unlocked with a key or a code and opened by hand, while fake doors play at an odd pitch and are broken with weapons, their health growing with the belt's speed.
 
+code_digits_min and code_digits_max: the fewest digits in a code locked door's code, by level, and the most digits, each number from 1 to 6.
+code_locked_percents: the percent of real doors that are code locked rather than key locked, by level, each from 0 to 100.
 door_damage: crashing into any door, from 0 to 10,000.
 door_min_hp and door_max_hp: a fake door's health at the slowest speed, and its health at the fastest, each from 1 to 1,000,000.
 door_section_ms: a real door marks each time the step time drops by this many milliseconds, from 10 to 500.
-key_reach_time: how far ahead a key unlocks a real door, in milliseconds of belt, from 100 to 60,000.
+key_reach_time: how far ahead a key unlocks a key locked door, or a small paper opens a code locked door's keypad, in milliseconds of belt, from 100 to 60,000.
+keypad_dial_multiplier: the keypad's time is multiplied by this once a controller's dial is used, from 1 to 10.
+keypad_times: milliseconds a code locked door's keypad gives you to type its code, by level, each from 1000 to 600,000.
 
 Walls.
 

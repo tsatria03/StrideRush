@@ -18,8 +18,9 @@ Both hand keys together, A and D: Claps, to scare away an animal. With nothing f
 At a pipe, holding its wrench: your jump keys turn it up, your crouch keys down, and your left and right lane, foot and hand keys left and right, a quarter turn at a time, as the pipes document explains.
 Shift plus tab or letter I: Moves to the previous item in your inventory.
 Tab or letter O: Moves to the next item in your inventory.
-Enter or letter U: Uses the item you're on in your inventory, such as opening an ammo pack, unlocking a door with a key, switching a shield on or off, using a life capsule, a health potion or a teleporter.
+Enter or letter U: Uses the item you're on in your inventory, such as opening an ammo pack, unlocking a door with a key, reading a small paper or opening a door's keypad with it, switching a shield on or off, using a life capsule, a health potion or a teleporter.
 Numbers 1 through 0: Draws the bat, boot, club, dagger, fist, hammer, knife, sword, machine gun or pistol.
+At a code locked door's keypad, numbers 1 through 0 on the number row or the numpad type the code instead, and every other key does nothing until the keypad closes. These keys can't be changed.
 Control or letter F: Swings or fires your weapon. With the machine gun, it keeps firing.
 Letter R: Reloads your gun.
 Letter X: Announces how much ammo your gun has loaded and in reserve.
@@ -43,7 +44,7 @@ Slash or F8: In an endless or free run, opens the player shop, with the run paus
 
 Speech buffer commands.
 
-Everything the game speaks during a run is kept in speech buffers, so you can go back and review it. The all buffer holds every message, and the rest each hold one kind: achievements, for the achievements you earn; doors, for locked, jammed and unlocked doors; items, for what you pick up, your inventory and what your items do; powerups, for the powerups you collect and when they wear off; practice, for the hints in a practice run; status, for your health, shield, lane and running time; weapons, for drawing, reloading and your ammo; and misc, for your music and ambience volume, the environments you enter, and anything you unlock in a practice run. A buffer only shows up once something has been spoken into it, and they come in alphabetical order after all. These are the following:
+Everything the game speaks during a run is kept in speech buffers, so you can go back and review it. The all buffer holds every message, and the rest each hold one kind: achievements, for the achievements you earn; doors, for locked, jammed and unlocked doors, and how a door's code went; items, for what you pick up, your inventory and what your items do; powerups, for the powerups you collect and when they wear off; practice, for the hints in a practice run; status, for your health, shield, lane and running time; weapons, for drawing, reloading and your ammo; and misc, for your music and ambience volume, the environments you enter, and anything you unlock in a practice run. A buffer only shows up once something has been spoken into it, and they come in alphabetical order after all. These are the following:
 
 Comma: Moves to the previous message in the current buffer.
 Period: Moves to the next message in the current buffer.
@@ -76,6 +77,7 @@ Left stick click: Moves to the previous item in your inventory.
 Right stick click: Moves to the next item in your inventory.
 B button: Uses the item you're on in your inventory.
 A button: Swings or fires your weapon. With the machine gun, it keeps firing.
+At a code locked door's keypad, up and down on the d-pad or the left stick turn its dial through 0 to 9, and the A button enters the digit it's on, as the code locked doors document explains. These buttons can't be changed.
 X button: Reloads your gun.
 Y button: Announces how much ammo your gun has loaded and in reserve.
 Start: Brings up the pause menu.

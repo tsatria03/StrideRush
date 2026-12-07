@@ -7,8 +7,8 @@ The buffers.
 The all buffer holds every message, and the rest each hold one kind:
 
 Achievements, for the achievements you earn.
-Doors, for locked, jammed and unlocked doors.
-Items, for what you pick up, your inventory and what your items do.
+Doors, for locked, jammed and unlocked doors, and how a door's code went.
+Items, for what you pick up, your inventory and what your items do, including the code on a small paper.
 Misc, for your music and ambience volume, the environments you enter, anything you unlock in a practice run, and what you change in a free run's console.
 Powerups, for the powerups you collect and when they wear off.
 Practice, for the hints in a practice run.

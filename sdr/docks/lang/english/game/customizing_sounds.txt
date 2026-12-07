@@ -13,7 +13,7 @@ Any sound can be replaced, and any sound can be given more versions. The game lo
 Folders the game finds on its own.
 
 Some folders are found on their own, so a new folder there is all it takes. Every folder in sounds/game/environments is an environment. Inside one, each folder in platforms is a surface you can run on, traps/hazards/ledge and traps/floor_breakers/ledge hold the ledges around hazards and floor breakers, with the fall you hear if you slip off one, and audio/tracks and audio/ambiences hold its music and ambiences.
-Its traps and transitions folders hold a folder for each kind of obstacle, such as traps/hazards or transitions/doors, each with a countdown folder for its warning sounds and a general folder of themes, where every new folder is another version of that obstacle. A door theme is the one with a folder of its own: the door's sounds are in its main folder. Creatures, such as animals, live one level down, in traps/npc/animals, and work the same way. Its transports folder does too, with vehicles in transports/vehicles and aircrafts in transports/aircrafts, each with a folder in its general folder for each kind, such as cars or helicopters.
+Its traps and transitions folders hold a folder for each kind of obstacle, such as traps/hazards or transitions/doors, each with a countdown folder for its warning sounds and a general folder of themes, where every new folder is another version of that obstacle. A door theme is the one with folders of its own: the door's sounds are in its main folder, and the keypad of a code locked door is in its pad folder beside it. Creatures, such as animals, live one level down, in traps/npc/animals, and work the same way. Its transports folder does too, with vehicles in transports/vehicles and aircrafts in transports/aircrafts, each with a folder in its general folder for each kind, such as cars or helicopters.
 New key colours can be added as folders in sounds/game/equipments/items/other.
 
 Fixed folders.
@@ -22,7 +22,7 @@ Other folders are fixed: you can swap the files in them, but new folders are ign
 
 The kinds of obstacle themselves, since the game only knows its own, and a traps/lasers or traps/npc/robots folder would do nothing.
 The ten weapons in sounds/game/equipments/weapons.
-The five items in sounds/game/equipments/items/common.
+The items in sounds/game/equipments/items/common, such as the small paper.
 sounds/main/misc/global, for powerups and the game's own events.
 sounds/main/misc/player, for your own sounds.
 The sounds/main/ui folders, for menus, dialogs and the speech buffers.

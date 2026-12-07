@@ -15,7 +15,7 @@ Nothing waits right after a slide, so the next obstacle always gives you its ful
 
 Slides in a run.
 
-Slides start once the belt reaches about 3.3 steps a second, and they come less often on each harder difficulty. Only one comes at a time, and real doors and their keys wait until a slide is over. Slides never come as part of a combination.
+Slides start once the belt reaches about 3.3 steps a second, and they come less often on each harder difficulty. Only one comes at a time, and real doors and their keys or small papers wait until a slide is over. Slides never come as part of a combination.
 A hand glider gives you the same ride whenever you choose, as its document explains.
 
 Slides in practice and free runs.

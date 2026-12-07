@@ -45,7 +45,7 @@ Powerup helper: 3,250 gold coins. Collects every powerup, on the ground or in th
 
 Items.
 
-Items work just as they do when you find them on the belt, as each one's document explains. Keys and gold packs aren't sold.
+Items work just as they do when you find them on the belt, as each one's document explains. Keys, small papers and gold packs aren't sold.
 
 Ammo pack: 500 gold coins.
 Hand glider: 1,250 gold coins.
@@ -85,7 +85,7 @@ A powerup token or a power crystal is used up when you use it, unless it couldn'
 
 Selling something.
 
-Selling opens tabs too, but only for what you carry that the player shop also sells: helpers, items, powerups and specials, never character upgrades, gold packs or keys, and a tab with nothing to sell is left out. Each line says what it sells for and how many you have, such as "hand teleporter, sells for 750 gold coins. You have 2. Description: Throws you 2 to 5 seconds along the belt, forward or back." With nothing to sell, you're told so and taken back to buy or sell.
+Selling opens tabs too, but only for what you carry that the player shop also sells: helpers, items, powerups and specials, never character upgrades, gold packs, keys or small papers, and a tab with nothing to sell is left out. Each line says what it sells for and how many you have, such as "hand teleporter, sells for 750 gold coins. You have 2. Description: Throws you 2 to 5 seconds along the belt, forward or back." With nothing to sell, you're told so and taken back to buy or sell.
 You get back half of a thing's price, rounded down, never less than 1 gold coin, unless the sell percent in modes.ini says otherwise, as the game values document explains. Choosing one opens its own menu, telling you how many you have, with packs as far as you carry, then sell all. Selling the last of a helper that's on switches it off, and your last steel shield comes off. A sale's gold coins go where that run spends from, and selling your last one tells you what you sold and takes you back. Press escape to go back to buy or sell.
 
 The player shop in your statistics.
