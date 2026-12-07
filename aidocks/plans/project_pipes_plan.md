@@ -1,6 +1,6 @@
 ---
 name: project_pipes_plan
-description: COMPLETE (2026-12-06, 4.0's 5th to 11th entries, 6 sections): pipes, a belt-wide leak grabbed with a hand in the countdown and screwed clockwise with the direction actions; slips spray (25), stalling or running into it bursts (50); pipe helper; Q&A log
+description: COMPLETE (2026-12-06, 4.0's 6th to 13th entries, 6 sections): pipes, a belt-wide leak grabbed with a hand in the countdown and screwed clockwise with the direction actions; slips spray (25), stalling or running into it bursts (50); pipe helper; Q&A log
 metadata:
   type: project
 ---

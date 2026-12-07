@@ -1,6 +1,6 @@
 ---
 name: project_obstacle_pass_plan
-description: COMPLETE (2026-12-06, 4.0's 12th and 13th entries, 2 sections): obspass.ogg plays for every obstacle passed successfully, practice runs included; Q&A log
+description: COMPLETE (2026-12-06, 4.0's 14th and 15th entries, 2 sections): obspass.ogg plays for every obstacle passed successfully, practice runs included; Q&A log
 metadata:
   type: project
 ---

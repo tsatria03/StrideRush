@@ -1,6 +1,6 @@
 ---
 name: project_hardcore_cues_plan
-description: COMPLETE (2026-12-05, 4.0's 2nd entry, 2 sections): hardcore runs play no obstacle warning cues by default, standard keeps them, a modes.ini pair restores either; Q&A log
+description: COMPLETE (2026-12-05, 4.0's 3rd entry, 2 sections): hardcore runs play no obstacle warning cues by default, standard keeps them, a modes.ini pair restores either; Q&A log
 metadata:
   type: project
 ---

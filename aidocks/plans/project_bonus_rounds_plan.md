@@ -1,6 +1,6 @@
 ---
 name: project_bonus_rounds_plan
-description: COMPLETE (2026-12-06, 4.0's 14th to 17th entries, 5 sections): bonus rounds in endless runs, top speed, items only, by hand, after real doors then on a timer; a player's request; Q&A log
+description: COMPLETE (2026-12-06, 4.0's 16th to 19th entries, 5 sections): bonus rounds in endless runs, top speed, items only, by hand, after real doors then on a timer; a player's request; Q&A log
 metadata:
   type: project
 ---
