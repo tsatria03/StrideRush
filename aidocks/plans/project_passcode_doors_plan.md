@@ -1,6 +1,6 @@
 ---
 name: project_passcode_doors_plan
-description: SETTLED, 7 sections (1 and 2 built), in progress (2026-12-06, for 4.1): code locked doors, a kind of real door beside key locked ones, opened by typing a code from a small paper into a timed keypad box; the todo list's password doors item; secret until built; Q&A log
+description: COMPLETE (2026-12-06, 4.1's 1st to 9th entries, 7 sections) (2026-12-06, for 4.1): code locked doors, a kind of real door beside key locked ones, opened by typing a code from a small paper into a timed keypad box; the todo list's password doors item; secret until built; Q&A log
 metadata:
   type: project
 ---
@@ -159,3 +159,4 @@ Dev: "agreed". Settled.
 Q16 (2026-12-06): Practice hints? Claude recommended: the key locked lines as today with "real door" changed to "key locked door"; a code locked door appearing, "A code locked door has appeared. Read your small paper for its code, then use the paper near the door and type the code."; its crash, "You crashed into a code locked door. Read your small paper for its code, then use the paper near the door and type the code before time runs out."; the paper, "A small paper has appeared" plus the lane wording and ". Move into its lane and use a hand to grab it."; mixed doors gets all of them; a missed or broken paper restarts the hints like a missed key.
 Dev: "agreed". Settled. That closes the design questions; the sections and proposed changelog entries are above.
 
+Section 7 COMPLETE (2026-12-06): the dev approved the 9 proposed entries ("those work."), written as the 4.1 block, "New in 4.1." on top, newest first (modes.ini values, the dial, statistics and achievements, the free run console order, the practice demo fix, helpers and autopilot, the free run choice, practice, then code locked doors at the bottom), 9 of 10; build/version.txt 4.1; the todo item moved to finished, first; quick start's real door line covers keys and small papers. The readme needed nothing. Code locked doors is complete.

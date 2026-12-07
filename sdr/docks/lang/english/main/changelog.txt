@@ -1,3 +1,13 @@
+New in 4.1.
+Added code locked door values to modes.ini, where you can change how often they come, how long their codes are and how long you get to type them.
+Added a dial to a code locked door's keypad for controllers, turned with up and down and entered with the A button, which doubles the keypad's time once you use it.
+Added door codes entered and door codes failed to your statistics, along with 4 achievements for code locked doors.
+Made it so modify practice hints now comes right after modify heartbeat in the free run console's settings tab.
+Fixed a bug where a practice demo of real doors ended as soon as its last door opened, before the door had carried you through and closed behind you.
+Made it so the door helpers, the item helpers, the master helpers and the autopilot now handle code locked doors and small papers too.
+Added a choice of key locked, code locked or either when you add real doors in a free run.
+Added real doors, code locked to practice runs, renamed real doors to real doors, key locked, and made mixed doors and mixed obstacles bring code locked doors too.
+Added code locked doors, real doors that open with a code instead of a key, which you read from a small paper found before the door and then type into the door's keypad before your time runs out.
 New in 4.0.
 Made it so each door theme now keeps its own sounds in a main folder inside it, which matters if you add your own door sounds.
 Added a bonus rounds section to modes.ini, where you can change how often they come, how long they last and how often items come in them.
