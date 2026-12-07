@@ -1,6 +1,6 @@
 ---
 name: project_pipe_hold_cues_plan
-description: SETTLED, 3 sections, not built (2026-12-07, for 4.2): the hold loop's volume falling with good turns and rising with waiting and slips, and the screw sounds' pitch climbing in cents with good turns and dropping on slips; follows the pipe touches; Q&A log
+description: SETTLED, 5 sections (1 to 4 built and passed), in progress (2026-12-07, for 4.2): the hold loop's volume falling with good turns and rising with waiting and slips, and the screw sounds' pitch climbing in cents with good turns and dropping on slips; follows the pipe touches; Q&A log
 metadata:
   type: project
 ---
@@ -55,7 +55,9 @@ The pipe helper, the autopilot and practice sound the same. All six values in [p
 Sections:
 1. The hold's volume.
 2. The screw pitch.
-3. Docks: pipes.txt, game_values.txt's six values, and the two entries, 4.2's 8th and 9th: "Made it so a pipe's holding sound now gets quieter with each good turn, and louder the longer you wait or when the wrench slips, with values in modes.ini to change how much." and "Made it so a pipe's screw sounds now rise in pitch as you tighten it and drop when the wrench slips, with values in modes.ini to change how much."
+3. The crossfade on an early grab (added 2026-12-07): the leak fading out and the hold fading in over the walk from the grab to the step before the pipe, the leak stopping there; the entry "Made it so grabbing a pipe's wrench early now fades its leak out as its holding sound fades in while you walk up to it.", 4.2's 10th.
+4. The seesaw at the pipe (added 2026-12-07): the leak playing on under the hold, mirroring it, -20 dB at full hold up to 0 dB at the hold's floor; folded into the hold's entry.
+5. Docks (the gush and trickle picture in pipes.txt): pipes.txt, game_values.txt's six values, and the two entries, 4.2's 8th and 9th: "Made it so a pipe's holding sound now gets quieter with each good turn, and louder the longer you wait or when the wrench slips, with values in modes.ini to change how much." and "Made it so a pipe's screw sounds now rise in pitch as you tighten it and drop when the wrench slips, with values in modes.ini to change how much."
 
 ## Build notes
 
@@ -64,3 +66,19 @@ The dev, before testing: "There's one think I forgot to mention. The main loop.o
 Section 1 tests: 1 of 2 (the leak stops at the grab, the hold fades with good turns) PASSED, with: "lower the step size to 4, not 5." pipe_hold_step is now 4 (tuning.nvgt and modes.ini), so the hold reaches its -40 floor after 10 good quarter turns, 2 after the screw pitch's 400 cent cap at 8.
 The dev, told the floor would then come 2 quarter turns after the pitch cap: "Actually, revert that." pipe_hold_step is back to 5, so both finish after 8 good quarter turns.
 2 of 2 (the hold swells to full at a burst, jumps on a slip, cooldown presses ignored, good turns bring it back down) PASSED. Section 1 COMPLETE.
+
+Section 2 BUILT (2026-12-07, not yet tested): pipe_screw_pitch_step 50, pipe_screw_pitch_cap 400, pipe_screw_pitch_drop 100 (tuning.nvgt, [pipes] in modes.nvgt and modes.ini). pipe.nvgt: screw_cents (reset to 0 in start_screw()), raised by the step on each good quarter turn before its screw plays (so the 8th reaches the cap), lowered by the drop on a slip, never below 0; the screw plays through play_stationary_extended() at pipe_screw_pitch(), 100 times 2 to the power of cents / 1200, as the pass sound's.
+The dev, testing: "the 50 cent jump is too big. Please lower it to 25cents." pipe_screw_pitch_step is now 25 (tuning.nvgt and modes.ini), so the 400 cent cap comes after 16 good quarter turns, 4 full turns, while the hold reaches its floor after 8.
+The drop, then 4 quarter turns' worth: Claude recommended 50 cents, 2 quarter turns' worth, about what a slip's lost partial turn costs. Dev: "I like that, 50". pipe_screw_pitch_drop is now 50 (tuning.nvgt and modes.ini).
+Section 2 tests: 1 of 2 (the screws climb with good turns, each pipe starting at normal) PASSED.
+The dev then: "A small suggestion for the dock section. related to pipes. You know how you can grab it early, and you end up walking to it? I was thinking that the pipe's main loop sound will still play, but slowly fade out as the hold loop sound comes in. I mean the volume of that getting louder. Is this possible to do somehow? The main loop would stop completely if you are at the pipe." Under discussion.
+Claude proposed the crossfade (both ends at -20 dB, measured from the grab to the step before the pipe, straight to the hold on a grab at that step) as its own section with a 10th 4.2 entry; dev: "That would be for section 3 right? then the dock at section 4". Yes: section 3, docks section 4. The -20 dB ends still to confirm.
+Section 2 tests: 2 of 2 (a slip drops the screws 50 cents, never below normal) PASSED. Section 2 COMPLETE.
+
+Section 3 (2026-12-07): the ends: Claude recommended -20 dB for both, as pipe_hold_start and pipe_leak_end (-100 to 0) in [pipes]; dev: "yes". BUILT (not yet tested): pipe.grab_x; an early grab (before the step that holds you) starts the hold at pipe_hold_start and leaves the leak playing; pipe_crossfade() from pipe_loop_sounds() every frame, for a grabbed pipe not yet being screwed: the share of the walk from grab_x to the step before the pipe, smoothed by steptimer within a step, takes the hold from pipe_hold_start to 0 (update_sound_start_values()) and the leak's start_volume from 0 to pipe_leak_end, applied with its distance fade kept (update_sound_positioning_values()); start_screw() stops the leak and sets the hold to 0, replacing section 1's stop at the grab; a grab on that step goes straight to start_screw() at 0 dB.
+Section 3 tests: PASSED (the dev tested the crossfade: "Passed."). Section 3 COMPLETE.
+The dev then: "Another useful thing. The main loop sound should start to come back if the hold loop goes quieter, and then come back down if it goes back up. Hope this makes sence. I find this extremly useful for if the hold loop goes too quiet, or barely audible". Under discussion.
+Claude proposed a seesaw at the pipe: the leak kept playing, at pipe_leak_end (-20) while the hold is at 0 dB, rising to 0 dB as the hold reaches its floor, a straight mirror; as section 4, the docks section 5; folded into the hold's entry, not a new one. Dev: "Yes. picture this. The hold loop is basicly the full on big flood, while the main loop is a small leak ... How would you put this in real life turms?" Claude: a loose fitting under pressure, the leak a trickle at the joint, the hold the gush around your hands, each good turn choking the gush back to the trickle, waiting or a slip a surge, tight sealing both, a burst the fitting giving way; offered it for the docs ("a gush of water while you hold the wrench, easing back to a trickle as you tighten it"). Dev: "yes". Settled: section 4 the seesaw, section 5 the docks with that picture, the hold's entry gaining the leak coming back.
+Section 4 BUILT (2026-12-07, not yet tested): start_screw() no longer stops the leak, setting it to pipe_leak_end under the hold at 0; pipe_hold_volume() mirrors it each frame, pipe_leak_end times (1 - hold / pipe_hold_floor); set_pipe_leak_volume() (its distance fade kept and applied at once, only on a 0.1 dB change) serves this and pipe_crossfade(); both stop together as the pipe goes tight or bursts (stop_pipe_loop()).
+Section 4 tests: PASSED ("Passed."). Section 4 COMPLETE.
+The dev then: "One more thing. The backround main loop sound should increase in pitch while you are working. Use the same method as the screw pitch if possible." Under discussion; section 4 to be committed first.

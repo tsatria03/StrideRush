@@ -1,6 +1,6 @@
 /* Pipes: a belt-wide leak you screw back in with a wrench. Sounds from game/environments/<env>/traps/pipes/general/<theme>:
 spawn (one of spawn1 and spawn2) as it appears, its leak loop as you near it, grab as you take the wrench, then hold looping
-in place of the leak while you have it, until the pipe is tight, bursts or passes, a screw at random for each good turn, a spray at random when the wrench slips, hit when it bursts, and place once it's
+over the leak while you have it, the two mirroring each other, until the pipe is tight, bursts or passes, a screw at random for each good turn, a spray at random when the wrench slips, hit when it bursts, and place once it's
 tight. Its layered countdown (traps/pipes/countdown) runs up to the pipe until you grab.
 - Grabbing: a hand press, either hand, in its hand window (hand_window_start()) takes the wrench. You run on to the step
   before the pipe, where the belt holds you (step_check() waits while screwing).
@@ -132,10 +132,9 @@ if (me.x > pp.x + spawn_distance()) remove_pipe(i);
 void start_screw(pipe@ pp)
 {
 cancel_movement(); // off the ground or crouched, you're at the pipe now
-// The hold takes over: the leak stops, and the hold is at full volume.
-if (pp.loopslot > -1) pipepool.destroy_sound(pp.loopslot);
-pp.loopslot = -1;
+// The hold takes over at full volume, and the leak plays on under it at pipe_leak_end (pipe_hold_volume()).
 if (pp.holdslot > -1) pipepool.update_sound_start_values(pp.holdslot, 0, 0, 100);
+set_pipe_leak_volume(pp, pipe_leak_end);
 screwing = true;
 @screw_pipe = pp;
 screw_turns = 0;
@@ -302,8 +301,20 @@ if (waited < 0) waited = 0;
 if (waited > 1) waited = 1;
 float vol = float(hold_level * (1 - waited));
 float now = pipepool.items[screw_pipe.holdslot].start_volume;
-if (vol - now < 0.1 and now - vol < 0.1) return;
-pipepool.update_sound_start_values(screw_pipe.holdslot, 0, vol, 100);
+if (vol - now >= 0.1 or now - vol >= 0.1) pipepool.update_sound_start_values(screw_pipe.holdslot, 0, vol, 100);
+/* The leak mirrors it: at pipe_leak_end while the hold is at full volume, rising to 0 dB as the hold reaches its floor,
+so the pipe never goes quiet as the gush eases back to a trickle. */
+float leak = pipe_hold_floor < 0 ? float(pipe_leak_end * (1 - vol / pipe_hold_floor)) : float(pipe_leak_end);
+set_pipe_leak_volume(screw_pipe, leak);
+}
+// The leak's own volume, its distance fade kept and applied at once, only when it moves 0.1 dB or more.
+void set_pipe_leak_volume(pipe@ pp, float leak)
+{
+if (pp.loopslot < 0 or pp.loopslot >= int(pipepool.items.length())) return;
+float now = pipepool.items[pp.loopslot].start_volume;
+if (leak - now < 0.1 and now - leak < 0.1) return;
+pipepool.items[pp.loopslot].start_volume = leak;
+pipepool.update_sound_positioning_values(pp.loopslot, -1, pipepool.items[pp.loopslot].volume_step, true);
 }
 /* Every frame: each leak loop fades at the belt's rate divided by pipe_loop_reach, as a mover's does (mover_volume_step(),
 decpool.nvgt), so the leak is heard sooner and stronger as you near it; set every frame, since retune_belt_falloff()
@@ -318,8 +329,8 @@ pipe_crossfade(pipes[i]);
 }
 }
 /* A pipe grabbed early, while you walk up to it: the share of the walk from grab_x to the step before the pipe, smoothed
-between steps by the step timer, takes the hold from pipe_hold_start up to 0 dB and the leak down to pipe_leak_end.
-start_screw() stops the leak as you arrive. */
+between steps by the step timer, takes the hold from pipe_hold_start up to 0 dB and the leak down to pipe_leak_end,
+where it stays under the hold as you arrive (start_screw()), mirroring it from then on (pipe_hold_volume()). */
 void pipe_crossfade(pipe@ pp)
 {
 if (!pp.grabbed or pp.spent or (screwing and screw_pipe is pp)) return;
@@ -336,16 +347,7 @@ float hold = float(pipe_hold_start * (1 - done));
 float now = pipepool.items[pp.holdslot].start_volume;
 if (hold - now >= 0.1 or now - hold >= 0.1) pipepool.update_sound_start_values(pp.holdslot, 0, hold, 100);
 }
-if (pp.loopslot > -1 and pp.loopslot < int(pipepool.items.length()))
-{
-float leak = float(pipe_leak_end * done);
-float now = pipepool.items[pp.loopslot].start_volume;
-if (leak - now >= 0.1 or now - leak >= 0.1)
-{
-pipepool.items[pp.loopslot].start_volume = leak;
-pipepool.update_sound_positioning_values(pp.loopslot, -1, pipepool.items[pp.loopslot].volume_step, true); // its distance fade kept, applied at once
-}
-}
+set_pipe_leak_volume(pp, float(pipe_leak_end * done));
 }
 /* One leak loop's fade, applied to its volume at once: only when it differs (as it starts, and after a speed change
 resets it), since a fade set without applying it would only be heard at the next step's listener move, a sudden jump. */

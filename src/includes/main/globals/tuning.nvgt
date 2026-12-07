@@ -139,7 +139,8 @@ int pipe_hold_step = 5;
 int pipe_hold_floor = -40;
 int pipe_hold_slip = 5;
 /* Grabbing a pipe's wrench early, before the step that holds you (pipe.nvgt): as you walk up, the hold rises from
-pipe_hold_start to 0 dB and the leak falls to pipe_leak_end, stopping as you reach the pipe. */
+pipe_hold_start to 0 dB and the leak falls to pipe_leak_end. At the pipe the leak mirrors the hold, at pipe_leak_end
+while the hold is at 0 dB and back up to 0 dB as the hold reaches its floor. */
 int pipe_hold_start = -20;
 int pipe_leak_end = -20;
 /* The screw sounds' pitch at a pipe (pipe.nvgt), in cents above normal, as the obstacle pass sound's: each good quarter
