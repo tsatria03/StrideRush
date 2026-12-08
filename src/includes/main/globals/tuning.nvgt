@@ -256,6 +256,7 @@ int bonus_round_chance = 25;
 int bonus_roll_time = 50000;
 int bonus_round_time = 30000;
 int bonus_item_gap = 1000;
+int bonus_all_items_percent = 50; // the chance a round brings every kind of item instead of one kind (bonus.nvgt)
 const string[] timed_pass_stats = {"hazards_jumped", "spikes_jumped", "mines_jumped", "projectiles_ducked", "force_fields_switched_off", "animals_scared", "insects_killed", "barriers_dodged", "winds_dodged", "walls_broken", "real_walls_climbed", "fake_doors_broken", "real_doors_opened", "floor_breakers_repaired", "pipes_fixed", "vehicles_destroyed", "vehicles_dodged", "aircrafts_destroyed", "aircrafts_dodged"};
 
 // Each spike swings on its own rhythm: a random swing time between these, picked when it appears.

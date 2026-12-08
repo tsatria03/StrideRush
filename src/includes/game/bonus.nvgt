@@ -2,8 +2,8 @@
 grab as many as you can by hand. After each real door you get through there's a bonus_round_chance percent chance of one;
 once no real door is left to come, the same chance is rolled every bonus_roll_time instead. It waits until you're on
 the ground and free (no door, ladder, floor breaker, pipe or slide holding you, and no key, paper or real door ahead), then: bonusget and its line in the misc
-buffer, the belt cleared, the speed at the level's top with the speed-ups paused, and one item every bonus_item_gap in a
-random lane. At the end: bonuspass and how many of the items that came you collected, the belt cleared again and spawning
+buffer, the belt cleared, the speed at the level's top with the speed-ups paused, and one item of the round's kind
+(roll_bonus_kind()) every bonus_item_gap in a random lane. At the end: bonuspass and how many of the items that came you collected, the belt cleared again and spawning
 starting fresh from you at your old speed, so nothing is waiting right at the end. Never in practice, timed or free runs. */
 bool bonus_active = false;
 bool bonus_due = false; // a roll came up: the round starts as soon as you're free
@@ -13,6 +13,10 @@ double bonus_next_roll_at = -1; // on runtimer, once no real door is left to com
 int bonus_items_came = 0;
 int bonus_items_got = 0;
 int bonus_saved_step_time = 0; // the speed to go back to
+/* The round's kind, rolled as it starts: "all" for every kind bonus_item_kinds() gives, or one of them, such as
+"ammo_packs". bonus_forced_kind, when not "", is used instead of the roll (a debug choice or the free run console). */
+string bonus_kind = "all";
+string bonus_forced_kind = "";
 /* DEBUG OPTION: 1 for "bonus rounds", 2 for "bonus rounds, spread", 0 otherwise (set_spawn_only(), spawner.nvgt). Either
 lets a debug run have rounds, and every roll comes up; the first only has rounds, each bonus_debug_gap after the last. */
 int bonus_debug = 0;
@@ -133,9 +137,46 @@ if (item_kind_available(all[i])) kinds.insert_last(all[i]);
 }
 return kinds;
 }
-void bonus_place_item()
+/* The round's kind: the forced one if the run allows it, otherwise all items at bonus_all_items_percent, or else one of
+the allowed kinds, evenly. */
+string roll_bonus_kind()
 {
 string[] kinds = bonus_item_kinds();
+if (bonus_forced_kind == "all" or (bonus_forced_kind != "" and kinds.find(bonus_forced_kind) >= 0)) return bonus_forced_kind;
+if (kinds.length() == 0 or random(1, 100) <= bonus_all_items_percent) return "all";
+return kinds[random(0, kinds.length() - 1)];
+}
+// "Bonus round! Collect as many ammo packs as you can in 30 seconds!", each kind whole, for translation.
+string bonus_start_line(int seconds)
+{
+if (bonus_kind == "ammo_packs") return "Bonus round! Collect as many ammo packs as you can in " + seconds + " seconds!";
+if (bonus_kind == "gold_packs") return "Bonus round! Collect as many gold packs as you can in " + seconds + " seconds!";
+if (bonus_kind == "steel_shields") return "Bonus round! Collect as many steel shields as you can in " + seconds + " seconds!";
+if (bonus_kind == "life_capsules") return "Bonus round! Collect as many life capsules as you can in " + seconds + " seconds!";
+if (bonus_kind == "health_potions") return "Bonus round! Collect as many health potions as you can in " + seconds + " seconds!";
+if (bonus_kind == "hand_teleporters") return "Bonus round! Collect as many hand teleporters as you can in " + seconds + " seconds!";
+return "Bonus round! Collect as many items as you can in " + seconds + " seconds!";
+}
+/* "Bonus round over! You collected 18 ammo packs!", the singular for 1, or on a perfect round, "You collected every ammo
+pack!" Each kind whole, for translation. */
+string bonus_end_line()
+{
+int got = bonus_items_got;
+bool every = bonus_items_came > 0 and got >= bonus_items_came;
+if (bonus_kind == "ammo_packs") return every ? "Bonus round over! You collected every ammo pack!" : "Bonus round over! You collected " + got + (got == 1 ? " ammo pack!" : " ammo packs!");
+if (bonus_kind == "gold_packs") return every ? "Bonus round over! You collected every gold pack!" : "Bonus round over! You collected " + got + (got == 1 ? " gold pack!" : " gold packs!");
+if (bonus_kind == "steel_shields") return every ? "Bonus round over! You collected every steel shield!" : "Bonus round over! You collected " + got + (got == 1 ? " steel shield!" : " steel shields!");
+if (bonus_kind == "life_capsules") return every ? "Bonus round over! You collected every life capsule!" : "Bonus round over! You collected " + got + (got == 1 ? " life capsule!" : " life capsules!");
+if (bonus_kind == "health_potions") return every ? "Bonus round over! You collected every health potion!" : "Bonus round over! You collected " + got + (got == 1 ? " health potion!" : " health potions!");
+if (bonus_kind == "hand_teleporters") return every ? "Bonus round over! You collected every hand teleporter!" : "Bonus round over! You collected " + got + (got == 1 ? " hand teleporter!" : " hand teleporters!");
+return every ? "Bonus round over! You collected every item!" : "Bonus round over! You collected " + got + (got == 1 ? " item!" : " items!");
+}
+
+void bonus_place_item()
+{
+string[] kinds;
+if (bonus_kind == "all") kinds = bonus_item_kinds();
+else kinds.insert_last(bonus_kind);
 if (kinds.length() == 0) return;
 int countdown = countdown_steps();
 spawn_item(kinds[random(0, kinds.length() - 1)], me.x + spawn_distance() + countdown, countdown, random(lane_left, lane_right));
@@ -147,6 +188,7 @@ bonus_due = false;
 bonus_active = true;
 bonus_items_came = 0;
 bonus_items_got = 0;
+bonus_kind = roll_bonus_kind();
 bonus_clear_belt();
 bonus_saved_step_time = step_time;
 step_time = run_top_step_time();
@@ -154,7 +196,7 @@ bonus_end_at = runtimer.elapsed + bonus_round_time;
 bonus_next_item_at = runtimer.elapsed;
 p.play_stationary(get_pack_sound("main/misc/global/*bonusget*"), false);
 int seconds = int(round(bonus_round_time / 1000.0, 0));
-speak_buffer("Bonus round! Collect as many items as you can in " + seconds + " seconds!", "misc"); // two sentences, by the dev's choice
+speak_buffer(bonus_start_line(seconds), "misc"); // two sentences, by the dev's choice
 }
 void end_bonus_round()
 {
@@ -172,7 +214,7 @@ if (bonus_items_got > 0) stat_add("bonus_items_collected", bonus_items_got);
 stat_highest("bonus_best_round", bonus_items_got);
 if (bonus_items_came > 0 and bonus_items_got >= bonus_items_came) stat_add("bonus_perfect_rounds");
 p.play_stationary(get_pack_sound("main/misc/global/*bonuspass*"), false);
-speak_buffer("Bonus round over! You collected " + bonus_items_got + " of " + bonus_items_came + (bonus_items_came == 1 ? " item!" : " items!"), "misc");
+speak_buffer(bonus_end_line(), "misc");
 }
 /* Clears the belt for a round's start or end. A round only starts with nothing for a real door ahead (bonus_free()), so
 the marks stay as they are, and the lock queue is kept: a key or paper you hold still has its door coming, with the same

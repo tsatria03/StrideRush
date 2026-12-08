@@ -8,9 +8,34 @@ This weapon's reserve is already full.=This weapon's reserve is already full.
 You got * rounds of ammo.=You got $1 rounds of ammo.
 
 // Bonus
+Bonus round! Collect as many ammo packs as you can in * seconds!=Bonus round! Collect as many ammo packs as you can in $1 seconds!
+Bonus round! Collect as many gold packs as you can in * seconds!=Bonus round! Collect as many gold packs as you can in $1 seconds!
+Bonus round! Collect as many steel shields as you can in * seconds!=Bonus round! Collect as many steel shields as you can in $1 seconds!
+Bonus round! Collect as many life capsules as you can in * seconds!=Bonus round! Collect as many life capsules as you can in $1 seconds!
+Bonus round! Collect as many health potions as you can in * seconds!=Bonus round! Collect as many health potions as you can in $1 seconds!
+Bonus round! Collect as many hand teleporters as you can in * seconds!=Bonus round! Collect as many hand teleporters as you can in $1 seconds!
 Bonus round! Collect as many items as you can in * seconds!=Bonus round! Collect as many items as you can in $1 seconds!
-Bonus round over! You collected * of * item!=Bonus round over! You collected $1 of $2 item!
-Bonus round over! You collected * of * items!=Bonus round over! You collected $1 of $2 items!
+Bonus round over! You collected every ammo pack!=Bonus round over! You collected every ammo pack!
+Bonus round over! You collected * ammo pack!=Bonus round over! You collected $1 ammo pack!
+Bonus round over! You collected * ammo packs!=Bonus round over! You collected $1 ammo packs!
+Bonus round over! You collected every gold pack!=Bonus round over! You collected every gold pack!
+Bonus round over! You collected * gold pack!=Bonus round over! You collected $1 gold pack!
+Bonus round over! You collected * gold packs!=Bonus round over! You collected $1 gold packs!
+Bonus round over! You collected every steel shield!=Bonus round over! You collected every steel shield!
+Bonus round over! You collected * steel shield!=Bonus round over! You collected $1 steel shield!
+Bonus round over! You collected * steel shields!=Bonus round over! You collected $1 steel shields!
+Bonus round over! You collected every life capsule!=Bonus round over! You collected every life capsule!
+Bonus round over! You collected * life capsule!=Bonus round over! You collected $1 life capsule!
+Bonus round over! You collected * life capsules!=Bonus round over! You collected $1 life capsules!
+Bonus round over! You collected every health potion!=Bonus round over! You collected every health potion!
+Bonus round over! You collected * health potion!=Bonus round over! You collected $1 health potion!
+Bonus round over! You collected * health potions!=Bonus round over! You collected $1 health potions!
+Bonus round over! You collected every hand teleporter!=Bonus round over! You collected every hand teleporter!
+Bonus round over! You collected * hand teleporter!=Bonus round over! You collected $1 hand teleporter!
+Bonus round over! You collected * hand teleporters!=Bonus round over! You collected $1 hand teleporters!
+Bonus round over! You collected every item!=Bonus round over! You collected every item!
+Bonus round over! You collected * item!=Bonus round over! You collected $1 item!
+Bonus round over! You collected * items!=Bonus round over! You collected $1 items!
 
 // Life capsules
 Gained * life.=Gained $1 life.
