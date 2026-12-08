@@ -451,9 +451,19 @@ if (slides_debug) spawn_only = "all";
 // And "trampolines", the full game with a pad about every other spawn (trampoline.nvgt).
 trampolines_debug = only_type == "trampolines";
 if (trampolines_debug) spawn_only = "all";
-/* And the bonus rounds (bonus.nvgt): "bonus rounds" an empty belt with a round every bonus_debug_gap, "bonus rounds,
-spread" the full game with a round after every real door and roll. */
-bonus_debug = only_type == "bonus_rounds" ? 1 : (only_type == "bonus_rounds_spread" ? 2 : 0);
+/* And the bonus rounds (bonus.nvgt), each of a kind: a plain choice an empty belt with a round every bonus_debug_gap, a
+spread one the full game with a round after every real door and roll; the kind goes to bonus_forced_kind. */
+bonus_debug = 0;
+bonus_forced_kind = "";
+if (only_type.find("bonus_rounds_") == 0)
+{
+// "bonus_rounds_<kind>" or "bonus_rounds_<kind>_spread": the kind is all, a bonus item kind, or random (rolled as in the real game).
+string kind = only_type.substr(13);
+bool spread = kind.length() > 7 and kind.substr(kind.length() - 7) == "_spread";
+if (spread) kind = kind.substr(0, kind.length() - 7);
+bonus_debug = spread ? 2 : 1;
+if (kind != "random") bonus_forced_kind = kind;
+}
 if (bonus_debug == 1) spawn_only = "nothing";
 else if (bonus_debug == 2) spawn_only = "all";
 /* Keys for practice's doors and mixed obstacles, the debug real doors choices, and a free run's items come one at a time

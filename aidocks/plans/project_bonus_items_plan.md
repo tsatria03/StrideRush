@@ -47,3 +47,8 @@ Test 3 (a round with some missed ends with just the count): PASSED. The dev: "TH
 Q8 (Claude): the third entry: "Made it so a bonus round now ends by saying how many items you collected, or that you collected every one, instead of how many of them came." A8 (dev): "yes". Section 4 writes all three unchanged.
 Test value (to undo): modes.ini bonus_item_gap=10000 (shipped 1000), so a round brings 3 items, for a perfect round.
 Test 4 (3 items a round, all collected: the every line): PASSED. bonus_item_gap back to 1000. SECTION 1 COMPLETE with the ending change (2026-12-08).
+
+Section 2 BUILT (2026-12-08): menu.nvgt adds the 16 choices from bonus_kind_ids ("bonus rounds, <kind>" and "bonus rounds, <kind> spread", ids bonus_rounds_<kind>[_spread], all items as "all"), and after the menu's sort moves the two random ones after the last bonus choice (steel shields); set_spawn_only() (spawner.nvgt) reads the kind and layout: bonus_debug 1 or 2 as before, bonus_forced_kind the kind (none for random). The old ids bonus_rounds and bonus_rounds_spread are gone, so a saved debug setup on them falls back to the list's default.
+Test 1 (the 16 choices in order, random last; hand teleporters forced every round): PASSED.
+Test 2 (all items spread: the full game, a round after every real door, all items, the run carrying on after): PASSED.
+Test 3 (random: about half all items, the rest single kinds, varying): PASSED. SECTION 2 COMPLETE (2026-12-08). The dev asked whether the real game uses the random method: yes, an endless run's rounds always roll (bonus_forced_kind is reset to none by set_spawn_only() at every run's start).
