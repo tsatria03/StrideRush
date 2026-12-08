@@ -1,0 +1,40 @@
+---
+name: project_hide_locked_items_plan
+description: SETTLED (2026-12-08), not built: a settings option to hide menu items you haven't unlocked yet, the todo list's first item, modeled on the dev's CookieCraze show locked items setting; Q&A log
+metadata:
+  type: project
+---
+
+# Hide locked items plan
+
+The todo item: "Add an option to the settings menu that hides menu items you haven't unlocked yet." The dev (2026-12-08): "We need to talk about hiding locked items, as I need you to look at my other game for this." (CookieCraze, read only; never named in code, [[feedback_no_game_names_in_code]].)
+
+## The reference (CookieCraze, read 2026-12-08)
+
+- One checkbox in its game settings, "Enable showing locked items and menus in the shop list." (show_locked_shops in dec.nvgt, saved with the settings), on by default so nothing changes until a player turns it off.
+- In its shop menus (menu.nvgt), a locked category or item reads "<name>. Unlocked at rank X." and choosing it plays an error sound and a dialog saying what it needs. With the setting off, the locked entry is skipped entirely (a continue before add_item), so the menu only lists what's open. It started with the bundle and singles shops and was later extended to the ticket shop.
+- Separately, data files give each shop entry and each achievement a hidden flag, which hides it until unlocked whatever the setting; the setting itself never touches achievements.
+
+## Stride Rush today
+
+Locked items show in menu.nvgt's mode menu (endless, timed, free), steps menu (rhythmic), hardcore choice, difficulty menu and practice menu, each "<name>. Unlocked ..." with a dialog on choosing it that keeps focus there; the difficulty and practice menus' intros count them ("3 of 5 unlocked"). The achievements menu shows "<name>, locked". The player shop has no locked entries. See [[project_todo_findings]] item 1.
+
+## Q&A log
+
+Q1 (Claude, 2026-12-08): which menus does the option cover? The five with locked choices (modes, steps, hardcore, difficulty, practice), leaving achievements out (recommended, as CookieCraze does), or all six.
+A1 (dev): "I'd say the 5 menus, but as for achievements, do they have any flags in the file? Or no." So the option covers the five menus. Claude checked: no. Each of the 225 achievements in sdr/data/config/game/achievements.ini has only stat, threshold, scope, name, description and hint (read in achievements.nvgt); nothing hides one.
+Q2 (Claude): should this plan also add a hidden field to achievements.ini (CookieCraze's hidden flag)? No, keep to the menu option (recommended), or yes. A2 (dev): "For hidden achievements, add that to the todo list for later." Added to the todo list's unfinished section: "Add a way to hide an achievement from the achievements menu until you unlock it, set for each one in the achievements file." Not part of this plan.
+Q3 (Claude): with locked items hidden, what does the difficulty and practice menus' count say? Keep counting everything, "3 of 5 unlocked" (recommended), or count only what's shown (and drop it). A3 (dev): "I'd say it will be hidden, but still says x of x unlocked for example." So the intro counts stay as they are, over every choice; only the list is shorter.
+Q4 (Claude): the steps and survival menus have two choices each; with the locked one hidden only one is left. Skip the menu and go on with the only choice, classic steps or standard, with back from the next menu stepping past it too (recommended), or still show it with one choice? A4 (dev): "I recommend skip showing the menu for no reason." So a menu left with one choice is skipped, and back from the menu after it steps back past it.
+Q5 (Claude): the checkbox: "Show locked items in menus", the Menu tab after "Show export options in menus", from the main menu only (in the if (!ingame) block, like clear, copy and export), on by default and on again after a settings reset. A5 (dev): "Yes, put it after the export checkbox".
+
+Q6 (dev, on the proposed sections and entry): "Do you think if the diff level menu has only one option, it should skip that too, and start running?" Claude: yes, the difficulty menu is a how-to-play setting like steps and survival, so with only easy open the run starts as soon as you choose endless or timed (easy, classic, standard); but the mode and practice menus always show, since they say what you're about to play (a new player would otherwise land in practice, or on the speed menu, unseen). A6 (dev): "yes". So: steps, survival and difficulty are skipped when only one choice is open; mode and practice always show.
+
+## Sections (proposed 2026-12-08)
+
+Section 1, the setting: show_locked_items (dec.nvgt, true), saved and loaded in savefuncts.nvgt, reset to true, and the checkbox in settings_menu.nvgt after export. Nothing reads it yet.
+
+Section 2, the menus: with it off, menu.nvgt's mode, difficulty and practice menus skip their locked items (the intro counts unchanged); the steps, survival and difficulty menus are skipped with their only choice when the rest are locked (so with only easy open, choosing endless or timed starts the run), and back steps back to the last menu actually shown; focus follows item ids, not positions, since hidden items shift them.
+
+Section 3, docks: the changelog entry, the settings document's Menu tab line, and the todo item moved to finished.
+Q7 (Claude): the changelog entry: "Added a show locked items in menus option to the menu tab of the settings menu, which you can turn off to hide the modes, difficulty levels and practice choices you haven't unlocked yet, and to skip the steps, survival or difficulty menu while it has only one choice." A7 (dev): "yes". PLAN SETTLED (2026-12-08). Section 3 uses it unchanged.
