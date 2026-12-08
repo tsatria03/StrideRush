@@ -1,4 +1,5 @@
 New in 4.3.
+Made it so item giving announcements and variant descriptions in the learn sounds menu are now on by default, and muting speech when the window is not in focus is now off by default, for new players and after you reset your settings.
 Made it so the pass sound now rises in pitch in practice runs too, as you keep getting past obstacles, starting over when a practice demo hands the run over to you.
 Made it so practice hints now come back once a practice demo hands the run over to you, along with the rhythmic steps lesson's hints and encouragement.
 Made it so the game documents no longer spell out what opens each mode, difficulty level and practice choice, only that it opens as you play, so what unlocks what stays a surprise.
