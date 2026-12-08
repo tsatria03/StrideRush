@@ -27,6 +27,6 @@ Opening one counts toward real doors opened in your statistics, each code you en
 
 Code locked doors in practice and free runs.
 
-Real doors, code locked has its own practice choice, with only code locked doors, each with its small paper just before it, and codes of 2 digits. It opens once you've opened 5 key locked doors while practicing them, and opening 5 code locked doors while practicing opens mixed doors. Mixed doors and mixed obstacles bring them too.
+Real doors, code locked has its own practice choice, with only code locked doors, each with its small paper just before it, and codes of 2 digits. It opens as you practice. Mixed doors and mixed obstacles bring them too.
 
 In a free run, add real doors from add obstacles in the console, and choose code locked or either. Either makes each door key locked or code locked at your free run's difficulty, the same share as that level. Each code locked door always brings its small paper first, then the door.

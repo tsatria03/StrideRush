@@ -21,6 +21,6 @@ Opening either kind counts toward real doors opened in your statistics, each key
 
 Key locked doors in practice and free runs.
 
-Real doors, key locked has its own practice choice, with only key locked doors, each with its key just before it, to unlock and open. It opens once you've broken 5 fake doors while practicing them, and opening 5 key locked doors while practicing opens real doors, code locked. Mixed doors brings key locked, code locked and fake doors together, so you can practice telling them apart.
+Real doors, key locked has its own practice choice, with only key locked doors, each with its key just before it, to unlock and open. It opens as you practice. Mixed doors brings key locked, code locked and fake doors together, so you can practice telling them apart.
 
 In a free run, add real doors from add obstacles in the console, and choose key locked, code locked or either. Each key locked door always brings its key first, then the door.

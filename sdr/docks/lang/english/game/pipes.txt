@@ -28,6 +28,6 @@ Fixing one counts toward pipes fixed in your statistics, every slip counts towar
 
 Pipes in practice and free runs.
 
-Pipes has two practice choices: pipes, where you turn the wrench clockwise, and pipes, reverse, where you turn it counterclockwise, as a hardcore run does. Pipes opens once you've repaired 5 floor breakers while practicing them, screwing in 5 pipes while practicing pipes opens pipes, reverse, and screwing in 5 while practicing pipes, reverse opens barriers. Only a pipe you fix without the wrench slipping counts. If a pipe's blow takes your last life in practice, the death message tells you whether the pipe burst, you turned the wrench too fast or you turned it the wrong way, and how to do better.
+Pipes has two practice choices: pipes, where you turn the wrench clockwise, and pipes, reverse, where you turn it counterclockwise, as a hardcore run does. Both open as you practice. Only a pipe you fix without the wrench slipping counts. If a pipe's blow takes your last life in practice, the death message tells you whether the pipe burst, you turned the wrench too fast or you turned it the wrong way, and how to do better.
 
 In a free run, add pipes from add obstacles in the console. With no deaths, a blow that would have taken your last life sends another pipe down the belt.
