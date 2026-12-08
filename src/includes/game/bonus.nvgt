@@ -48,10 +48,11 @@ void bonus_door_passed()
 if (!bonus_run() or bonus_active or bonus_due) return;
 if (bonus_roll()) bonus_due = true;
 }
-// No real door is left to come in this run: the marks are past the level's top speed and none is still standing ahead.
+/* No real door is left to come in this run: the marks are past the level's top speed (or no environment it can reach has
+doors) and none is still standing ahead. */
 bool bonus_doors_done()
 {
-if (next_door_mark >= run_top_step_time() and doors_available()) return false;
+if (next_door_mark >= run_top_step_time() and doors_somewhere()) return false;
 for (uint i = 0; i < doors.length(); i++)
 {
 if (@doors[i] != null and doors[i].real and !doors[i].closed) return false;

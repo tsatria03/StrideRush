@@ -12,7 +12,9 @@ then door_section_ms lower each time one is placed, until it passes min_step_tim
 every normal run; a debug run limited to one type gets none (the "real doors" debug choice spawns only them). */
 int next_door_mark = 0;
 /* One key before each real door. next_key_door is the door mark the next key belongs to, and the key
-comes once step_time reaches next_key_mark, a random point in the first half of the stretch before that door. */
+comes once step_time reaches next_key_mark, a random point in the first half of the stretch before that door. Keys and
+doors come in pairs: a key only while next_key_door is next_door_mark (its door not yet placed), a door only once its key
+is placed, so marks missed in an environment without doors catch up as key, door, key, door. */
 int next_key_door = 0;
 int next_key_mark = 0;
 // The "real doors" choice and practice's mixed doors: true while the next door still needs its key placed first.
@@ -202,8 +204,8 @@ string door = door_mark_type();
 if (door != "") return door;
 return roll_item_or_obstacle(available_obstacles());
 }
-/* The next real door's key once it's due, so it's always on the belt before its door, then the door at its speed mark.
-Empty when neither is due, or while a slide holds them back (slide.nvgt). */
+/* The next real door's key once it's due, so it's always on the belt before its door, then the door at its speed mark,
+both only where this environment has doors. Empty when neither is due, or while a slide holds them back (slide.nvgt). */
 string door_mark_type()
 {
 if (slide_holds()) return "";
@@ -213,7 +215,7 @@ next_key_door -= door_section_ms;
 set_key_mark();
 return door_item_type();
 }
-if (next_door_mark >= run_top_step_time() and step_time <= next_door_mark and doors_available())
+if (next_door_mark >= run_top_step_time() and step_time <= next_door_mark and doors_available() and (next_key_door < next_door_mark or !door_items_available())) // its key placed first
 {
 next_door_mark -= door_section_ms;
 return "real_doors";
@@ -302,10 +304,23 @@ void set_key_mark()
 {
 next_key_mark = next_key_door + door_section_ms / 2 + random(0, door_section_ms / 2);
 }
-// True when the next real door's key or paper should be placed: its door is still to come and the speed has reached its mark.
+/* True when the next real door's key or paper should be placed: its door is still to come, isn't placed yet and can be
+placed here, and the speed has reached its mark. */
 bool key_due()
 {
-return door_items_available() and next_key_door >= run_top_step_time() and step_time <= next_key_mark;
+return door_items_available() and doors_available() and next_key_door == next_door_mark and next_key_door >= run_top_step_time() and step_time <= next_key_mark;
+}
+// True when a real door can still be placed this run: here, or in an environment the run can still move to.
+bool doors_somewhere()
+{
+if (doors_available()) return true;
+if (!env_switching()) return false;
+string[] names = env_names();
+for (uint i = 0; i < names.length(); i++)
+{
+if (env_has_type(names[i], "doors")) return true;
+}
+return false;
 }
 // True when keys or small papers can come, so a real door can have what opens it.
 bool door_items_available()
@@ -419,8 +434,8 @@ next_spawn_x += span + next_gap(next_countdown);
 if (last_part == "force_fields") next_spawn_x += forcefield_knockback_tiles;
 }
 /* The six inventory items that sit in lanes; powerups stay belt-wide. In the real game, each item spawn takes a random
-lane, and item_pair_percent of the time a second item of a random kind (any of the six, keys too, since any key opens
-any real door) appears beside it in a different lane. Each item has three debug choices, like barriers: "ammo packs"
+lane, and item_pair_percent of the time a second item of a random kind (any of the six, keys too while a real door is
+still to come, since any key opens any real door) appears beside it in a different lane. Each item has three debug choices, like barriers: "ammo packs"
 puts each one in your lane, "ammo packs, random lanes" one at a time in any lane, and "ammo packs, multiple lanes" the
 real game's pairs, of that kind only. set_spawn_only() turns the choice into spawn_only (the item's own type) and
 item_lane_mode. */
@@ -492,8 +507,10 @@ return;
 string[] kinds;
 for (uint i = 0; i < item_lane_types.length(); i++)
 {
-// Only kinds that have joined the schedule, so a pair can't sneak in an ammo pack or teleporter early; keys always can.
+// Only kinds that have joined the schedule, so a pair can't sneak in an ammo pack or teleporter early.
 if (item_lane_types[i] == "gold_packs" and !gold_packs_allowed()) continue;
+// A spare key only while a real door is still to come and this environment has doors.
+if (item_lane_types[i] == "keys" and !(doors_available() and next_door_mark >= run_top_step_time())) continue;
 if (item_kind_available(item_lane_types[i]) and has_joined(item_lane_types[i])) kinds.insert_last(item_lane_types[i]);
 }
 if (kinds.length() == 0) return;
@@ -582,7 +599,13 @@ spawn_powerup(x, countdown); // ground or flight is picked in spawn_powerup()
 return;
 }
 string[] themes = get_pack_sound_folders(type_folder(type) + "*");
-if (themes.length() == 0) return;
+if (themes.length() == 0)
+{
+/* A real door picked at its mark just before a switch into an environment without doors: its mark goes back, so it comes
+once doors can again, with the key or paper already placed for it and its lock still first in the queue. */
+if (type == "real_doors" and (spawn_only == "all" or spawn_only == "real_doors_spread" or spawn_only == "real_doors_code_spread")) next_door_mark += door_section_ms;
+return;
+}
 string theme = themes[random(0, themes.length() - 1)];
 if (type == "real_doors" or type == "fake_doors")
 {
