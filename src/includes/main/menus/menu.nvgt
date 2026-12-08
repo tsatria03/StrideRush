@@ -329,10 +329,13 @@ while (level < 0)
 int step_mode = choose_steps();
 if (step_mode < 0) break;
 rhythmic_steps = step_mode == 1;
+/* A menu skipped with its only choice (show_locked_items off) is never stepped back to: escaping the menu after it
+steps back past it, to the last menu that was shown. */
 if (timed_run)
 {
 hardcore_run = false; // timed runs have no survival choice
 level = choose_difficulty();
+if (level < 0 and steps_menu_skipped()) break;
 continue;
 }
 // An endless run asks standard or hardcore next; escaping the difficulty steps back to it, escaping it to the steps.
@@ -342,7 +345,9 @@ int survival = choose_survival();
 if (survival < 0) break;
 hardcore_run = survival == 1;
 level = choose_difficulty();
+if (level < 0 and survival_menu_skipped()) break;
 }
+if (level < 0 and steps_menu_skipped()) break;
 }
 if (level < 0) continue;
 /* The real game. Set every choice here, not just once above, since escaping back from a debug option leaves
@@ -427,14 +432,15 @@ setupmenu();
 m.intro_text = "Choose the game you'd like to play.";
 if (!SCRIPT_COMPILED) m.add_item("Debug run. This mode lets you choose the speed, obstacles, footsteps, heartbeat and whether lives run out, for testing.", "debug");
 // Locked, a mode reads only its requirement; open, just its description, with no "Available.".
+// With show_locked_items off, a locked mode isn't listed at all.
 if (endless_unlocked()) m.add_item("Endless run. This mode lets you run for as long as you can survive. The belt gets faster and more obstacles join as you go, and the run ends when you run out of lives or fall into a hazard.", "endless");
-else m.add_item("Endless run. Unlocked " + endless_lock_reason(), "endless");
+else if (show_locked_items) m.add_item("Endless run. Unlocked " + endless_lock_reason(), "endless");
 // Timed run, open once medium is (timerun.nvgt).
 if (timed_mode_unlocked()) m.add_item("Timed run. This mode gives you a countdown clock: clean passes add time, hits take it away, and you win by reaching the finish line before your time runs out.", "timed");
-else m.add_item("Timed run. Unlocked " + timed_mode_lock_reason(), "timed");
+else if (show_locked_items) m.add_item("Timed run. Unlocked " + timed_mode_lock_reason(), "timed");
 // Free run, last, open once rhythmic hard is (freerun.nvgt).
 if (free_mode_unlocked()) m.add_item("Free run. This mode lets you set up a run however you like, choosing the obstacles, the speed and more, and change it at any time from the free run console, with nothing counted toward your progress.", "free");
-else m.add_item("Free run. Unlocked " + free_mode_lock_reason(), "free");
+else if (show_locked_items) m.add_item("Free run. Unlocked " + free_mode_lock_reason(), "free");
 // Practice run, last.
 m.add_item("Practice run. This mode lets you practice one kind of obstacle at a time, for as long as you like. If you die, you try again from just past what caught you, and nothing you do here counts toward your progress, apart from unlocking the next obstacle to practice.", "practice");
 m.add_item("back", "back");
@@ -468,8 +474,18 @@ reading only what opens it, as a locked mode does; choosing it then says why in 
 starts on the last pick until the game closes. Returns 0 for classic, 1 for rhythmic, or -1 for escape or back, which
 step back to the mode menu silently. */
 int last_steps = -1;
+// With show_locked_items off and rhythmic steps locked, classic is the only choice, so the steps menu is skipped.
+bool steps_menu_skipped()
+{
+return !show_locked_items and !rhythmic_steps_unlocked();
+}
 int choose_steps(bool always_open = false) // always_open: a free run's, where both are always open
 {
+if (!always_open and steps_menu_skipped())
+{
+last_steps = 0;
+return 0;
+}
 int focus = last_steps;
 while (true)
 {
@@ -497,8 +513,18 @@ return -1;
 dialog and stays on it. The cursor starts on the last pick until the game closes. Returns 0 for standard, 1 for
 hardcore, or -1 for escape or back, which step back to the steps menu silently. */
 int last_survival = -1;
+// With show_locked_items off and hardcore locked, standard is the only choice, so the survival menu is skipped.
+bool survival_menu_skipped()
+{
+return !show_locked_items and !hardcore_unlocked();
+}
 int choose_survival(bool always_open = false) // always_open: a free run's, where hardcore is always open
 {
+if (!always_open and survival_menu_skipped())
+{
+last_survival = 0;
+return 0;
+}
 int focus = last_survival;
 while (true)
 {
@@ -528,9 +554,11 @@ the menu, on that level. The pick isn't saved, but the cursor starts on the last
 and restart run and replays keep the level. Returns the level's index in difficulty_names, or -1 for escape or back,
 which step back to the mode menu silently. */
 int last_difficulty = -1;
+/* Never skipped, even with one level listed: its intro says how many levels are still to unlock (show_locked_items off
+only leaves the locked ones out). */
 int choose_difficulty()
 {
-int focus = last_difficulty;
+int focus = last_difficulty; // a level, found by its item id, since hidden levels shift the positions
 while (true)
 {
 setupmenu();
@@ -541,12 +569,15 @@ for (uint i = 0; i < difficulty_names.length(); i++)
 if (difficulty_unlocked(i)) open_levels++;
 }
 m.intro_text = "Choose a difficulty level. " + open_levels + " of " + difficulty_names.length() + " unlocked.";
+int focus_pos = -1;
 for (uint i = 0; i < difficulty_names.length(); i++)
 {
+if (!show_locked_items and !difficulty_unlocked(i)) continue; // the count above still counts it
+if (int(i) == focus) focus_pos = m.item_count;
 m.add_item(difficulty_line(i), "" + i);
 }
 m.add_item("back", "back");
-int mres = m.run(focus, false, focus >= 0); // the last pick is focused and spoken, as in the learn sounds menu
+int mres = m.run(focus_pos, false, focus_pos >= 0); // the last pick is focused and spoken, as in the learn sounds menu
 if (mres < 0 or m.selected_item_id == "back") return -1;
 int level = int(parse_int(m.selected_item_id));
 if (!difficulty_unlocked(level))
@@ -581,7 +612,7 @@ bool choose_practice(string &out practice_type, int &out practice_speed)
 {
 practice_type = "";
 practice_speed = max_step_time;
-int focus = last_practice_choice;
+int focus = last_practice_choice; // a choice, found by its item id, since hidden choices shift the positions
 while (true)
 {
 setupmenu();
@@ -593,12 +624,15 @@ if (practice_unlocked(i)) open_choices++;
 }
 m.intro_text = "Choose what to practice. " + open_choices + " of " + practice_choices.length() + " obstacles unlocked.";
 // practice_choices (practice.nvgt); each line says whether it's open or what opens it.
+int focus_pos = -1;
 for (uint i = 0; i < practice_choices.length(); i++)
 {
+if (!show_locked_items and !practice_unlocked(i)) continue; // the count above still counts it
+if (int(i) == focus) focus_pos = m.item_count;
 m.add_item(practice_line(i), practice_choices[i]);
 }
 m.add_item("back", "back");
-int mres = m.run(focus, false, focus >= 0); // back on a locked choice, it's focused and spoken
+int mres = m.run(focus_pos, false, focus_pos >= 0); // back on a locked choice, it's focused and spoken
 if (mres < 0 or m.selected_item_id == "back") return false;
 int choice = practice_choices.find(m.selected_item_id);
 if (!practice_unlocked(choice))
