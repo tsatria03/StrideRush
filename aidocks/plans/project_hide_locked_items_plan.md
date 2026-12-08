@@ -38,3 +38,7 @@ Section 2, the menus: with it off, menu.nvgt's mode, difficulty and practice men
 
 Section 3, docks: the changelog entry, the settings document's Menu tab line, and the todo item moved to finished.
 Q7 (Claude): the changelog entry: "Added a show locked items in menus option to the menu tab of the settings menu, which you can turn off to hide the modes, difficulty levels and practice choices you haven't unlocked yet, and to skip the steps, survival or difficulty menu while it has only one choice." A7 (dev): "yes". PLAN SETTLED (2026-12-08). Section 3 uses it unchanged.
+
+Section 1 BUILT (2026-12-08): dec.nvgt show_locked_items = true; savefuncts.nvgt loads and saves it; settings_menu.nvgt: new_locked, locked_box ("Show locked items in menus") after export in the main-menu-only block, read back, applied, restored and reset to true; template.lng and english.lng gain the label. Nothing reads it yet.
+Test 1 (the box after export, checked by default, unchecked and saved stays unchecked): PASSED.
+Test 2 (reset settings checks it again): PASSED. SECTION 1 COMPLETE (2026-12-08).

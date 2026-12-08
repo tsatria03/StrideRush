@@ -912,6 +912,7 @@ Enable variant descriptions in the learn sounds menu=Enable variant descriptions
 Show clear options in menus=Show clear options in menus
 Show copy options in menus=Show copy options in menus
 Show export options in menus=Show export options in menus
+Show locked items in menus=Show locked items in menus
 Enable behind pitch decrease=Enable behind pitch decrease
 Enable global HRTF support=Enable global HRTF support
 Enable global volume fading=Enable global volume fading

@@ -6,7 +6,7 @@ open something of their own (reset, the sound device, the voice, the key screens
 rebuilds the window afterwards, so the unsaved ticks are carried in locals across the rebuild. */
 void settingsmenu(bool ingame = false)
 {
-bool new_ask = ask_quit_on_escape, new_wrap = menuwrap, new_letter = first_letter, new_position = speak_menu_position, new_scroll = side_scrolling, new_fade = fademode == 1, new_behind = behind_pitch, new_hrtf = hrtf, new_loop = loop_previews, new_variants = variant_descriptions, new_clear = show_clear_options, new_copy = show_copy_options, new_export = show_export_options, new_updates = auto_check_updates, new_death_results = show_death_results, new_practice_retry = show_practice_retry, new_vibration = joystick_vibration, new_mute_audio = mute_audio_unfocused, new_mute_speech = mute_speech_unfocused, new_gives = item_give_sounds, new_pass_sounds = obstacle_pass_sounds, new_rewrite_modes = rewrite_modes_ini, new_collect = item_collect_speech, new_pause_unfocused = pause_unfocused, new_demo_options = show_demo_options;
+bool new_ask = ask_quit_on_escape, new_wrap = menuwrap, new_letter = first_letter, new_position = speak_menu_position, new_scroll = side_scrolling, new_fade = fademode == 1, new_behind = behind_pitch, new_hrtf = hrtf, new_loop = loop_previews, new_variants = variant_descriptions, new_clear = show_clear_options, new_copy = show_copy_options, new_export = show_export_options, new_locked = show_locked_items, new_updates = auto_check_updates, new_death_results = show_death_results, new_practice_retry = show_practice_retry, new_vibration = joystick_vibration, new_mute_audio = mute_audio_unfocused, new_mute_speech = mute_speech_unfocused, new_gives = item_give_sounds, new_pass_sounds = obstacle_pass_sounds, new_rewrite_modes = rewrite_modes_ini, new_collect = item_collect_speech, new_pause_unfocused = pause_unfocused, new_demo_options = show_demo_options;
 // The volume sliders, in dB from min_volume to 0, shown as 0 to 100 percent.
 int new_amb_vol = ambience_volume, new_char_vol = character_volume, new_step_vol = footstep_volume, new_mus_vol = music_volume, new_heart_vol = heartbeat_volume, new_menu_vol = menumusvolume, new_master_vol = master_volume;
 int new_gender = character_gender, new_code_fmt = code_format, new_health_fmt = health_format, new_shield_fmt = shield_format; // the door code format (paper.nvgt), then the readout formats (lives.nvgt's format_readout())
@@ -140,13 +140,15 @@ if (!ingame)
 clear_box = setform.create_checkbox("Show clear options in menus", new_clear);
 setform.assign_to_tab(clear_box, tabs, tab_menu);
 }
-int copy_box = -1, export_box = -1; // from the main menu only
+int copy_box = -1, export_box = -1, locked_box = -1; // from the main menu only
 if (!ingame)
 {
 copy_box = setform.create_checkbox("Show copy options in menus", new_copy);
 setform.assign_to_tab(copy_box, tabs, tab_menu);
 export_box = setform.create_checkbox("Show export options in menus", new_export);
 setform.assign_to_tab(export_box, tabs, tab_menu);
+locked_box = setform.create_checkbox("Show locked items in menus", new_locked); // the mode, steps, survival, difficulty and practice menus
+setform.assign_to_tab(locked_box, tabs, tab_menu);
 }
 /* The Sound tab: the behind pitch and HRTF, from F2 too; then from the main menu only volume fading, the learn sounds
 menu's looping, and the device button last. */
@@ -229,6 +231,7 @@ if (variants_box != -1) new_variants = setform.is_checked(variants_box);
 if (clear_box != -1) new_clear = setform.is_checked(clear_box);
 if (copy_box != -1) new_copy = setform.is_checked(copy_box);
 if (export_box != -1) new_export = setform.is_checked(export_box);
+if (locked_box != -1) new_locked = setform.is_checked(locked_box);
 if (updates_box != -1) new_updates = setform.is_checked(updates_box);
 if (rewrite_modes_box != -1) new_rewrite_modes = setform.is_checked(rewrite_modes_box);
 if (death_results_box != -1) new_death_results = setform.is_checked(death_results_box);
@@ -278,6 +281,7 @@ variant_descriptions = new_variants;
 show_clear_options = new_clear;
 show_copy_options = new_copy;
 show_export_options = new_export;
+show_locked_items = new_locked;
 if (!ingame) auto_check_updates = new_updates;
 if (!ingame) rewrite_modes_ini = new_rewrite_modes;
 show_death_results = new_death_results;
@@ -332,6 +336,7 @@ new_variants = variant_descriptions;
 new_clear = show_clear_options;
 new_copy = show_copy_options;
 new_export = show_export_options;
+new_locked = show_locked_items;
 new_updates = auto_check_updates;
 new_rewrite_modes = rewrite_modes_ini;
 new_death_results = show_death_results;
@@ -447,6 +452,7 @@ variant_descriptions = false;
 show_clear_options = false;
 show_copy_options = false;
 show_export_options = false;
+show_locked_items = true; // on by default
 auto_check_updates = true; // on by default
 rewrite_modes_ini = true;
 for (uint i = 0; i < buffers.length(); i++) buffers[i].muted = false; // every buffer unmuted, saved below
