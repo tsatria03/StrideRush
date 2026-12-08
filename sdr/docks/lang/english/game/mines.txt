@@ -18,6 +18,6 @@ Jumping over one counts toward mines jumped in your statistics, and stepping ont
 
 Mines in practice and free runs.
 
-Mines has its own practice choice. It opens once you've jumped over 5 spikes while practicing them, and jumping over 5 mines while practicing opens projectiles.
+Mines has its own practice choice, which opens as you practice.
 
 In a free run, add mines from add obstacles in the console.

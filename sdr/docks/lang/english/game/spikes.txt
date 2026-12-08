@@ -18,6 +18,6 @@ Jumping over one counts toward spikes jumped in your statistics, and one that hi
 
 Spikes in practice and free runs.
 
-Spikes has its own practice choice. It opens once you've jumped over 5 hazards while practicing them, and jumping over 5 spikes while practicing opens mines.
+Spikes has its own practice choice, which opens as you practice.
 
 In a free run, add spikes from add obstacles in the console.

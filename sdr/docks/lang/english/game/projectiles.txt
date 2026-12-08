@@ -18,6 +18,6 @@ Ducking under one counts toward projectiles ducked in your statistics, and one t
 
 Projectiles in practice and free runs.
 
-Projectiles has its own practice choice. It opens once you've jumped over 5 mines while practicing them, and ducking under 5 projectiles while practicing opens force fields.
+Projectiles has its own practice choice, which opens as you practice.
 
 In a free run, add projectiles from add obstacles in the console.

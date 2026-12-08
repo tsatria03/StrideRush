@@ -19,6 +19,6 @@ Switching one off counts toward force fields switched off in your statistics, an
 
 Force fields in practice and free runs.
 
-Force fields has its own practice choice. It opens once you've ducked under 5 projectiles while practicing them, and switching off 5 force fields while practicing opens animals.
+Force fields has its own practice choice, which opens as you practice.
 
 In a free run, add force fields from add obstacles in the console.
