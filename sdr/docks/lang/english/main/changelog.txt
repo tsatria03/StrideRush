@@ -1,3 +1,6 @@
+New in 4.3.
+Fixed a bug where a bonus round could put a key you'd already picked up back on the belt, or turn a code locked door into a key locked one while you held its paper.
+Fixed a bug where keys and small papers could keep turning up with no door to use them on, even after a run's last door, so now they only come while a door is still on its way.
 New in 4.2.
 Made it so grabbing a pipe's wrench early now fades its leak down as its holding sound fades in while you walk up to it, with values in modes.ini to change how far.
 Made it so a pipe's screw sounds and its leak now rise in pitch as you tighten it and drop when the wrench slips, with values in modes.ini to change how much.

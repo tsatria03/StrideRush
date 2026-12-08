@@ -1,6 +1,6 @@
 ---
 name: project_key_door_fixes_plan
-description: SETTLED (2026-12-08), not built: fixes for the two key and door bugs (keys come where no door can, and a bonus round places a key again that you already picked up), the todo list's keys item; 3 sections; Q&A log
+description: COMPLETE (2026-12-08, 4.3's 1st and 2nd entries, 3 sections): fixes for the two key and door bugs (keys come where no door can, and a bonus round places a key again that you already picked up), the todo list's keys item; 3 sections; Q&A log
 metadata:
   type: project
 ---
@@ -46,3 +46,4 @@ Section 2 BUILT (2026-12-08): bonus.nvgt: bonus_free() also needs !bonus_door_ah
 Test values (to undo): modes.ini bonus_round_chance=100, code_locked_percents=0 for test 1, then 100 for test 2.
 Test 1 (key locked: the round waits while the key is ahead, starts once it's picked up, no second key after, the held key opens the next door): PASSED (dev: "passed").
 Test 2 (code locked: the round waits for the paper, no second paper after, the door stays code locked and the held paper's code opens it): PASSED (dev: "passed"). SECTION 2 COMPLETE (2026-12-08). Test values put back (bonus_round_chance=25, code_locked_percents=20,30,40,50,60).
+Section 3 BUILT (2026-12-08): changelog "New in 4.3." with the two agreed entries (the bonus round fix on top, as the newer), build/version.txt 4.3, the todo list's keys item moved to the top of the finished section; game docs: bonus_rounds.txt (a round also waits until no key, small paper or real door is ahead, and what you hold stays yours) and keys.txt (spare keys beside another item only while a real door is still to come). PLAN COMPLETE.

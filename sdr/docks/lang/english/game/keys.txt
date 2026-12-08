@@ -17,7 +17,7 @@ Each key you use is gone. A key you don't use stays in your inventory for a late
 
 Keys in a run.
 
-A key comes once in every stretch whose real door is key locked, before the door, until you reach your level's top speed, after which there are no more real doors. A code locked door's stretch brings a small paper instead.
+A key comes once in every stretch whose real door is key locked, before the door, until you reach your level's top speed, after which there are no more real doors. A code locked door's stretch brings a small paper instead. Now and then a spare key comes beside another item, but only while a real door is still to come.
 Each key counts toward keys picked up, keys broken or keys used in your statistics.
 
 Keys in practice and free runs.

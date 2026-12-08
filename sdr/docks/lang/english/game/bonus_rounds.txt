@@ -5,7 +5,7 @@ A bonus round is a short break from the obstacles in an endless run: for 30 seco
 When one comes.
 
 Each time you get through a real door in an endless run, there's a 1 in 4 chance a bonus round follows. Once you're past your level's last real door, at its top speed, the same chance comes up about every 50 seconds instead, so bonus rounds keep coming however long you last.
-A bonus round waits until you're on the ground and nothing is holding or carrying you, such as a door, a ladder, a floor breaker, a pipe, a slide or a glide, then starts. They never come in practice or timed runs.
+A bonus round waits until you're on the ground and nothing is holding or carrying you, such as a door, a ladder, a floor breaker, a pipe, a slide or a glide, and until no key, small paper or real door is still ahead of you, then starts. A key or paper you're holding stays yours, and its door still comes after the round. They never come in practice or timed runs.
 
 How a bonus round works.
 
