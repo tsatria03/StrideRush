@@ -312,7 +312,7 @@ clear_rhythm_pace();
 practice buffer, naming actions, never keys. Nothing in any other run. */
 void rhythm_hint(const string&in kind, const string&in line)
 {
-if (!practice_run or practice_choice != "rhythmic_steps_empty" or practice_hints_done or practice_demo_quiet()) return; // none during or after a demo (practice_demo.nvgt)
+if (!practice_run or practice_choice != "rhythmic_steps_empty" or practice_hints_done or practice_demo_quiet()) return; // none during a demo (practice_demo.nvgt)
 int64 said = 0;
 practice_hint_counts.get("rhythm_" + kind, said);
 if (said >= practice_hint_limit) return;
@@ -331,7 +331,7 @@ if (practice_demo_active)
 practice_demo_step(); // a demo's good step (practice_demo.nvgt)
 return;
 }
-if (practice_hints_done or practice_demo_seen) return; // no encouragement after a demo either
+if (practice_hints_done) return; // after a demo too, the encouragement starts from your own first good step
 rhythm_lesson_steps++;
 if (rhythm_lesson_steps >= practice_rhythm_steps)
 {

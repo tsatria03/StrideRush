@@ -69,7 +69,7 @@ return practice_deaths() or no_deaths();
 // A practice run's hints, or a free run's with practice hints on (practice_hints.nvgt).
 bool practice_hints_on()
 {
-if (practice_demo_quiet()) return false; // during and after a practice demo (practice_demo.nvgt)
+if (practice_demo_quiet()) return false; // during a practice demo (practice_demo.nvgt)
 return practice_run or (free_run and free_hints);
 }
 // A gun's reserve never runs out in practice, nor in a free run set to unlimited (weapons.nvgt).

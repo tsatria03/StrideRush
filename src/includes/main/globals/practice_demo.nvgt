@@ -2,11 +2,10 @@
 autopilot playing (autopilot_active(), autopilot.nvgt) at none, so it never fails, while your gameplay keys do nothing
 and no practice hints play. It ends after practice_demo_count clean passes of the choice's goal, any obstacle in a
 choice with none, or practice_demo_steps good steps in the rhythmic steps choice; then "Your turn." and what to do, and the run is yours,
-with no hints for the rest of it but in mixed obstacles. Its passes never count toward unlocks. Restart run shows it
+with its practice hints from the start, as in a run without a demo. Its passes never count toward unlocks. Restart run shows it
 again; a practice death sets you down without it. The player never hears it called the autopilot. */
 bool practice_demo_wanted = false; // chosen for this practice, kept by restarts; cleared back at the game menu
 bool practice_demo_active = false; // showing now
-bool practice_demo_seen = false; // shown this run, so the hints stay off
 int practice_demo_done = 0; // passes, or good steps, shown so far
 bool practice_demo_ready = false; // the count is reached; it ends once you're safely past (practice_demo_check())
 bool practice_demo_skipping = false; // skip practice demo was chosen: no show-again menu as it ends
@@ -14,7 +13,6 @@ bool practice_demo_skipping = false; // skip practice demo was chosen: no show-a
 void practice_demo_begin()
 {
 practice_demo_active = practice_run and practice_demo_wanted;
-practice_demo_seen = false;
 practice_demo_done = 0;
 practice_demo_ready = false;
 practice_demo_skipping = false;
@@ -89,7 +87,6 @@ return;
 }
 practice_demo_active = false;
 practice_demo_skipping = false;
-practice_demo_seen = true;
 ap_picks.delete_all();
 speak_buffer(practice_demo_turn_line(), "practice");
 if (!practice_weapons_off()) draw_weapon(start_weapon - 1);
@@ -105,8 +102,9 @@ int i = practice_choices.find(practice_choice);
 if (i < 0 or practice_goal_verbs[i] == "") return "Your turn. Get past whatever comes.";
 return "Your turn. " + learn_upper_first(practice_goal_verbs[i]) + " the " + practice_goal_plural(i) + ".";
 }
-// Practice hints after a demo: none for the rest of the run, but mixed obstacles keep theirs.
+/* No practice hints while a demo plays; once it hands over they start as in a run without one, their counts untouched,
+since practice_hint() counts nothing during a demo. */
 bool practice_demo_quiet()
 {
-return practice_run and (practice_demo_active or (practice_demo_seen and practice_choice != "mixed_obstacles"));
+return practice_run and practice_demo_active;
 }

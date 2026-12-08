@@ -30,3 +30,7 @@ Q3 (Claude): the changelog entries:
 - "Made it so practice hints now come back once a practice demo hands the run over to you, along with the rhythmic steps lesson's hints and encouragement."
 - "Made it so the pass sound now rises in pitch in practice runs too, as you keep getting past obstacles, starting over when a practice demo hands the run over to you."
 A3 (dev): "yes". PLAN SETTLED (2026-12-08). Section 3 uses them unchanged (4.3's 5th and 6th).
+
+Section 1 BUILT (2026-12-08): practice_demo_quiet() (practice_demo.nvgt) is now practice_run and practice_demo_active only; practice_demo_seen removed (its declaration, its sets in practice_demo_begin() and practice_demo_end(), and its read in rhythm_lesson_step(), steps.nvgt); comments in practice_demo.nvgt, steps.nvgt and freerun.nvgt updated.
+Test 1 (hazards with a demo: no hints while it plays; after "Your turn." the hazard hint for the first 5, then the closing line): PASSED.
+Test 2 (rhythmic steps with a demo: nothing while it plays; after "Your turn." the stepping hints and the encouragement every 5 good steps, counted from your own first step): PASSED. SECTION 1 COMPLETE (2026-12-08).
