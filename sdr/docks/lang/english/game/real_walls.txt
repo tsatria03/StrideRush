@@ -21,6 +21,6 @@ Climbing one counts toward real walls climbed in your statistics, a collapse tow
 
 Real walls in practice and free runs.
 
-Real walls has its own practice choice, with only real walls, each with its ladder to climb, and mixed walls brings real and fake walls together, so you can practice telling them apart by their pitch. Real walls opens once you've broken 5 fake walls while practicing them, and climbing 5 real walls while practicing opens mixed walls. If you fall off a ladder in practice, the death message reminds you never to switch lanes while you're climbing.
+Real walls has its own practice choice, with only real walls, each with its ladder to climb, and mixed walls brings real and fake walls together, so you can practice telling them apart by their pitch. Both open as you practice. If you fall off a ladder in practice, the death message reminds you never to switch lanes while you're climbing.
 
 In a free run, add real walls from add obstacles in the console.

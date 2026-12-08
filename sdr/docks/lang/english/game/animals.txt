@@ -19,6 +19,6 @@ Scaring one away counts toward animals scared in your statistics, and one that r
 
 Animals in practice and free runs.
 
-Animals has its own practice choice, which brings birds, cats and dogs. It opens once you've switched off 5 force fields while practicing them, and scaring away 5 animals while practicing opens insects. If an animal catches you in practice, the death message tells you whether it was a bird, a cat or a dog, and to clap with both hands.
+Animals has its own practice choice, which brings birds, cats and dogs, and opens as you practice. If an animal catches you in practice, the death message tells you whether it was a bird, a cat or a dog, and to clap with both hands.
 
 In a free run, add animals from add obstacles in the console, in batches or continuously.
