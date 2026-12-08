@@ -9,9 +9,9 @@ A bonus round waits until you're on the ground and nothing is holding or carryin
 
 How a bonus round works.
 
-It starts with its own sound and "Bonus round! Collect as many items as you can in 30 seconds!" in the misc buffer. Everything that was coming is cleared from the belt, and the belt jumps to your level's top speed, from 5 steps a second on easy up to 20 on chaos.
+Each round brings one kind of item at random, or sometimes all of them at once, about half the time. It starts with its own sound and a line saying which, such as "Bonus round! Collect as many health potions as you can in 30 seconds!", or "Collect as many items as you can" when it brings every kind, in the misc buffer. Everything that was coming is cleared from the belt, and the belt jumps to your level's top speed, from 5 steps a second on easy up to 20 on chaos.
 Your footsteps and heartbeat go silent for the round, and with rhythmic steps you stop stepping and the belt carries you along, so you can put everything into collecting.
-An item comes about once a second, each in a random lane: ammo packs, gold packs, steel shields, life capsules, health potions and hand teleporters. In a hardcore run only ammo packs, gold packs and hand teleporters come. There are no obstacles, so nothing can hurt you.
+An item of the round's kind comes about once a second, each in a random lane. The kinds are ammo packs, gold packs, steel shields, life capsules, health potions and hand teleporters, and a round that brings every kind mixes them. In a hardcore run only ammo packs, gold packs and hand teleporters come. There are no obstacles, so nothing can hurt you.
 Collect items the usual way: get into an item's lane and press either hand in the last few steps before you reach it. Everything you collect is yours to keep for the rest of the run.
 
 The rules.
@@ -20,14 +20,14 @@ The round is yours alone. No helper works during it, not even a master helper, a
 
 When it's over.
 
-After 30 seconds, it ends with its own sound and how many of the items that came you collected, such as "Bonus round over! You collected 18 of 27 items!" Items stop coming a few seconds before the end, so that every one that came had time to reach you.
+After 30 seconds, it ends with its own sound and how many you collected, such as "Bonus round over! You collected 18 health potions!", or, if you collected every one that came, "Bonus round over! You collected every health potion!" Items stop coming a few seconds before the end, so that every one that came had time to reach you.
 The belt is cleared again, your speed goes back to where it was before the round, and the obstacles start coming from scratch, so nothing is waiting for you right at the end. Your footsteps, heartbeat and steps come back, and the belt's speed-ups carry on from where they paused. The round's top speed never counts as your own top speed.
 
 Records.
 
 Your statistics count bonus rounds played, bonus items collected, your best bonus round, the most items you've collected in one, and perfect bonus rounds, where you collected every item that came. Items you collect also count as picked up, as any item does.
-How often bonus rounds come, how long they last and how often their items come can be changed in modes.ini, as the game values document explains.
+How often bonus rounds come, how long they last, how often their items come and how often a round brings every kind can be changed in modes.ini, as the game values document explains.
 
 Bonus rounds in free runs.
 
-A free run never brings a bonus round by itself. Choose start bonus round in the console's belt tab once you're running, and one starts as soon as you're free, by the same rules. Its top speed follows your running difficulty, or 20 steps a second with none.
+A free run never brings a bonus round by itself. Choose start bonus round in the console's belt tab once you're running, then which items it brings: all items, any one kind your run allows, or random, chosen as in an endless run. It starts as soon as you're free, by the same rules, and the menu starts on your last choice. Its top speed follows your running difficulty, or 20 steps a second with none.

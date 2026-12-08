@@ -14,7 +14,7 @@ The dev asked Claude to look at each todo item in the code (2026-12-08), then sa
 - Bonus round: bonus_clear_belt() (bonus.nvgt) resets next_key_door to next_door_mark whenever it's behind, even when the key for that door was already picked up, so a duplicate key comes. It also empties the lock queues through clear_run_objects().
 - Papers for code locked doors share the queue, so both bugs cover them. Key and door marks have always used the same top speed (min_step_time, then run_top_step_time together on 2026-11-09).
 
-3. Bonus round items by kind. bonus_item_kinds() picks each item's kind at random from six (ammo, gold, shields, capsules, potions, teleporters; keys and gliders left out; hardcore drops survival items), so every round is already "all". The todo names four kinds; potions and teleporters would come only in "all".
+3. Bonus round items by kind. DONE in 4.3 by [[project_bonus_items_plan]] (all six kinds get single rounds). bonus_item_kinds() picks each item's kind at random from six (ammo, gold, shields, capsules, potions, teleporters; keys and gliders left out; hardcore drops survival items), so every round is already "all". The todo names four kinds; potions and teleporters would come only in "all".
 
 4. Practice hints after a demo. DONE in 4.3 by [[project_practice_after_demo_plan]]. Deliberate today: practice_demo_quiet() (practice_demo.nvgt) turns hints off after a demo except in mixed obstacles; the rhythmic lesson has its own quiet check in steps.nvgt. Hint counts don't advance during a demo, so your turn would start fresh.
 

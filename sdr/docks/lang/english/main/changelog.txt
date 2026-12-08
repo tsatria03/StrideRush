@@ -1,4 +1,7 @@
 New in 4.3.
+Made it so a bonus round now ends by saying how many items you collected, or that you collected every one, instead of how many of them came.
+Added a choice of item kind to start bonus round in a free run's console, from all items or any one kind to a random pick.
+Made it so each bonus round now brings one kind of item at random, such as ammo packs or health potions, or sometimes all of them at once, saying which as it starts and ends, with how often all of them come set in modes.ini.
 Made it so item giving announcements and variant descriptions in the learn sounds menu are now on by default, and muting speech when the window is not in focus is now off by default, for new players and after you reset your settings.
 Made it so the pass sound now rises in pitch in practice runs too, as you keep getting past obstacles, starting over when a practice demo hands the run over to you.
 Made it so practice hints now come back once a practice demo hands the run over to you, along with the rhythmic steps lesson's hints and encouragement.

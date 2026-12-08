@@ -13,7 +13,7 @@ Press backslash or F7 to open the free run console, which freezes the run while 
 
 General, always there: start running while you're standing still, clear belt once you're running, and view current setup.
 Autopilot, always there: modify autopilot mode, and modify autopilot difficulty while you have auto control.
-Belt, only once you're running: add items, add obstacles, add specials, clear items, clear obstacles, clear specials and start bonus round, which starts a bonus round as soon as you're free, as the bonus rounds document explains.
+Belt, only once you're running: add items, add obstacles, add specials, clear items, clear obstacles, clear specials and start bonus round, which asks which items it brings, then starts a bonus round as soon as you're free, as the bonus rounds document explains.
 Player, only once you're running: modify ammo limits while a gun is drawn, modify ammo reserves while a gun is drawn and its rounds are limited, modify player gold, modify player health, modify player inventory, modify player lives, modify player specials, modify player stats, and modify shield strength while your shield is on or after you've taken it off.
 Settings, always there: modify death mode, modify environment when there's more than one, modify footsteps, modify heartbeat, modify running difficulty, modify practice hints, modify running speed, modify spacing, modify step mode and modify survival.
 

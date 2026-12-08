@@ -1,6 +1,6 @@
 ---
 name: project_bonus_items_plan
-description: SETTLED (2026-12-08), not built, 4 sections: each bonus round brings one kind of item at random (ammo packs, gold packs, life capsules, steel shields, health potions or hand teleporters) or sometimes all of them, its lines naming the kind, and the bonus rounds debug choices split by kind; Q&A log
+description: COMPLETE (2026-12-08, 4.3's 8th to 10th entries, 4 sections): each bonus round brings one kind of item at random (ammo packs, gold packs, life capsules, steel shields, health potions or hand teleporters) or sometimes all of them, its lines naming the kind, and the bonus rounds debug choices split by kind; Q&A log
 metadata:
   type: project
 ---
@@ -56,3 +56,5 @@ Test 3 (random: about half all items, the rest single kinds, varying): PASSED. S
 Section 3 BUILT (2026-12-08): freerun.nvgt: start bonus round opens free_bonus_kind_menu(), "Choose which items the bonus round brings.": all items, each kind bonus_item_kinds() allows this run (hardcore leaves out the survival items), random, back; the cursor on the last pick (free_last_bonus_kind) until the game closes; a pick sets bonus_forced_kind (none for random) and calls free_start_bonus(); back or escape returns to the console.
 Test 1 (standard free run: the menu lists all items, the six kinds, random, back; life capsules forced; the cursor back on it next time): PASSED.
 Test 2 (hardcore free run: only all items, ammo packs, gold packs, hand teleporters, random, back; random never names a survival item): PASSED. SECTION 3 COMPLETE (2026-12-08).
+
+Section 4 BUILT (2026-12-08): the three agreed entries on top of "New in 4.3.", newest first (the ending, the console choice, the rounds by kind), filling 4.3 at 10; bonus_rounds.txt (a round's kind, about half all items, its lines, the count or every line, modes.ini's new value, the console's kind menu), free_runs.txt (start bonus round asks which items), game_values.txt (bonus_all_items_percent); the todo item moved to finished. 4.3's section added to [[project_version_history]]. PLAN COMPLETE.

@@ -279,6 +279,7 @@ Bonus rounds.
 
 A bonus round can come in an endless run, at the level's top speed with only items on the belt, for you to grab as many as you can. One may follow each real door you get through, and once none is left to come, the chance is rolled again every so often.
 
+bonus_all_items_percent: the percent chance a bonus round brings every kind of item instead of one kind, 0 never, from 0 to 100.
 bonus_item_gap: milliseconds between the items in a bonus round, from 100 to 10,000.
 bonus_roll_time: milliseconds between rolls for a bonus round once no real door is left to come, from 10,000 to 600,000.
 bonus_round_chance: the percent chance of a bonus round after each real door you get through, and at each roll once none is left, 0 never, from 0 to 100.
