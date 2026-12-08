@@ -23,6 +23,6 @@ Destroying one counts toward aircrafts destroyed in your statistics, dodging its
 
 Aircrafts in practice and free runs.
 
-Aircrafts has its own practice choice, with your weapons drawn. It opens once you've got past 5 vehicles while practicing them, and getting past 5 aircrafts while practicing, by destroying them or dodging their landings, opens trampolines. If an aircraft catches you in practice, the death message tells you how: be in another lane when it touches down, or jump and hit it with your weapons before it lands, or, for its shots, step out of its lane when it fires.
+Aircrafts has its own practice choice, with your weapons drawn, which opens as you practice. If an aircraft catches you in practice, the death message tells you how: be in another lane when it touches down, or jump and hit it with your weapons before it lands, or, for its shots, step out of its lane when it fires.
 
 In a free run, add aircrafts from add obstacles in the console, give each one its own health, or leave it empty for the normal health for your speed, and choose the lane it starts in: random lanes, as usual, your own lane, or the left, middle or right lane. Wherever it starts, it still moves toward your lane.

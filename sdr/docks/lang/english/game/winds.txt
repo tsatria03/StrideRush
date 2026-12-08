@@ -18,6 +18,6 @@ Winds join an endless run once the belt reaches 5 steps a second, in any environ
 
 Winds in practice and free runs.
 
-Winds has its own practice choice. It opens once you've dodged past 5 barriers while practicing them, and dodging 5 winds while practicing opens vehicles. If a wind catches you in practice, the death message tells you to wait for its last move, then switch lanes so it can't follow.
+Winds has its own practice choice, which opens as you practice. If a wind catches you in practice, the death message tells you to wait for its last move, then switch lanes so it can't follow.
 
 In a free run, add winds from add obstacles in the console.
