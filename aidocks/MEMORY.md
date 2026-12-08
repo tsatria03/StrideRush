@@ -70,7 +70,7 @@ The [[name]] links across these memories resolve to aidocks/general/<name>.md or
 - [List modified files](general/feedback_list_modified_files.md) — end editing turns with a condensed "Files changed:" (files grouped by reason with counts, not one line each), the git change count since the last commit, and a relaunch note
 - [Don't run or build the game](general/feedback_dont_run_or_build_the_game.md) — never launch or compile; the dev verifies
 - [Verify code while fixing](general/feedback_verify_code_while_fixing.md) — locate by symbol, confirm the finding, flag adjacent bugs
-- [History after commit](general/feedback_history_after_commit.md) — add a full version's history section only after the dev commits its last entry (2026-12-03)
+- [History after commit](general/feedback_history_after_commit.md) — write a full version's history section only after git log shows the dev's commit of its tenth (or twentieth) entry, never with it (2026-12-03, restated 2026-12-08 after 4.3 broke it)
 - [No release records](general/feedback_no_release_records.md) — never record tags or GitHub releases (from 2026-12-02; tags noted through 3.5 stay as history); read build/version.txt and git tags for the current version
 - [Check git log](general/feedback_check_git_log_for_commits.md) — always check the latest commit before each section and at the start of every coding message (2026-11-28); the dev commits between turns; never commit unless asked; never split commits unless the dev says so (2026-11-30), but more than 10 changed files Claude splits and commits by kind itself (2026-12-06), only after warning the dev and getting a go-ahead in their next message (2026-12-07); after every passed section, tell the dev to commit it before starting anything else (2026-12-07)
 - [Tag full versions](general/feedback_tag_full_versions.md) — the dev makes every tag (from 2026-12-02); Claude never tags, only says a full block is ready and adds its version history section, tag-free
@@ -104,6 +104,7 @@ The [[name]] links across these memories resolve to aidocks/general/<name>.md or
 - [Presets need a driving need](general/feedback_presets_need_driving_need.md) — no presets or type abstractions without a real pain point
 
 ## Plans
+- [Hidden achievements plan](plans/project_hidden_achievements_plan.md) — SETTLED (2026-12-08, for 4.4), not built, 3 sections; 72 of 225 hidden (22 mode, 50 mishap): a hidden field in achievements.ini keeping an achievement out of the achievements menu until unlocked, modeled on CookieCraze; Q&A log
 - [Bonus items plan](plans/project_bonus_items_plan.md) — COMPLETE (2026-12-08, 4.3's 8th to 10th entries): each bonus round brings one kind of item at random or sometimes all, its lines naming the kind, and the debug choices split by kind; Q&A log
 - [Practice after demo plan](plans/project_practice_after_demo_plan.md) — COMPLETE (2026-12-08, 4.3's 5th and 6th entries): practice hints come back once a demo hands over, and the pass sound rises in pitch in practice runs; 3 sections; Q&A log
 - [Unlock spoilers plan](plans/project_unlock_spoilers_plan.md) — COMPLETE (2026-12-08, 4.3's 4th entry): the game documents stop spelling out what opens each mode, level and practice choice, only that it opens as you play; docks only, 7 sections; Q&A log
