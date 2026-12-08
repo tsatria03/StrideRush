@@ -338,6 +338,32 @@ free_powerup_lines(lines);
 free_add_belt_lines(lines); // what's coming (freebelt.nvgt)
 return lines;
 }
+/* Start bonus round's kind: all items, each kind this run's round can bring (bonus_item_kinds(), so hardcore leaves out
+the survival items), then random, the real game's roll; the cursor starts on the last pick until the game closes. The
+round starts as soon as you're free and says its own line. True once one is chosen; back or escape steps back. */
+string free_last_bonus_kind = "";
+bool free_bonus_kind_menu()
+{
+string[] kinds = bonus_item_kinds();
+setupmenu();
+m.intro_text = "Choose which items the bonus round brings.";
+m.add_item("all items", "all");
+if (kinds.find("ammo_packs") >= 0) m.add_item("ammo packs", "ammo_packs");
+if (kinds.find("gold_packs") >= 0) m.add_item("gold packs", "gold_packs");
+if (kinds.find("hand_teleporters") >= 0) m.add_item("hand teleporters", "hand_teleporters");
+if (kinds.find("health_potions") >= 0) m.add_item("health potions", "health_potions");
+if (kinds.find("life_capsules") >= 0) m.add_item("life capsules", "life_capsules");
+if (kinds.find("steel_shields") >= 0) m.add_item("steel shields", "steel_shields");
+m.add_item("random", "random");
+m.add_item("back", "back");
+int focus = free_last_bonus_kind == "" ? -1 : m.get_item_index(free_last_bonus_kind);
+int mres = m.run(focus, false, focus >= 0);
+if (mres < 0 or m.selected_item_id == "back") return false;
+free_last_bonus_kind = m.selected_item_id;
+bonus_forced_kind = free_last_bonus_kind == "random" ? "" : free_last_bonus_kind;
+free_start_bonus();
+return true;
+}
 // Modify death mode: "Choose what happens when you die." True once one is chosen, said in the misc buffer.
 bool free_death_menu()
 {
@@ -668,11 +694,7 @@ else if (id == "add_specials") done = free_add("special");
 else if (id == "clear_items") done = free_clear("item");
 else if (id == "clear_obstacles") done = free_clear("obstacle");
 else if (id == "clear_specials") done = free_clear("special");
-else if (id == "bonus")
-{
-free_start_bonus(); // it says its own line as it starts (bonus.nvgt)
-done = true;
-}
+else if (id == "bonus") done = free_bonus_kind_menu(); // which items, then it starts (bonus.nvgt)
 else if (id == "specials") done = free_specials_menu();
 else if (id == "stats") done = free_stats_menu();
 else if (id == "inventory") done = free_inventory_menu();

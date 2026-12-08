@@ -52,3 +52,7 @@ Section 2 BUILT (2026-12-08): menu.nvgt adds the 16 choices from bonus_kind_ids 
 Test 1 (the 16 choices in order, random last; hand teleporters forced every round): PASSED.
 Test 2 (all items spread: the full game, a round after every real door, all items, the run carrying on after): PASSED.
 Test 3 (random: about half all items, the rest single kinds, varying): PASSED. SECTION 2 COMPLETE (2026-12-08). The dev asked whether the real game uses the random method: yes, an endless run's rounds always roll (bonus_forced_kind is reset to none by set_spawn_only() at every run's start).
+
+Section 3 BUILT (2026-12-08): freerun.nvgt: start bonus round opens free_bonus_kind_menu(), "Choose which items the bonus round brings.": all items, each kind bonus_item_kinds() allows this run (hardcore leaves out the survival items), random, back; the cursor on the last pick (free_last_bonus_kind) until the game closes; a pick sets bonus_forced_kind (none for random) and calls free_start_bonus(); back or escape returns to the console.
+Test 1 (standard free run: the menu lists all items, the six kinds, random, back; life capsules forced; the cursor back on it next time): PASSED.
+Test 2 (hardcore free run: only all items, ammo packs, gold packs, hand teleporters, random, back; random never names a survival item): PASSED. SECTION 3 COMPLETE (2026-12-08).
