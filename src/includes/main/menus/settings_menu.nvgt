@@ -452,7 +452,7 @@ variant_descriptions = false;
 show_clear_options = false;
 show_copy_options = false;
 show_export_options = false;
-show_locked_items = true; // on by default
+show_locked_items = false; // off by default
 auto_check_updates = true; // on by default
 rewrite_modes_ini = true;
 for (uint i = 0; i < buffers.length(); i++) buffers[i].muted = false; // every buffer unmuted, saved below
