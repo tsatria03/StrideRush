@@ -1,4 +1,5 @@
 New in 4.3.
+Made it so the game documents no longer spell out what opens each mode, difficulty level and practice choice, only that it opens as you play, so what unlocks what stays a surprise.
 Added a show locked items in menus option to the menu tab of the settings menu, off by default so the modes, difficulty levels and practice choices you haven't unlocked yet stay hidden, and the steps or survival menu is skipped while it has only one choice, which you can turn on to see each locked item and what opens it.
 Fixed a bug where a bonus round could put a key you'd already picked up back on the belt, or turn a code locked door into a key locked one while you held its paper.
 Fixed a bug where keys and small papers could keep turning up with no door to use them on, even after a run's last door, so now they only come while a door is still on its way.
