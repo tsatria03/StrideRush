@@ -1,7 +1,7 @@
 /* Bonus rounds: in an endless run, a stretch of bonus_round_time at the level's top speed with only items on the belt, to
 grab as many as you can by hand. After each real door you get through there's a bonus_round_chance percent chance of one;
 once no real door is left to come, the same chance is rolled every bonus_roll_time instead. It waits until you're on
-the ground and free (no door, ladder, floor breaker, pipe or slide holding you), then: bonusget and its line in the misc
+the ground and free (no door, ladder, floor breaker, pipe or slide holding you, and no key, paper or real door ahead), then: bonusget and its line in the misc
 buffer, the belt cleared, the speed at the level's top with the speed-ups paused, and one item every bonus_item_gap in a
 random lane. At the end: bonuspass and how many of the items that came you collected, the belt cleared again and spawning
 starting fresh from you at your old speed, so nothing is waiting right at the end. Never in practice, timed or free runs. */
@@ -59,10 +59,28 @@ if (@doors[i] != null and doors[i].real and !doors[i].closed) return false;
 }
 return true;
 }
-// Free to start or end a round: on the ground and nothing holding or carrying you.
+/* Free to start a round: on the ground, nothing holding or carrying you, and nothing for a real door ahead (bonus_door_ahead()),
+so clearing the belt never takes a key, paper or door. */
 bool bonus_free()
 {
-return is_grounded() and !door_moving and !climbing and !repairing and !screwing and !sliding and !flying;
+return is_grounded() and !door_moving and !climbing and !repairing and !screwing and !sliding and !flying and !bonus_door_ahead();
+}
+// A key or small paper still on the belt to pick up, or a real door still standing ahead.
+bool bonus_door_ahead()
+{
+for (uint i = 0; i < doorkeys.length(); i++)
+{
+if (@doorkeys[i] != null and !doorkeys[i].spent) return true;
+}
+for (uint i = 0; i < papers.length(); i++)
+{
+if (@papers[i] != null and !papers[i].spent) return true;
+}
+for (uint i = 0; i < doors.length(); i++)
+{
+if (@doors[i] != null and doors[i].real and door_standing(doors[i])) return true;
+}
+return false;
 }
 /* Every frame from run_loop(): the timer's rolls after the last door, a due round's start, the items, and the end. A free
 run has no rolls, only the rounds its console starts (free_start_bonus()). */
@@ -156,21 +174,19 @@ if (bonus_items_came > 0 and bonus_items_got >= bonus_items_came) stat_add("bonu
 p.play_stationary(get_pack_sound("main/misc/global/*bonuspass*"), false);
 speak_buffer("Bonus round over! You collected " + bonus_items_got + " of " + bonus_items_came + (bonus_items_came == 1 ? " item!" : " items!"), "misc");
 }
-/* Clears the belt for a round's start or end. A real door's key, or the door itself, placed but not yet reached is given
-back to the marks, so the next door still comes with its key. */
+/* Clears the belt for a round's start or end. A round only starts with nothing for a real door ahead (bonus_free()), so
+the marks stay as they are, and the lock queue is kept: a key or paper you hold still has its door coming, with the same
+lock and code. */
 void bonus_clear_belt()
 {
-for (uint i = 0; i < doors.length(); i++)
-{
-if (@doors[i] != null and doors[i].real and door_standing(doors[i])) next_door_mark += door_section_ms;
-}
+string[] locks = door_locks;
+string[] codes = door_codes;
+string[] paper_queue = paper_codes;
 clear_run_objects();
+door_locks = locks;
+door_codes = codes;
+paper_codes = paper_queue;
 reset_pairs(); // combo.nvgt
-if (next_key_door < next_door_mark)
-{
-next_key_door = next_door_mark;
-set_key_mark();
-}
 }
 // The free run console's start bonus round (freerun.nvgt): one starts as soon as you're free, by the same rules.
 void free_start_bonus()
