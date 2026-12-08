@@ -1,6 +1,6 @@
 ---
 name: project_unlock_spoilers_plan
-description: SETTLED (2026-12-08), not built: reword the game documents so they no longer spell out what opens each mode, difficulty level and practice choice, only that it opens as you play; docks only, 7 sections; Q&A log
+description: COMPLETE (2026-12-08, 4.3's 4th entry, 7 sections): reword the game documents so they no longer spell out what opens each mode, difficulty level and practice choice, only that it opens as you play; docks only, 7 sections; Q&A log
 metadata:
   type: project
 ---
@@ -30,3 +30,18 @@ A2 (dev): "yes" to seven sections in the practice menu's learning order (practic
 7. The changelog entry.
 
 Q3 (Claude): the changelog entry: "Made it so the game documents no longer spell out what opens each mode, difficulty level and practice choice, only that it opens as you play, so what unlocks what stays a surprise." A3 (dev): "yes". PLAN SETTLED (2026-12-08). Section 7 uses it unchanged.
+
+COMMITS (dev, 2026-12-08, after committing the plan): "do 1 section at a time like we planned, but save the commits for after I read through the hole thing. I mean for each section." So for this plan only: build one section per go-ahead, the dev reads it, and no commit between sections (an exception to [[feedback_check_git_log_for_commits]]'s commit each section). After Section 7 everything is committed together; the dev then said: "Because these are docks, you can split them at the end. I didn't want to commit 1 section at a time." So permission is given up front: after Section 7, Claude splits and commits them itself, one commit per section, without asking again (never pushed).
+
+Section 1 BUILT (2026-12-08): hazards.txt ("Practicing opens more choices, and more of the game, as you go." in place of what its 5 jumps open, endless run included; "open from the start" kept, since that's plain from the menu); spikes, mines, projectiles and force_fields ("X has its own practice choice, which opens as you practice." in place of what opens it and what it opens).
+Section 1 read by the dev: "looks good."
+Section 2 BUILT (2026-12-08): animals and insects ("..., which opens as you practice." folded into their first sentence); fake_walls, real_walls and fake_doors ("Both open as you practice." for the choice and its mixed one; fake_doors' fake doors and walls "opens as you practice too"), each losing what opens it and what it opens.
+Section 2 read by the dev: "passed".
+Section 3 BUILT (2026-12-08): key_locked_doors, code_locked_doors and floor_breakers ("It opens as you practice."), pipes ("Both open as you practice." for pipes and pipes, reverse; "Only a pipe you fix without the wrench slipping counts." kept, since it says what a clean pass is, not what it opens), barriers (folded into its first sentence).
+Section 3 read by the dev: "passed".
+Section 4 BUILT (2026-12-08): winds, vehicles and aircrafts (folded into their first sentence, "..., which opens as you practice."), trampolines and combinations ("It opens as you practice.").
+Section 4 read by the dev: "passed".
+Section 5 BUILT (2026-12-08): endless_runs (opens as you practice; "which opens with insane" dropped from hardcore; the counted-run rule and the three mode unlocks became "Difficulty levels and other modes open as you play endless runs, and the run that opens one tells you as it ends."), timed_runs (the mode opens later as you play; its levels open as you play timed runs), rhythmic_steps (open later as you play, for endless and timed apart; the locked example line, which named the count, became "it reads what opens them"; free run's unlock dropped), hardcore_runs (opens later as you play endless runs), free_runs (still the last mode to open, without what opens it). The game's own unlock messages, quoted in each, are kept.
+Section 5 read by the dev: "Passed. Please do sections 6 and 7."
+Section 6 BUILT (2026-12-08): difficulty.txt (levels open as you play endless runs; the counted-run rule removed, as in endless_runs; the locked example "3 more easy runs" became "what a locked one still needs"); practice_runs.txt (only hazards at first, the others open as you practice along with more of the game; the rhythmic choices open later as you play; the chain, endless run's unlock, the 50 good steps and the counting rule removed; the locked readout became "what a locked one still needs"). readme.txt needed no change: its "the others open one after another as you play, free run last" already says only that.
+Section 7 BUILT (2026-12-08): the agreed entry on top of "New in 4.3." (4 of 10); the todo item moved to finished. PLAN COMPLETE. Commits split by section by Claude, as the dev allowed.
