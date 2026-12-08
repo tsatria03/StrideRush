@@ -1,6 +1,6 @@
 ---
 name: project_hide_locked_items_plan
-description: SETTLED (2026-12-08), not built: a settings option to hide menu items you haven't unlocked yet, the todo list's first item, modeled on the dev's CookieCraze show locked items setting; Q&A log
+description: COMPLETE (2026-12-08, 4.3's 3rd entry, 3 sections): a settings option to hide menu items you haven't unlocked yet, the todo list's first item, modeled on the dev's CookieCraze show locked items setting; Q&A log
 metadata:
   type: project
 ---
@@ -51,3 +51,5 @@ Q8 (Claude): the entry without the difficulty menu: "Added a show locked items i
 Test 3 (endless with only easy: steps and survival skipped, difficulty shows 1 of 5 with easy; escape lands on the mode menu; after 5 easy runs through a door, timed listed and the difficulty menu shows 2 of 5, easy and medium, cursor on easy): PASSED.
 Test 4 (timed: steps skipped, difficulty shows timed's own open levels and count, escape lands on the mode menu): PASSED.
 Test 5 (option back on: free run listed as locked, steps and survival menus shown with their locked choices, all five levels listed): PASSED. SECTION 2 COMPLETE (2026-12-08).
+CHANGED (dev, 2026-12-08, after committing Section 2): "Please make the setting off by default, as I want players to not see what unlockes what. It's more fun this way. Update the docks after." This REVERSES A5's default: show_locked_items is false in dec.nvgt and after a settings reset (a save that stored it keeps its own value).
+Section 3 BUILT (2026-12-08): the entry, reworded for the off default since A8's said "which you can turn off": "Added a show locked items in menus option to the menu tab of the settings menu, off by default so the modes, difficulty levels and practice choices you haven't unlocked yet stay hidden, and the steps or survival menu is skipped while it has only one choice, which you can turn on to see each locked item and what opens it." (on top of 4.3, 3 of 10); readme.txt's Menu tab paragraph (the new option, and a stale "clear on by default" fixed: clear, copy and export are all off) and its F2 line (showing locked items is main menu only); difficulty.txt, practice_runs.txt, rhythmic_steps.txt and hardcore_runs.txt describe the hidden or skipped default and what the option shows; the todo item moved to finished. PLAN COMPLETE.

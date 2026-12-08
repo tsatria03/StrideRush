@@ -42,7 +42,7 @@ Unlocking obstacles.
 
 At first, only hazards are open, and each obstacle after them opens once you've got past 5 of the one before it, while practicing that one. Each obstacle's document says what opens it. Jumping over your first 5 hazards also opens endless run.
 The two rhythmic steps choices sit outside that chain. The rhythmic steps choice opens with rhythmic steps in endless runs, once you've got through a real door in 5 medium endless runs, and rhythmic steps, obstacles opens after you take 50 good steps in the rhythmic steps choice, added up over all your runs of it.
-Only getting past the right way counts, so a hit or a fall doesn't, but your count adds up over all your practice runs and deaths, and doesn't need to be in a row. The practice menu says each obstacle is available, or how many more of the one before it you need, and choosing a locked one tells you the same. Each time you open something, you hear a sound and are told what you've unlocked. Your unlocks are saved, and clearing your stats or progress never takes them away.
+Only getting past the right way counts, so a hit or a fall doesn't, but your count adds up over all your practice runs and deaths, and doesn't need to be in a row. The practice menu says how many obstacles you've unlocked and lists only the open ones, unless the menu tab of the settings menu shows locked items: then it says each obstacle is available, or how many more of the one before it you need, and choosing a locked one tells you the same. Each time you open something, you hear a sound and are told what you've unlocked. Your unlocks are saved, and clearing your stats or progress never takes them away.
 Practice runs never change your statistics or earn achievements.
 
 Practicing rhythmic steps.
