@@ -1,6 +1,10 @@
 ####These are the things that need to be finished for future versions of the game.
 
-Nothing is waiting here right now. New bugs, planned changes and anything still to be decided will be listed here as they come up.
+****Unfinished. Add an option to the settings menu that hides menu items you haven't unlocked yet.
+****Unfinished. Make keys stop appearing on the belt once every door has been opened, in every kind of run.
+****Unfinished. Make each bonus round fill the belt with one kind of item at random, either ammo packs, gold packs, life capsules or steel shields, or sometimes all of them at once.
+****Unfinished. Make practice hints come back in practice demos once it's your turn to play.
+****Unfinished. Make the pass sound rise in pitch in practice runs too, as you keep getting past obstacles.
 
 ##These are the things that are already finished from earlier versions of the game.
 

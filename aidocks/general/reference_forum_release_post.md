@@ -1,0 +1,68 @@
+---
+name: reference_forum_release_post
+description: the dev's audiogames.net forum post for a major release (4.0 to 4.2, posted 2026-12-07), saved word for word as the model for the next one; its shape, how the 10 items were chosen, and the dev's wording fixes
+metadata:
+  type: reference
+---
+
+The dev, 2026-12-07: "Please save this post to your memmories as a refference, just encase I tell you to make a major release post on the fourm." Use it as the model whenever the dev asks for a major release post on the forum (audiogames.net).
+
+How it was made:
+- The dev gave their earlier 3.0 to 3.5 post as the reference (the same shape: "Here's what's new from versions 3.0 to 3.5. I'll only be showing 10 of the 70 changes.", then 10 titled items).
+- Claude read every changelog block in the range (sdr/docks/lang/english/main/changelog.txt) and picked 10: the big new mechanics first, then the smaller changes grouped by theme, leaving out one-line housekeeping (folder moves, renames, menu order, small demo fixes). Count every entry in the range for "10 of the N changes" (40 here: 20 + 10 + 10).
+- Each item: a short title line, then one paragraph of player-facing prose, present tense, saying what it is, how to use it and what comes with it (practice choices, achievements by count only, statistics, helpers, modes.ini). Never name an achievement ([[feedback_no_achievement_spoilers]]).
+- The dev's fixes: no indented lines (give it as plain lines to paste); no dangling endings like "besides" or "if you'd rather" (finish the thought: "for you to discover", "if you'd rather play with the old behavior"); the opening lines must describe this release, not an older one; the dev drafts it in New File.txt in the repo root, which .gitignore ignores (New File*.txt).
+
+The dev's topic history (the StrideRush topic in audiogames.net's New releases room, 2026-11-06 to 2026-12-03, read 2026-12-07 at the dev's word: "The hello humans thing, sometimes I change that up from time to time"; only the posts' own text counts, not the forum's page text, buttons or the dev's signature line, "The people who love you the most, are the people who matter most in your life.", which the forum adds):
+- The greeting changes every time, never repeated twice running, and fits the time of day: "Hello peoples!", "Hello everybody!", "Hello you wonderful humans!", "Hello humans!", "Hi guys.", "Hi everyone.", "Hey everybody.", "Hey guys.", "Good morning everyone.", "Good afternoon peeps.", "Good afternoon humans.", "Good evening peeps.", "Good evening everyone." Majors open with an exclamation ("Hello everybody! I just released the next major update for this game!"); smaller posts with a full stop.
+- Three kinds of post:
+  1. A major release (1.3 to 1.6, 2.0 to 2.2, 3.0 to 3.5, 4.0 to 4.2): the greeting and "I just released the next major update for this game!" (the first, "a massive update"), a line or two on what it brings, "Here's what's new from versions X to Y. I'll only be showing 10 of the N changes." (older ones added ", as it's already quite a lot."), 10 titled items, "That's everything I have to offer for this release. I hope you all enjoy what I've brought to the table.", "Here's the download link for the game, on GitHub Pages." and the link.
+  2. A multi-version update that isn't a major (2.3 to 2.5, 3.7 to 3.9): a casual greeting, "I just released a new update with..." or "another huge update...", then the same top 10 ("10 of the 30 changes"), and "That's all for today. Stay tuned for more updates!"
+  3. A single minor version (1.7, 1.8, 1.9, 2.6 to 2.9, 3.6): a casual greeting and "I just released a quick update to fix a few things, plus some small enhancements along the way." (or "another small update to fix some bugs, along with more game enhancements."), "Here's what's new in version X.", then that version's changelog entries as plain lines, "That's all for now. Stay tuned for more updates!" (or "for the next major release!" before a major), and "Here's the download link." (or "as usual").
+- Every post ends "Enjoy, and happy sprinting!" after the link, https://tsatria03.github.io/projects/games/StrideRush/ (the very first post linked the GitHub download).
+- When asked for a post, pick a fresh greeting not used in the last few posts, and the kind of post from the versions it covers.
+
+The post, as the dev posted it:
+
+Hello humans! I just released the next major update for this game!
+I added new obstacles to master and new sounds to listen for, and fixed a few bugs along the way. I also added pipes to screw back in, code locked doors to crack, bonus rounds full of items to grab, and a lot more fun things for you to discover.
+
+Here's what's new from versions 4.0 to 4.2. I'll only be showing 10 of the 40 changes.
+
+1. Pipes
+A new obstacle leaks across the whole belt, and switching lanes won't save you. Grab the wrench with either hand during its countdown, and the belt holds you at the pipe while you screw it back in with the arrows, a quarter turn at a time, clockwise and at a steady pace. A wrong or rushed turn makes the wrench slip and sprays you with water, while stalling, or running into a pipe without the wrench, makes it burst in your face. Harder levels need more turns, hardcore makes you turn it the other way, and pipes come with two practice choices, a pipe helper in the player shop, 11 achievements and their own statistics.
+
+2. Hearing the Water
+Pipes now tell you how you're doing by sound alone. You hear the small trickle of a leak from further away as it comes, and grabbing the wrench brings a gush of water around your hands, fading in as you walk up if you grabbed it early. Every good turn eases the gush back so the trickle comes up underneath, while the screws and the trickle rise in pitch as the fitting tightens. Wait too long and the gush swells back up until the pipe bursts, and a slip makes it surge and drops the pitch.
+
+3. Code Locked Doors
+Some real doors are now locked by a code instead of a key. A small paper turns up before each one. Pick it up, read it from your inventory to hear the code, then use it near the door to open its keypad and type the code on the number row or numpad. You get one try against a clock that gets shorter on harder levels, and a wrong code or running out of time leaves you to crash into the door. They have their own practice choice, 4 achievements, and the door helpers and the autopilot can enter codes for you.
+
+4. Your Keypad, Your Way
+A new door code format in the game tab of the settings menu chooses how a paper reads its code: a digit at a time, in pairs, or as a whole number, and a 0 is never lost whichever you choose. On a controller, the keypad has a dial instead: turn it with up and down to hear each digit, and press A to enter it, with double the time once you use it.
+
+5. Bonus Rounds
+Getting through a real door in an endless run can now bring a bonus round, and once you're past your level's last door they keep coming now and then. You're taken to your level's top speed for 30 seconds with nothing on the belt but items, so grab as many as you can. Bonus rounds have their own statistics, 4 achievements, and a start bonus round option in the free run console.
+
+6. The Pass Sound
+Every obstacle you get past now plays a pass sound, in every kind of run. It rises in pitch the longer you keep passing them and comes down a little each time something catches you, so you can hear a good streak building. It can be turned off in the game tab of the settings menu.
+
+7. Hardcore Gets Harder
+Hardcore runs no longer play the warning notes before each obstacle, so you have to time everything by the obstacle's own sounds, and pipes must be turned the other way round. Both can be changed back in modes.ini if you'd rather play with the old behavior.
+
+8. Deaths by Cause
+Your lifetime statistics now count what ended each of your endless runs, from falling into a hazard to a mine going off to falling off the back of the belt, on classic or rhythmic steps. Two old bugs with winds are fixed too: a run ended by a wind no longer says nothing killed you, and how often winds hit you finally shows in your statistics.
+
+9. Results Everywhere
+The pause menu now has view session results in rhythmic endless runs and timed runs, showing that run's own results so far, and the results after a timed or rhythmic run can now be copied or exported, just like an endless run's.
+
+10. Cats and More to Tweak
+Cats join birds and dogs among the animals, with their own calls, scared away with a clap. The modes.ini file gains new sections for pipes, bonus rounds and code locked doors, so you can change how often they come, how long they last and how hard they are, and the clear options in menus are now off by default.
+
+That's everything I have to offer for this release. I hope you all enjoy what I've brought to the table.
+
+Here's the download link for the game, on GitHub Pages.
+
+https://tsatria03.github.io/projects/games/StrideRush/
+
+Enjoy, and happy sprinting!
