@@ -88,6 +88,7 @@ return;
 practice_demo_active = false;
 practice_demo_skipping = false;
 ap_picks.delete_all();
+reset_pass_streak(); // the pass sound's climb is yours to earn from here, starting at its normal pitch (stats.nvgt)
 speak_buffer(practice_demo_turn_line(), "practice");
 if (!practice_weapons_off()) draw_weapon(start_weapon - 1);
 }

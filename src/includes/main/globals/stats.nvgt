@@ -90,10 +90,10 @@ return;
 pass_streak_start = runtimer.elapsed - left / pass_pitch_cap * pass_pitch_time;
 }
 /* The pass sound's pitch: 100 for the first pass, then pass_pitch_cap cents higher spread evenly over pass_pitch_time,
-and no higher, as 100 * 2^(cents / 1200). Always 100 in a practice run, so you learn its normal sound. */
+and no higher, as 100 * 2^(cents / 1200), in every run, practice too (a demo's climb starts over at its handover,
+practice_demo_end()). */
 double pass_pitch()
 {
-if (practice_run) return 100;
 if (pass_streak_start < 0)
 {
 pass_streak_start = runtimer.elapsed;

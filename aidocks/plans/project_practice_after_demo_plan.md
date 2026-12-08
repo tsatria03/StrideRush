@@ -34,3 +34,8 @@ A3 (dev): "yes". PLAN SETTLED (2026-12-08). Section 3 uses them unchanged (4.3's
 Section 1 BUILT (2026-12-08): practice_demo_quiet() (practice_demo.nvgt) is now practice_run and practice_demo_active only; practice_demo_seen removed (its declaration, its sets in practice_demo_begin() and practice_demo_end(), and its read in rhythm_lesson_step(), steps.nvgt); comments in practice_demo.nvgt, steps.nvgt and freerun.nvgt updated.
 Test 1 (hazards with a demo: no hints while it plays; after "Your turn." the hazard hint for the first 5, then the closing line): PASSED.
 Test 2 (rhythmic steps with a demo: nothing while it plays; after "Your turn." the stepping hints and the encouragement every 5 good steps, counted from your own first step): PASSED. SECTION 1 COMPLETE (2026-12-08).
+
+Section 2 BUILT (2026-12-08): pass_pitch() (stats.nvgt) no longer returns 100 in practice; practice_demo_end() (practice_demo.nvgt) calls reset_pass_streak() at the handover.
+Test value (to undo): modes.ini pass_pitch_time=30000 (shipped 300000), so the climb is heard within a practice run.
+Test 1 (hazards, no demo: the first pass at normal pitch, climbing over about 30 s, lower after a hit or fall and climbing on): PASSED.
+Test 2 (hazards with a demo: the pitch climbs through it; after "Your turn." the first pass back at normal, climbing again): PASSED. SECTION 2 COMPLETE (2026-12-08). Test value put back (pass_pitch_time=300000).
