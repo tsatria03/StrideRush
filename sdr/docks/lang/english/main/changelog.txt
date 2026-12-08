@@ -1,4 +1,6 @@
 New in 4.3.
+Made it so the pass sound now rises in pitch in practice runs too, as you keep getting past obstacles, starting over when a practice demo hands the run over to you.
+Made it so practice hints now come back once a practice demo hands the run over to you, along with the rhythmic steps lesson's hints and encouragement.
 Made it so the game documents no longer spell out what opens each mode, difficulty level and practice choice, only that it opens as you play, so what unlocks what stays a surprise.
 Added a show locked items in menus option to the menu tab of the settings menu, off by default so the modes, difficulty levels and practice choices you haven't unlocked yet stay hidden, and the steps or survival menu is skipped while it has only one choice, which you can turn on to see each locked item and what opens it.
 Fixed a bug where a bonus round could put a key you'd already picked up back on the belt, or turn a code locked door into a key locked one while you held its paper.

@@ -2,11 +2,11 @@
 
 ****Unfinished. Add a way to hide an achievement from the achievements menu until you unlock it, set for each one in the achievements file.
 ****Unfinished. Make each bonus round fill the belt with one kind of item at random, either ammo packs, gold packs, life capsules or steel shields, or sometimes all of them at once.
-****Unfinished. Make practice hints come back in practice demos once it's your turn to play.
-****Unfinished. Make the pass sound rise in pitch in practice runs too, as you keep getting past obstacles.
 
 ##These are the things that are already finished from earlier versions of the game.
 
+**Finished. Make the pass sound rise in pitch in practice runs too, as you keep getting past obstacles.
+**Finished. Make practice hints come back in practice demos once it's your turn to play.
 **Finished. Reword the game documents so they no longer spell out exactly what opens each mode, difficulty level and practice choice, keeping what unlocks what a surprise.
 **Finished. Add an option to the settings menu that hides menu items you haven't unlocked yet.
 **Finished. Make keys stop appearing on the belt once every door has been opened, in every kind of run.

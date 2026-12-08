@@ -286,7 +286,7 @@ bonus_round_time: milliseconds a bonus round lasts, from 10,000 to 60,000.
 
 Obstacle passes.
 
-The sound you hear for every obstacle you pass starts at its normal pitch and climbs steadily the longer you keep passing them, until it reaches its cap, and comes down a little every time something catches you, then climbs on from there. It never climbs in a practice run.
+The sound you hear for every obstacle you pass starts at its normal pitch and climbs steadily the longer you keep passing them, until it reaches its cap, and comes down a little every time something catches you, then climbs on from there. It climbs in practice runs too, starting over when a practice demo hands the run to you.
 
 hit_pitch_drop: cents it comes down each time you're caught, 1200 back to normal and 0 never, from 0 to 1200.
 pass_pitch_cap: cents the pass sound rises at most, 1200 an octave and 0 flat, from 0 to 1200.

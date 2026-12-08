@@ -1,6 +1,6 @@
 ---
 name: project_practice_after_demo_plan
-description: SETTLED (2026-12-08), not built: two practice todo items, practice hints coming back once a demo hands over, and the pass sound rising in pitch in practice runs; 1 per build section plus docks; Q&A log
+description: COMPLETE (2026-12-08, 4.3's 5th and 6th entries, 3 sections): two practice todo items, practice hints coming back once a demo hands over, and the pass sound rising in pitch in practice runs; 1 per build section plus docks; Q&A log
 metadata:
   type: project
 ---
@@ -39,3 +39,5 @@ Section 2 BUILT (2026-12-08): pass_pitch() (stats.nvgt) no longer returns 100 in
 Test value (to undo): modes.ini pass_pitch_time=30000 (shipped 300000), so the climb is heard within a practice run.
 Test 1 (hazards, no demo: the first pass at normal pitch, climbing over about 30 s, lower after a hit or fall and climbing on): PASSED.
 Test 2 (hazards with a demo: the pitch climbs through it; after "Your turn." the first pass back at normal, climbing again): PASSED. SECTION 2 COMPLETE (2026-12-08). Test value put back (pass_pitch_time=300000).
+
+Section 3 BUILT (2026-12-08): the two agreed entries on top of "New in 4.3." (the pass pitch, built second, on top; 6 of 10); practice_runs.txt (after a demo the hints start from the beginning, the lesson's too, and the pass sound starts again at its normal pitch; the pass sound climbs and drops as in an endless run) and game_values.txt ("It never climbs in a practice run." became it climbs in practice too, starting over at a demo's handover); both todo items moved to finished. PLAN COMPLETE.

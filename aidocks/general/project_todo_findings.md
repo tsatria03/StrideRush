@@ -16,8 +16,8 @@ The dev asked Claude to look at each todo item in the code (2026-12-08), then sa
 
 3. Bonus round items by kind. bonus_item_kinds() picks each item's kind at random from six (ammo, gold, shields, capsules, potions, teleporters; keys and gliders left out; hardcore drops survival items), so every round is already "all". The todo names four kinds; potions and teleporters would come only in "all".
 
-4. Practice hints after a demo. Deliberate today: practice_demo_quiet() (practice_demo.nvgt) turns hints off after a demo except in mixed obstacles; the rhythmic lesson has its own quiet check in steps.nvgt. Hint counts don't advance during a demo, so your turn would start fresh.
+4. Practice hints after a demo. DONE in 4.3 by [[project_practice_after_demo_plan]]. Deliberate today: practice_demo_quiet() (practice_demo.nvgt) turns hints off after a demo except in mixed obstacles; the rhythmic lesson has its own quiet check in steps.nvgt. Hint counts don't advance during a demo, so your turn would start fresh.
 
-5. Rising pass pitch in practice. Deliberate today: pass_pitch() (stats.nvgt) returns 100 in practice "so you learn its normal sound" ([[project_obstacle_pass_plan]]). Open point: whether a demo's passes build the climb.
+5. Rising pass pitch in practice. DONE in 4.3 by [[project_practice_after_demo_plan]]. Deliberate today: pass_pitch() (stats.nvgt) returns 100 in practice "so you learn its normal sound" ([[project_obstacle_pass_plan]]). Open point: whether a demo's passes build the climb.
 
 Related: [[project_suggestions]], [[project_bonus_rounds_plan]], [[project_practice_demo_plan]].
