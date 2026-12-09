@@ -107,6 +107,7 @@ The [[name]] links across these memories resolve to aidocks/general/<name>.md or
 
 ## Plans
 - [Mini run games plan](plans/project_mini_run_games_plan.md) — SETTLED (2026-12-08, design only): the other 11 mini run games named and tuned, plus shared easy start, hardcore choice and doubles from level 4; Q&A log
+- [Minigame split plan](plans/project_minigame_split_plan.md) — SETTLED (2026-12-09, 4.6's 6th to 9th entries, 2 sections): 12 minigames split into 15, one per health-taking obstacle; Q&A log
 - [Mini run speed plan](plans/project_mini_speed_plan.md) — COMPLETE (2026-12-09, 4.6's 5th entry, 2 sections): hardcore mini runs speed up every 5 seconds, standard every 10; Q&A log
 - [Inventory lock plan](plans/project_inventory_lock_plan.md) — COMPLETE (2026-12-09, 4.6's 4th entry, 2 sections): inventory keys off where the inventory isn't needed, minigames and practice; Q&A log
 - [Steel Barrage plan](plans/project_steel_barrage_plan.md) — COMPLETE (2026-12-09, 4.6's 1st to 3rd entries, 3 sections): Steel Barrage first in practice order, and the minigame unlock chain; Q&A log
