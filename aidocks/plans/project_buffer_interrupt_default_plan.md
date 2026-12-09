@@ -30,3 +30,10 @@ The dev asked what Q2 meant; Claude gave examples ("items, not interrupting, 3 o
 2. Docks: the changelog entry, speech_buffers.txt's Interrupting part (waiting is the default; the readout).
 Q3 (Claude): the entries: a new one, "Made it so every speech buffer now waits its turn by default instead of cutting off what's being said, switching existing buffers over once, and moving to one that still interrupts says so.", and trim the first 4.5 entry to "Added an interrupt option to the buffer menu, just before mute, to choose whether the current category cuts off what's being said." since its readout clause no longer holds.
 A3 (dev): "I agree with the change log". PLAN SETTLED (2026-12-08). Section 2 uses both unchanged (4.5 then holds 2 of 10).
+
+Section 1 BUILT (2026-12-08): buffer.nvgt: interrupt=false, the readout's "interrupting, " for a buffer whose interrupt is on; savefuncts.nvgt: writepreffs() saves buffers_wait_by_default (true), load_buffer_mutes() reads saved interrupts only when that marker exists, otherwise leaves every buffer waiting and calls writepreffs() to save the marker; settings_menu.nvgt: reset settings turns every interrupt off. Language files unchanged.
+Test step 1 (the dev's existing settings: after relaunch, all eight unchecked under buffer interrupts): PASSED.
+Step 2 (items checked and saved, relaunch: items still checked, the rest unchecked, so the switch ran once): PASSED.
+Step 3 (in a run: items reads "items, interrupting, x of y.", a default buffer reads plainly): PASSED.
+Step 4 (reset settings: all eight unchecked): PASSED. SECTION 1 COMPLETE (2026-12-08).
+After the tests the dev moved the toggle sounds: ui/other/toggleon and toggleoff deleted, "I renamed the buffer sounds to on/off" (ui/buffer/on.ogg and off.ogg), plus new ui/other/enable.ogg and disable.ogg. toggle_mute() and toggle_interrupt() now play main/ui/buffer/*on* and *off*. ui/other's enable and disable are unused so far.
