@@ -359,6 +359,7 @@ mode_int(f, "mini_runs", "unlock_level", mini_unlock_level, 2, 1000);
 mode_int(f, "mini_runs", "win_multiplier", mini_win_multiplier, 1, 100);
 // Each game's section, in the games' order (minirun.nvgt).
 mode_int(f, "razors_edge", "win_level", razors_edge_win_level, 2, 1000);
+mode_int(f, "blast_radius", "win_level", blast_radius_win_level, 2, 1000);
 mode_int(f, "steel_barrage", "win_level", steel_barrage_win_level, 2, 1000);
 mode_int(f, "breakthrough", "win_level", breakthrough_win_level, 2, 1000);
 mode_int(f, "crash_course", "win_level", crash_course_win_level, 2, 1000);

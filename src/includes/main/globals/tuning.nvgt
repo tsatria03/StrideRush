@@ -662,6 +662,7 @@ int mini_double_step = 5;
 int mini_double_max = 60;
 // Each game's win level.
 int razors_edge_win_level = 25;
+int blast_radius_win_level = 20;
 int steel_barrage_win_level = 20;
 int breakthrough_win_level = 20;
 int crash_course_win_level = 15;

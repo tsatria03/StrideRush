@@ -22,3 +22,8 @@ Only mines; jump on the last countdown cue; a hit takes 36 at level 1 (easy's 60
 
 Q1 (Claude): the sections, the description "Jump over mines for as long as you can, as they hit harder and start coming in pairs.", and the entry, 4.6's 10th: "Added blast radius, a minigame where you jump over mines, which start coming in pairs from level 4."
 A1 (dev): "yes". PLAN SETTLED (2026-12-09): 2 sections, 4.6's 10th entry (4.6 full); the dev commits each section.
+
+Section 1 BUILT (2026-12-09): minirun.nvgt's lists gain blast_radius second (spawn mines, no weapons, no items, its win line), mini_win_level(); tuning blast_radius_win_level 20, modes.nvgt and modes.ini [blast_radius] win_level=20. The shared doubling gives its mine pairs; nothing else new.
+Test step 1 (the menu order with Blast Radius second; mines only, no weapon): PASSED.
+Test values (to undo): [mini_runs] double_level=1 (4), double_percent=60 (10); [blast_radius] win_level=2 (20).
+Step 2 (mine pairs; the win at level 2 with "You've made it across the minefield, winning 300 gold coins in all."): PASSED. SECTION 1 COMPLETE (2026-12-09). Test values undone.
