@@ -85,6 +85,12 @@ int collect_box = setform.create_checkbox("Enable item giving announcements", ne
 setform.assign_to_tab(collect_box, tabs, tab_game);
 int gives_box = setform.create_checkbox("Enable item giving sounds", new_gives);
 setform.assign_to_tab(gives_box, tabs, tab_game);
+// Vibration, before the pass sounds: a setting like the others, kept apart from the Joystick tab's bindings; from the main menu only.
+if (!ingame)
+{
+vibration_box = setform.create_checkbox("Enable joystick vibration", new_vibration);
+setform.assign_to_tab(vibration_box, tabs, tab_game);
+}
 int pass_sounds_box = setform.create_checkbox("Enable obstacle passing sounds", new_pass_sounds);
 setform.assign_to_tab(pass_sounds_box, tabs, tab_game);
 int ask_box = setform.create_checkbox("Ask to quit the run when pressing escape", new_ask);
@@ -107,8 +113,6 @@ setform.assign_to_tab(demo_options_box, tabs, tab_game);
 if (!ingame)
 {
 // The Joystick tab, before Keyboard, built the same way: rebind first, then view.
-vibration_box = setform.create_checkbox("Enable joystick vibration", new_vibration); // the Joystick tab's one checkbox, before its buttons
-setform.assign_to_tab(vibration_box, tabs, tab_joystick);
 joy_rebind_btn = setform.create_button("Rebind &joystick buttons");
 setform.assign_to_tab(joy_rebind_btn, tabs, tab_joystick);
 joy_view_btn = setform.create_button("View current joystick b&indings");
