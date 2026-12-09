@@ -1,0 +1,42 @@
+Mini runs.
+
+Mini runs are small games, each built around one kind of obstacle. Each minigame starts gently and gets harder with every level, pays you gold coins as you go, and is won by reaching its last level. Nothing in a mini run counts toward your stats, achievements or unlocks, but each minigame keeps records of its own.
+
+Starting one.
+
+Mini run, in play game after timed run, opens later as you play, and the run that opens it tells you so as it ends, with "Mode unlocked: Mini run is now available to play." Choosing it asks which minigame you'd like to play, then how you'd like to step, classic steps or rhythmic steps, as described under rhythmic steps, then standard or hardcore, as described below. Until hardcore opens in endless runs, the survival menu is skipped, with standard, unless the menu tab of the settings menu shows locked items. Escape steps back one menu at a time.
+
+The minigames.
+
+Breakthrough: break as many fake doors and walls as you can, as they get tougher and hit harder with every level, as the breakthrough minigame document explains.
+
+How a mini run plays.
+
+Every minigame starts like an easy endless run: at 2 steps a second, with easy's damage and toughness, and easy's room between obstacles. The belt speeds up a little every 10 seconds, all the way up to 20 steps a second, and only that minigame's obstacles come.
+You have 1,000 health, no shield and one life, and your inventory starts empty. Nothing turns up on the belt to pick up, there's no player shop, and what you've bought for your character in endless runs, such as attack or defence, doesn't count here. You have all ten weapons, with the fist drawn, and your guns never run out of reserve rounds, though you still reload.
+
+Levels.
+
+Every 5 obstacles you get past, you reach a new level, with a sound, a coin sound and a message such as "Level 2 reached, gained 100 gold coins." With each level, obstacles hit 10 percent harder and are 10 percent tougher than on the level before, and come a little closer together, never less than half a second apart.
+Press shift plus L to hear your level and how many obstacles you've cleared, such as "Level 5, 22 obstacles cleared."
+
+Gold coins.
+
+Every obstacle you get past pays the level you're on times 10 gold coins, and every new level pays the level times 50. They go straight into your gold coins as you earn them, so you keep them however the minigame ends. Press Y to hear how much the minigame has earned you so far.
+
+Winning.
+
+Reach a minigame's last level and you win: everything the minigame has earned you is paid again, doubling it, with a coin sound, and you hear how much you won in all, such as "You've shattered them all, winning 10,200 gold coins in all." Each minigame's document gives its last level.
+
+Hardcore.
+
+Hardcore mini runs work as hardcore endless runs do: every obstacle hits twice as hard and is twice as tough, the plain belt between obstacles is a quarter shorter, and no obstacle plays its warning notes. In return, hardcore pays twice the gold coins, for every obstacle and every level.
+
+When a minigame ends.
+
+When you die or win, you can view session results, replay the minigame or return to the game menu. Your results are the minigame, your steps and survival, how it ended, your level, the obstacles you cleared, the gold coins you earned, and your best level and most gold coins in that minigame, marked when you've just beaten them. If you've turned on session results in the game tab of the settings menu, they come up by themselves first, and the question then offers to copy or export them. During a minigame, the pause menu's view session results shows your results so far.
+Quitting from the pause menu or with escape ends the minigame too, keeping every gold coin it earned.
+
+Records.
+
+Each minigame keeps its own records at the end of lifetime statistics, four ways: classic standard, classic hardcore, rhythmic standard and rhythmic hardcore. For each, you'll find the games played and won, your best level, and the most obstacles cleared and gold coins in a single game. Clearing your lifetime stats clears them too.

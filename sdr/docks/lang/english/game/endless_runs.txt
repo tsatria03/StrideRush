@@ -32,5 +32,5 @@ The game tab of the settings menu can turn on your results for the run, which th
 
 What counts.
 
-Your statistics only count endless runs on classic steps, and are saved whenever one ends, however it ends. Rhythmic endless runs keep records of their own, as described under rhythmic steps. Practice runs and free runs never change your statistics or earn achievements.
+Your statistics only count endless runs on classic steps, and are saved whenever one ends, however it ends. Rhythmic endless runs keep records of their own, as described under rhythmic steps. Practice runs, mini runs and free runs never change your statistics or earn achievements.
 Difficulty levels and other modes open as you play endless runs, and the run that opens one tells you as it ends.

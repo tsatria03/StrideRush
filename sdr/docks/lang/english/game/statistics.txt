@@ -25,6 +25,10 @@ Hardcore records.
 
 After your rhythmic records come your hardcore records: hardcore runs played and your best hardcore distance on each level on classic steps, then the same on rhythmic steps, as the hardcore runs document describes. A hardcore run still counts in your stats or your rhythmic records like any other endless run.
 
+Mini run records.
+
+After your hardcore records come your mini run records: for each minigame, on classic and rhythmic steps, standard and hardcore, the games played and won, your best level, and the most obstacles cleared and gold coins in a single game, as the mini runs document describes. Mini runs never change your other stats or records.
+
 Clearing, copying and exporting.
 
 The statistics menu can also clear, copy or export your stats, unless you've hidden those options in the menu tab of the settings menu. Clear game statistics clears your session stats, your lifetime stats or both, after asking you first, and never clears your achievements or changes which difficulties, modes or practice obstacles you've unlocked. Copy all game statistics to clipboard copies your session and lifetime stats as one text, and export all game statistics to file saves the same text as player_statistics.txt in a stats folder beside your settings.

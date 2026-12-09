@@ -26,11 +26,12 @@ Letter R: Reloads your gun.
 Letter X: Announces how much ammo your gun has loaded and in reserve.
 Letter H: Announces how much health you have left, as a percentage, an amount such as 160 of 200, or both, whichever you choose in the game tab of the settings menu.
 Letter L: Announces how many lives you have.
+Shift plus letter L: In a mini run, announces your level and how many obstacles you've cleared.
 Letter M: Announces how strong your shield is, and whether it's off, as a percentage, an amount such as 320 of 400 endurance, or both, whichever you choose in the game tab of the settings menu.
 Letter T: Announces how long you've been running for, or in a timed run, how much time is left on the clock and how long until you reach the finish line.
 Letter B: Announces your heart rate, in beats per minute.
 Letter V: Announces which environment you're in.
-Letter Y: Announces how many gold coins you have available to spend.
+Letter Y: Announces how many gold coins you have available to spend, or in a mini run, how many the minigame has earned you.
 Page up or F4: Raises the in-game music volume by 1 decibel.
 Page down or F3: Lowers the in-game music volume by 1 decibel.
 Home or F6: Raises the in-game ambience volume by 1 decibel.
