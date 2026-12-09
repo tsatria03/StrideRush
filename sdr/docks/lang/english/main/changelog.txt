@@ -1,4 +1,5 @@
 New in 4.4.
+Added an option to the menu tab of the settings menu to turn home and end on or off in menus, on by default.
 Added an option to the menu tab of the settings menu to show or hide learn sounds in the game menu, on by default.
 Made it so the quick start no longer says what opens each mode and difficulty, and now mentions that locked choices stay hidden unless you show them, and that some achievements stay hidden until you earn them.
 Added hidden achievements, which stay out of the achievements menu and achievement statistics until you earn them while still counting in your totals, starting with the ones for modes you haven't reached and for your mishaps, set for each one in the achievements file.

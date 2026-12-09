@@ -41,6 +41,7 @@ if(st.d.exists("first_letter"))
 {
 first_letter=st.read_bool("first_letter");
 }
+if(st.d.exists("home_and_end")) home_and_end=st.read_bool("home_and_end");
 if(st.d.exists("side_scrolling"))
 {
 side_scrolling=st.read_bool("side_scrolling");
@@ -361,6 +362,7 @@ st.add("footstep_volume",footstep_volume);
 st.add("character_volume",character_volume);
 st.add("menuwrap",menuwrap);
 st.add("first_letter",first_letter);
+st.add("home_and_end",home_and_end);
 st.add("side_scrolling",side_scrolling);
 st.add("speak_menu_position",speak_menu_position);
 st.add("fademode",fademode);

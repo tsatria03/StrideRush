@@ -6,7 +6,7 @@ open something of their own (reset, the sound device, the voice, the key screens
 rebuilds the window afterwards, so the unsaved ticks are carried in locals across the rebuild. */
 void settingsmenu(bool ingame = false)
 {
-bool new_ask = ask_quit_on_escape, new_wrap = menuwrap, new_letter = first_letter, new_position = speak_menu_position, new_scroll = side_scrolling, new_fade = fademode == 1, new_behind = behind_pitch, new_hrtf = hrtf, new_loop = loop_previews, new_variants = variant_descriptions, new_clear = show_clear_options, new_copy = show_copy_options, new_export = show_export_options, new_locked = show_locked_items, new_learn = show_learn_sounds, new_updates = auto_check_updates, new_death_results = show_death_results, new_practice_retry = show_practice_retry, new_vibration = joystick_vibration, new_mute_audio = mute_audio_unfocused, new_mute_speech = mute_speech_unfocused, new_gives = item_give_sounds, new_pass_sounds = obstacle_pass_sounds, new_rewrite_modes = rewrite_modes_ini, new_collect = item_collect_speech, new_pause_unfocused = pause_unfocused, new_demo_options = show_demo_options;
+bool new_ask = ask_quit_on_escape, new_wrap = menuwrap, new_letter = first_letter, new_home_end = home_and_end, new_position = speak_menu_position, new_scroll = side_scrolling, new_fade = fademode == 1, new_behind = behind_pitch, new_hrtf = hrtf, new_loop = loop_previews, new_variants = variant_descriptions, new_clear = show_clear_options, new_copy = show_copy_options, new_export = show_export_options, new_locked = show_locked_items, new_learn = show_learn_sounds, new_updates = auto_check_updates, new_death_results = show_death_results, new_practice_retry = show_practice_retry, new_vibration = joystick_vibration, new_mute_audio = mute_audio_unfocused, new_mute_speech = mute_speech_unfocused, new_gives = item_give_sounds, new_pass_sounds = obstacle_pass_sounds, new_rewrite_modes = rewrite_modes_ini, new_collect = item_collect_speech, new_pause_unfocused = pause_unfocused, new_demo_options = show_demo_options;
 // The volume sliders, in dB from min_volume to 0, shown as 0 to 100 percent.
 int new_amb_vol = ambience_volume, new_char_vol = character_volume, new_step_vol = footstep_volume, new_mus_vol = music_volume, new_heart_vol = heartbeat_volume, new_menu_vol = menumusvolume, new_master_vol = master_volume;
 int new_gender = character_gender, new_code_fmt = code_format, new_health_fmt = health_format, new_shield_fmt = shield_format; // the door code format (paper.nvgt), then the readout formats (lives.nvgt's format_readout())
@@ -118,6 +118,8 @@ setform.assign_to_tab(rebind_btn, tabs, tab_keyboard);
 view_btn = setform.create_button("&View current keyboard bindings");
 setform.assign_to_tab(view_btn, tabs, tab_keyboard);
 }
+int home_end_box = setform.create_checkbox("Enable home and end in menus", new_home_end); // the Menu tab's first
+setform.assign_to_tab(home_end_box, tabs, tab_menu);
 int wrap_box = setform.create_checkbox("Enable wrapping in menus", new_wrap);
 setform.assign_to_tab(wrap_box, tabs, tab_menu);
 int letter_box = setform.create_checkbox("Enable first letter navigation in menus", new_letter);
@@ -218,6 +220,7 @@ new_ask = setform.is_checked(ask_box);
 if (pause_unfocused_box != -1) new_pause_unfocused = setform.is_checked(pause_unfocused_box);
 new_wrap = setform.is_checked(wrap_box);
 new_letter = setform.is_checked(letter_box);
+new_home_end = setform.is_checked(home_end_box);
 new_position = setform.is_checked(position_box);
 new_scroll = setform.is_checked(scroll_box);
 if (fade_box != -1) new_fade = setform.is_checked(fade_box);
@@ -274,6 +277,7 @@ ask_quit_on_escape = new_ask;
 pause_unfocused = new_pause_unfocused;
 menuwrap = new_wrap;
 first_letter = new_letter;
+home_and_end = new_home_end;
 speak_menu_position = new_position;
 side_scrolling = new_scroll;
 if (!ingame) fademode = new_fade ? 1 : 0;
@@ -325,6 +329,7 @@ new_ask = ask_quit_on_escape;
 new_pause_unfocused = pause_unfocused;
 new_wrap = menuwrap;
 new_letter = first_letter;
+new_home_end = home_and_end;
 new_position = speak_menu_position;
 new_scroll = side_scrolling;
 new_fade = fademode == 1;
@@ -428,6 +433,7 @@ master_volume = 0;
 sound_master_volume = master_volume;
 menuwrap = true;
 first_letter = true;
+home_and_end = true;
 side_scrolling = false;
 speak_menu_position = false;
 fademode = 1;

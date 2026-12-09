@@ -8,7 +8,7 @@
 
 bool up_and_down=true;
 bool left_and_right=false;
-bool home_and_end=false;
+bool home_and_end=true; // on by default: home and end jump to a menu's first and last items
 
 bool menuwrap=true; // on by default
 bool first_letter=true; // on by default
@@ -41,6 +41,7 @@ class form_menu {
 	bool automatic_intro = true; // If true, intro() is called the first time monitor() runs, then this is cleared.
 	bool side_scrolling = true; // If true, click/edge/wrap/enter sounds pan left-to-right based on the focused item's position in the active list (uses convert_to_pan via menupool).
 	bool first_letter_navigation = true; // If true, pressing a letter key jumps to the next item starting with that letter. Applied to every list created by the menu.
+	bool home_end_navigation = true; // If false, home and end do nothing in the menu's lists.
 	bool speak_position_information = true; // If false, the form will not auto-speak the focused item when the cursor moves. The selected item is still spoken on enter via your own speech if you want it.
 	pack_file@ pack_file; // Optional pack to load sounds from.
 
@@ -83,6 +84,7 @@ class form_menu {
 			focus_first_item = false;
 			side_scrolling = false;
 			first_letter_navigation = true;
+			home_end_navigation = true;
 			speak_position_information = true;
 			@pack_file = null;
 		}
@@ -445,6 +447,8 @@ wait (delay);
 
 	private int on_form_list_event(audio_form@ f, int c, control_event_type event, dictionary@ args) {
 		if (event != event_list_cursor) return 0;
+		// Home and end switched off: the jump is undone silently, as if the key did nothing.
+		if (!home_end_navigation && args.exists("key") && (int(args["key"]) == KEY_HOME || int(args["key"]) == KEY_END)) return 1;
 		int bucket = -1;
 		for (uint i = 0; i < f_lists.length(); i++) if (f_lists[i] == c) { bucket = int(i); break; }
 		bool first_nav = (bucket >= 0 && bucket < int(f_list_navigated.length())) ? !f_list_navigated[bucket] : false;

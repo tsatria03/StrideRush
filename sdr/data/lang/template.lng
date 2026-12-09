@@ -941,6 +941,7 @@ View current joystick bindings=View current joystick bindings
 View current keyboard bindings=View current keyboard bindings
 Enable wrapping in menus=Enable wrapping in menus
 Enable first letter navigation in menus=Enable first letter navigation in menus
+Enable home and end in menus=Enable home and end in menus
 Enable position information in menus=Enable position information in menus
 Enable side scrolling in menus=Enable side scrolling in menus
 Enable variant descriptions in the learn sounds menu=Enable variant descriptions in the learn sounds menu
