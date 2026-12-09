@@ -1,6 +1,6 @@
 /* Achievements. Every achievement is a [section] in data/config/game/achievements.ini, so none of their text lives in the
 code: stat (a name from stat_keys in stats.nvgt), threshold, scope (session, one run; lifetime, all runs; timed, a
-timed run's records; or rhythm, one rhythmic run, and rhythm_total, all of them, from the rhythmic records), name, description (with %threshold%) and hint. The file uses friendly units, converted here:
+timed run's records; or rhythm, one rhythmic run, and rhythm_total, all of them, from the rhythmic records), hidden, name, description (with %threshold%) and hint. The file uses friendly units, converted here:
 time_running in minutes and top_speed in steps a second. Each is earned once and kept for good (its id saved in
 saves/game.srf), only in endless runs or, for timed ones, as a timed run ends, and announced the moment it's earned:
 speak_buffer() into the achievements buffer and main/misc/global achsession or achlife. The best single run of each stat a session
@@ -11,6 +11,7 @@ class achievement
 string id, stat, scope, name, description, hint;
 int64 threshold = 0; // in the stat's own units (milliseconds, tenths of a step a second)
 double shown = 0; // the file's friendly number, for the description
+bool hidden = false; // hidden=true in the file: left out of the menu's lists and achievement statistics until earned, still counted
 }
 achievement@[] achievements;
 dictionary earned_achievements; // id -> true
@@ -32,6 +33,7 @@ a.scope = file_data.get_string(a.id, "scope");
 a.name = file_data.get_string(a.id, "name");
 a.description = file_data.get_string(a.id, "description");
 a.hint = file_data.get_string(a.id, "hint");
+a.hidden = file_data.get_bool(a.id, "hidden", false); // missing reads as false
 a.shown = file_data.get_double(a.id, "threshold");
 // Friendly units into the stat's own: minutes into milliseconds, steps a second into tenths.
 if (a.stat == "time_running") a.threshold = int64(a.shown * 60000);

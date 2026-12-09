@@ -45,11 +45,12 @@ achievement@[] shown;
 for (uint i = 0; i < achievements.length(); i++)
 {
 if (!achievement_in_group(achievements[i], scope)) continue;
+if (achievement_secret(achievements[i])) continue; // hidden until earned
 shown.insert_last(achievements[i]);
 m.add_item(achievement_earned(achievements[i]) ? achievements[i].name : achievements[i].name + ", locked", "" + (shown.length() - 1));
 }
 m.add_item("back", "back");
-m.intro_text = (scope == "session" ? "Session" : "Lifetime") + " achievements. " + earned_count(scope) + " of " + shown.length() + " unlocked.";
+m.intro_text = (scope == "session" ? "Session" : "Lifetime") + " achievements. " + earned_count(scope) + " of " + count_in_group(scope) + " unlocked."; // hidden ones still count
 int mres = m.run(focus, false, focus >= 0);
 if (mres < 0 or m.selected_item_id == "back") return;
 focus = mres;
@@ -65,7 +66,12 @@ if (group == "session") return a.scope == "session" or a.scope == "timed" or a.s
 if (group == "lifetime") return a.scope == "lifetime" or a.scope == "rhythm_total"; // and the rhythmic totals
 return a.scope == group;
 }
-// How many achievements are in a group, earned or not.
+// A hidden achievement not yet earned: left out of the lists, but every count still counts it.
+bool achievement_secret(achievement@ a)
+{
+return a.hidden and !achievement_earned(a);
+}
+// How many achievements are in a group, earned or not, hidden ones too.
 int count_in_group(const string&in group)
 {
 int count = 0;
@@ -102,6 +108,7 @@ for (uint i = 0; i < achievements.length(); i++)
 {
 achievement@ a = achievements[i];
 if (!achievement_in_group(a, scopes[s])) continue;
+if (achievement_secret(a)) continue; // hidden until earned, still counted in the line above
 if (achievement_earned(a))
 {
 lines.insert_last(a.name.lower() + ", complete");
