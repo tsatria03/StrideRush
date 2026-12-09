@@ -4,6 +4,7 @@ Nothing is waiting here right now. New bugs, planned changes and anything still 
 
 ##These are the things that are already finished from earlier versions of the game.
 
+**Finished. Add compiled data configs, packing the game's config files into one file that can be decompiled from a miscellaneous menu in the main menu, so they can only be edited on purpose.
 **Finished. Add a way to hide an achievement from the achievements menu until you unlock it, set for each one in the achievements file.
 **Finished. Make each bonus round fill the belt with one kind of item at random, either ammo packs, gold packs, life capsules, steel shields, health potions or hand teleporters, or sometimes all of them at once.
 **Finished. Make the pass sound rise in pitch in practice runs too, as you keep getting past obstacles.
