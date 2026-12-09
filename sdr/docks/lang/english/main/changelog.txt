@@ -1,3 +1,5 @@
+New in 4.4.
+Added hidden achievements, which stay out of the achievements menu and achievement statistics until you earn them while still counting in your totals, starting with the ones for modes you haven't reached and for your mishaps, set for each one in the achievements file.
 New in 4.3.
 Made it so a bonus round now ends by saying how many items you collected, or that you collected every one, instead of how many of them came.
 Added a choice of item kind to start bonus round in a free run's console, from all items or any one kind to a random pick.

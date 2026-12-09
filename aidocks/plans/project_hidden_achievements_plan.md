@@ -1,6 +1,6 @@
 ---
 name: project_hidden_achievements_plan
-description: SETTLED (2026-12-08, for 4.4), not built, 3 sections: a hidden field in achievements.ini that keeps an achievement out of the achievements menu until you unlock it, modeled on CookieCraze's hidden flag; Q&A log
+description: COMPLETE (2026-12-08, 4.4's 1st entry, 3 sections): a hidden field in achievements.ini that keeps an achievement out of the achievements menu until you unlock it, modeled on CookieCraze's hidden flag; Q&A log
 metadata:
   type: project
 ---
@@ -45,3 +45,5 @@ Section 2 BUILT (2026-12-08): achievements.ini: hidden after scope in all 225 se
 Test 1 (the menu of 225; session of 65 with 48 listed, no timed, rhythmic or hardcore ones; lifetime of 160 with 105 listed, no mishaps or rhythmic totals): PASSED.
 Test value (to undo): Pricked (caught_spikes) threshold 1, shipped 10.
 Test 2 (Pricked hidden, then earned by one spike hit in an endless run: announced, then listed by name and complete, the lifetime intro still of 160): PASSED. SECTION 2 COMPLETE (2026-12-08). Pricked's threshold back to 10.
+
+Section 3 BUILT (2026-12-08): changelog "New in 4.4." with the agreed entry (1 of 10; build/version.txt already 4.4 from Section 1); achievements.txt gains a Hidden achievements part (out of the menu and statistics until earned, still counted, set in achievements.ini with hidden true or false; no achievement named) and statistics "each one you can see"; the todo item moved to finished and the unfinished section takes its placeholder line. PLAN COMPLETE.

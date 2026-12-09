@@ -12,7 +12,11 @@ The achievements menu.
 The achievements menu tells you how many you've unlocked in total, and each list, session and lifetime, tells you how many of its own you've unlocked. The lists keep every ladder in order, from the easiest step to the hardest.
 An earned achievement shows by name, and pressing enter on it tells you what you did to earn it. One you haven't earned yet says locked, and pressing enter on it gives you a hint about how to earn it.
 
+Hidden achievements.
+
+Some achievements are hidden: they stay out of the achievements menu and achievement statistics until you earn them, then show like any other. They still count in every total, so you can tell how many are left to find, but not what they are. Whether an achievement is hidden is set for each one in achievements.ini, in the game's data/config/game folder, with hidden set to true or false.
+
 Your progress.
 
-Achievement statistics, first in the statistics menu, tells you how many achievements you've unlocked, then lists each one as complete, or incomplete with how far you've got. An incomplete session achievement shows your best record, the most you've managed in a single run.
+Achievement statistics, first in the statistics menu, tells you how many achievements you've unlocked, then lists each one you can see as complete, or incomplete with how far you've got. An incomplete session achievement shows your best record, the most you've managed in a single run.
 Clear game progresses, in the game menu, clears every achievement you've earned, along with your stats and records, after asking you first. Copy all game progresses to clipboard and export all game progresses to file include your achievement stats.
