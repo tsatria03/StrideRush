@@ -1,4 +1,5 @@
 New in 4.6.
+Added blast radius, a minigame where you jump over mines, which start coming in pairs from level 4.
 Added crash course, a minigame where you break fake doors, which start coming back to back from level 4.
 Made it so breakthrough now only brings fake walls, which start coming back to back from level 4.
 Made it so steel barrage now only brings missiles, which start coming in pairs from level 4.

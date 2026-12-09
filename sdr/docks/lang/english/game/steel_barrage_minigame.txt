@@ -1,6 +1,6 @@
 Steel barrage minigame.
 
-Steel barrage is a minigame in mini runs where only missiles come at you, and you crouch under as many of them as you can. It opens as you play razor's edge, the minigame before it. The mini runs document explains what every minigame shares.
+Steel barrage is a minigame in mini runs where only missiles come at you, and you crouch under as many of them as you can. It opens as you play blast radius, the minigame before it. The mini runs document explains what every minigame shares.
 
 How it plays.
 

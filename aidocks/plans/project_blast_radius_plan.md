@@ -1,6 +1,6 @@
 ---
 name: project_blast_radius_plan
-description: SETTLED (2026-12-09, 4.6's 10th entry, 2 sections): build Blast Radius, the mines minigame, second in practice order between Razor's Edge and Steel Barrage; Q&A log
+description: COMPLETE (2026-12-09, 4.6's 10th entry, 2 sections): build Blast Radius, the mines minigame, second in practice order between Razor's Edge and Steel Barrage; Q&A log
 metadata:
   type: project
 ---
@@ -27,3 +27,5 @@ Section 1 BUILT (2026-12-09): minirun.nvgt's lists gain blast_radius second (spa
 Test step 1 (the menu order with Blast Radius second; mines only, no weapon): PASSED.
 Test values (to undo): [mini_runs] double_level=1 (4), double_percent=60 (10); [blast_radius] win_level=2 (20).
 Step 2 (mine pairs; the win at level 2 with "You've made it across the minefield, winning 300 gold coins in all."): PASSED. SECTION 1 COMPLETE (2026-12-09). Test values undone.
+
+Section 2 BUILT (2026-12-09): the entry on top of "New in 4.6." (4.6 FULL, 10 of 10); new blast_radius_minigame.txt; mini_runs.txt's list; steel_barrage_minigame.txt opens from blast radius; game_values.txt's line of game sections. PLAN COMPLETE. The version history's 4.6 section waits for the dev's commit of this entry.

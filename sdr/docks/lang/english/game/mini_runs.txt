@@ -11,6 +11,7 @@ The minigames.
 
 The minigames come in the order practice brings their obstacles, and open in that order too.
 Razor's edge: jump over swinging spikes for as long as you can, as the razor's edge minigame document explains.
+Blast radius: jump over mines for as long as you can, as the blast radius minigame document explains.
 Steel barrage: crouch under missiles for as long as you can, as the steel barrage minigame document explains.
 Breakthrough: break as many fake walls as you can, as the breakthrough minigame document explains.
 Crash course: break as many fake doors as you can, as the crash course minigame document explains.

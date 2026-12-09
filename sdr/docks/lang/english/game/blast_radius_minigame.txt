@@ -1,0 +1,16 @@
+Blast radius minigame.
+
+Blast radius is a minigame in mini runs where only mines come at you, and you jump over as many of them as you can. It opens as you play razor's edge, the minigame before it. The mini runs document explains what every minigame shares.
+
+How it plays.
+
+Each mine fills the whole belt and starts ticking once you get close, and you jump on its last countdown cue to clear it, as the mines document explains. You have no weapons in blast radius, since there's nothing to break.
+Each mine you get past counts toward your next level and pays its gold coins. At level 1, stepping onto a mine takes 36 of your health, twice that in hardcore.
+
+Getting harder.
+
+For the first 3 levels, mines come one at a time. From level 4, some come as a pair, a second mine just past where you land, so you have to jump again straight away, and more come in pairs with every level after. Each level also makes them hit 10 percent harder, and brings them a little closer together.
+
+Winning.
+
+Reach level 20 to win, with "You've made it across the minefield", followed by the gold coins you won in all.
