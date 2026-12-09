@@ -107,6 +107,7 @@ The [[name]] links across these memories resolve to aidocks/general/<name>.md or
 
 ## Plans
 - [Mini run games plan](plans/project_mini_run_games_plan.md) — SETTLED (2026-12-08, design only): the other 11 mini run games named and tuned, plus shared easy start, hardcore choice and doubles from level 4; Q&A log
+- [Sky Climber plan](plans/project_sky_climber_plan.md) — SETTLED (2026-12-09, 4.7's 6th entry): the real walls minigame, taller ladders and a shorter rung window, no doubling; Q&A log
 - [Bug Hunt plan](plans/project_bug_hunt_plan.md) — COMPLETE (2026-12-09, 4.7's 5th entry): the insects minigame, the hover shrinking each level; Q&A log
 - [Stampede plan](plans/project_stampede_plan.md) — COMPLETE (2026-12-09, 4.7's 2nd to 4th entries): the animals minigame, and the unlock fixes, herds of three from level 10; Q&A log
 - [Short Circuit plan](plans/project_short_circuit_plan.md) — COMPLETE (2026-12-09, 4.7's 1st entry, one go): the force fields minigame; Q&A log
