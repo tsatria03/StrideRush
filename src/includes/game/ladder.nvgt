@@ -88,6 +88,7 @@ return ladder_rung_min_times[level];
 // The time each rung allows by the run's level, easy's in practice and debug runs.
 double ladder_rung_time()
 {
+if (sky_climbing()) return sky_climber_rung_time(); // a Sky Climber level's (minirun.nvgt)
 int level = scaling_level();
 if (level < 0) return ladder_rung_max_times[0];
 return ladder_rung_max_times[level];
@@ -108,7 +109,7 @@ l.theme = theme;
 l.walltheme = walls[random(0, walls.length() - 1)];
 l.env = current_env;
 int level = scaling_level() < 0 ? 0 : scaling_level(); // easy's ladders with no level
-l.rungs = random(ladder_rungs_min[level], ladder_rungs_max[level]);
+l.rungs = sky_climbing() ? sky_climber_rungs() : random(ladder_rungs_min[level], ladder_rungs_max[level]); // taller every Sky Climber level (minirun.nvgt)
 l.countdown_start = x - countdown;
 practice_hint("ladders", -1, x); // practice_hints.nvgt, a practice run only
 ladderpool.play_2d(get_pack_sound(ladder_folder(l) + "*spawn*"), 0, me.x, 0, x, false);

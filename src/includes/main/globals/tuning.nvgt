@@ -673,6 +673,10 @@ int stampede_triple_percent = 50;
 int bug_hunt_win_level = 25;
 int bug_hunt_hover_percent = 5;
 int bug_hunt_hover_floor = 400;
+// Sky Climber: its win level, and each rung's time, window_percent shorter a level, never under window_floor ms.
+int sky_climber_win_level = 10;
+int sky_climber_window_percent = 5;
+int sky_climber_window_floor = 600;
 int breakthrough_win_level = 20;
 int crash_course_win_level = 15;
 

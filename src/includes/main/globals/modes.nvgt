@@ -369,6 +369,9 @@ mode_int(f, "bug_hunt", "hover_floor", bug_hunt_hover_floor, 100, 10000);
 mode_int(f, "bug_hunt", "hover_percent", bug_hunt_hover_percent, 0, 50);
 mode_int(f, "bug_hunt", "win_level", bug_hunt_win_level, 2, 1000);
 mode_int(f, "breakthrough", "win_level", breakthrough_win_level, 2, 1000);
+mode_int(f, "sky_climber", "window_floor", sky_climber_window_floor, 100, 10000);
+mode_int(f, "sky_climber", "window_percent", sky_climber_window_percent, 0, 50);
+mode_int(f, "sky_climber", "win_level", sky_climber_win_level, 2, 1000);
 mode_int(f, "crash_course", "win_level", crash_course_win_level, 2, 1000);
 }
 // The globals that copied a value before main() ran, set again from what was loaded.
