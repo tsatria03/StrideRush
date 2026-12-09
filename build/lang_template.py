@@ -27,7 +27,7 @@ SRC_DIR = os.path.join(REPO_DIR, "src")
 SDR_DIR = os.path.join(REPO_DIR, "sdr")
 LANG_DIR = os.path.join(SDR_DIR, "data", "lang")
 TEMPLATE = os.path.join(LANG_DIR, "template.lng")
-ACHIEVEMENTS_INI = os.path.join(SDR_DIR, "data", "config", "game", "achievements.ini")
+ACHIEVEMENTS_INI = os.path.join(SDR_DIR, "data", "decompiled", "config", "game", "achievements.ini")  # the loose copy; config.srf is never read here
 DOCKS_DIR = os.path.join(SDR_DIR, "docks", "lang", "english")
 SOUNDS_DIR = os.path.join(SDR_DIR, "sounds", "game")
 
