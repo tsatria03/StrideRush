@@ -1,6 +1,6 @@
 ---
 name: project_inventory_lock_plan
-description: SETTLED (2026-12-09, 4.6's 4th entry, 2 sections): the inventory keys (I, O, U and every other binding of them) do nothing in minigames and practice choices that don't need the inventory; Q&A log
+description: COMPLETE (2026-12-09, 4.6's 4th entry, 2 sections): the inventory keys (I, O, U and every other binding of them) do nothing in minigames and practice choices that don't need the inventory; Q&A log
 metadata:
   type: project
 ---
@@ -31,3 +31,5 @@ A3 (dev): "yes." PLAN SETTLED (2026-12-09): 2 sections, 4.6's 4th entry; the dev
 Section 1 BUILT (2026-12-09): inventory.nvgt: inventory_off() (a mini run whose game has no items, or practice on hazards or floor breakers), checked first in inventory_input(), so the three inventory actions do nothing on any binding. minirun.nvgt: mini_game_has_items (Steel Barrage and Breakthrough false) and mini_game_items().
 Test step 1 (the dev, by hand: "No inv keys work." where they're off): PASSED.
 Step 2 (practice on spikes: I lists the steel shield, U wears it): PASSED. SECTION 1 COMPLETE (2026-12-09).
+
+Section 2 BUILT (2026-12-09): the entry on top of "New in 4.6." (4 of 10); mini_runs.txt, practice_runs.txt and inventory.txt say where the inventory keys do nothing. PLAN COMPLETE.
