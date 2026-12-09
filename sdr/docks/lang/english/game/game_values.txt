@@ -522,6 +522,6 @@ speedup_periods: two numbers, the milliseconds between speed-ups in a standard m
 unlock_level: the level a minigame must reach in a single game to open the next one, from 2 to 1,000.
 win_multiplier: how many times over a win pays everything the minigame earned, from 1 to 100.
 
-Razor's edge, blast radius, steel barrage, breakthrough and crash course.
+Razor's edge, blast radius, steel barrage, short circuit, breakthrough and crash course.
 
 Each has its own section, holding just its win_level: the level that wins it, from 2 to 1,000.

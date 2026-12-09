@@ -1,0 +1,16 @@
+Short circuit minigame.
+
+Short circuit is a minigame in mini runs where only force fields come at you, and you switch off as many of them as you can. It opens as you play steel barrage, the minigame before it. The mini runs document explains what every minigame shares.
+
+How it plays.
+
+Each force field fills the whole belt, humming while it's on, and you press either hand during its countdown to switch it off, as the force fields document explains. You have no weapons in short circuit, since there's nothing to break.
+Each field you switch off counts toward your next level and pays its gold coins. At level 1, a field that reaches you while it's on takes 18 of your health, twice that in hardcore, and throws you 5 steps forward.
+
+Getting harder.
+
+For the first 3 levels, fields come one at a time. From level 4, some come back to back, a second field right behind the first, with just enough room for a throw from the first to land you before it, and more with every level after. Each level also makes them hit 10 percent harder, and brings them a little closer together.
+
+Winning.
+
+Reach level 25 to win, with "You've powered down every field", followed by the gold coins you won in all.
