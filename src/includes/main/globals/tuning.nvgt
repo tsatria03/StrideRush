@@ -669,6 +669,10 @@ int short_circuit_win_level = 25;
 int stampede_win_level = 30;
 int stampede_triple_level = 10;
 int stampede_triple_percent = 50;
+// Bug Hunt: its win level, and the hover before an insect dives, hover_percent shorter a level, never under hover_floor ms.
+int bug_hunt_win_level = 25;
+int bug_hunt_hover_percent = 5;
+int bug_hunt_hover_floor = 400;
 int breakthrough_win_level = 20;
 int crash_course_win_level = 15;
 

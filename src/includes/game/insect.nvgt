@@ -84,7 +84,7 @@ continue;
 }
 if (ins.hovering and !ins.spent)
 {
-if (!is_ducked() or runtimer.elapsed - ins.hover_start >= insect_dive_time)
+if (!is_ducked() or runtimer.elapsed - ins.hover_start >= insect_hover_time()) // a Bug Hunt level's shorter hover (minirun.nvgt)
 {
 insect_sting(ins);
 if (!running) return; // a fatal sting ended the run

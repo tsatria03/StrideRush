@@ -622,11 +622,11 @@ for (uint i = 0; i < insects.length(); i++)
 {
 insect@ ins = insects[i];
 if (@ins == null or ins.spent or ins.rushing) continue;
-if (ins.hovering) @best = ap_closer(best, "fight insect", ins.meet_x, 0, insect_speed_factor, insect_dive_time - (now - ins.hover_start), ins.countdown_start, ins.hp);
+if (ins.hovering) @best = ap_closer(best, "fight insect", ins.meet_x, 0, insect_speed_factor, insect_hover_time() - (now - ins.hover_start), ins.countdown_start, ins.hp);
 else
 {
 double a = insect_distance(ins);
-if (a >= 0 and a <= horizon) @best = ap_closer(best, "fight insect", ins.meet_x, a, insect_speed_factor, ap_time_to(ins.meet_x) + insect_dive_time, ins.countdown_start, ins.hp);
+if (a >= 0 and a <= horizon) @best = ap_closer(best, "fight insect", ins.meet_x, a, insect_speed_factor, ap_time_to(ins.meet_x) + insect_hover_time(), ins.countdown_start, ins.hp);
 }
 }
 }

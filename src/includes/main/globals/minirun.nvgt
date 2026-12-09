@@ -7,20 +7,20 @@ bool mini_run = false;
 string mini_game = ""; // the game's id, such as "breakthrough"
 /* Every game built, in menu order, which is practice's order by each game's first obstacle and the order they open in:
 its id (and modes.ini section), its name, and its description. */
-const string[] mini_game_ids = {"razors_edge", "blast_radius", "steel_barrage", "short_circuit", "stampede", "breakthrough", "crash_course"};
-const string[] mini_game_names = {"Razor's Edge", "Blast Radius", "Steel Barrage", "Short Circuit", "Stampede", "Breakthrough", "Crash Course"};
-const string[] mini_game_descriptions = {"Jump over swinging spikes for as long as you can, as they hit harder and start coming in pairs.", "Jump over mines for as long as you can, as they hit harder and start coming in pairs.", "Crouch under missiles for as long as you can, as they hit harder and start coming in pairs.", "Switch off force fields for as long as you can, as they hit harder and start coming back to back.", "Scare off animals for as long as you can, as they hit harder and start coming in herds.", "Break as many fake walls as you can, as they get tougher and start coming back to back.", "Break as many fake doors as you can, as they get tougher and start coming back to back."};
-const string[] mini_game_spawns = {"spikes", "mines", "projectiles", "force_fields", "animals", "walls", "fake_doors"}; // what each game's belt brings, one obstacle each (set_spawn_only(), spawner.nvgt)
-const string[] mini_game_win_lines = {"You've cleared every blade", "You've made it across the minefield", "You've survived the onslaught", "You've powered down every field", "You've scattered the herd", "You've shattered them all", "You've battered your way through"}; // each game's win, before ", winning <total> in all."
+const string[] mini_game_ids = {"razors_edge", "blast_radius", "steel_barrage", "short_circuit", "stampede", "bug_hunt", "breakthrough", "crash_course"};
+const string[] mini_game_names = {"Razor's Edge", "Blast Radius", "Steel Barrage", "Short Circuit", "Stampede", "Bug Hunt", "Breakthrough", "Crash Course"};
+const string[] mini_game_descriptions = {"Jump over swinging spikes for as long as you can, as they hit harder and start coming in pairs.", "Jump over mines for as long as you can, as they hit harder and start coming in pairs.", "Crouch under missiles for as long as you can, as they hit harder and start coming in pairs.", "Switch off force fields for as long as you can, as they hit harder and start coming back to back.", "Scare off animals for as long as you can, as they hit harder and start coming in herds.", "Swat insects for as long as you can, as they get tougher and give you less time before they sting.", "Break as many fake walls as you can, as they get tougher and start coming back to back.", "Break as many fake doors as you can, as they get tougher and start coming back to back."};
+const string[] mini_game_spawns = {"spikes", "mines", "projectiles", "force_fields", "animals", "insects", "walls", "fake_doors"}; // what each game's belt brings, one obstacle each (set_spawn_only(), spawner.nvgt)
+const string[] mini_game_win_lines = {"You've cleared every blade", "You've made it across the minefield", "You've survived the onslaught", "You've powered down every field", "You've scattered the herd", "You've swatted the last one", "You've shattered them all", "You've battered your way through"}; // each game's win, before ", winning <total> in all."
 // Whether each game keeps its weapons, as practice does for what weapons can hit; the rest draw none (practice_weapons_off(), practice.nvgt).
-const bool[] mini_game_weapons = {false, false, false, false, false, true, true};
+const bool[] mini_game_weapons = {false, false, false, false, false, true, true, true};
 bool mini_game_armed()
 {
 int i = mini_game_ids.find(mini_game);
 return i >= 0 and mini_game_weapons[i];
 }
 // Whether each game puts items on the belt to use from the inventory; the rest leave the inventory keys off (inventory_off(), inventory.nvgt).
-const bool[] mini_game_has_items = {false, false, false, false, false, false, false};
+const bool[] mini_game_has_items = {false, false, false, false, false, false, false, false};
 bool mini_game_items()
 {
 int i = mini_game_ids.find(mini_game);
@@ -244,6 +244,7 @@ if (mini_game == "blast_radius") return blast_radius_win_level;
 if (mini_game == "steel_barrage") return steel_barrage_win_level;
 if (mini_game == "short_circuit") return short_circuit_win_level;
 if (mini_game == "stampede") return stampede_win_level;
+if (mini_game == "bug_hunt") return bug_hunt_win_level;
 if (mini_game == "breakthrough") return breakthrough_win_level;
 if (mini_game == "crash_course") return crash_course_win_level;
 return 1000;
@@ -393,4 +394,12 @@ next_combo_second = type;
 // Stampede's herds of three: from stampede_triple_level, stampede_triple_percent of its herds bring a third (combo.nvgt).
 next_combo_extra = mini_game == "stampede" and mini_level >= stampede_triple_level and random(1, 100) <= stampede_triple_percent ? 1 : 0;
 return true;
+}
+/* How long an insect hovers at your head before it dives: insect_dive_time, or in Bug Hunt that shrunk
+bug_hunt_hover_percent a level past the first, never under bug_hunt_hover_floor ([bug_hunt]). Read by insect.nvgt
+and the autopilot. */
+int insect_hover_time()
+{
+if (!mini_run or mini_game != "bug_hunt") return insect_dive_time;
+return max(bug_hunt_hover_floor, int(insect_dive_time * pow(1 - bug_hunt_hover_percent / 100.0, mini_level - 1)));
 }

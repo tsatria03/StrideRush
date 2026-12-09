@@ -365,6 +365,9 @@ mode_int(f, "short_circuit", "win_level", short_circuit_win_level, 2, 1000);
 mode_int(f, "stampede", "triple_level", stampede_triple_level, 1, 1000);
 mode_int(f, "stampede", "triple_percent", stampede_triple_percent, 0, 100);
 mode_int(f, "stampede", "win_level", stampede_win_level, 2, 1000);
+mode_int(f, "bug_hunt", "hover_floor", bug_hunt_hover_floor, 100, 10000);
+mode_int(f, "bug_hunt", "hover_percent", bug_hunt_hover_percent, 0, 50);
+mode_int(f, "bug_hunt", "win_level", bug_hunt_win_level, 2, 1000);
 mode_int(f, "breakthrough", "win_level", breakthrough_win_level, 2, 1000);
 mode_int(f, "crash_course", "win_level", crash_course_win_level, 2, 1000);
 }
