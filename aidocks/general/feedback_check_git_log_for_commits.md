@@ -1,6 +1,6 @@
 ---
 name: feedback_check_git_log_for_commits
-description: The dev commits their own work between turns; ALWAYS check the latest commit before starting each section; check git log/status before assuming commit state; don't commit unless asked, except more than 10 changed files, which Claude splits and commits itself (2026-12-06)
+description: The dev commits their own work between turns; in the mini runs build (2026-12-09) Claude holds commits until the last code section is tested, then splits and commits them; ALWAYS check the latest commit before starting each section; check git log/status before assuming commit state; don't commit unless asked, except more than 10 changed files, which Claude splits and commits itself (2026-12-06)
 metadata:
   type: feedback
 ---
@@ -22,3 +22,4 @@ WARN FIRST (dev, 2026-12-07, after Claude split and committed 14 files in the sa
 COMMIT EACH SECTION (dev, 2026-12-07, after asking twice for a passed section to be split out of the next one's changes: "Next time, please tell me to commit each section. That way I don't have to ask you to split every time. Unless it's 10 changes or more of course. In that case you need my permition"): once a section's tests pass, tell the dev plainly to commit it now, before building anything else, listing the files; don't start the next section, or build a follow-up suggestion, while a passed section sits uncommitted, but ask them to commit first. More than 10 files is still Claude's split, with the dev's permission first.
 
 **How to apply:** the repo was created 2026-11-01 (branch main, remote tsatria03/StrideRush; see [[project_runner_overview]]). Related: [[feedback_stage_commits_before_big_changes]].
+HOLD COMMITS UNTIL THE CODE SECTIONS ARE DONE (dev, 2026-12-09, starting the mini runs build: "split the commits after every section is complete and tested by me.", then, after Claude committed Section 1 alone: "Please undo those commits. I wanted you to save the commits untill section 4 was done and tested."): Claude soft-reset its two unpushed commits. In a multi-section build the dev asks this for, changes pile up uncommitted through the code sections; only once the last code section (here Section 4) is done and tested does Claude split everything by kind and commit it itself. Never pushed.

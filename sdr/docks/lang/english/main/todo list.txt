@@ -1,6 +1,7 @@
 ####These are the things that need to be finished for future versions of the game.
 
 ****Unfinished. Add a mini run mode, with small endless games built around one kind of obstacle each, such as breaking fake doors and walls or climbing real walls, that pay gold coins for every level you reach.
+****Unfinished. Split the statistics into sections or menu tabs, so long lists, such as the records for every minigame, are easier to find.
 
 ##These are the things that are already finished from earlier versions of the game.
 
