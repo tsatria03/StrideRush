@@ -144,3 +144,4 @@ A32 (dev): "I don't mind if the other 5 games are locked, plus 4.3 to 4.5 is not
 Q33 (Claude): with games built out of order, each game opens from the game before it among those built (in 4.6, Breakthrough from Steel Barrage's level 5), moving back as games are built between them; and a game once opened stays open (recommended)?
 A33 (dev): "Yes. Both." Each game opens from the game before it among those built, moving back as games are built between them; a game once opened stays open (saved). Building begins with [[project_steel_barrage_plan]] for 4.6.
 Commits (dev): Steel Barrage holds and splits; later games are expected at 2 sections each (code, then docks) and the dev commits each section; Claude says so if a game needs more.
+WEAPONS (dev, 2026-12-09): minigames work like practice: only games whose obstacles weapons can hit keep them (Breakthrough, Bug Hunt, Takedown); the rest draw none (mini_game_armed, minirun.nvgt).
