@@ -50,6 +50,7 @@ The [[name]] links across these memories resolve to aidocks/general/<name>.md or
 - [key_pressed one-shot](general/project_nvgt_key_pressed_oneshot.md) — read a key once per frame and branch inside
 - [Sound preload cache](general/project_nvgt_sound_preload_cache.md) — reloading changed audio under the same filename replays the old clip
 - [HRTF dummy sound](general/project_nvgt_hrtf_dummy_sound.md) — dummy.load("dummy") must run before sound_global_hrtf is set; looks like dead code, never remove it
+- [Form control limit](general/project_form_control_limit.md) — an audio_form window holds at most form_max_controls (100, was 50) controls and silently refuses more; the settings window lost Cancel and escape at 50 (2026-12-08)
 - [Not built-ins](general/project_nvgt_not_builtins.md) — min, max (extrafuncts) and vd (dec.nvgt) are game-defined, not engine built-ins; verify ported names, don't assume
 - [Sound device indexing](general/project_sound_device_indexing.md) — device list is 0 No sound, 1 Default, 2+ named; no synthetic Default
 - [Transient flags per-frame reset](general/project_transient_flags_per_frame_reset.md) — a timed lockout must be re-held each frame after any per-frame flag reset
