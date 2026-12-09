@@ -9,7 +9,7 @@ void settingsmenu(bool ingame = false)
 bool new_ask = ask_quit_on_escape, new_wrap = menuwrap, new_letter = first_letter, new_home_end = home_and_end, new_position = speak_menu_position, new_scroll = side_scrolling, new_fade = fademode == 1, new_behind = behind_pitch, new_hrtf = hrtf, new_loop = loop_previews, new_variants = variant_descriptions, new_clear = show_clear_options, new_copy = show_copy_options, new_export = show_export_options, new_locked = show_locked_items, new_learn = show_learn_sounds, new_updates = auto_check_updates, new_death_results = show_death_results, new_practice_retry = show_practice_retry, new_vibration = joystick_vibration, new_mute_audio = mute_audio_unfocused, new_mute_speech = mute_speech_unfocused, new_gives = item_give_sounds, new_pass_sounds = obstacle_pass_sounds, new_rewrite_modes = rewrite_modes_ini, new_collect = item_collect_speech, new_pause_unfocused = pause_unfocused, new_demo_options = show_demo_options;
 // The volume sliders, in dB from min_volume to 0, shown as 0 to 100 percent.
 int new_amb_vol = ambience_volume, new_char_vol = character_volume, new_step_vol = footstep_volume, new_mus_vol = music_volume, new_heart_vol = heartbeat_volume, new_menu_vol = menumusvolume, new_master_vol = master_volume;
-int new_gender = character_gender, new_code_fmt = code_format, new_health_fmt = health_format, new_shield_fmt = shield_format; // the door code format (paper.nvgt), then the readout formats (lives.nvgt's format_readout())
+int new_nav_keys = menu_nav_keys_position(), new_gender = character_gender, new_code_fmt = code_format, new_health_fmt = health_format, new_shield_fmt = shield_format; // the door code format (paper.nvgt), then the readout formats (lives.nvgt's format_readout())
 string new_language = language; // the General tab's Language list (translation.nvgt)
 int tab_shown = 0; // opens on the first tab: General from the main menu, Game from F2
 while (true)
@@ -118,7 +118,14 @@ setform.assign_to_tab(rebind_btn, tabs, tab_keyboard);
 view_btn = setform.create_button("&View current keyboard bindings");
 setform.assign_to_tab(view_btn, tabs, tab_keyboard);
 }
-int home_end_box = setform.create_checkbox("Enable home and end in menus", new_home_end); // the Menu tab's first
+// The Menu tab's first: which arrow keys move through menus, 0 up and down only, 1 left and right only (the default), 2 both.
+int nav_keys_list = setform.create_list("Menu navigation mode", 3);
+setform.add_list_item(nav_keys_list, "Up and down only. Left and right do nothing in a menu.");
+setform.add_list_item(nav_keys_list, "Left and right only. Up and down do nothing in a menu.");
+setform.add_list_item(nav_keys_list, "Up and down, left and right. Either pair moves through a menu.");
+setform.set_list_position(nav_keys_list, new_nav_keys);
+setform.assign_to_tab(nav_keys_list, tabs, tab_menu);
+int home_end_box = setform.create_checkbox("Enable home and end in menus", new_home_end);
 setform.assign_to_tab(home_end_box, tabs, tab_menu);
 int wrap_box = setform.create_checkbox("Enable wrapping in menus", new_wrap);
 setform.assign_to_tab(wrap_box, tabs, tab_menu);
@@ -221,6 +228,8 @@ if (pause_unfocused_box != -1) new_pause_unfocused = setform.is_checked(pause_un
 new_wrap = setform.is_checked(wrap_box);
 new_letter = setform.is_checked(letter_box);
 new_home_end = setform.is_checked(home_end_box);
+int nav_now = setform.get_list_position(nav_keys_list);
+if (nav_now >= 0) new_nav_keys = nav_now;
 new_position = setform.is_checked(position_box);
 new_scroll = setform.is_checked(scroll_box);
 if (fade_box != -1) new_fade = setform.is_checked(fade_box);
@@ -278,6 +287,8 @@ pause_unfocused = new_pause_unfocused;
 menuwrap = new_wrap;
 first_letter = new_letter;
 home_and_end = new_home_end;
+up_and_down = new_nav_keys != 1;
+left_and_right = new_nav_keys != 0;
 speak_menu_position = new_position;
 side_scrolling = new_scroll;
 if (!ingame) fademode = new_fade ? 1 : 0;
@@ -330,6 +341,7 @@ new_pause_unfocused = pause_unfocused;
 new_wrap = menuwrap;
 new_letter = first_letter;
 new_home_end = home_and_end;
+new_nav_keys = menu_nav_keys_position();
 new_position = speak_menu_position;
 new_scroll = side_scrolling;
 new_fade = fademode == 1;
@@ -434,6 +446,8 @@ sound_master_volume = master_volume;
 menuwrap = true;
 first_letter = true;
 home_and_end = true;
+up_and_down = false; // left and right only by default
+left_and_right = true;
 side_scrolling = false;
 speak_menu_position = false;
 fademode = 1;

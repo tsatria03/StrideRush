@@ -12,6 +12,8 @@ else if (!m.music.playing) m.add_music("");
 m.wrap=menuwrap;
 m.first_letter_navigation=first_letter;
 m.home_end_navigation=home_and_end;
+m.up_down_navigation=up_and_down;
+m.left_right_navigation=left_and_right;
 m.side_scrolling=side_scrolling;
 m.speak_position_information=speak_menu_position;
 

@@ -136,8 +136,14 @@ menu_repeat_at[d] = now + uint64(joystick_repeat_interval);
 }
 /* One key press for the menus. Its held flag is cleared straight away, so the menu sees a press but never a key left
 down: loops that wait for Enter to lift would otherwise wait for a key-up nothing sends. */
+/* The last menu tap and when it was made, so the menu navigation mode setting (form_menu.nvgt) knows which way the
+controller pressed and holds it to the same pairs as the arrow keys. */
+uint64 joy_menu_tap_at = 0;
+uint joy_menu_tap_key = 0;
 void menu_tap(uint key)
 {
+joy_menu_tap_at = ticks();
+joy_menu_tap_key = key;
 simulate_key_down(key);
 reset_forced_key(key);
 }

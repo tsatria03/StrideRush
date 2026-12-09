@@ -123,6 +123,9 @@ funcdef bool kb_echo_update_callback(audio_form@ f, int echo);
 // Called at the top of every form's monitor(), from any form in the program, so a game can run its own per-frame checks in every menu.
 funcdef void form_frame_callback();
 form_frame_callback@ form_frame_hook = null;
+/* The most controls one window can hold; a control past it is silently refused (form_error_window_full), so a window
+near it loses its last controls, such as its cancel button and with it escape. Raised from 50 for the settings window. */
+const int form_max_controls = 100;
 
 //can make this a member of the audio form class as soon as even one person suggests seriously wanting to change on a form by form basis I guess
 bool audioform_input_disable_ralt = true;
@@ -278,7 +281,7 @@ class audio_form {
 	}
 	int create_input_box(string caption, string default_text = "", string password_mask = "", int maximum_length = 0, bool read_only = false, bool multiline = false, bool multiline_enter = true) {
 		form_error = 0;
-		if (active_controls >= 50) {
+		if (active_controls >= form_max_controls) {
 			form_error = form_error_window_full;
 			return -1;
 		}
@@ -314,7 +317,7 @@ class audio_form {
 	}
 	int create_list(string caption, int maximum_items = 0, bool multiselect = false, bool repeat_boundary_items = true) {
 		form_error = 0;
-		if (active_controls >= 50) {
+		if (active_controls >= form_max_controls) {
 			form_error = form_error_window_full;
 			return -1;
 		}
@@ -337,7 +340,7 @@ class audio_form {
 	}
 	int create_tab_panel(string caption, int maximum_items = 0, bool repeat_boundary_items = true) {
 		form_error = 0;
-		if (active_controls >= 50) {
+		if (active_controls >= form_max_controls) {
 			form_error = form_error_window_full;
 			return -1;
 		}
@@ -434,7 +437,7 @@ class audio_form {
 	}
 	int create_button(string caption, bool primary = false, bool cancel = false, bool overwrite = true) {
 		form_error = 0;
-		if (active_controls >= 50) {
+		if (active_controls >= form_max_controls) {
 			form_error = form_error_window_full;
 			return -1;
 		}
@@ -455,7 +458,7 @@ class audio_form {
 	}
 	int create_progress_bar(string caption, int speak_interval = 5, bool speak_global = true) {
 		form_error = 0;
-		if (active_controls >= 50) {
+		if (active_controls >= form_max_controls) {
 			form_error = form_error_window_full;
 			return -1;
 		}
@@ -477,7 +480,7 @@ class audio_form {
 	}
 	int create_slider(string caption, double default_value = 50, double minimum_value = 0, double maximum_value = 100, string text = "", double step_size = 1) {
 		form_error = 0;
-		if (active_controls >= 50) {
+		if (active_controls >= form_max_controls) {
 			form_error = form_error_window_full;
 			return -1;
 		}
@@ -502,7 +505,7 @@ class audio_form {
 	}
 	int create_status_bar(string caption, string text) {
 		form_error = 0;
-		if (active_controls >= 50) {
+		if (active_controls >= form_max_controls) {
 			form_error = form_error_window_full;
 			return -1;
 		}
@@ -523,7 +526,7 @@ class audio_form {
 	}
 	int create_keyboard_area(string caption) {
 		form_error = 0;
-		if (active_controls >= 50) {
+		if (active_controls >= form_max_controls) {
 			form_error = form_error_window_full;
 			return -1;
 		}
@@ -544,7 +547,7 @@ class audio_form {
 	int create_subform(string caption, audio_form@ f) {
 		if (@f != null) f.subform = true;
 		form_error = 0;
-		if (active_controls >= 50) {
+		if (active_controls >= form_max_controls) {
 			form_error = form_error_window_full;
 			return -1;
 		}
@@ -566,7 +569,7 @@ class audio_form {
 	}
 	int create_checkbox(string caption, bool initial_value = false, bool read_only = false) {
 		form_error = 0;
-		if (active_controls >= 50) {
+		if (active_controls >= form_max_controls) {
 			form_error = form_error_window_full;
 			return -1;
 		}
@@ -588,7 +591,7 @@ class audio_form {
 	}
 	int create_link(string caption, string url) {
 		form_error = 0;
-		if (active_controls >= 50) {
+		if (active_controls >= form_max_controls) {
 			form_error = form_error_window_full;
 			return -1;
 		}

@@ -6,8 +6,16 @@
  * 3. This notice may not be removed or altered from any source distribution.
 */
 
-bool up_and_down=true;
-bool left_and_right=false;
+/* Which arrow keys move through a menu's items, from the Menu tab's menu navigation mode list: both pairs, up and down
+only, or left and right only (the default); never neither. */
+bool up_and_down=false;
+bool left_and_right=true;
+// The list's position for the two: 0 up and down only, 1 left and right only (the default), 2 both.
+int menu_nav_keys_position()
+{
+if (up_and_down and left_and_right) return 2;
+return up_and_down ? 0 : 1;
+}
 bool home_and_end=true; // on by default: home and end jump to a menu's first and last items
 
 bool menuwrap=true; // on by default
@@ -42,6 +50,8 @@ class form_menu {
 	bool side_scrolling = true; // If true, click/edge/wrap/enter sounds pan left-to-right based on the focused item's position in the active list (uses convert_to_pan via menupool).
 	bool first_letter_navigation = true; // If true, pressing a letter key jumps to the next item starting with that letter. Applied to every list created by the menu.
 	bool home_end_navigation = true; // If false, home and end do nothing in the menu's lists.
+	bool up_down_navigation = true; // If false, up and down do nothing in the menu's lists.
+	bool left_right_navigation = true; // If false, left and right do nothing in the menu's lists (a tab bar keeps them).
 	bool speak_position_information = true; // If false, the form will not auto-speak the focused item when the cursor moves. The selected item is still spoken on enter via your own speech if you want it.
 	pack_file@ pack_file; // Optional pack to load sounds from.
 
@@ -85,6 +95,8 @@ class form_menu {
 			side_scrolling = false;
 			first_letter_navigation = true;
 			home_end_navigation = true;
+			up_down_navigation = true;
+			left_right_navigation = true;
 			speak_position_information = true;
 			@pack_file = null;
 		}
@@ -449,6 +461,16 @@ wait (delay);
 		if (event != event_list_cursor) return 0;
 		// Home and end switched off: the jump is undone silently, as if the key did nothing.
 		if (!home_end_navigation && args.exists("key") && (int(args["key"]) == KEY_HOME || int(args["key"]) == KEY_END)) return 1;
+		/* An arrow pair switched off. The list reports left as up and right as down, so the keys held say which pair it was;
+		the move, a wrap or an edge is undone silently. */
+		if (args.exists("key") && (int(args["key"]) == KEY_UP || int(args["key"]) == KEY_DOWN)) {
+			// A controller's d-pad or stick tap counts as its arrow (joystick.nvgt), held to the same pairs.
+			bool tapped = ticks() - joy_menu_tap_at <= 100;
+			bool vertical = key_down(KEY_UP) || key_down(KEY_DOWN) || (tapped && (joy_menu_tap_key == KEY_UP || joy_menu_tap_key == KEY_DOWN));
+			bool horizontal = key_down(KEY_LEFT) || key_down(KEY_RIGHT) || (tapped && (joy_menu_tap_key == KEY_LEFT || joy_menu_tap_key == KEY_RIGHT));
+			if (vertical && !up_down_navigation) return 1;
+			if (horizontal && !vertical && !left_right_navigation) return 1;
+		}
 		int bucket = -1;
 		for (uint i = 0; i < f_lists.length(); i++) if (f_lists[i] == c) { bucket = int(i); break; }
 		bool first_nav = (bucket >= 0 && bucket < int(f_list_navigated.length())) ? !f_list_navigated[bucket] : false;

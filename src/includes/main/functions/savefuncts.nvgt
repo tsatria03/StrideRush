@@ -42,6 +42,9 @@ if(st.d.exists("first_letter"))
 first_letter=st.read_bool("first_letter");
 }
 if(st.d.exists("home_and_end")) home_and_end=st.read_bool("home_and_end");
+if(st.d.exists("up_and_down")) up_and_down=st.read_bool("up_and_down");
+if(st.d.exists("left_and_right")) left_and_right=st.read_bool("left_and_right");
+if(!up_and_down and !left_and_right) left_and_right=true; // never neither, whatever the file says: back to the default
 if(st.d.exists("side_scrolling"))
 {
 side_scrolling=st.read_bool("side_scrolling");
@@ -363,6 +366,8 @@ st.add("character_volume",character_volume);
 st.add("menuwrap",menuwrap);
 st.add("first_letter",first_letter);
 st.add("home_and_end",home_and_end);
+st.add("up_and_down",up_and_down);
+st.add("left_and_right",left_and_right);
 st.add("side_scrolling",side_scrolling);
 st.add("speak_menu_position",speak_menu_position);
 st.add("fademode",fademode);
