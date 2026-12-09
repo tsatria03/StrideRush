@@ -44,7 +44,7 @@ Hardcore mini runs work as hardcore endless runs do: every obstacle hits twice a
 
 When a minigame ends.
 
-When you die or win, you can view session results, replay the minigame or return to the game menu. Your results are the minigame, your steps and survival, how it ended, your level, the obstacles you cleared, the gold coins you earned, and your best level and most gold coins in that minigame, marked when you've just beaten them. If you've turned on session results in the game tab of the settings menu, they come up by themselves first, and the question then offers to copy or export them. During a minigame, the pause menu's view session results shows your results so far.
+When you die or win, you can view session results, replay the minigame or return to the game menu. Your results are the minigame, your steps and survival, how it ended, your level, the obstacles you cleared, the gold coins you earned, and your best level and most gold coins in that minigame. When the game you just played beat one of them, it's marked as a new record on that game's own line instead. If you've turned on session results in the game tab of the settings menu, they come up by themselves first, and the question then offers to copy or export them. During a minigame, the pause menu's view session results shows your results so far.
 Quitting from the pause menu or with escape ends the minigame too, keeping every gold coin it earned.
 
 Records.

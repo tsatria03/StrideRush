@@ -372,13 +372,15 @@ lines.insert_last(stat_line("survival", survival_name()));
 if (live) lines.insert_last(stat_line("outcome", "in progress"));
 else if (mini_won) lines.insert_last(stat_line("outcome", "won"));
 else lines.insert_last(stat_line("death outcome", end_cause_text(run_end_cause)));
+// A game that just set a record marks it on its own line, and leaves out the best that would only repeat it.
+bool new_level = !live and mini_new_best_level, new_gold = !live and mini_new_best_gold;
 if (live) lines.insert_last(stat_line("current level", "" + mini_level)); // the pause menu's, mid-game
-else lines.insert_last(stat_line("last level", "" + mini_level)); // once it's over
+else lines.insert_last(stat_line("last level", "" + mini_level + (new_level ? ", a new record" : ""))); // once it's over
 lines.insert_last(stat_line("obstacles cleared", thousands_text(mini_cleared)));
-lines.insert_last(stat_line("gold coins earned", thousands_text(mini_earned)));
+lines.insert_last(stat_line("gold coins earned", thousands_text(mini_earned) + (new_gold ? ", a new record" : "")));
 if (s < 0) return lines;
-lines.insert_last(stat_line("best level", "" + mini_best_level[s] + (!live and mini_new_best_level ? ", a new record" : "")));
-lines.insert_last(stat_line("most gold coins", thousands_text(mini_best_gold[s]) + (!live and mini_new_best_gold ? ", a new record" : "")));
+if (!new_level) lines.insert_last(stat_line("best level", "" + mini_best_level[s]));
+if (!new_gold) lines.insert_last(stat_line("most gold coins", thousands_text(mini_best_gold[s])));
 return lines;
 }
 /* Every game's doubling: from mini_double_level, a pick becomes two of the same obstacle back to back, placed as a
