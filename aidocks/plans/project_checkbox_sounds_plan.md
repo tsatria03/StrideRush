@@ -1,0 +1,34 @@
+---
+name: project_checkbox_sounds_plan
+description: SETTLED (2026-12-08, 4.5's 5th entry, 2 sections): every form checkbox and checkable list item plays ui/other enable or disable as it's checked or unchecked (deps/form.nvgt); Q&A log
+metadata:
+  type: project
+---
+
+# Checkbox sounds plan
+
+The dev (2026-12-08): "Is it possible to play those new sounds for all checkboxes, including multilist check boxes? In form.nvgt." (sounds/main/ui/other/enable.ogg and disable.ogg, added with [[project_buffer_interrupt_default_plan]]'s sound change, unused until now.)
+
+## The code today (deps/form.nvgt)
+
+- checkbox_toggle() (space on a checkbox, line ~3270) flips checked and speaks "Checked" or "Not Checked".
+- A multiselect list's space flips the item and speaks "Checked" or "Unchecked"; Ctrl+A checks every item ("All items selected"), Ctrl+U unchecks every one ("All items unselected").
+- form.nvgt has a sound_pool formpool (line 55) that nothing plays through yet; it's a UI pool, kept out of the game's pool pausing (decpool.nvgt).
+
+## Proposed
+
+One code section: enable on checking, disable on unchecking, through formpool with get_pack_sound("main/ui/other/*enable*") and "*disable*", in checkbox_toggle() and the list's space; every form gets it (settings, debug setup, any other). Then docks (an entry).
+
+## Q&A log
+
+Q1 (Claude): Ctrl+A and Ctrl+U on a checkable list: play enable and disable too (recommended), or only the single toggles?
+A1 (dev): "Yes." So Ctrl+A plays enable and Ctrl+U disable too.
+The dev asked whether formpool is used anywhere or a placeholder. Claude: declared only (form.nvgt line 55), never played through, named in decpool.nvgt's comment; keyboardsounds (line 54) beside it is unused too, both carried over with the form code. This plan gives formpool its first use.
+Q2 (Claude): remove the unused keyboardsounds in Section 1? A2 (dev): "yes." No entry for it.
+
+## Sections
+
+1. Code (deps/form.nvgt): a helper playing main/ui/other/*enable* or *disable* through formpool; called from checkbox_toggle(), the list's space, Ctrl+A (enable) and Ctrl+U (disable); keyboardsounds removed.
+2. Docks: the entry.
+Q3 (Claude): the entry: "Added sounds for ticking and unticking every check box and list item, including a whole list at once."
+A3 (dev): "yes." PLAN SETTLED (2026-12-08). Section 2 uses the entry unchanged (4.5's 5th).
