@@ -507,6 +507,10 @@ Mini runs.
 
 The values every minigame shares. Each minigame's own section follows.
 
+double_level: the level obstacles start coming two at once, from 1 to 1,000.
+double_max: the most percent that ever come two at once, from 0 to 100.
+double_percent: the percent that come two at once on that level, from 0 to 100.
+double_step: the percent more that come two at once with each level after it, from 0 to 100.
 gold_per_level: gold coins each new level pays, times the level, from 0 to 1,000,000.
 gold_per_obstacle: gold coins each obstacle cleared pays, times the level, from 0 to 1,000,000.
 hp: your full health, from 1 to 100,000.
@@ -518,14 +522,6 @@ speedup_periods: two numbers, the milliseconds between speed-ups in a standard m
 unlock_level: the level a minigame must reach in a single game to open the next one, from 2 to 1,000.
 win_multiplier: how many times over a win pays everything the minigame earned, from 1 to 100.
 
-Steel barrage.
+Razor's edge, steel barrage, breakthrough and crash course.
 
-combo_level: the level its spike and missile pairs start on, from 1 to 1,000.
-combo_percent: the percent of obstacles that come as a pair on that level, from 0 to 100.
-combo_step: the percent more that come as a pair with each level after it, from 0 to 100.
-combo_max: the most percent that ever come as a pair, from 0 to 100.
-win_level: the level that wins it, from 2 to 1,000.
-
-Breakthrough.
-
-win_level: the level that wins it, from 2 to 1,000.
+Each has its own section, holding just its win_level: the level that wins it, from 2 to 1,000.

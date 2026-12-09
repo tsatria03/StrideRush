@@ -1,10 +1,10 @@
 ####These are the things that need to be finished for future versions of the game.
 
 ****Unfinished. Split the statistics into sections or menu tabs, so long lists, such as the records for every minigame, are easier to find.
-****Unfinished. Split the minigames into one for each of the 15 obstacles that take your health, so fake doors and fake walls, spikes and missiles, and vehicles and aircraft each get a minigame of their own.
 
 ##These are the things that are already finished from earlier versions of the game.
 
+**Finished. Split the minigames into one for each of the 15 obstacles that take your health, so fake doors and fake walls, spikes and missiles, and vehicles and aircraft each get a minigame of their own.
 **Finished. Add a mini run mode, with small games built around one kind of obstacle each, such as breaking fake doors and walls or climbing real walls, that pay gold coins for every level you reach.
 **Finished. Add a buffer tab to the settings menu, with one list to choose which speech buffers interrupt what's being said, and another to choose which ones are muted.
 **Finished. Add compiled data configs, packing the game's config files into one file that can be decompiled from a miscellaneous menu in the main menu, so they can only be edited on purpose.

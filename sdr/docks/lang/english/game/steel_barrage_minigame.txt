@@ -1,16 +1,16 @@
 Steel barrage minigame.
 
-Steel barrage is a minigame in mini runs where spikes and missiles come at you, half and half at random, and you get past as many of them as you can: jumping over the spikes and crouching under the missiles. The mini runs document explains what every minigame shares.
+Steel barrage is a minigame in mini runs where only missiles come at you, and you crouch under as many of them as you can. It opens as you play razor's edge, the minigame before it. The mini runs document explains what every minigame shares.
 
 How it plays.
 
-Only spikes and missiles come. A spike swings across the belt with its own rhythm, and you jump on its last countdown cue to sail over it, as the spikes document explains. A missile flies in at head height, and you crouch so it passes over you, as the projectiles document explains. You have no weapons in steel barrage, since there's nothing to break.
-Each one you get past counts toward your next level and pays its gold coins. At level 1, a missile that hits you takes 24 of your health and a spike 12, twice that in hardcore.
+Each missile flies in at head height, twice as fast as you run, and you crouch so it passes over you, as the projectiles document explains. You have no weapons in steel barrage, since there's nothing to break.
+Each missile you get past counts toward your next level and pays its gold coins. At level 1, a missile that hits you takes 24 of your health, twice that in hardcore.
 
 Getting harder.
 
-For the first 3 levels, they come one at a time. From level 4, some come as a pair, a spike then a missile or a missile then a spike, with just enough room between them to land or stand up, and more come in pairs with every level after. Each level also makes them hit 10 percent harder, and brings them a little closer together.
+For the first 3 levels, missiles come one at a time. From level 4, some come as a pair, a second missile just as you stand up, so you have to crouch again straight away, and more come in pairs with every level after. Each level also makes them hit 10 percent harder, and brings them a little closer together.
 
 Winning.
 
-Reach level 25 to win, with "You've survived the onslaught", followed by the gold coins you won in all.
+Reach level 20 to win, with "You've survived the onslaught", followed by the gold coins you won in all.

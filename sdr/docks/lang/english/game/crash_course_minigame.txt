@@ -1,0 +1,15 @@
+Crash course minigame.
+
+Crash course is a minigame in mini runs where only fake doors come at you, and you break as many of them as you can with your weapons, all ten of them. It opens as you play breakthrough, the minigame before it. The mini runs document explains what every minigame shares.
+
+How it plays.
+
+Each fake door sounds a little higher or lower in pitch than a real door and won't open, however you try. Break it with your weapons before you reach it, as the fake doors document explains. Fake doors are about twice as tough as fake walls. Each one you break counts toward your next level and pays its gold coins. Crashing into one counts for nothing and hurts: at level 1, a fake door takes 42 of your health, twice that in hardcore.
+
+Getting harder.
+
+Fake doors get tougher as the belt speeds up, as they do in an endless run, and each level makes them 10 percent tougher again and their crashes 10 percent harder. For the first 3 levels they come one at a time; from level 4, some come back to back, a second door right behind the first, and more with every level after. Your guns never run out of reserve rounds, so draw your strongest weapon early and keep it going.
+
+Winning.
+
+Reach level 15 to win, with "You've battered your way through", followed by the gold coins you won in all.

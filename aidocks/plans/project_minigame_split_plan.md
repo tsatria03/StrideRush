@@ -1,6 +1,6 @@
 ---
 name: project_minigame_split_plan
-description: SETTLED (2026-12-09, 4.6's 6th to 9th entries, 2 sections): split the 12 minigames into 15, one per obstacle that takes your health, before more are built; Q&A log
+description: COMPLETE (2026-12-09, 4.6's 6th to 9th entries, 2 sections): split the 12 minigames into 15, one per obstacle that takes your health, before more are built; Q&A log
 metadata:
   type: project
 ---
@@ -50,3 +50,5 @@ Test values (to undo): [mini_runs] double_level=1 (4), double_percent=60 (10), u
 Step 2 (Razor's Edge: spikes only, no weapon, mostly in pairs; level 2 opening Steel Barrage): PASSED.
 Step 3 (Steel Barrage: missiles only, no weapon, mostly in pairs; level 2 opening Breakthrough): PASSED.
 Step 4 (Breakthrough fake walls only, fist drawn, back to back, opening Crash Course; Crash Course fake doors only, armed, back to back): PASSED. SECTION 1 COMPLETE (2026-12-09). Test values undone (double_level 4, double_percent 10, unlock_level 5).
+
+Section 2 BUILT (2026-12-09): the four entries on top of "New in 4.6." (9 of 10), bottom-up in list order; new razors_edge_minigame.txt and crash_course_minigame.txt; steel_barrage_minigame.txt (missiles only, missile pairs, win 20) and breakthrough_minigame.txt (fake walls only, back to back) rewritten; mini_runs.txt (the four games, weapons in breakthrough and crash course, the doubling from level 4 in Levels); game_values.txt (double_ values, one line for the four games' win_level sections); the todo item moved to finished. PLAN COMPLETE.

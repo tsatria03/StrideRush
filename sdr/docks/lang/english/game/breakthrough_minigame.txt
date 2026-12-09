@@ -1,14 +1,14 @@
 Breakthrough minigame.
 
-Breakthrough is a minigame in mini runs where fake doors and fake walls come at you, half and half at random, and you break as many of them as you can with your weapons, all ten of them. It opens as you play steel barrage, the minigame before it. The mini runs document explains what every minigame shares.
+Breakthrough is a minigame in mini runs where only fake walls come at you, and you break as many of them as you can with your weapons, all ten of them. It opens as you play steel barrage, the minigame before it. The mini runs document explains what every minigame shares.
 
 How it plays.
 
-Only fake doors and fake walls come, each sounding a little higher or lower in pitch than a real door or wall, and filling the whole belt. Break each one with your weapons before you reach it, as the fake doors and fake walls documents explain. Each one you break counts toward your next level and pays its gold coins. Crashing into one counts for nothing and hurts: at level 1, a fake door takes 42 of your health and a fake wall 30, and twice that in hardcore.
+Each fake wall sounds a little higher or lower in pitch than a real wall and fills the whole belt. Break it with your weapons before you reach it, as the fake walls document explains. Each one you break counts toward your next level and pays its gold coins. Crashing into one counts for nothing and hurts: at level 1, a fake wall takes 30 of your health, twice that in hardcore.
 
 Getting harder.
 
-Fake doors and walls get tougher as the belt speeds up, as they do in an endless run, and each level makes them 10 percent tougher again and their crashes 10 percent harder. Fake doors are about twice as tough as fake walls. Your guns never run out of reserve rounds, so draw your strongest weapon early and keep it going.
+Fake walls get tougher as the belt speeds up, as they do in an endless run, and each level makes them 10 percent tougher again and their crashes 10 percent harder. For the first 3 levels they come one at a time; from level 4, some come back to back, a second wall right behind the first, and more with every level after. Your guns never run out of reserve rounds, so draw your strongest weapon early and keep it going.
 
 Winning.
 

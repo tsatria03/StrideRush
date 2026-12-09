@@ -1,0 +1,16 @@
+Razor's edge minigame.
+
+Razor's edge is a minigame in mini runs where only spikes come at you, and you jump over as many of them as you can. It's the first minigame, open as soon as mini runs are. The mini runs document explains what every minigame shares.
+
+How it plays.
+
+Each spike swings across the belt with its own rhythm, and you jump on its last countdown cue to sail over it, as the spikes document explains. You have no weapons in razor's edge, since there's nothing to break.
+Each spike you get past counts toward your next level and pays its gold coins. At level 1, a spike that hits you takes 12 of your health, twice that in hardcore.
+
+Getting harder.
+
+For the first 3 levels, spikes come one at a time. From level 4, some come as a pair, a second spike just past where you land, so you have to jump again straight away, and more come in pairs with every level after. Each level also makes them hit 10 percent harder, and brings them a little closer together.
+
+Winning.
+
+Reach level 25 to win, with "You've cleared every blade", followed by the gold coins you won in all.
