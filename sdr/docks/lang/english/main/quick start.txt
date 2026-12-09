@@ -1,6 +1,6 @@
 Quick start.
 
-From the main menu, choose game menu, then play game, then practice run, and pick hazards, the only obstacle open at first, where nothing can end your run. Once you've jumped over 5 hazards, endless run opens, so go back to play game, choose endless run and classic steps, and pick easy, the only difficulty open at first. Learn sounds, in the game menu, lets you hear every obstacle's countdown before you meet it in a run.
+From the main menu, choose game menu, then play game, then practice run, and pick hazards, where nothing can end your run. Practicing opens more of the game as you go, so once endless run turns up in play game, choose it and pick easy. Modes, difficulty levels and practice choices only appear once you've unlocked them, unless you turn on show locked items in menus, in the menu tab of the settings menu, and some achievements stay hidden until you earn them, so there's always something left to find. Learn sounds, in the game menu, lets you hear every obstacle's countdown before you meet it in a run.
 The belt carries you forward on its own, so you never press a key to move ahead. Listen in front of you: every obstacle plays a five-cue countdown as it comes, and on easy you have time to act on the last few cues.
 Press space, the up arrow or W to jump over hazards, spikes and mines, and hold the down arrow or S to crouch under projectiles.
 Press Z and C, or Q and E, to switch lanes out of a barrier's way.
