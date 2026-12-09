@@ -1,6 +1,6 @@
 ---
 name: project_sky_climber_plan
-description: SETTLED (2026-12-09, 4.7's 6th entry): build Sky Climber, the real walls minigame, eighth in practice order between Breakthrough and Crash Course, with rungs and the rung window past the level tables, and no doubling; one go; Q&A log
+description: COMPLETE (2026-12-09, 4.7's 6th entry): build Sky Climber, the real walls minigame, eighth in practice order between Breakthrough and Crash Course, with rungs and the rung window past the level tables, and no doubling; one go; Q&A log
 metadata:
   type: project
 ---
@@ -29,3 +29,7 @@ Code: minirun.nvgt's lists gain sky_climber after breakthrough (spawn ladders, n
 
 Q1 (Claude): no doubling in Sky Climber, the description "Climb real walls by their ladders for as long as you can, as the ladders grow taller and give you less time on each rung.", and the entry: "Added sky climber, a minigame where you climb the ladders up real walls, which grow taller and give you less time on each rung with every level."
 A1 (dev): "that works." PLAN SETTLED (2026-12-09): one go, 4.7's 6th entry.
+
+BUILT in one go (2026-12-09): minirun.nvgt's lists gain sky_climber eighth (ladders, no weapons, no items), mini_game_doubles (false only for it), mini_double_chance() checks it, mini_win_level(), sky_climbing(), sky_climber_rungs(), sky_climber_rung_time(); ladder.nvgt's ladder_rung_time() and rung count use them in Sky Climber; tuning, modes.nvgt and modes.ini [sky_climber] window_floor=600, window_percent=5, win_level=10; the entry; new sky_climber_minigame.txt; mini_runs.txt (list; doubling in most minigames); crash_course_minigame.txt opens from sky climber; game_values.txt.
+The dev, during the test: the results' "current level, 16" should read "last level" once a game is over ("if you died, that would make sence. If you paused, it would keep the other one."). DONE in mini_result_lines(): "current level" live (the pause menu), "last level" at the end.
+Test (real walls and ladders only, no weapon, one at a time, 6 to 8 rungs at about 2 seconds a rung, a late or same-hand rung breaking or dropping you): PASSED. PLAN COMPLETE (4.7 at 6 of 10). The "last level" wording has no entry (a small wording change).
