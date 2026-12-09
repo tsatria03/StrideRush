@@ -7,20 +7,20 @@ bool mini_run = false;
 string mini_game = ""; // the game's id, such as "breakthrough"
 /* Every game built, in menu order, which is practice's order by each game's first obstacle and the order they open in:
 its id (and modes.ini section), its name, and its description. */
-const string[] mini_game_ids = {"steel_barrage", "breakthrough"};
-const string[] mini_game_names = {"Steel Barrage", "Breakthrough"};
-const string[] mini_game_descriptions = {"Jump over spikes and crouch under missiles for as long as you can, as they hit harder and start coming together.", "Break as many fake doors and walls as you can, as they get tougher and hit harder with every level."};
-const string[] mini_game_spawns = {"steel_barrage", "fake_doors_and_walls"}; // what each game's belt brings (set_spawn_only(), spawner.nvgt)
-const string[] mini_game_win_lines = {"You've survived the onslaught", "You've shattered them all"}; // each game's win, before ", winning <total> in all."
+const string[] mini_game_ids = {"razors_edge", "steel_barrage", "breakthrough", "crash_course"};
+const string[] mini_game_names = {"Razor's Edge", "Steel Barrage", "Breakthrough", "Crash Course"};
+const string[] mini_game_descriptions = {"Jump over swinging spikes for as long as you can, as they hit harder and start coming in pairs.", "Crouch under missiles for as long as you can, as they hit harder and start coming in pairs.", "Break as many fake walls as you can, as they get tougher and start coming back to back.", "Break as many fake doors as you can, as they get tougher and start coming back to back."};
+const string[] mini_game_spawns = {"spikes", "projectiles", "walls", "fake_doors"}; // what each game's belt brings, one obstacle each (set_spawn_only(), spawner.nvgt)
+const string[] mini_game_win_lines = {"You've cleared every blade", "You've survived the onslaught", "You've shattered them all", "You've battered your way through"}; // each game's win, before ", winning <total> in all."
 // Whether each game keeps its weapons, as practice does for what weapons can hit; the rest draw none (practice_weapons_off(), practice.nvgt).
-const bool[] mini_game_weapons = {false, true};
+const bool[] mini_game_weapons = {false, false, true, true};
 bool mini_game_armed()
 {
 int i = mini_game_ids.find(mini_game);
 return i >= 0 and mini_game_weapons[i];
 }
 // Whether each game puts items on the belt to use from the inventory; the rest leave the inventory keys off (inventory_off(), inventory.nvgt).
-const bool[] mini_game_has_items = {false, false};
+const bool[] mini_game_has_items = {false, false, false, false};
 bool mini_game_items()
 {
 int i = mini_game_ids.find(mini_game);
@@ -218,8 +218,10 @@ return amount;
 // The level that wins the game being played, from its own modes.ini section.
 int mini_win_level()
 {
+if (mini_game == "razors_edge") return razors_edge_win_level;
 if (mini_game == "steel_barrage") return steel_barrage_win_level;
 if (mini_game == "breakthrough") return breakthrough_win_level;
+if (mini_game == "crash_course") return crash_course_win_level;
 return 1000;
 }
 /* Reaching the win level: the game's total so far is paid again mini_win_multiplier minus one times, the run goes quiet,
@@ -350,20 +352,19 @@ lines.insert_last(stat_line("best level", "" + mini_best_level[s] + (!live and m
 lines.insert_last(stat_line("most gold coins", thousands_text(mini_best_gold[s]) + (!live and mini_new_best_gold ? ", a new record" : "")));
 return lines;
 }
-/* Steel Barrage: spikes and projectiles (set_spawn_only("steel_barrage"), spawner.nvgt), single on the first levels, then
-from steel_barrage_combo_level their pair, either way, steel_barrage_combo_percent of the time, steel_barrage_combo_step
-more each level, up to steel_barrage_combo_max ([steel_barrage]). */
-int barrage_combo_percent()
+/* Every game's doubling: from mini_double_level, a pick becomes two of the same obstacle back to back, placed as a
+combination (combo.nvgt's gaps, so a second spike comes just past your landing), mini_double_percent of the time,
+mini_double_step more each level, up to mini_double_max ([mini_runs]). */
+int mini_double_chance()
 {
-if (mini_level < steel_barrage_combo_level) return 0;
-return min(steel_barrage_combo_max, steel_barrage_combo_percent + steel_barrage_combo_step * (mini_level - steel_barrage_combo_level));
+if (!mini_run or mini_level < mini_double_level) return 0;
+return min(mini_double_max, mini_double_percent + mini_double_step * (mini_level - mini_double_level));
 }
-// The pair into next_combo_first and next_combo_second (combo.nvgt), a spike first or a projectile first at random.
-bool choose_barrage_combo()
+// The pair into next_combo_first and next_combo_second (combo.nvgt): the picked obstacle, twice.
+bool choose_mini_double(const string&in type)
 {
-if (!combo_part_ready("spikes") or !combo_part_ready("projectiles")) return false;
-bool spike_first = random(1, 2) == 1;
-next_combo_first = spike_first ? "spikes" : "projectiles";
-next_combo_second = spike_first ? "projectiles" : "spikes";
+if (!combo_part_ready(type)) return false;
+next_combo_first = type;
+next_combo_second = type;
 return true;
 }
