@@ -57,9 +57,15 @@ string coins_text(int64 amount)
 {
 return thousands_text(amount) + (amount == 1 ? " gold coin" : " gold coins");
 }
-// Y: your coins, with the gold check sound only when you have any.
+// Y: your coins, with the gold check sound only when you have any. A mini run: what the game has earned.
 void speak_coins()
 {
+if (mini_run)
+{
+if (mini_earned >= 1) p.play_stationary(get_pack_sound("main/misc/player/global/*money*"), false);
+speak_buffer("You've earned " + coins_text(mini_earned) + " in this minigame.", "status"); // minirun.nvgt
+return;
+}
 int64 coins = shown_coins();
 if (coins >= 1) p.play_stationary(get_pack_sound("main/misc/player/global/*money*"), false);
 speak_buffer("You have " + coins_text(coins) + " available to spend.", "status");

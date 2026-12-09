@@ -4,19 +4,21 @@ after_death_menu()'s reads the run's end (open_session_results(), pause_menu.nvg
 void view_session_results()
 {
 // Each intro written out whole, so the language template finds it.
-if (rhythmic_steps) show_stat_lines("Session results menu. You can see the results from your current rhythmic run so far.", current_result_lines(true));
+if (mini_run) show_stat_lines("Session results menu. You can see the results from your current minigame so far.", mini_result_lines(true)); // minirun.nvgt
+else if (rhythmic_steps) show_stat_lines("Session results menu. You can see the results from your current rhythmic run so far.", current_result_lines(true));
 else if (timed_run) show_stat_lines("Session results menu. You can see the results from your current timed run so far.", current_result_lines(true));
 else show_stat_lines("Session results menu. You can see the stats from your current run so far.", current_result_lines(true));
 }
 // A run whose results the pause menu can show: a classic endless run counting its stats, or a timed or rhythmic run on a level.
 bool run_has_results()
 {
-return stats_counting or (run_difficulty >= 0 and !practice_run and (timed_run or rhythmic_steps));
+return stats_counting or mini_run or (run_difficulty >= 0 and !practice_run and (timed_run or rhythmic_steps)); // a mini run's own (minirun.nvgt)
 }
 /* The run's own results lines, so far (live) or at its end: a rhythmic run's (steprecords.nvgt), a classic timed run's
 (timerun.nvgt), or a classic endless run's session statistics. Copy and export use them too. */
 string[] current_result_lines(bool live)
 {
+if (mini_run) return mini_result_lines(live); // first, since a mini run on rhythmic steps has no level (minirun.nvgt)
 if (rhythmic_steps) return rhythm_result_lines(live);
 if (timed_run) return timed_result_lines(live);
 return session_stat_lines(live);
@@ -31,6 +33,9 @@ choices. */
 bool after_death_menu()
 {
 bool endless = run_difficulty >= 0 and !timed_run and !rhythmic_steps; // timed runs and rhythmic steps have their own results instead
+// A mini run's own, under the same setting (minirun.nvgt).
+bool mini_results = mini_run and show_death_results;
+if (mini_results) show_stat_lines(mini_end_line() + " Here are your results for this minigame.", mini_result_lines());
 // The Game tab's "Show session results after dying" brings the results up by themselves first.
 bool results_shown = endless and show_death_results;
 if (results_shown) show_stat_lines("You have died. Here are your current results for this session.", session_stat_lines());
@@ -49,23 +54,33 @@ in its place, each unless the Menu tab hides it (timed and rhythmic results have
 for translation. */
 bool timed_classic = timed_run and !rhythmic_steps; // and in a timed or rhythmic run, view session results for its own results, when they didn't come up first
 bool rhythm_counted = rhythmic_steps and run_difficulty >= 0;
-bool view_shown = (endless and !results_shown) or (timed_classic and !timed_results) or (rhythm_counted and !rhythm_results);
-bool counted = endless or timed_classic or rhythm_counted;
-bool any_shown = results_shown or timed_results or rhythm_results;
+bool view_shown = (endless and !results_shown) or (timed_classic and !timed_results) or (rhythm_counted and !rhythm_results) or (mini_run and !mini_results);
+bool counted = endless or timed_classic or rhythm_counted or mini_run;
+bool any_shown = results_shown or timed_results or rhythm_results or mini_results;
 bool copy_shown = counted and any_shown and show_copy_options;
 bool export_shown = counted and any_shown and show_export_options;
-if (view_shown) m.intro_text = "What would you like to do now? You can view your session results, replay the current run, or return to the game menu.";
+// A mini run's question names the minigame where the others say the run (minirun.nvgt).
+if (mini_run)
+{
+if (view_shown) m.intro_text = "What would you like to do now? You can view your session results, replay the current minigame, or return to the game menu.";
+else if (copy_shown and export_shown) m.intro_text = "What would you like to do now? You can copy or export your session statistics, replay the current minigame, or return to the game menu.";
+else if (copy_shown) m.intro_text = "What would you like to do now? You can copy your session statistics, replay the current minigame, or return to the game menu.";
+else if (export_shown) m.intro_text = "What would you like to do now? You can export your session statistics, replay the current minigame, or return to the game menu.";
+else m.intro_text = "What would you like to do now? You can replay the current minigame, or return to the game menu.";
+}
+else if (view_shown) m.intro_text = "What would you like to do now? You can view your session results, replay the current run, or return to the game menu.";
 else if (copy_shown and export_shown) m.intro_text = "What would you like to do now? You can copy or export your session statistics, replay the current run, or return to the game menu.";
 else if (copy_shown) m.intro_text = "What would you like to do now? You can copy your session statistics, replay the current run, or return to the game menu.";
 else if (export_shown) m.intro_text = "What would you like to do now? You can export your session statistics, replay the current run, or return to the game menu.";
 else m.intro_text = "What would you like to do now? You can replay the current run, or return to the game menu.";
 // Without the results first, say how the run ended, only as it first opens, not again after any choice that comes back here.
-if (!results_shown and !timed_results and !rhythm_results and focus < 0) m.intro_text = (timed_run ? timed_end_line() : "You have died.") + " " + m.intro_text; // a timed run: the finish line, time's up, or a death (timerun.nvgt)
+if (!results_shown and !timed_results and !rhythm_results and !mini_results and focus < 0) m.intro_text = (timed_run ? timed_end_line() : (mini_run ? mini_end_line() : "You have died.")) + " " + m.intro_text; // a mini run: its win line or a death (minirun.nvgt) // a timed run: the finish line, time's up, or a death (timerun.nvgt)
 // View session results first, the pause menu's results menu with the run's final stats (pause_menu.nvgt); or copy and export.
 if (view_shown) m.add_item("view session results", "results");
 if (copy_shown) m.add_item("copy session statistics to clipboard", "copy");
 if (export_shown) m.add_item("export session statistics to file", "export");
-m.add_item("replay run", "replay");
+if (mini_run) m.add_item("replay minigame", "replay");
+else m.add_item("replay run", "replay");
 m.add_item("return to game menu", "return");
 int mres = m.run(focus, false, focus >= 0);
 if (mres < 0)

@@ -161,6 +161,16 @@ a missing file or an older one leaves the rest at 0: a run count per difficulty 
 void readgame()
 {
 gs.load();
+// The mini run records (minirun.nvgt), every game's four ways.
+size_mini_records();
+for (uint s = 0; s < mini_played.length(); s++)
+{
+if (gs.d.exists(mini_record_key("played", s))) mini_played[s] = gs.read_int(mini_record_key("played", s));
+if (gs.d.exists(mini_record_key("wins", s))) mini_wins[s] = gs.read_int(mini_record_key("wins", s));
+if (gs.d.exists(mini_record_key("best_level", s))) mini_best_level[s] = gs.read_int(mini_record_key("best_level", s));
+if (gs.d.exists(mini_record_key("best_cleared", s))) mini_best_cleared[s] = gs.read_int(mini_record_key("best_cleared", s));
+if (gs.d.exists(mini_record_key("best_gold", s))) mini_best_gold[s] = gs.read_int64(mini_record_key("best_gold", s));
+}
 for (uint i = 0; i < difficulty_names.length(); i++)
 {
 string name = "difficulty_runs_" + difficulty_names[i];
@@ -207,6 +217,8 @@ for (uint i = 1; i < difficulty_names.length(); i++) timed_kept_open[i] = timed_
 counted hard classic endless runs, keeps it, once. */
 if (gs.d.exists("free_kept_open")) free_kept_open = gs.read_bool("free_kept_open");
 if (!gs.d.exists("mode_unlock_rule_3_3")) free_kept_open = difficulty_runs[2] >= difficulty_unlock_runs;
+// Then a step later, with rhythmic insane, after mini run: a save that had it with rhythmic hard keeps it, once.
+if (!gs.d.exists("mode_unlock_rule_4_5")) free_kept_open = free_kept_open or rhythm_level_runs[1] >= difficulty_unlock_runs;
 // The statistics (stats.nvgt): lifetime stats as "stat_<key>", the last run's as "session_<key>", then the strings.
 string[] keys = lifetime_stat_keys();
 for (uint i = 0; i < keys.length(); i++)
@@ -278,6 +290,14 @@ practice_code_doors_check(); // and the code locked doors check (practice.nvgt)
 // Writes the game's progress to saves/game.srf; called the moment a run count changes.
 void writegame()
 {
+for (uint s = 0; s < mini_played.length(); s++) // the mini run records (minirun.nvgt)
+{
+gs.add(mini_record_key("played", s), mini_played[s]);
+gs.add(mini_record_key("wins", s), mini_wins[s]);
+gs.add(mini_record_key("best_level", s), mini_best_level[s]);
+gs.add(mini_record_key("best_cleared", s), mini_best_cleared[s]);
+gs.add(mini_record_key("best_gold", s), mini_best_gold[s]);
+}
 for (uint i = 0; i < difficulty_names.length(); i++)
 {
 gs.add("difficulty_runs_" + difficulty_names[i], difficulty_runs[i]);
@@ -311,6 +331,7 @@ gs.add("rhythm_falls", rhythm_total_falls);
 gs.add("timed_unlock_rule_5", true); // the old-save check above is done
 gs.add("free_kept_open", free_kept_open);
 gs.add("mode_unlock_rule_3_3", true); // and the free run check
+gs.add("mode_unlock_rule_4_5", true); // and its move after mini run
 string[] keys = lifetime_stat_keys();
 for (uint i = 0; i < keys.length(); i++) gs.add("stat_" + keys[i], stat_value(lifetime_stats, keys[i]));
 for (uint i = 0; i < stat_keys.length(); i++) gs.add("session_" + stat_keys[i], stat_value(session_stats, stat_keys[i]));

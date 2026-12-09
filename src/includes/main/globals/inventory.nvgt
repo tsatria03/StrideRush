@@ -33,7 +33,7 @@ if (invpos >= int(keys.length())) invpos = int(max(0, int(keys.length()) - 1));
 puts the first steel shield on, or a helper on, silently. */
 void give_start_items()
 {
-if (practice_run) return;
+if (practice_run or mini_run) return; // a mini run starts with nothing (minirun.nvgt)
 if (start_ammo_packs > 0) give_item("ammo_pack", start_ammo_packs);
 if (start_gold_packs > 0) give_item("gold_pack", start_gold_packs);
 if (start_hand_teleporters > 0) give_item("hand_teleporter", start_hand_teleporters);

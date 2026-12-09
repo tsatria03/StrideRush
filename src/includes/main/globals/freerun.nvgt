@@ -29,20 +29,20 @@ const string[] free_spacing_names = {"very close", "close", "normal", "far", "ve
 string free_console_focus = ""; // the console line you last chose, by its id, since which lines show changes as you start running or draw a gun
 string free_console_tab = ""; // the console tab you last chose it on, by name, since the belt and player tabs only show while running
 
-/* The last mode to open: with rhythmic hard, once medium rhythmic endless runs have their difficulty_unlock_runs counted
-runs, so every other mode is open first. free_kept_open keeps it for a save that had it under the old rule, 5 counted
-hard classic endless runs (readgame()). */
+/* The last mode to open: with rhythmic insane, once hard rhythmic endless runs have their difficulty_unlock_runs counted
+runs, a step after mini run (minirun.nvgt), so every other mode is open first. free_kept_open keeps it for a save that
+had it under an older rule, 5 counted hard classic endless runs or 5 medium rhythmic ones (readgame()). */
 bool free_kept_open = false;
 bool free_mode_unlocked()
 {
-return free_kept_open or rhythm_level_runs[1] >= difficulty_unlock_runs;
+return free_kept_open or rhythm_level_runs[2] >= difficulty_unlock_runs;
 }
-// "after you get through a real door in 5 medium rhythmic endless runs.", or "in 2 more ..." once started ("run" for 1).
+// "after you get through a real door in 5 hard rhythmic endless runs.", or "in 2 more ..." once started ("run" for 1).
 string free_mode_lock_reason()
 {
-int left = difficulty_unlock_runs - rhythm_level_runs[1];
-bool started = rhythm_level_runs[1] > 0;
-return "after you get through a real door in " + left + (started ? " more " : " ") + "medium rhythmic endless " + (left == 1 ? "run." : "runs.");
+int left = difficulty_unlock_runs - rhythm_level_runs[2];
+bool started = rhythm_level_runs[2] > 0;
+return "after you get through a real door in " + left + (started ? " more " : " ") + "hard rhythmic endless " + (left == 1 ? "run." : "runs.");
 }
 bool free_standing()
 {
@@ -75,7 +75,7 @@ return practice_run or (free_run and free_hints);
 // A gun's reserve never runs out in practice, nor in a free run set to unlimited (weapons.nvgt).
 bool reserve_unlimited(int w)
 {
-return practice_run or (free_run and free_reserve_unlimited[w]);
+return practice_run or mini_run or (free_run and free_reserve_unlimited[w]); // and in a mini run (minirun.nvgt)
 }
 // From play_game(), each time a free run is set up: the console's settings back to how a free run starts.
 void reset_free_settings()
@@ -742,10 +742,10 @@ int free_health = player_hp;
 int free_shield_full = shield_hp;
 bool[] free_reserve_unlimited = {false, false, false, false, false, false, false, false, false, false}; // one per weapon_names entry; a normal run's reserve to start
 int[] free_reserve_set = {50, 50, 50, 50, 50, 50, 50, 50, 50, 50}; // gun_start_reserve, as a normal run starts; reset_free_settings() sets them from it
-// Your full health: a free run's set amount, or player_hp, plus any max health points.
+// Your full health: a free run's set amount, a mini run's mini_hp, or player_hp, plus any max health points.
 int max_health()
 {
-return (free_run ? free_health : player_hp) + player_max_health;
+return (free_run ? free_health : (mini_run ? mini_hp : player_hp)) + player_max_health;
 }
 // The worn shield's full strength, for its percent (M).
 int shield_full()

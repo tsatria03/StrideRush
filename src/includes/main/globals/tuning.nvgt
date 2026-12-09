@@ -639,6 +639,21 @@ int ap_heal_time = 5000;
 int ap_shield_hold = 1500;
 int ap_hard_blow = 50;
 
+/* Mini runs (minirun.nvgt), modes.ini's [mini_runs], shared by every game: a level every mini_level_obstacles cleared;
+mini_hp health and no shield; each level mini_rise_percent more damage and toughness, compounding, and mini_spacing_percent
+less floor between obstacles, never under mini_min_spacing ms; each obstacle the level times mini_obstacle_gold, each new
+level the level times mini_level_gold; a win multiplying the game's total by mini_win_multiplier. Then each game's own
+section: the level that wins it. */
+int mini_level_obstacles = 5;
+int mini_hp = 1000;
+int mini_rise_percent = 10;
+int mini_spacing_percent = 5;
+int mini_min_spacing = 500;
+int mini_obstacle_gold = 10;
+int mini_level_gold = 50;
+int mini_win_multiplier = 2;
+int breakthrough_win_level = 20;
+
 /* Sound and menu values, not game rules: every pool's falloff step and the pitch drop for what's behind you
 (decpool.nvgt), the share of belt_fade_ms the belt's falloff is tuned to, the inventory's pan from one end to the
 other, the death voice's fade, the fades as you leave a run (fadepool.nvgt: the pitch drops by leave_fade_pitch_amount

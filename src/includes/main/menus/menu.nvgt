@@ -352,6 +352,7 @@ if (mode == "") return;
 practicing = false; // set again below, so backing out of practice into another mode never leaves it on
 timed_run = false; // likewise a timed run (timerun.nvgt)
 free_run = false; // and a free run (freerun.nvgt)
+mini_run = false; // and a mini run (minirun.nvgt)
 level = -1; // likewise the difficulty, which only endless and timed runs have
 debug_env = ""; // and the debug environment choice, which only a debug run has (environments.nvgt)
 rhythmic_steps = false; // and rhythmic steps, which practice runs never take (steps.nvgt)
@@ -378,6 +379,35 @@ rhythmic_steps = practice_rhythmic(practice_type); // the two rhythmic choices (
 speed = practice_speed;
 only_type = practice_spawn_id(practice_type);
 can_run_out = 0;
+steps = 1;
+beats = 1;
+stage = 9;
+}
+else if (mode == "mini")
+{
+/* A mini run (minirun.nvgt): the minigame menu, then the steps menu, then standard or hardcore; escaping each steps
+back to the one before (past a skipped one), and escaping the minigame menu stays on the mode menu (stage 0). */
+int survival = -1;
+while (survival < 0)
+{
+mini_game = choose_minigame();
+if (mini_game == "") break;
+while (true)
+{
+int step_mode = choose_steps();
+if (step_mode < 0) break;
+rhythmic_steps = step_mode == 1;
+survival = choose_mini_survival(); // skipped with standard while hardcore is locked
+if (survival >= 0 or steps_menu_skipped()) break;
+}
+}
+if (mini_game == "") continue;
+hardcore_run = survival == 1;
+mini_run = true;
+practice_choice = ""; // so no practice choice's closing line runs in it (practice_hints.nvgt)
+speed = difficulty_start_times[0]; // easy's start, speeding up to the top (minirun.nvgt)
+only_type = mini_spawn_id();
+can_run_out = 1;
 steps = 1;
 beats = 1;
 stage = 9;
@@ -467,7 +497,7 @@ run_died = false;
 /* A practice run starts with practice_lives, a free run with free_lives, a single-type debug run with debug_lives;
 "all" plays like the real game. Practice deaths have their own retry menu (endrun.nvgt), so a practice run never
 reaches the after death menu. */
-int life_count = practicing ? practice_lives : (free_run ? (hardcore_run ? 1 : free_lives) : (only_type == "all" ? (hardcore_run ? 1 : starting_lives) : debug_lives)); // a hardcore run always one (hardcore.nvgt)
+int life_count = practicing ? practice_lives : mini_run ? 1 : (free_run ? (hardcore_run ? 1 : free_lives) : (only_type == "all" ? (hardcore_run ? 1 : starting_lives) : debug_lives)); // a hardcore run always one (hardcore.nvgt)
 start_run(speed, life_count, only_type, can_run_out == 1, practicing, level);
 show_end_achievements(); // achievements earned as the run ended, first (achievements.nvgt)
 show_unlocks(); // a difficulty or mode the run just opened, before the results (difficulty.nvgt)
@@ -476,6 +506,8 @@ if (run_died and !restart_run_requested and after_death_menu()) restart_run_requ
 while (restart_run_requested);
 timed_run = false; // back at the game menu, no run is timed
 free_run = false; // or free
+mini_run = false; // or a mini run (minirun.nvgt)
+mini_game = "";
 rhythmic_steps = false; // or rhythmic
 hardcore_run = false; // or hardcore (hardcore.nvgt)
 practice_demo_wanted = false; // or a practice demo (practice_demo.nvgt)
@@ -498,9 +530,9 @@ return;
 close_game();
 }
 /* The mode menu: the foundation every way to play lands on. Debug run comes first and only from source (SCRIPT_COMPILED
-hides it), then endless run, timed run, free run and practice run, in that order, each followed by a description.
+hides it), then endless run, timed run, mini run, free run and practice run, in that order, each followed by a description.
 Choosing a locked mode says why in a dialog and stays in the menu, on that mode. Returns "debug", "endless", "timed",
-"free", "practice", or "" for escape or back, which step back to the game menu silently. */
+"mini", "free", "practice", or "" for escape or back, which step back to the game menu silently. */
 string choose_game_mode()
 {
 int focus = -1;
@@ -516,7 +548,10 @@ else if (show_locked_items) m.add_item("Endless run. Unlocked " + endless_lock_r
 // Timed run, open once medium is (timerun.nvgt).
 if (timed_mode_unlocked()) m.add_item("Timed run. This mode gives you a countdown clock: clean passes add time, hits take it away, and you win by reaching the finish line before your time runs out.", "timed");
 else if (show_locked_items) m.add_item("Timed run. Unlocked " + timed_mode_lock_reason(), "timed");
-// Free run, last, open once rhythmic hard is (freerun.nvgt).
+// Mini run, open once rhythmic hard is (minirun.nvgt).
+if (mini_mode_unlocked()) m.add_item("Mini run. This mode gives you small games, each built around one kind of obstacle, that get harder with every level, pay gold coins as you go and are won by reaching their last level.", "mini");
+else if (show_locked_items) m.add_item("Mini run. Unlocked " + mini_mode_lock_reason(), "mini");
+// Free run, last, open once rhythmic insane is (freerun.nvgt).
 if (free_mode_unlocked()) m.add_item("Free run. This mode lets you set up a run however you like, choosing the obstacles, the speed and more, and change it at any time from the free run console, with nothing counted toward your progress.", "free");
 else if (show_locked_items) m.add_item("Free run. Unlocked " + free_mode_lock_reason(), "free");
 // Practice run, last.
@@ -527,6 +562,12 @@ if (mres < 0 or m.selected_item_id == "back") return "";
 if (m.selected_item_id == "endless" and !endless_unlocked())
 {
 dlgmessage_return("This mode is unlocked " + endless_lock_reason()); // say why, and stay in the menu
+focus = mres;
+continue;
+}
+if (m.selected_item_id == "mini" and !mini_mode_unlocked())
+{
+dlgmessage_return("This mode is unlocked " + mini_mode_lock_reason());
 focus = mres;
 continue;
 }

@@ -342,6 +342,17 @@ mode_int(f, "autopilot", "ap_shield_hold", ap_shield_hold, 0, 60000);
 mode_int(f, "autopilot", "ap_shot_dodge_time", ap_shot_dodge_time, 0, 5000);
 mode_int(f, "autopilot", "ap_step_jitter", ap_step_jitter, 0, 50);
 mode_double(f, "autopilot", "ap_step_share", ap_step_share, 0, 1);
+// [mini_runs]
+mode_int(f, "mini_runs", "gold_per_level", mini_level_gold, 0, 1000000);
+mode_int(f, "mini_runs", "gold_per_obstacle", mini_obstacle_gold, 0, 1000000);
+mode_int(f, "mini_runs", "hp", mini_hp, 1, 100000);
+mode_int(f, "mini_runs", "level_obstacles", mini_level_obstacles, 1, 100);
+mode_int(f, "mini_runs", "min_spacing", mini_min_spacing, 100, 10000);
+mode_int(f, "mini_runs", "rise_percent", mini_rise_percent, 0, 100);
+mode_int(f, "mini_runs", "spacing_percent", mini_spacing_percent, 0, 50);
+mode_int(f, "mini_runs", "win_multiplier", mini_win_multiplier, 1, 100);
+// [breakthrough]
+mode_int(f, "breakthrough", "win_level", breakthrough_win_level, 2, 1000);
 }
 // The globals that copied a value before main() ran, set again from what was loaded.
 void modes_after()

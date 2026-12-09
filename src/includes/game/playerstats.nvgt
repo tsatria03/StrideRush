@@ -9,14 +9,15 @@ int player_shield_defence = 0;
 int player_max_health = 0;
 int player_max_shield = 0;
 
-// From reset_run(): every run starts with modes.ini's starting stats, but a practice run with none, and a hardcore run with only its attack and max health.
+// From reset_run(): every run starts with modes.ini's starting stats, but a practice or mini run with none, and a hardcore run with only its attack and max health.
 void reset_player_stats()
 {
-player_attack = practice_run ? 0 : start_attack;
-player_defence = practice_run or hardcore_run ? 0 : start_defence;
-player_shield_defence = practice_run or hardcore_run ? 0 : start_shield_defence;
-player_max_health = practice_run ? 0 : start_max_health;
-player_max_shield = practice_run or hardcore_run ? 0 : start_max_shield;
+bool none = practice_run or mini_run; // minirun.nvgt
+player_attack = none ? 0 : start_attack;
+player_defence = none or hardcore_run ? 0 : start_defence;
+player_shield_defence = none or hardcore_run ? 0 : start_shield_defence;
+player_max_health = none ? 0 : start_max_health;
+player_max_shield = none or hardcore_run ? 0 : start_max_shield;
 }
 bool is_player_stat(const string&in item)
 {

@@ -1,0 +1,282 @@
+/* Mini runs: a mode in play game, after timed run and before free run, of small games each built around one kind of
+obstacle, starting at easy's values and getting harder every level, paying gold as you go and won at the game's own
+level. Chosen in the mode menu (choose_game_mode(), menu.nvgt), then a game (choose_minigame()), then classic or
+rhythmic steps (choose_steps()), then standard or hardcore once hardcore is open (choose_mini_survival()). Set before the run and kept by replays; cleared back at the
+game menu. Its values are modes.ini's [mini_runs], shared, and one section per game, such as [breakthrough]. */
+bool mini_run = false;
+string mini_game = ""; // the game's id, such as "breakthrough"
+// Every game, in menu order: its id (and modes.ini section), its name, and its description.
+const string[] mini_game_ids = {"breakthrough"};
+const string[] mini_game_names = {"Breakthrough"};
+const string[] mini_game_descriptions = {"Break as many fake doors and walls as you can, as they get tougher and hit harder with every level."};
+const string[] mini_game_spawns = {"fake_doors_and_walls"}; // what each game's belt brings (set_spawn_only(), spawner.nvgt)
+const string[] mini_game_win_lines = {"You've shattered them all"}; // each game's win, before ", winning <total> in all."
+/* Opens with rhythmic hard, once medium rhythmic endless runs have their difficulty_unlock_runs counted runs, the step
+free run had before it moved on to rhythmic insane, so mini run always opens first (difficulty.nvgt). */
+bool mini_mode_unlocked()
+{
+return rhythm_level_runs[1] >= difficulty_unlock_runs;
+}
+// "after you get through a real door in 5 medium rhythmic endless runs.", or "in 2 more ..." once started ("run" for 1).
+string mini_mode_lock_reason()
+{
+int left = difficulty_unlock_runs - rhythm_level_runs[1];
+bool started = rhythm_level_runs[1] > 0;
+return "after you get through a real door in " + left + (started ? " more " : " ") + "medium rhythmic endless " + (left == 1 ? "run." : "runs.");
+}
+// A game's name by its id, or the id itself if it isn't listed.
+string mini_game_name(const string&in id)
+{
+int i = mini_game_ids.find(id);
+return i < 0 ? id : mini_game_names[i];
+}
+/* The minigame menu, after mini run in the mode menu: every game, its name then its description. The cursor starts on
+the last pick until the game closes. Returns the game's id, or "" for escape or back, which step back to the mode menu
+silently. */
+string last_minigame = "";
+string choose_minigame()
+{
+setupmenu();
+m.intro_text = "Choose the minigame you'd like to play.";
+for (uint i = 0; i < mini_game_ids.length(); i++) m.add_item(mini_game_names[i] + ". " + mini_game_descriptions[i], mini_game_ids[i]);
+m.add_item("back", "back");
+int focus = mini_game_ids.find(last_minigame);
+int mres = m.run(focus, false, focus >= 0);
+if (mres < 0 or m.selected_item_id == "back") return "";
+last_minigame = m.selected_item_id;
+return last_minigame;
+}
+/* The minigame's survival menu, after the game: standard or hardcore, hardcore as hardcore endless runs play it
+(hardcore.nvgt), until it opens reading only what opens it; choosing it then says why in a dialog and stays on it.
+Skipped with standard while hardcore is locked and show_locked_items is off, as the endless one is. The cursor starts
+on the last pick until the game closes. Returns 0 for standard, 1 for hardcore, or -1 for escape or back, which step
+back to the minigame menu silently. */
+int last_mini_survival = -1;
+int choose_mini_survival()
+{
+if (survival_menu_skipped())
+{
+last_mini_survival = 0;
+return 0;
+}
+int focus = last_mini_survival;
+while (true)
+{
+setupmenu();
+m.intro_text = "Choose how you'd like to play.";
+m.add_item("Standard. Obstacles start gentle and get harder with every level.", "standard");
+if (hardcore_unlocked()) m.add_item("Hardcore. Obstacles hit twice as hard, are twice as tough, give no warning notes and pay twice the gold.", "hardcore");
+else m.add_item("Hardcore. Unlocked " + hardcore_lock_reason(), "hardcore");
+m.add_item("back", "back");
+int mres = m.run(focus, false, focus >= 0);
+if (mres < 0 or m.selected_item_id == "back") return -1;
+if (m.selected_item_id == "hardcore" and !hardcore_unlocked())
+{
+dlgmessage_return("Hardcore is unlocked " + hardcore_lock_reason()); // say why, and stay on it
+focus = mres;
+continue;
+}
+last_mini_survival = m.selected_item_id == "hardcore" ? 1 : 0;
+return last_mini_survival;
+}
+return -1;
+}
+/* The run: it has no difficulty (run_difficulty -1), so nothing counts toward the statistics, achievements or locks, and
+every obstacle is in from the start; it starts at easy's speed (play_game()) and speeds up to min_step_time. A level
+every mini_level_obstacles cleared; each level's strength, the share of full damage and toughness, starts at easy's and
+rises mini_rise_percent a level, compounding (level_percent(), difficulty.nvgt), and its floor between obstacles starts
+at easy's and shrinks mini_spacing_percent a level, never under mini_min_spacing, both times hardcore's multipliers. */
+int mini_level = 1;
+int mini_cleared = 0; // obstacles cleared this game
+int64 mini_earned = 0; // gold coins earned this game, the win's payout included
+bool mini_won = false;
+// From start_run(), every game, replays included: back to level 1.
+void mini_start()
+{
+mini_level = 1;
+mini_cleared = 0;
+mini_earned = 0;
+mini_won = false;
+mini_apply_spacing();
+}
+// What the belt brings for the game being played.
+string mini_spawn_id()
+{
+int i = mini_game_ids.find(mini_game);
+return i < 0 ? "nothing" : mini_game_spawns[i];
+}
+// The level's share of full damage and toughness, in percent: easy's at level 1, then mini_rise_percent more a level.
+int mini_percent()
+{
+return int(difficulty_damage_percents[0] * pow(1 + mini_rise_percent / 100.0, mini_level - 1));
+}
+// The level's floor between obstacles, easy's shrunk mini_spacing_percent a level, then hardcore's multiplier.
+void mini_apply_spacing()
+{
+double share = pow(1 - mini_spacing_percent / 100.0, mini_level - 1) * survival_multiplier(spacing_multipliers);
+run_min_floor_time = max(mini_min_spacing, int(difficulty_min_floor_times[0] * share));
+run_max_floor_time = max(run_min_floor_time, int(difficulty_max_floor_times[0] * share));
+}
+/* From stat_add() (stats.nvgt): every obstacle cleared pays the level times mini_obstacle_gold and counts toward the
+next level. A new level pays the level times mini_level_gold with levpass and that amount's coin sound; reaching the
+game's win level wins it instead (mini_win()). Hardcore pays gold_multipliers' second number on both. */
+void mini_pass(const string&in key)
+{
+if (!mini_run or mini_won or timed_pass_stats.find(key) < 0) return;
+mini_cleared += 1;
+mini_pay(mini_level * mini_obstacle_gold);
+if (mini_cleared % mini_level_obstacles != 0) return;
+mini_level += 1;
+int64 bonus = mini_pay(mini_level * mini_level_gold);
+if (mini_level >= mini_win_level())
+{
+mini_win();
+return;
+}
+mini_apply_spacing();
+p.play_stationary(get_pack_sound("main/misc/global/*levpass*"), false);
+p.play_stationary(coin_sound_file(bonus), false);
+speak_buffer("Level " + mini_level + " reached, gained " + coins_text(bonus) + ".", "status");
+}
+// Adds gold coins to your saved coins at once, times hardcore's gold multiplier, and returns what was added.
+int64 mini_pay(int64 amount)
+{
+amount = int64(amount * survival_multiplier(gold_multipliers));
+if (amount <= 0) return 0;
+player_coins += amount;
+mini_earned += amount;
+writegame();
+return amount;
+}
+// The level that wins the game being played, from its own modes.ini section.
+int mini_win_level()
+{
+if (mini_game == "breakthrough") return breakthrough_win_level;
+return 1000;
+}
+/* Reaching the win level: the game's total so far is paid again mini_win_multiplier minus one times, the run goes quiet,
+the total's coin sound plays, and the run ends; after_death_menu() opens with the win line. */
+void mini_win()
+{
+mini_won = true;
+int64 extra = mini_earned * (mini_win_multiplier - 1);
+if (extra > 0)
+{
+player_coins += extra;
+mini_earned += extra;
+writegame();
+}
+silence_run();
+dlgplay(coin_sound_file(mini_earned));
+finish_run();
+}
+// How the game ended, opening the question after it: the game's own win line, or "You have died.".
+string mini_end_line()
+{
+if (!mini_won) return "You have died.";
+int i = mini_game_ids.find(mini_game);
+return (i < 0 ? "You've won" : mini_game_win_lines[i]) + ", winning " + coins_text(mini_earned) + " in all.";
+}
+// Shift+L: "Level 5, 22 obstacles cleared.", in a mini run only; Y says the gold.
+void speak_mini_level()
+{
+if (!mini_run) return;
+speak_buffer("Level " + mini_level + ", " + mini_cleared + (mini_cleared == 1 ? " obstacle" : " obstacles") + " cleared.", "status");
+}
+/* The records, for each game in four ways, classic standard, classic hardcore, rhythmic standard and rhythmic hardcore
+(mini_way()): games played and won, and the best level, obstacles cleared and gold coins of any one game. Counted as a
+game ends, however it ends (mini_end_records(), from start_run()); listed in lifetime statistics after the hardcore
+records and cleared with them; saved in saves/game.srf as mini_<record>_<game>_<way>. Each array holds a game's four
+ways in a row, so a game's records start at its place in mini_game_ids times 4. */
+const string[] mini_way_names = {"classic standard", "classic hardcore", "rhythmic standard", "rhythmic hardcore"};
+int[] mini_played(4), mini_wins(4), mini_best_level(4), mini_best_cleared(4);
+int64[] mini_best_gold(4);
+bool mini_new_best_level = false, mini_new_best_gold = false; // the last game's, for its results
+// The way being played, 0 to 3, as mini_way_names lists them.
+int mini_way()
+{
+return (rhythmic_steps ? 2 : 0) + (hardcore_run ? 1 : 0);
+}
+// A record's place for a game and way, or -1 for a game that isn't listed.
+int mini_slot(const string&in game, int way)
+{
+int i = mini_game_ids.find(game);
+return i < 0 ? -1 : i * 4 + way;
+}
+// From readgame() before anything is read: room for every game's four ways.
+void size_mini_records()
+{
+uint n = mini_game_ids.length() * 4;
+mini_played.resize(n);
+mini_wins.resize(n);
+mini_best_level.resize(n);
+mini_best_cleared.resize(n);
+mini_best_gold.resize(n);
+}
+// A record's save key: "mini_best_level_breakthrough_classic_hardcore".
+string mini_record_key(const string&in record, uint slot)
+{
+return "mini_" + record + "_" + mini_game_ids[slot / 4] + "_" + mini_way_names[slot % 4].replace(" ", "_", true);
+}
+void clear_mini_records()
+{
+for (uint i = 0; i < mini_played.length(); i++)
+{
+mini_played[i] = 0;
+mini_wins[i] = 0;
+mini_best_level[i] = 0;
+mini_best_cleared[i] = 0;
+mini_best_gold[i] = 0;
+}
+}
+// As a mini run ends, a win, a death, a quit or a restart alike: the game counts, and any best it beat is kept.
+void mini_end_records()
+{
+mini_new_best_level = false;
+mini_new_best_gold = false;
+if (!mini_run) return;
+int s = mini_slot(mini_game, mini_way());
+if (s < 0) return;
+mini_played[s] += 1;
+if (mini_won) mini_wins[s] += 1;
+mini_new_best_level = mini_level > mini_best_level[s];
+if (mini_new_best_level) mini_best_level[s] = mini_level;
+if (mini_cleared > mini_best_cleared[s]) mini_best_cleared[s] = mini_cleared;
+mini_new_best_gold = mini_earned > mini_best_gold[s];
+if (mini_new_best_gold) mini_best_gold[s] = mini_earned;
+writegame();
+}
+// The statistics menu's mini run records: each game's four ways in turn, five lines each.
+string[] mini_record_lines()
+{
+string[] lines;
+for (uint s = 0; s < mini_played.length(); s++)
+{
+string label = mini_game_names[s / 4].lower() + " " + mini_way_names[s % 4];
+lines.insert_last(stat_line(label + " games played", thousands_text(mini_played[s])));
+lines.insert_last(stat_line(label + " games won", thousands_text(mini_wins[s])));
+lines.insert_last(stat_line(label + " best level", "" + mini_best_level[s]));
+lines.insert_last(stat_line(label + " most obstacles cleared", thousands_text(mini_best_cleared[s])));
+lines.insert_last(stat_line(label + " most gold coins", coins_text(mini_best_gold[s])));
+}
+return lines;
+}
+// A mini run's results, so far (live) or at its end, for the pause menu and the question after it.
+string[] mini_result_lines(bool live = false)
+{
+string[] lines;
+int s = mini_slot(mini_game, mini_way());
+lines.insert_last(stat_line("minigame", mini_game_name(mini_game)));
+lines.insert_last(stat_line("steps", rhythmic_steps ? "rhythmic" : "classic"));
+lines.insert_last(stat_line("survival", survival_name()));
+if (live) lines.insert_last(stat_line("outcome", "in progress"));
+else if (mini_won) lines.insert_last(stat_line("outcome", "won"));
+else lines.insert_last(stat_line("death outcome", end_cause_text(run_end_cause)));
+lines.insert_last(stat_line("level", "" + mini_level));
+lines.insert_last(stat_line("obstacles cleared", thousands_text(mini_cleared)));
+lines.insert_last(stat_line("gold coins earned", coins_text(mini_earned)));
+if (s < 0) return lines;
+lines.insert_last(stat_line("best level", "" + mini_best_level[s] + (!live and mini_new_best_level ? ", a new record" : "")));
+lines.insert_last(stat_line("most gold coins", coins_text(mini_best_gold[s]) + (!live and mini_new_best_gold ? ", a new record" : "")));
+return lines;
+}

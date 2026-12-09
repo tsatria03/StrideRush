@@ -7,7 +7,7 @@ const string shop_sounds = "main/misc/store/";
 // Endless, debug and free runs have the shop; debug and free runs are the ones with no difficulty that aren't practice.
 bool shop_available()
 {
-return saved_coins_run() or (run_difficulty < 0 and !practice_run); // every endless run, classic or rhythmic (goldpack.nvgt)
+return saved_coins_run() or (run_difficulty < 0 and !practice_run and !mini_run); // every endless run, classic or rhythmic (goldpack.nvgt); never a mini run (minirun.nvgt)
 }
 // The shop's tabs, in order, as shop_menu() adds them.
 const string[] shop_tab_names = {"character", "helpers", "items", "powerups", "specials"};
@@ -365,7 +365,13 @@ dlgmessage_return(message);
 void shop_purchase_sounds(int64 cost)
 {
 temp.play_stationary(get_pack_sound(shop_sounds + "*buy*"), false);
+temp.play_stationary(coin_sound_file(cost), false);
+}
+/* The coin sound for an amount, by shop_coin_steps: coin1 below the first, then one more along for each step reached.
+The exact file, since coin1 is also the start of coin1000. A mini run's level and win payouts use it too (minirun.nvgt). */
+string coin_sound_file(int64 amount)
+{
 uint band = 0;
-while (band < shop_coin_steps.length() and cost >= shop_coin_steps[band]) band += 1;
-temp.play_stationary("sounds/" + shop_sounds + shop_coin_sounds[band] + ".ogg", false); // the exact file, since coin1 is also the start of coin1000
+while (band < shop_coin_steps.length() and amount >= shop_coin_steps[band]) band += 1;
+return "sounds/" + shop_sounds + shop_coin_sounds[band] + ".ogg";
 }

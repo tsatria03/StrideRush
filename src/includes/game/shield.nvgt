@@ -39,6 +39,7 @@ run gets practice_shield_count(), and a single-type debug run of something a shi
 from reset_run(), after clear_inventory(). */
 void give_debug_shield()
 {
+if (mini_run) return; // a mini run never has a shield (minirun.nvgt)
 // Every practice run starts with its practice shields, none for hazards or floor breakers.
 if (practice_run)
 {

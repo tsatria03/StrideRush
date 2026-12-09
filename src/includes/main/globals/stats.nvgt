@@ -46,6 +46,7 @@ if (!(key == "pipes_fixed" and screw_slipped)) // a pipe fixed after a slip coun
 practice_demo_pass(key); // a demo's pass (practice_demo.nvgt)
 practice_pass(key);
 timed_pass(key); // a timed run's clean pass adds time (timerun.nvgt)
+mini_pass(key); // a mini run's obstacle cleared (minirun.nvgt)
 // Every obstacle passed, by anyone in any run: obspass, unless the Game tab's checkbox is off, at the streak's pitch.
 if (obstacle_pass_sounds and timed_pass_stats.find(key) >= 0) p.play_stationary_extended(get_pack_sound("main/misc/global/*obspass*"), false, 0, 0, 0, pass_pitch(), false);
 }
@@ -201,6 +202,7 @@ for (uint i = 0; i < classic_best.length(); i++) classic_best[i] = 0; // and the
 clear_timed_records(); // and the timed run records, listed with it; the timed level unlocks stay (timerun.nvgt)
 clear_rhythm_records(); // and the rhythmic records; their unlocks stay too (steprecords.nvgt)
 clear_hardcore_records(); // and the hardcore records (hardcore.nvgt)
+clear_mini_records(); // and the mini run records (minirun.nvgt)
 last_played_date = "";
 last_played_time = "";
 }
