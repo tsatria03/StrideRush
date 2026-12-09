@@ -13,10 +13,10 @@ lib/
 releases/
 user/
 
-# The packed config, made in the game by compile data config from the loose files in sdr/data/decompiled/config,
+# The packed config, made in the game by compile data config from the loose files in sdr/data/config/decompiled,
 # which are the ones tracked. A release ships the pack instead of them.
 
-/sdr/data/compiled/
+/sdr/data/config/compiled/
 
 # Launcher compile-error report: sdr.py writes it only on a failed launch.
 
