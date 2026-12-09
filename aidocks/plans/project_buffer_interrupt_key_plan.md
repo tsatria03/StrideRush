@@ -1,6 +1,6 @@
 ---
 name: project_buffer_interrupt_key_plan
-description: SETTLED (2026-12-08, 4.5's 4th entry, 2 sections): Alt+Shift+M, a bindable buffer_interrupt key that turns the current buffer's interrupt on or off, beside Shift+M's mute; Q&A log
+description: COMPLETE (2026-12-08, 4.5's 4th entry, 2 sections): Alt+Shift+M, a bindable buffer_interrupt key that turns the current buffer's interrupt on or off, beside Shift+M's mute; Q&A log
 metadata:
   type: project
 ---
@@ -33,3 +33,5 @@ A2 (dev): "Yes." PLAN SETTLED (2026-12-08). Section 2 uses the entry unchanged (
 
 Section 1 BUILT (2026-12-08): keyboard.ini buffer_interrupt=ALT+SHIFT+M:repeat after buffer_mute; joystick.ini buffer_interrupt= after buffer_mute; buffercheck() checks buffer_interrupt, else buffer_mute, and its comment names the pair. F1 and the rebind window read the action names from the ini files, so nothing else was needed. The compiled config.srf pack needs recompiling to carry the new line (the loose files are read first).
 Tests: the dev tested by hand ("I did manual testing, and it passed"). SECTION 1 COMPLETE (2026-12-08).
+
+Section 2 BUILT (2026-12-08): the agreed entry on top of "New in 4.5." (4 of 10); speech_buffers.txt gains the Alt+Shift+M key line after Shift+M and the Interrupting part names it; keyboard_and_joystick.txt gains its line after Shift+M. PLAN COMPLETE.

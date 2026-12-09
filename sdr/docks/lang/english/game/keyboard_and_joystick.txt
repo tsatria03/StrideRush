@@ -55,6 +55,7 @@ Right bracket: Moves to the next buffer.
 Shift plus left bracket: Moves to the first buffer.
 Shift plus right bracket: Moves to the last buffer.
 Shift plus letter M: Mutes or unmutes the current buffer. A muted buffer stays muted the next time you play, until you unmute it.
+Alt plus shift plus letter M: Chooses whether the current buffer interrupts, cutting off what's being said, or waits its turn.
 Shift plus letter C: Copies the current message to the clipboard.
 Alt plus shift plus letter C: Opens the current message in a box you can read with the arrow keys.
 Shift plus letter B: Brings up the buffer menu, where you can copy, export, interrupt, mute or review a buffer or a message.
