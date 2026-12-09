@@ -1,6 +1,6 @@
 ---
 name: project_minigames_plan
-description: SETTLED, held for 4.6 (2026-12-08, 5 sections, 3 entries): Mini run, a mode before free run, with Breakthrough first, of small runner-themed games that pay quick gold; the dev has several games in mind; Q&A log
+description: SETTLED for 4.5 (2026-12-09, 5 sections, 4.5's last 4 entries): Mini run, a mode before free run, with Breakthrough first, of small runner-themed games that pay quick gold; the dev has several games in mind; Q&A log
 metadata:
   type: project
 ---
@@ -124,3 +124,5 @@ A25 (dev): "yes." The first entry is now "Added mini runs, a mode before free ru
 The dev: "Each minigame will have a play again thing right? I know in endless runs, it asks after you dye." It wasn't planned. Today an endless run's death asks, starting "You have died": view session results, replay the run on the same difficulty, or return to the game menu; timed and rhythmic runs ask the same with their own results; the game tab's session results setting brings them up first, the question then offering copy or export. Q26 (Claude): a mini run ends the same way, with "You have died" or the win message first, then view session results (the game, standard or hardcore, how it ended, level, obstacles cleared, gold, and the game's bests), replay the same game in the same survival mode, or return to the game menu, following the same settings (recommended)?
 A26 (dev): "It should say replay minigame." So the end question is as proposed, its replay item labelled "replay minigame" (endless's is "replay run", results_menu.nvgt); part of Section 3, the results in Section 4.
 ADDED (dev, 2026-12-09, in [[project_mini_run_games_plan]] A28): mini run hardcore follows endless hardcore fully, so Breakthrough's hardcore also plays no countdown warning notes (Section 2), read from the same hardcore values as endless.
+CHANGED (dev, 2026-12-09): "I think 4.5 should introduce the first minigame. The rest should come in later versions. What do you think? It can take up the last 4 entries." Claude agreed: the plan now builds in 4.5, its entries 7 to 10 filling it. It had 3 entries; hardcore mini runs, settled since, is the natural fourth. Q27 (Claude): a fourth entry, "Added hardcore to mini runs, where obstacles hit twice as hard, are twice as tough, give no warning notes and pay twice the gold."
+A27 (dev): "that's good". PLAN SETTLED for 4.5 (2026-12-09): 5 sections, 4 entries (mini runs with winning; free run opening later; Shift plus L; hardcore mini runs), filling 4.5 at 10 of 10. The version history waits for the dev's commit of the tenth ([[feedback_history_after_commit]]).
