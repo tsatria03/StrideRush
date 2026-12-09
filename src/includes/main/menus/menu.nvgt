@@ -1,10 +1,86 @@
-/* The main menu: documentation menu, game menu, settings menu, change game version, check for updates, test speakers,
+/* The main menu: documentation menu, game menu, miscellaneous menu, settings menu, change game version, check for updates, test speakers,
 restart game and exit game. main()'s loop reopens it whenever a submenu returns. */
+/* The miscellaneous menu, from the main menu: compile data config, decompile data config, back. Each asks first (Yes then
+No, anything but Yes says "canceled"), fades the menu music while it works and through its result, reloads the config
+(reload_config(), datafuncts.nvgt) and says how many files it handled; the music comes back after. Escape or back steps back to the main menu silently. */
+void miscmenu()
+{
+int focus = -1;
+while (true)
+{
+setupmenu();
+m.intro_text = "Miscellaneous menu.";
+m.add_item("compile data config", "compile");
+m.add_item("decompile data config", "decompile");
+m.add_item("back", "back");
+int mres = m.run(focus, false, focus >= 0);
+if (mres < 0 or m.selected_item_id == "back") return;
+focus = mres;
+if (m.selected_item_id == "compile") compile_data_config();
+else decompile_data_config();
+}
+}
+// A Yes then No question in the menu's place; true for Yes, otherwise "canceled".
+bool misc_confirm(const string&in question)
+{
+setupmenu();
+m.intro_text = question;
+m.add_item("Yes", "yes");
+m.add_item("No", "no");
+int mres = m.run();
+if (mres < 0 or m.selected_item_id != "yes")
+{
+speak("canceled");
+return false;
+}
+return true;
+}
+// Messages name the config pack (data/compiled/config.srf) and the decompiled config folder (data/decompiled/config) in words, so they can be translated.
+void compile_data_config()
+{
+string[] names = list_loose_config_files();
+if (names.length() == 0)
+{
+dlgmessage_return("There are no config files in the decompiled config folder to compile.");
+return;
+}
+if (!misc_confirm("Are you sure you want to compile your data config? This will replace the config pack with the " + names.length() + " files in the decompiled config folder.")) return;
+m.fade_music(); // while it works and through its result
+int added = compile_config_pack(names);
+if (added < 0) dlgmessage_return("Could not create the config pack.");
+else
+{
+reload_config();
+dlgmessage_return("Compiled " + added + " config files into the config pack and reloaded them.");
+}
+m.play_music();
+}
+void decompile_data_config()
+{
+if (!file_exists(config_pack_path))
+{
+dlgmessage_return("There is no config pack to decompile.");
+return;
+}
+// Loose files win over the pack, so overwriting them can change the game; the question says so when any exist.
+bool loose = list_loose_config_files().length() > 0;
+if (!misc_confirm(loose ? "Are you sure you want to decompile your data config? This will write the files in the config pack to the decompiled config folder, where config files already exist, and any that are also in the pack will be overwritten." : "Are you sure you want to decompile your data config? This will write the files in the config pack to the decompiled config folder.")) return;
+m.fade_music(); // while it works and through its result
+int written = decompile_config_pack();
+if (written < 0) dlgmessage_return("Could not open the config pack.");
+else
+{
+reload_config();
+dlgmessage_return("Decompiled " + written + " config files into the decompiled config folder and reloaded them.");
+}
+m.play_music();
+}
 void mainmenu()
 {
 setupmenu(true);
 m.add_item("documentation menu", "docks");
 m.add_item("game menu", "game");
+m.add_item("miscellaneous menu", "misc"); // compile and decompile the config (datafuncts.nvgt)
 m.add_item("settings menu", "settings");
 // Both left out while the game checks at every start: change game version only serves check for updates (globals/updater.nvgt).
 if (!auto_check_updates)
@@ -27,6 +103,7 @@ exit();
 }
 if(main=="docks") docksmenu();
 else if(main=="game") gamemenu();
+else if(main=="misc") miscmenu();
 else if(main=="settings")
 {
 m.fade_music(); // from the main menu only; F2 in a run finds it already faded

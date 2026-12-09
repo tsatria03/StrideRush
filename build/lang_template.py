@@ -33,7 +33,7 @@ SOUNDS_DIR = os.path.join(SDR_DIR, "sounds", "game")
 
 # Each speaking call, and which argument holds its text (0 is the first).
 CALLS = {
-    "speak": 0, "speak_buffer": 0, "speak_interrupt": 0, "dlg": 0, "dlgmessage": 0, "dlgmessage_return": 0, "shop_error": 0,
+    "speak": 0, "speak_buffer": 0, "speak_interrupt": 0, "dlg": 0, "dlgmessage": 0, "dlgmessage_return": 0, "misc_confirm": 0, "shop_error": 0,
     "translate": 0, "add_item": 0, "add_item_to_tab": 1, "add_list_item": 1, "add_tab": 0, "create_window": 0,
     "create_checkbox": 0, "create_button": 0, "create_list": 0, "create_slider": 0, "create_input_box": 0,
     "create_status_bar": 0, "create_tab_panel": 0, "insert_last": 0,

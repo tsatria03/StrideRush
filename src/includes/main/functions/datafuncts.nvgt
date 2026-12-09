@@ -49,3 +49,63 @@ if (!open_config_pack() or !config_pack.file_exists(name)) return false;
 text = config_pack.read_file(name, 0, config_pack.get_file_size(name));
 return true;
 }
+
+// Every loose config file by its pack name, such as game/modes.ini, from each folder inside data/decompiled/config.
+string[] list_loose_config_files()
+{
+string[] names;
+string[]@ folders = find_directories(config_loose_dir + "*");
+for (uint i = 0; i < folders.length(); i++)
+{
+string[]@ folder_files = find_files(config_loose_dir + folders[i] + "/*");
+for (uint j = 0; j < folder_files.length(); j++) names.insert_last(folders[i] + "/" + folder_files[j]);
+}
+return names;
+}
+/* Rebuilds config.srf from scratch out of the given loose files and returns how many went in, or -1 if the pack couldn't
+be made. The open read pack is closed first, so its file can be written; the next read opens the new one. */
+int compile_config_pack(string[]@ names)
+{
+close_config_pack();
+directory_create("data/compiled");
+pack_file p;
+if (!p.open(config_pack_path, PACK_OPEN_MODE_CREATE)) return -1;
+int added = 0;
+for (uint i = 0; i < names.length(); i++)
+{
+if (p.add_file(config_loose_dir + names[i], names[i], true)) added++;
+}
+p.close();
+return added;
+}
+// Writes every file in config.srf out to data/decompiled/config and returns how many, or -1 with no pack.
+int decompile_config_pack()
+{
+if (!open_config_pack()) return -1;
+string[]@ names = config_pack.list_files();
+int written = 0;
+for (uint i = 0; i < names.length(); i++)
+{
+string out_path = config_loose_dir + names[i];
+int slash = out_path.rfind("/");
+if (slash > 0) directory_create(out_path.substr(0, slash));
+if (config_pack.extract_file(names[i], out_path)) written++;
+}
+return written;
+}
+/* After compiling or decompiling, from the miscellaneous menu (only from the main menu, with no run going): the config
+read again as at startup, loose first, then the pack. modes.ini over the current values (load_modes()), the
+achievements (earned ones are kept by id), and the key and joystick bindings, cleared first so a reload replaces them. */
+void reload_config()
+{
+load_modes();
+load_achievements();
+controls.clear();
+merge_old_actions(keyboard_ini_path); // a loose file only (contfuncts.nvgt)
+controls.load_keyboard(keyboard_ini_path);
+if (config_exists(joystick_ini_path))
+{
+merge_old_actions(joystick_ini_path);
+controls.load_joystick_file(joystick_ini_path);
+}
+}
