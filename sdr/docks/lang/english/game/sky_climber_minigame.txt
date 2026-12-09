@@ -1,0 +1,16 @@
+Sky climber minigame.
+
+Sky climber is a minigame in mini runs where only real walls come at you, and you climb as many of them as you can by their ladders. It opens as you play breakthrough, the minigame before it. The mini runs document explains what every minigame shares.
+
+How it plays.
+
+Each real wall fills the whole belt with a ladder 5 steps in front of it. Grab the ladder with a hand during its countdown, then climb it rung by rung, each with the other hand from the last, neither too fast nor too slow, as the real walls document explains. You have no weapons in sky climber, since a real wall can't be broken.
+Each wall you climb counts toward your next level and pays its gold coins. At level 1, a rung that breaks under you takes 36 of your health and a fall from the side 24, twice that in hardcore.
+
+Getting harder.
+
+Ladders start with 6 to 8 rungs and grow one taller every level, with no limit. The time you have for each rung starts at 2 seconds and gets 5 percent shorter every level, never less than 0.6 seconds, while you still can't rush a rung faster than a fifth of a second. Each level also makes a broken rung or a fall hurt 10 percent more, and brings the walls a little closer together. Ladders always come one at a time.
+
+Winning.
+
+Reach level 10 to win, with "You've reached the top", followed by the gold coins you won in all.

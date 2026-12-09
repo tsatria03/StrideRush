@@ -17,6 +17,7 @@ Short circuit: switch off force fields for as long as you can, as the short circ
 Stampede: scare off animals for as long as you can, as the stampede minigame document explains.
 Bug hunt: swat insects for as long as you can, as the bug hunt minigame document explains.
 Breakthrough: break as many fake walls as you can, as the breakthrough minigame document explains.
+Sky climber: climb real walls by their ladders for as long as you can, as the sky climber minigame document explains.
 Crash course: break as many fake doors as you can, as the crash course minigame document explains.
 
 How a mini run plays.
@@ -26,7 +27,7 @@ You have 1,000 health, no shield and one life, and your inventory starts empty. 
 
 Levels.
 
-Every 5 obstacles you get past, you reach a new level, with a sound, a coin sound and a message such as "Level 2 reached, gained 100 gold coins." With each level, obstacles hit 10 percent harder and are 10 percent tougher than on the level before, and come a little closer together, never less than half a second apart. For the first 3 levels, obstacles come one at a time; from level 4, some come two at once, the second right after the first, 10 percent of them at first and 5 percent more each level, up to 60 percent.
+Every 5 obstacles you get past, you reach a new level, with a sound, a coin sound and a message such as "Level 2 reached, gained 100 gold coins." With each level, obstacles hit 10 percent harder and are 10 percent tougher than on the level before, and come a little closer together, never less than half a second apart. For the first 3 levels, obstacles come one at a time; from level 4, in most minigames, some come two at once, the second right after the first, 10 percent of them at first and 5 percent more each level, up to 60 percent.
 Press shift plus L to hear your level and how many obstacles you've cleared, such as "Level 5, 22 obstacles cleared."
 
 Gold coins.

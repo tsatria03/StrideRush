@@ -1,6 +1,6 @@
 Crash course minigame.
 
-Crash course is a minigame in mini runs where only fake doors come at you, and you break as many of them as you can with your weapons, all ten of them. It opens as you play breakthrough, the minigame before it. The mini runs document explains what every minigame shares.
+Crash course is a minigame in mini runs where only fake doors come at you, and you break as many of them as you can with your weapons, all ten of them. It opens as you play sky climber, the minigame before it. The mini runs document explains what every minigame shares.
 
 How it plays.
 
