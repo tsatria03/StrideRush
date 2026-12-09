@@ -406,7 +406,8 @@ bufferpos = 0; // every category but all is now hidden; focus the always-present
 
 /* Buffer keys come from the [buffer] actions in keyboard.ini. key_config's consumed-key rule stops a plain key (comma,
 the brackets, or C for the right hand) from firing while its Shift combo does. That rule only protects single-key
-bindings, so review (Alt+Shift+C) is checked before copy (Shift+C), which would otherwise match too. action_triggered
+bindings, so review (Alt+Shift+C) is checked before copy (Shift+C), and interrupt (Alt+Shift+M) before mute (Shift+M),
+which would otherwise match too. action_triggered
 uses each binding's own trigger from the ini (press, or :repeat), so the file decides how a key behaves. */
 void buffercheck()
 {
@@ -418,7 +419,8 @@ if (controls.action_triggered("buffer_first")) top_buffer();
 else if (controls.action_triggered("buffer_previous")) previous_buffer();
 if (controls.action_triggered("buffer_last")) bottom_buffer();
 else if (controls.action_triggered("buffer_next")) next_buffer();
-if (controls.action_triggered("buffer_mute")) toggle_buffer();
+if (controls.action_triggered("buffer_interrupt")) toggle_buffer_interrupt(); // before mute, so Alt+Shift+M doesn't also mute
+else if (controls.action_triggered("buffer_mute")) toggle_buffer();
 if (controls.action_triggered("buffer_review_item")) review_buffer_item();
 else if (controls.action_triggered("buffer_copy_item")) copy_buffer_item();
 if (controls.action_triggered("buffer_menu")) buffer_menu();

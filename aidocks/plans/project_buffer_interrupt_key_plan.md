@@ -30,3 +30,6 @@ A1 (dev): "I think most of the buffer keys have the repeat trigger, so this one 
 2. Docks: the entry; speech_buffers.txt's key list and Interrupting part; keyboard_and_joystick.txt's buffer keys.
 Q2 (Claude): the entry: "Added alt plus shift plus M to choose whether the current buffer interrupts, which you can rebind like the other buffer keys."
 A2 (dev): "Yes." PLAN SETTLED (2026-12-08). Section 2 uses the entry unchanged (4.5's 4th).
+
+Section 1 BUILT (2026-12-08): keyboard.ini buffer_interrupt=ALT+SHIFT+M:repeat after buffer_mute; joystick.ini buffer_interrupt= after buffer_mute; buffercheck() checks buffer_interrupt, else buffer_mute, and its comment names the pair. F1 and the rebind window read the action names from the ini files, so nothing else was needed. The compiled config.srf pack needs recompiling to carry the new line (the loose files are read first).
+Tests: the dev tested by hand ("I did manual testing, and it passed"). SECTION 1 COMPLETE (2026-12-08).
