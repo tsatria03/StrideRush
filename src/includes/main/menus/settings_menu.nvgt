@@ -11,7 +11,18 @@ bool new_ask = ask_quit_on_escape, new_wrap = menuwrap, new_letter = first_lette
 int new_amb_vol = ambience_volume, new_char_vol = character_volume, new_step_vol = footstep_volume, new_mus_vol = music_volume, new_heart_vol = heartbeat_volume, new_menu_vol = menumusvolume, new_master_vol = master_volume;
 int new_nav_keys = menu_nav_keys_position(), new_gender = character_gender, new_code_fmt = code_format, new_health_fmt = health_format, new_shield_fmt = shield_format; // the door code format (paper.nvgt), then the readout formats (lives.nvgt's format_readout())
 string new_language = language; // the General tab's Language list (translation.nvgt)
-int tab_shown = 0; // opens on the first tab: General from the main menu, Game from F2
+int tab_shown = -1; // opens on General from the main menu, Game from F2, set once the tabs are counted
+/* The Buffer tab's two lists, the speech buffers but "all" and "alerts" (which only collect or can't be changed), in their
+order: buffer_at holds each one's place in buffers, and its unsaved checks are carried across a rebuild. */
+int[] buffer_at;
+bool[] new_interrupts, new_mutes;
+for (uint i = 0; i < buffers.length(); i++)
+{
+if (buffers[i].name == "all" or buffers[i].name == "alerts") continue;
+buffer_at.insert_last(int(i));
+new_interrupts.insert_last(buffers[i].interrupt);
+new_mutes.insert_last(buffers[i].muted);
+}
 while (true)
 {
 audio_form setform;
@@ -23,6 +34,8 @@ menu with a loose joystick.ini or keyboard.ini, since a rebind can only be saved
 int tab_count = 0;
 int tab_general = -1, tab_joystick = -1, tab_keyboard = -1, tab_window = -1;
 if (!ingame) { setform.add_list_item(tabs, "General"); tab_general = tab_count++; }
+int tab_buffer = -1;
+if (!ingame) { setform.add_list_item(tabs, "Buffer"); tab_buffer = tab_count++; } // after General, from the main menu only: in a run, the buffer keys mute a buffer
 setform.add_list_item(tabs, "Game");
 int tab_game = tab_count++;
 if (!ingame and file_exists(joystick_ini_path)) { setform.add_list_item(tabs, "Joystick"); tab_joystick = tab_count++; }
@@ -36,6 +49,7 @@ int tab_speech = tab_count++;
 setform.add_list_item(tabs, "Volume"); // there from F2 too
 int tab_volumes = tab_count++;
 if (!ingame) { setform.add_list_item(tabs, "Window"); tab_window = tab_count++; } // last: what the game does while another window has the focus
+if (tab_shown < 0) tab_shown = ingame ? tab_game : tab_general;
 int language_list = -1;
 string[] language_choices = {"fallback"};
 int mute_audio_box = -1, vibration_box = -1, joy_rebind_btn = -1, joy_view_btn = -1, reset_btn = -1, view_btn = -1, rebind_btn = -1, fade_box = -1, hrtf_box = -1, device_btn = -1, loop_box = -1, menu_vol_slider = -1, master_vol_slider = -1, updates_box = -1, behind_box = -1;
@@ -54,6 +68,19 @@ updates_box = setform.create_checkbox("Enable checking for game updates at start
 setform.assign_to_tab(updates_box, tabs, tab_general);
 reset_btn = setform.create_button("&Reset settings");
 setform.assign_to_tab(reset_btn, tabs, tab_general);
+}
+/* The Buffer tab, from the main menu only: buffer interrupts, then buffer mutes, checkable lists (space checks or unchecks).
+A checked interrupt cuts off current speech with that buffer's messages (speak_buffer(), speech.nvgt); a checked mute
+keeps them silent, the same mute as the buffer menu's. */
+int interrupts_list = -1, mutes_list = -1;
+if (!ingame)
+{
+interrupts_list = setform.create_list("Buffer interrupts", buffer_at.length(), true);
+for (uint k = 0; k < buffer_at.length(); k++) setform.add_list_item(interrupts_list, buffers[buffer_at[k]].name, -1, new_interrupts[k]);
+setform.assign_to_tab(interrupts_list, tabs, tab_buffer);
+mutes_list = setform.create_list("Buffer mutes", buffer_at.length(), true);
+for (uint k = 0; k < buffer_at.length(); k++) setform.add_list_item(mutes_list, buffers[buffer_at[k]].name, -1, new_mutes[k]);
+setform.assign_to_tab(mutes_list, tabs, tab_buffer);
 }
 // The Game tab: the character gender list, the door code format list, then the two readout format lists, each choice with an example; then the checkboxes.
 int gender_list = setform.create_list("Character gender", 2);
@@ -278,6 +305,11 @@ if (language_list != -1)
 int language_now = setform.get_list_position(language_list);
 if (language_now >= 0) new_language = language_choices[language_now];
 }
+for (uint k = 0; k < buffer_at.length(); k++)
+{
+if (interrupts_list != -1) new_interrupts[k] = setform.is_list_item_checked(interrupts_list, k);
+if (mutes_list != -1) new_mutes[k] = setform.is_list_item_checked(mutes_list, k);
+}
 int tab_now = setform.get_list_position(tabs);
 if (tab_now >= 0) tab_shown = tab_now;
 if (setform.is_pressed(cancel_btn))
@@ -287,6 +319,12 @@ return;
 }
 if (setform.is_pressed(save_btn))
 {
+for (uint k = 0; k < buffer_at.length(); k++)
+{
+if (ingame) break; // the Buffer tab is the main menu's only
+buffers[buffer_at[k]].interrupt = new_interrupts[k];
+buffers[buffer_at[k]].muted = new_mutes[k];
+}
 ask_quit_on_escape = new_ask;
 pause_unfocused = new_pause_unfocused;
 menuwrap = new_wrap;
@@ -340,6 +378,11 @@ if (reset_btn != -1 && setform.is_pressed(reset_btn))
 if (confirm_reset_settings())
 {
 reset_settings();
+for (uint k = 0; k < buffer_at.length(); k++)
+{
+new_interrupts[k] = buffers[buffer_at[k]].interrupt;
+new_mutes[k] = buffers[buffer_at[k]].muted;
+}
 new_ask = ask_quit_on_escape;
 new_pause_unfocused = pause_unfocused;
 new_wrap = menuwrap;
@@ -483,7 +526,11 @@ show_export_options = false;
 show_locked_items = false; // off by default
 show_learn_sounds = true; // on by default
 auto_check_updates = true; // on by default
-for (uint i = 0; i < buffers.length(); i++) buffers[i].muted = false; // every buffer unmuted, saved below
+for (uint i = 0; i < buffers.length(); i++)
+{
+buffers[i].muted = false; // every buffer unmuted and interrupting, saved below
+buffers[i].interrupt = true;
+}
 use_sr = true;
 tts.set_rate(0);
 tts.set_pitch(0);
