@@ -105,6 +105,7 @@ The [[name]] links across these memories resolve to aidocks/general/<name>.md or
 - [Presets need a driving need](general/feedback_presets_need_driving_need.md) — no presets or type abstractions without a real pain point
 
 ## Plans
+- [Minigames plan](plans/project_minigames_plan.md) — SETTLED, held for 4.6 (2026-12-08, 5 sections, 3 entries): Mini run before free run, Breakthrough first of 12 one-obstacle games paying gold by level; Q&A log
 - [Checkbox sounds plan](plans/project_checkbox_sounds_plan.md) — COMPLETE (2026-12-08, 4.5's 5th and 6th entries, 2 sections): enable and disable sounds on every checkbox and checkable list item; Q&A log
 - [Buffer interrupt key plan](plans/project_buffer_interrupt_key_plan.md) — COMPLETE (2026-12-08, 4.5's 4th entry, 2 sections): Alt+Shift+M toggles the current buffer's interrupt; Q&A log
 - [Buffer interrupt default plan](plans/project_buffer_interrupt_default_plan.md) — COMPLETE (2026-12-08, 4.5's 2nd and 3rd entries, 2 sections): every buffer waits its turn by default, existing ones switched once by a marker; buffer on and off sounds; Q&A log

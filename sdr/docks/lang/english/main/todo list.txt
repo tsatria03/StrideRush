@@ -1,6 +1,6 @@
 ####These are the things that need to be finished for future versions of the game.
 
-Nothing is waiting here right now. New bugs, planned changes and anything still to be decided will be listed here as they come up.
+****Unfinished. Add a mini run mode, with small endless games built around one kind of obstacle each, such as breaking fake doors and walls or climbing real walls, that pay gold coins for every level you reach.
 
 ##These are the things that are already finished from earlier versions of the game.
 
