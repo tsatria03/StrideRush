@@ -32,3 +32,10 @@ Q2 (Claude): remove the unused keyboardsounds in Section 1? A2 (dev): "yes." No 
 2. Docks: the entry.
 Q3 (Claude): the entry: "Added sounds for ticking and unticking every check box and list item, including a whole list at once."
 A3 (dev): "yes." PLAN SETTLED (2026-12-08). Section 2 uses the entry unchanged (4.5's 5th).
+
+Section 1 BUILT (2026-12-08): form.nvgt: form_check_sound(bool) after formpool's declaration (enable or disable via get_pack_sound, formpool.play_stationary), called in checkbox_toggle(), the multiselect list's space, Ctrl+A (enable) and Ctrl+U (disable), each before its speech; keyboardsounds removed.
+Bug found by the dev before the tests: "When you press control and control U in a checkable list, it lets me keep selecting/unselecting all items. I mean if I keep pressing it." Ctrl+A with every item already checked (or Ctrl+U with none) still says "All items selected" ("unselected") and now plays the sound. Q4 (Claude): what should a press that changes nothing do: say "All items are already selected." ("unselected") with no sound (recommended), or nothing at all?
+A4 (dev): "The first one." FIXED: Ctrl+A and Ctrl+U note whether any item changed; if so the sound and "All items selected" ("unselected"), if not "All items are already selected." ("unselected.") with no sound. Language files gain the two lines. Proposed for Section 2 (decide then): "Fixed a bug where pressing control A or control U again in a checkable list kept saying every item was selected or unselected, even when nothing changed."
+Test step 1 (a settings check box: enable or disable with Checked or Not Checked, the other on the second press): PASSED.
+Step 2 (space in buffer interrupts: enable with Checked, disable with Unchecked): PASSED.
+Step 3 (Ctrl+A twice and Ctrl+U twice: the sound and message, then the already message with no sound): PASSED. SECTION 1 COMPLETE (2026-12-08).

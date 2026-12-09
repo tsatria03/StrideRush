@@ -51,8 +51,12 @@
  *   (lines, words and selections you read or type) is spoken as it is, never translated.
 */
 
-int keyboardsounds=1;
 sound_pool formpool;
+// Ticking a check box or list item plays enable, unticking plays disable, in every form.
+void form_check_sound(bool checked)
+{
+formpool.play_stationary(get_pack_sound(checked ? "main/ui/other/*enable*" : "main/ui/other/*disable*"), false);
+}
 //constants
 enum clipboard_flags
 	{
@@ -3173,21 +3177,37 @@ speak("Maximum length reached.");
 					return;
 				if (list[list_position].checked) {
 					list[list_position].checked = false;
+					form_check_sound(false);
 					speak("Unchecked", true);
 				} else {
 					list[list_position].checked = true;
+					form_check_sound(true);
 					speak("Checked", true);
 				}
 			}
 			if (list_multiselect && (((key_down(KEY_LCTRL)) || (key_down(KEY_RCTRL))) && (key_repeating(KEY_A)))) {
-				for (int counter = 0; counter <= list_length; counter++)
+				bool changed = false; // a press that changes nothing says so, without the sound
+				for (int counter = 0; counter <= list_length; counter++) {
+					if (!list[counter].checked) changed = true;
 					list[counter].checked = true;
-				speak("All items selected", true);
+				}
+				if (changed) {
+					form_check_sound(true);
+					speak("All items selected", true);
+				}
+				else speak("All items are already selected.", true);
 			}
 			if (list_multiselect && (((key_down(KEY_LCTRL)) || (key_down(KEY_RCTRL))) && (key_repeating(KEY_U)))) {
-				for (int counter = 0; counter <= list_length; counter++)
+				bool changed = false;
+				for (int counter = 0; counter <= list_length; counter++) {
+					if (list[counter].checked) changed = true;
 					list[counter].checked = false;
-				speak("All items unselected", true);
+				}
+				if (changed) {
+					form_check_sound(false);
+					speak("All items unselected", true);
+				}
+				else speak("All items are already unselected.", true);
 			}
 			if (key_repeating(list_is_tab_panel ? KEY_LEFT : KEY_UP) || (!list_is_tab_panel && key_repeating(KEY_LEFT))) {
 				if (list_position <= 0) {
@@ -3910,9 +3930,11 @@ speak("Maximum length reached.");
 	void checkbox_toggle() {
 		if (checked == true) {
 			checked = false;
+			form_check_sound(false);
 			speak("Not Checked", true);
 		} else {
 			checked = true;
+			form_check_sound(true);
 			speak("Checked", true);
 		}
 	}
