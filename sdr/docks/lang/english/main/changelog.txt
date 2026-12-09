@@ -1,4 +1,5 @@
 New in 4.4.
+Added a choice of menu navigation mode to the menu tab of the settings menu, so up and down, left and right, or both move through menus, on the keyboard or a controller, left and right by default.
 Added an option to the menu tab of the settings menu to turn home and end on or off in menus, on by default.
 Added an option to the menu tab of the settings menu to show or hide learn sounds in the game menu, on by default.
 Made it so the quick start no longer says what opens each mode and difficulty, and now mentions that locked choices stay hidden unless you show them, and that some achievements stay hidden until you earn them.
