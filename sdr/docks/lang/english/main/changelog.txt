@@ -1,4 +1,6 @@
 New in 4.5.
+Fixed a bug where pressing control A or control U again in a checkable list kept saying every item was selected or unselected, even when nothing changed.
+Added sounds for ticking and unticking every check box and list item, including a whole list at once.
 Added alt plus shift plus M to choose whether the current buffer interrupts, which you can rebind like the other buffer keys.
 Added new on and off sounds for muting a buffer or changing whether it interrupts.
 Made it so every speech buffer now waits its turn by default instead of cutting off what's being said, switching existing buffers over once, and moving to one that still interrupts says so.

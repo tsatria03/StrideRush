@@ -1,6 +1,6 @@
 ---
 name: project_checkbox_sounds_plan
-description: SETTLED (2026-12-08, 4.5's 5th entry, 2 sections): every form checkbox and checkable list item plays ui/other enable or disable as it's checked or unchecked (deps/form.nvgt); Q&A log
+description: COMPLETE (2026-12-08, 4.5's 5th and 6th entries, 2 sections): every form checkbox and checkable list item plays ui/other enable or disable as it's checked or unchecked (deps/form.nvgt); Q&A log
 metadata:
   type: project
 ---
@@ -39,3 +39,6 @@ A4 (dev): "The first one." FIXED: Ctrl+A and Ctrl+U note whether any item change
 Test step 1 (a settings check box: enable or disable with Checked or Not Checked, the other on the second press): PASSED.
 Step 2 (space in buffer interrupts: enable with Checked, disable with Unchecked): PASSED.
 Step 3 (Ctrl+A twice and Ctrl+U twice: the sound and message, then the already message with no sound): PASSED. SECTION 1 COMPLETE (2026-12-08).
+Q5 (Claude, before Section 2): the fix as its own entry (recommended) or folded into the sounds entry? A5 (dev): "I prefer 2 entries". So Section 2 writes the sounds entry, then the fix entry on top: "Fixed a bug where pressing control A or control U again in a checkable list kept saying every item was selected or unselected, even when nothing changed." (4.5's 5th and 6th).
+
+Section 2 BUILT (2026-12-08): the sounds entry, then the fix entry on top of "New in 4.5." (6 of 10). No game document describes check boxes, so none changed. PLAN COMPLETE.
