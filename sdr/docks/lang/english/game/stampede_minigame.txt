@@ -1,0 +1,16 @@
+Stampede minigame.
+
+Stampede is a minigame in mini runs where only animals come at you, birds, cats and dogs, and you scare off as many of them as you can. It opens as you play short circuit, the minigame before it. The mini runs document explains what every minigame shares.
+
+How it plays.
+
+Each animal fills the whole belt, calling as it comes, and you clap, pressing both hand keys together during its countdown, to scare it off, as the animals document explains. You have no weapons in stampede, since there's nothing to break.
+Each animal you scare off counts toward your next level and pays its gold coins. At level 1, an animal that reaches you takes 6 of your health, twice that in hardcore.
+
+Getting harder.
+
+For the first 3 levels, animals come one at a time. From level 4, some come in a herd, two close together, so clap once for each, and more come in herds with every level after. From level 10, about half of the herds bring a third animal. Each level also makes them hit 10 percent harder, and brings them a little closer together.
+
+Winning.
+
+Reach level 30 to win, with "You've scattered the herd", followed by the gold coins you won in all.
