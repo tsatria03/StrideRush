@@ -13,7 +13,7 @@ name=n;
 }class buffer
 {
 string name;
-bool interrupt=true; // a category speaks over current speech unless set false (speak_buffer reads this)
+bool interrupt=false; // a category waits for current speech unless set true (speak_buffer reads this)
 bool muted=false;
 buffer_item@[]items;
 int bpos;
@@ -30,7 +30,7 @@ speak("This buffer can not be changed.",true);
 else
 {
 muted = !muted;
-spool.play_stationary(get_pack_sound(muted ? "main/ui/other/*toggleoff*" : "main/ui/other/*toggleon*"), false);
+spool.play_stationary(get_pack_sound(muted ? "main/ui/buffer/*off*" : "main/ui/buffer/*on*"), false);
 speak(name + " " + (muted ? "muted" : "unmuted"), true);
 writepreffs();
 }
@@ -45,7 +45,7 @@ speak("This buffer can not be changed.",true);
 else
 {
 interrupt = !interrupt;
-spool.play_stationary(get_pack_sound(interrupt ? "main/ui/other/*toggleon*" : "main/ui/other/*toggleoff*"), false);
+spool.play_stationary(get_pack_sound(interrupt ? "main/ui/buffer/*on*" : "main/ui/buffer/*off*"), false);
 speak(name + " " + (interrupt ? "interrupting" : "not interrupting"), true);
 writepreffs();
 }
@@ -186,7 +186,7 @@ void announce_buffer()
 if(bufferpos<0 or bufferpos>=int(buffers.length())) return;
 int vc=visible_buffer_count(), vp=visible_buffer_position();
 spool.play_stationary_extended(get_pack_sound("main/ui/buffer/*switch*"),false,0,convert_to_pan(vc+1,vp,-50,50),0,max(20,convert_to_pitch(vc+1,vp,20,200)),false);
-string binfo = buffers[bufferpos].name + (buffers[bufferpos].muted ? ", muted, " : ", ") + (buffers[bufferpos].interrupt ? "" : "not interrupting, ") + (buffers[bufferpos].items.length() > 0 ? "" + (buffers[bufferpos].bpos + 1) + " of " + buffers[bufferpos].items.length() : "empty") + ".";
+string binfo = buffers[bufferpos].name + (buffers[bufferpos].muted ? ", muted, " : ", ") + (buffers[bufferpos].interrupt ? "interrupting, " : "") + (buffers[bufferpos].items.length() > 0 ? "" + (buffers[bufferpos].bpos + 1) + " of " + buffers[bufferpos].items.length() : "empty") + ".";
 if (buffers[bufferpos].items.length() > 0) binfo += " " + buffers[bufferpos].items[buffers[bufferpos].bpos].name;
 speak(binfo, true);
 }

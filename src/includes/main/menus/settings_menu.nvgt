@@ -528,8 +528,8 @@ show_learn_sounds = true; // on by default
 auto_check_updates = true; // on by default
 for (uint i = 0; i < buffers.length(); i++)
 {
-buffers[i].muted = false; // every buffer unmuted and interrupting, saved below
-buffers[i].interrupt = true;
+buffers[i].muted = false; // every buffer unmuted and waiting its turn, saved below
+buffers[i].interrupt = false;
 }
 use_sr = true;
 tts.set_rate(0);

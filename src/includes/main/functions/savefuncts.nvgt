@@ -404,21 +404,25 @@ if (buffers[i].name == "all") continue;
 st.add("buffer_muted_" + buffers[i].name, buffers[i].muted);
 st.add("buffer_interrupt_" + buffers[i].name, buffers[i].interrupt);
 }
+st.add("buffers_wait_by_default", true); // load_buffer_mutes() has switched this file's buffers to waiting once
 st.save();
 }
 /* From main() in sdr.nvgt once the buffers exist (readpreffs() runs before they're made): each buffer muted last time is
 muted again, and each one's interrupt (the settings' Buffer tab) set as saved. A buffer with nothing saved, a new one or an
-older file, stays unmuted and interrupting. */
+older file, stays unmuted and waiting its turn. A file without the buffers_wait_by_default marker saved every interrupt on,
+the old default, so those are ignored once and the file saved again with the marker. */
 void load_buffer_mutes()
 {
+bool switched = st.d.exists("buffers_wait_by_default");
 for (uint i = 0; i < buffers.length(); i++)
 {
 if (buffers[i].name == "all") continue;
 string key = "buffer_muted_" + buffers[i].name;
 if (st.d.exists(key)) buffers[i].muted = st.read_bool(key);
 key = "buffer_interrupt_" + buffers[i].name;
-if (st.d.exists(key)) buffers[i].interrupt = st.read_bool(key);
+if (switched and st.d.exists(key)) buffers[i].interrupt = st.read_bool(key);
 }
+if (!switched) writepreffs();
 }
 /* A save key as it was before the hand teleporter was renamed from the player teleporter, so an older save's
 statistics and earned achievements carry over once; the next save writes only the new keys. */
