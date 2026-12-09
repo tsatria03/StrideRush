@@ -75,6 +75,7 @@ if(st.d.exists("show_clear_options")) show_clear_options=st.read_bool("show_clea
 if(st.d.exists("show_copy_options")) show_copy_options=st.read_bool("show_copy_options");
 if(st.d.exists("show_export_options")) show_export_options=st.read_bool("show_export_options");
 if(st.d.exists("show_locked_items")) show_locked_items=st.read_bool("show_locked_items");
+if(st.d.exists("show_learn_sounds")) show_learn_sounds=st.read_bool("show_learn_sounds");
 if(st.d.exists("auto_check_updates"))
 {
 auto_check_updates=st.read_bool("auto_check_updates");
@@ -376,6 +377,7 @@ st.add("show_clear_options",show_clear_options);
 st.add("show_copy_options",show_copy_options);
 st.add("show_export_options",show_export_options);
 st.add("show_locked_items",show_locked_items);
+st.add("show_learn_sounds",show_learn_sounds);
 st.add("auto_check_updates",auto_check_updates);
 st.add("rewrite_modes_ini",rewrite_modes_ini);
 st.add("ask_quit_on_escape",ask_quit_on_escape);
