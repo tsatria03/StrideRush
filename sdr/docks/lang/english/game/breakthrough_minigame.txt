@@ -1,6 +1,6 @@
 Breakthrough minigame.
 
-Breakthrough is a minigame in mini runs where fake doors and fake walls come at you, half and half at random, and you break as many of them as you can with your weapons. The mini runs document explains what every minigame shares.
+Breakthrough is a minigame in mini runs where fake doors and fake walls come at you, half and half at random, and you break as many of them as you can with your weapons, all ten of them. It opens as you play steel barrage, the minigame before it. The mini runs document explains what every minigame shares.
 
 How it plays.
 

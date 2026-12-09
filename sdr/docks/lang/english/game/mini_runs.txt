@@ -5,15 +5,18 @@ Mini runs are small games, each built around one kind of obstacle. Each minigame
 Starting one.
 
 Mini run, in play game after timed run, opens later as you play, and the run that opens it tells you so as it ends, with "Mode unlocked: Mini run is now available to play." Choosing it asks which minigame you'd like to play, then how you'd like to step, classic steps or rhythmic steps, as described under rhythmic steps, then standard or hardcore, as described below. Until hardcore opens in endless runs, the survival menu is skipped, with standard, unless the menu tab of the settings menu shows locked items. Escape steps back one menu at a time.
+The first minigame is open from the start, and each one after it opens as you play the one before it, then stays open. Until then, the minigame menu leaves it out, unless the menu tab of the settings menu shows locked items: then it reads what opens it, and choosing it tells you the same. The run that opens one tells you so as it ends, such as "Minigame unlocked: Breakthrough is now available to play."
 
 The minigames.
 
+The minigames come in the order practice brings their obstacles, and open in that order too.
+Steel barrage: jump over spikes and crouch under missiles for as long as you can, as they hit harder and start coming together, as the steel barrage minigame document explains.
 Breakthrough: break as many fake doors and walls as you can, as they get tougher and hit harder with every level, as the breakthrough minigame document explains.
 
 How a mini run plays.
 
 Every minigame starts like an easy endless run: at 2 steps a second, with easy's damage and toughness, and easy's room between obstacles. The belt speeds up a little every 10 seconds, all the way up to 20 steps a second, and only that minigame's obstacles come.
-You have 1,000 health, no shield and one life, and your inventory starts empty. Nothing turns up on the belt to pick up, there's no player shop, and what you've bought for your character in endless runs, such as attack or defence, doesn't count here. You have all ten weapons, with the fist drawn, and your guns never run out of reserve rounds, though you still reload.
+You have 1,000 health, no shield and one life, and your inventory starts empty. Nothing turns up on the belt to pick up, there's no player shop, and what you've bought for your character in endless runs, such as attack or defence, doesn't count here. As in practice runs, you only have weapons in a minigame whose obstacles they can hit, such as breakthrough: then you have all ten, with the fist drawn, and your guns never run out of reserve rounds, though you still reload. In any other minigame, no weapon is drawn and the weapon keys do nothing.
 
 Levels.
 

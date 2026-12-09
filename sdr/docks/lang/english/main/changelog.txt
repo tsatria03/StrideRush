@@ -1,3 +1,7 @@
+New in 4.6.
+Made it so a minigame now only gives you weapons when its obstacles can be hit with them, as practice runs do.
+Made it so each minigame now opens once you reach level 5 in the one before it, starting with steel barrage, which opens breakthrough.
+Added steel barrage, a minigame where you jump over spikes and crouch under missiles, which start coming together from level 4.
 New in 4.5.
 Added shift plus L in mini runs to hear your level and obstacles cleared, which you can rebind, while Y now tells you the gold the game has earned.
 Added hardcore to mini runs, where obstacles hit twice as hard, are twice as tough, give no warning notes and pay twice the gold.
