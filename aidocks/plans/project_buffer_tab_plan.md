@@ -1,6 +1,6 @@
 ---
 name: project_buffer_tab_plan
-description: SETTLED (2026-12-08, for 4.4's last entry), sections 1 and 2 built and tested: a Buffer tab in the settings menu (main menu only) with checkable buffer interrupts and buffer mutes lists for the 8 speech buffers, plus the keyboard hook so the screen reader isn't silenced by key presses; Q&A log
+description: COMPLETE (2026-12-08, 4.4's 10th entry, 3 sections): a Buffer tab in the settings menu (main menu only) with checkable buffer interrupts and buffer mutes lists for the 8 speech buffers, plus the keyboard hook so the screen reader isn't silenced by key presses; Q&A log
 metadata:
   type: project
 ---
@@ -42,3 +42,5 @@ Test 2 (practice unchecked under buffer interrupts, rhythmic steps practice): th
 The dev asked when uninstall() is called (never: the engine drops the hook out of focus, and Windows drops it as the game exits), then: "I want it to be called for completeness." ADDED: close_game() in deps/keyhook.nvgt (game_keyhook.uninstall(), then exit()), and all six exit() calls go through it: exit game and escape on the main menu, restart game (menu.nvgt), the updater's two (updater.nvgt), and main()'s second-instance and missing keyboard.ini exits (sdr.nvgt).
 The dev retested with practice left checked: the hints played in full, since the hook removed the key-press cut-offs and the hints rarely overlap. Claude suggested a closer test: debug spawn "hand teleporters" (every spawn in your lane), top speed, autopilot on at none. The dev: "Now it works with non interupt buffers." Test 2: PASSED. SECTIONS 1 AND 2 COMPLETE (2026-12-08).
 The dev moved the global kh game_keyhook from the end of deps/keyhook.nvgt into dec.nvgt with the other globals.
+
+Section 3 BUILT (2026-12-08): the agreed entry on top of "New in 4.4." (10 of 10, 4.4 full); readme.txt's new Buffer line after General (the two lists, defaults, main menu only) and its F2 line ("the whole buffer and window tabs"); speech_buffers.txt (buffer mutes in the settings, and a new Interrupting part); the todo item moved to finished and the placeholder line back. The keyboard hook has no docks, a code thing. PLAN COMPLETE. The version history's 4.4 section waits for the dev's commit of this tenth entry ([[feedback_history_after_commit]]).

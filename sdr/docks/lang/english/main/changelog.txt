@@ -1,4 +1,5 @@
 New in 4.4.
+Added a buffer tab to the settings menu, with buffer interrupts, to choose which speech buffers cut off what's being said, and buffer mutes, to choose which ones stay silent.
 Made it so the keyboard and joystick tabs of the settings menu only appear once the game's config is decompiled, since rebinding can only be saved to the loose files.
 Removed the option to write modes.ini again when it's missing, since a missing modes.ini now falls back to the packed copy.
 Added a miscellaneous menu to the main menu, where you can decompile the game's config files to edit them, or compile them back into one file, since the game now ships its config packed into one file.

@@ -1,9 +1,10 @@
 ####These are the things that need to be finished for future versions of the game.
 
-****Unfinished. Add a buffer tab to the settings menu, with one list to choose which speech buffers interrupt what's being said, and another to choose which ones are muted.
+Nothing is waiting here right now. New bugs, planned changes and anything still to be decided will be listed here as they come up.
 
 ##These are the things that are already finished from earlier versions of the game.
 
+**Finished. Add a buffer tab to the settings menu, with one list to choose which speech buffers interrupt what's being said, and another to choose which ones are muted.
 **Finished. Add compiled data configs, packing the game's config files into one file that can be decompiled from a miscellaneous menu in the main menu, so they can only be edited on purpose.
 **Finished. Add a way to hide an achievement from the achievements menu until you unlock it, set for each one in the achievements file.
 **Finished. Make each bonus round fill the belt with one kind of item at random, either ammo packs, gold packs, life capsules, steel shields, health potions or hand teleporters, or sometimes all of them at once.
