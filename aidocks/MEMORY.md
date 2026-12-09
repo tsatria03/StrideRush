@@ -105,7 +105,7 @@ The [[name]] links across these memories resolve to aidocks/general/<name>.md or
 - [Presets need a driving need](general/feedback_presets_need_driving_need.md) — no presets or type abstractions without a real pain point
 
 ## Plans
-- [Config pack plan](plans/project_config_pack_plan.md) — IN PLANNING (2026-12-08, for 4.4): config packed into data/compiled/config.crz, loose files in data/decompiled/config win, a miscellaneous menu to compile and decompile, keys not rebindable from the pack; modeled on CookieCraze; Q&A log
+- [Config pack plan](plans/project_config_pack_plan.md) — SETTLED (2026-12-08, for 4.4), not built, 5 sections: config packed into data/compiled/config.srf, loose files in data/decompiled/config win, a miscellaneous menu to compile and decompile, keys not rebindable from the pack; modeled on CookieCraze; Q&A log
 - [Hidden achievements plan](plans/project_hidden_achievements_plan.md) — COMPLETE (2026-12-08, 4.4's 1st entry); 72 of 225 hidden (22 mode, 50 mishap): a hidden field in achievements.ini keeping an achievement out of the achievements menu until unlocked, modeled on CookieCraze; Q&A log
 - [Bonus items plan](plans/project_bonus_items_plan.md) — COMPLETE (2026-12-08, 4.3's 8th to 10th entries): each bonus round brings one kind of item at random or sometimes all, its lines naming the kind, and the debug choices split by kind; Q&A log
 - [Practice after demo plan](plans/project_practice_after_demo_plan.md) — COMPLETE (2026-12-08, 4.3's 5th and 6th entries): practice hints come back once a demo hands over, and the pass sound rises in pitch in practice runs; 3 sections; Q&A log
