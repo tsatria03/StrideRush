@@ -1,0 +1,34 @@
+---
+name: project_buffer_interrupt_menu_plan
+description: SETTLED (2026-12-08, for 4.5's 1st entry, 2 sections): an interrupt option in the buffer menu (Shift+B), before mute, turning the current buffer's interrupt on or off, the same flag as the settings' Buffer interrupts list; Q&A log
+metadata:
+  type: project
+---
+
+# Buffer menu interrupt plan
+
+The dev (2026-12-08, after tagging 4.4): "I have a quick suggestion for 4.5. There should be an interupt option for the buffer menu with shift B Put it before mute."
+
+## The code today
+
+- deps/buffer.nvgt: buffer_menu() lists Copy buffer, Copy buffer item, Export buffer, Export buffer item, Mute buffer or Unmute buffer (by state), Review buffer, Review buffer item. Mute goes through toggle_buffer() to buffer.toggle_mute(), which refuses all and alerts ("This buffer can not be muted."), plays the toggle sound, speaks "<name> muted" or "unmuted" and calls writepreffs().
+- buffer.interrupt (default true) is read by speak_buffer() (deps/speech.nvgt), set from the settings' Buffer tab (main menu only, [[project_buffer_tab_plan]]) and saved as buffer_interrupt_<name>.
+
+## Proposed
+
+One section of code plus docks: a menu item before mute, labelled by state, calling a new buffer.toggle_interrupt() built like toggle_mute(): all and alerts refused, the toggle sound, a spoken result, writepreffs(). Works in a run too, since Shift+B does. Docks: the changelog entry opening "New in 4.5.", build/version.txt to 4.5, speech_buffers.txt and keyboard_and_joystick.txt's buffer menu lines.
+
+## Q&A log
+
+Q1 (Claude): the labels and spoken results. Proposed "Stop buffer interrupts" or "Allow buffer interrupts"; the dev asked what mute shows ("Mute buffer" or "Unmute buffer" by state, "<name> muted" or "unmuted" with the toggle sounds, the refusal "This buffer can not be muted.", and ", muted," in the buffer readout). Claude then offered "Interrupt buffer" or "Don't interrupt buffer". A1 (dev): "What about interupt buffer and uninterupt buffer?" So the labels are Interrupt buffer and Uninterrupt buffer, by state, like mute. Claude's proposed results: "<name> interrupting" or "<name> not interrupting", with the toggle sounds; refusal "This buffer's interrupt can not be changed."
+The dev on the results: "I think on other games, it says x interupting, and x not interupting", so "<name> interrupting" and "<name> not interrupting" stand.
+Q2 (Claude): add ", not interrupting," to the buffer readout for a buffer that doesn't interrupt (recommended), or leave the readout alone?
+The dev asked whether the readout meant the bracket keys (yes: left and right bracket, and with Shift the first and last, all speak name, ", muted,", position, message). A2 (dev): "yes". So a buffer whose interrupt is off reads "<name>, not interrupting, 3 of 5." (muted first when both: "<name>, muted, not interrupting, ..."); default buffers read as before.
+
+## Sections
+
+1. Code (deps/buffer.nvgt): buffer.toggle_interrupt() (all and alerts refused with "This buffer's interrupt can not be changed.", the toggle sounds, "<name> interrupting" or "<name> not interrupting", writepreffs()), toggle_buffer_interrupt() beside toggle_buffer(), the buffer menu item Interrupt buffer or Don't interrupt buffer by state before mute, and ", not interrupting," in the readout. Language files refreshed.
+2. Docks: the entry opening "New in 4.5.", build/version.txt to 4.5, speech_buffers.txt and keyboard_and_joystick.txt's buffer menu lines.
+Q3 (Claude): the entry: "Added an interrupt option to the buffer menu, just before mute, to choose whether the current category cuts off what's being said, and moving to one that waits its turn now says not interrupting."
+CHANGED A1 (dev, before answering Q3): "is uninterupt an english word?" (no; uninterrupted is an adjective only). Claude offered pairs (Interrupt buffer or Don't interrupt buffer; Enable or Disable buffer interrupt; Turn on or Turn off buffer interrupt; Let buffer interrupt or Make buffer wait; Interrupt buffer or Queue buffer), recommending the first. The dev: "I like your choice". So the labels are Interrupt buffer and Don't interrupt buffer, by state.
+A3 (dev): "I like that." PLAN SETTLED (2026-12-08). Section 2 uses the entry unchanged.
