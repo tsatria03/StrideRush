@@ -27,3 +27,7 @@ A2 (dev): "No I mean hazards and floor breakers do not need the inv." So: practi
 2. Docks: the entry, mini_runs.txt, practice_runs.txt, inventory.txt.
 Q3 (Claude): the entry: "Made it so the inventory keys now do nothing in minigames and practice runs that never give you anything to use, such as practicing hazards or floor breakers."
 A3 (dev): "yes." PLAN SETTLED (2026-12-09): 2 sections, 4.6's 4th entry; the dev commits each section.
+
+Section 1 BUILT (2026-12-09): inventory.nvgt: inventory_off() (a mini run whose game has no items, or practice on hazards or floor breakers), checked first in inventory_input(), so the three inventory actions do nothing on any binding. minirun.nvgt: mini_game_has_items (Steel Barrage and Breakthrough false) and mini_game_items().
+Test step 1 (the dev, by hand: "No inv keys work." where they're off): PASSED.
+Step 2 (practice on spikes: I lists the steel shield, U wears it): PASSED. SECTION 1 COMPLETE (2026-12-09).

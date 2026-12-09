@@ -19,6 +19,13 @@ bool mini_game_armed()
 int i = mini_game_ids.find(mini_game);
 return i >= 0 and mini_game_weapons[i];
 }
+// Whether each game puts items on the belt to use from the inventory; the rest leave the inventory keys off (inventory_off(), inventory.nvgt).
+const bool[] mini_game_has_items = {false, false};
+bool mini_game_items()
+{
+int i = mini_game_ids.find(mini_game);
+return i >= 0 and mini_game_has_items[i];
+}
 /* The first game is always open; every other once the game before it in the list has reached mini_unlock_level in a
 single game, any steps and survival, and then for good (mini_kept_open, saved as mini_open_<game>), so a game built in
 between later never locks one again. */

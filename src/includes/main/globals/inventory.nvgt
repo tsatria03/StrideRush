@@ -121,9 +121,17 @@ string item_display_name(string item)
 {
 return item.replace("_", " ", true);
 }
+/* No inventory keys at all where there's never anything to carry: practicing hazards or floor breakers, which start with
+no shield, and a minigame that brings no items (mini_game_items(), minirun.nvgt). Silent, as unarmed weapon keys are. */
+bool inventory_off()
+{
+if (mini_run) return !mini_game_items();
+return practice_run and (practice_choice == "hazards" or practice_choice == "floor_breakers");
+}
 // Runs every frame from run_input(): the inventory keys, silent like hands and weapons while a door carries you, on a slide, a ladder or a floor breaker's edge.
 void inventory_input()
 {
+if (inventory_off()) return;
 if (door_moving or climbing or repairing or screwing or rhythm_footing_lost()) return; // nor while a rhythmic drag has you off your feet (steps.nvgt)
 if (sliding)
 {
