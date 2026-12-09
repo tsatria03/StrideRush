@@ -1,6 +1,6 @@
 ---
 name: project_steel_barrage_plan
-description: SETTLED (2026-12-09, 4.6's 1st to 3rd entries, 3 sections): build Steel Barrage, the first mini run game in practice order, and the minigame unlock chain (level 5 in the game before among those built opens the next, kept open once opened), Breakthrough moving after it; Q&A log
+description: COMPLETE (2026-12-09, 4.6's 1st to 3rd entries, 3 sections): build Steel Barrage, the first mini run game in practice order, and the minigame unlock chain (level 5 in the game before among those built opens the next, kept open once opened), Breakthrough moving after it; Q&A log
 metadata:
   type: project
 ---
@@ -34,3 +34,5 @@ The dev: "This will need a change log entry. I mean disabled weapons in certain 
 A2 (dev): "yes". Section 3 writes three entries, top to bottom: the weapons entry, the unlock entry, the steel barrage entry (4.6 at 3 of 10).
 Test step 1 (Steel Barrage: spikes and missiles, mostly in pairs with room between, no weapon drawn): PASSED.
 Step 2 (10 cleared: level 2's message, then the win's coin sound, "Minigame unlocked: Breakthrough is now available to play.", "You've survived the onslaught, winning 800 gold coins in all."; Breakthrough open in the menu): PASSED. SECTION 2 COMPLETE (2026-12-09). Test values undone (unlock_level 5; combo_level 4, combo_percent 10, win_level 25). Sections 1 and 2 split and committed by Claude.
+
+Section 3 BUILT (2026-12-09): changelog "New in 4.6." with the three entries (weapons, unlock, steel barrage, top to bottom; 3 of 10); new game/steel_barrage_minigame.txt (how it plays, no weapons, getting harder, pairs from level 4, winning at level 25); mini_runs.txt (how minigames open, told as "as you play the one before it" per the unlock spoilers rule, the lock line and announcement; the list in practice order with steel barrage first; weapons only where they can hit); breakthrough_minigame.txt (all ten weapons, opens as you play steel barrage); game_values.txt (unlock_level, a Steel barrage part). PLAN COMPLETE.
