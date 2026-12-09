@@ -39,7 +39,7 @@ A muted buffer still keeps its messages, so you can review them, but they aren't
 
 Interrupting.
 
-A new message cuts off whatever is being said, so you always hear the latest straight away. Under buffer interrupts, in the buffer tab of the settings menu, uncheck a buffer to have its messages wait their turn instead, so each is heard in full, such as practice hints while you step. You can also change the current buffer from the buffer menu, even during a run, with interrupt buffer or don't interrupt buffer. A buffer that waits its turn says not interrupting as you move to it. Every buffer interrupts by default.
+A new message waits for whatever is being said to finish, so each one is heard in full, such as practice hints while you step. Under buffer interrupts, in the buffer tab of the settings menu, check a buffer to have its messages cut off what's being said instead, so you always hear its latest straight away. You can also change the current buffer from the buffer menu, even during a run, with interrupt buffer or don't interrupt buffer. A buffer that interrupts says interrupting as you move to it. No buffer interrupts by default.
 
 The buffer menu.
 

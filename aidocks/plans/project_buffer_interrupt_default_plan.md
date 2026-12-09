@@ -1,6 +1,6 @@
 ---
 name: project_buffer_interrupt_default_plan
-description: SETTLED (2026-12-08, 4.5's 2nd entry, 2 sections): every speech buffer waits its turn (interrupt off) by default instead of cutting off speech; Q&A log
+description: COMPLETE (2026-12-08, 4.5's 2nd and 3rd entries, 2 sections): every speech buffer waits its turn (interrupt off) by default instead of cutting off speech; Q&A log
 metadata:
   type: project
 ---
@@ -37,3 +37,5 @@ Step 2 (items checked and saved, relaunch: items still checked, the rest uncheck
 Step 3 (in a run: items reads "items, interrupting, x of y.", a default buffer reads plainly): PASSED.
 Step 4 (reset settings: all eight unchecked): PASSED. SECTION 1 COMPLETE (2026-12-08).
 After the tests the dev moved the toggle sounds: ui/other/toggleon and toggleoff deleted, "I renamed the buffer sounds to on/off" (ui/buffer/on.ogg and off.ogg), plus new ui/other/enable.ogg and disable.ogg. toggle_mute() and toggle_interrupt() now play main/ui/buffer/*on* and *off*. ui/other's enable and disable are unused so far.
+
+Section 2 BUILT (2026-12-08): at the dev's word ("Also add another change log entry for the new buffer toggle sounds.") a third entry on top, Claude's wording: "Added new on and off sounds for muting a buffer or changing whether it interrupts."; under it the agreed default entry, and the first 4.5 entry trimmed as agreed (4.5 holds 3 of 10). speech_buffers.txt's Interrupting part now says waiting is the default, checking makes a buffer interrupt, and the readout says interrupting; readme.txt's Buffer line says none by default. PLAN COMPLETE.

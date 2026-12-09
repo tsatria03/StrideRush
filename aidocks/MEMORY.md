@@ -105,7 +105,7 @@ The [[name]] links across these memories resolve to aidocks/general/<name>.md or
 - [Presets need a driving need](general/feedback_presets_need_driving_need.md) — no presets or type abstractions without a real pain point
 
 ## Plans
-- [Buffer interrupt default plan](plans/project_buffer_interrupt_default_plan.md) — SETTLED (2026-12-08, 4.5's 2nd entry, 2 sections): every buffer waits its turn by default, existing ones switched once; Q&A log
+- [Buffer interrupt default plan](plans/project_buffer_interrupt_default_plan.md) — COMPLETE (2026-12-08, 4.5's 2nd and 3rd entries, 2 sections): every buffer waits its turn by default, existing ones switched once by a marker; buffer on and off sounds; Q&A log
 - [Buffer menu interrupt plan](plans/project_buffer_interrupt_menu_plan.md) — COMPLETE (2026-12-08, 4.5's 1st entry, 2 sections): Interrupt buffer or Don't interrupt buffer in the buffer menu before mute, a not interrupting readout, and the unused alerts buffer removed; Q&A log
 - [Buffer tab plan](plans/project_buffer_tab_plan.md) — COMPLETE (2026-12-08, 4.4's 10th entry; with the keyboard hook): a Buffer tab with checkable buffer interrupts and buffer mutes lists for the 8 speech buffers, main menu only; Q&A log
 - [Config pack plan](plans/project_config_pack_plan.md) — COMPLETE (2026-12-08, 4.4's 7th to 9th entries; folders data/config/decompiled and data/config/compiled/config.srf): config packed into data/compiled/config.srf, loose files in data/decompiled/config win, a miscellaneous menu to compile and decompile, keys not rebindable from the pack; modeled on CookieCraze; Q&A log

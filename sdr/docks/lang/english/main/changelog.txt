@@ -1,5 +1,7 @@
 New in 4.5.
-Added an interrupt option to the buffer menu, just before mute, to choose whether the current category cuts off what's being said, and moving to one that waits its turn now says not interrupting.
+Added new on and off sounds for muting a buffer or changing whether it interrupts.
+Made it so every speech buffer now waits its turn by default instead of cutting off what's being said, switching existing buffers over once, and moving to one that still interrupts says so.
+Added an interrupt option to the buffer menu, just before mute, to choose whether the current category cuts off what's being said.
 New in 4.4.
 Added a buffer tab to the settings menu, with buffer interrupts, to choose which speech buffers cut off what's being said, and buffer mutes, to choose which ones stay silent.
 Made it so the keyboard and joystick tabs of the settings menu only appear once the game's config is decompiled, since rebinding can only be saved to the loose files.
