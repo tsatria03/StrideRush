@@ -84,7 +84,6 @@ if(st.d.exists("auto_check_updates"))
 {
 auto_check_updates=st.read_bool("auto_check_updates");
 }
-if(st.d.exists("rewrite_modes_ini")) rewrite_modes_ini=st.read_bool("rewrite_modes_ini");
 if(st.d.exists("fademode"))
 {
 fademode=st.read_int("fademode");
@@ -386,7 +385,6 @@ st.add("show_export_options",show_export_options);
 st.add("show_locked_items",show_locked_items);
 st.add("show_learn_sounds",show_learn_sounds);
 st.add("auto_check_updates",auto_check_updates);
-st.add("rewrite_modes_ini",rewrite_modes_ini);
 st.add("ask_quit_on_escape",ask_quit_on_escape);
 st.add("pause_unfocused",pause_unfocused);
 st.add("show_death_results",show_death_results);

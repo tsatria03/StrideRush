@@ -1,19 +1,18 @@
-/* modes.ini: the game's own values, from data/config/game/modes.ini, over tuning.nvgt's defaults. load_modes() runs first
+/* modes.ini: the game's own values, from data/decompiled/config/game/modes.ini or the packed copy in config.srf, over tuning.nvgt's defaults. load_modes() runs first
 thing in main(): every game value in tuning.nvgt that isn't const can be set there, by its own name in its [section],
 a list as comma-separated numbers in its order. A value is taken only when it's a plain number within its safe range
 (the last two numbers of each call below), a list only with exactly its count of numbers, each in range, and a min and
 max pair only when the min isn't above the max; anything else, a missing line or a missing file keeps tuning.nvgt's
 value, silently. Nothing here gates progress: a changed game counts like any other. */
-const string modes_path = "data/config/game/modes.ini";
+const string modes_path = "data/decompiled/config/game/modes.ini"; // loose, or packed in config.srf (datafuncts.nvgt)
 void load_modes()
 {
-if (rewrite_modes_ini and !file_exists(modes_path)) modes_write(); // deleted: written again with the game's own values, then read as usual, unless the General tab's setting is off
 ini f;
-if (f.load(modes_path)) modes_apply(f);
+string text;
+if (read_config(modes_path, text) and f.load_string(text, modes_path)) modes_apply(f); // loose or packed (datafuncts.nvgt)
 modes_after();
 }
-/* Every value's call, in the file's order (sections as tuning.nvgt, keys alphabetical, a min and max pair together):
-reading the file normally, or, while modes_writing, adding each value's line to modes_out instead. */
+// Every value's call, in the file's order (sections as tuning.nvgt, keys alphabetical, a min and max pair together).
 void modes_apply(ini@ f)
 {
 // [player]
@@ -344,47 +343,6 @@ mode_int(f, "autopilot", "ap_shot_dodge_time", ap_shot_dodge_time, 0, 5000);
 mode_int(f, "autopilot", "ap_step_jitter", ap_step_jitter, 0, 50);
 mode_double(f, "autopilot", "ap_step_share", ap_step_share, 0, 1);
 }
-/* modes.ini written fresh from the values as they are before loading, the game's own: the header the shipped file has,
-then every section and value in modes_apply()'s order, so it comes out the same as the shipped one. */
-bool modes_writing = false;
-string modes_out = "", modes_section = "";
-void modes_write()
-{
-modes_writing = true;
-modes_out = "; Change these at your own risk: they can make achievements, records, unlocks and gold\r\n; far easier to get, or leave runs unplayable. Delete a line, or this file, to get the\r\n; game's own values back. The game values document, under game in the documentation\r\n; menu, explains every value.\r\n";
-modes_section = "";
-modes_apply(null);
-modes_writing = false;
-file written; // not "out", a reserved word
-if (written.open(modes_path, "wb"))
-{
-written.write(modes_out);
-written.close();
-}
-modes_out = "";
-}
-// One line of the file being written, with its [section] heading before the section's first value.
-void modes_put(const string&in section, const string&in key, const string&in value)
-{
-if (section != modes_section)
-{
-modes_out += "\r\n[" + section + "]\r\n";
-modes_section = section;
-}
-modes_out += key + "=" + value + "\r\n";
-}
-string modes_join_ints(int[]@ values)
-{
-string s = "";
-for (uint i = 0; i < values.length(); i++) s += (i > 0 ? "," : "") + values[i];
-return s;
-}
-string modes_join_doubles(double[]@ values)
-{
-string s = "";
-for (uint i = 0; i < values.length(); i++) s += (i > 0 ? "," : "") + values[i];
-return s;
-}
 // The globals that copied a value before main() ran, set again from what was loaded.
 void modes_after()
 {
@@ -453,20 +411,17 @@ return true;
 }
 void mode_int(ini@ f, const string&in section, const string&in key, int &inout value, int lo, int hi)
 {
-if (modes_writing) { modes_put(section, key, "" + value); return; }
 double v = 0;
 if (mode_read(f, section, key, v, lo, hi, true)) value = int(v);
 }
 void mode_double(ini@ f, const string&in section, const string&in key, double &inout value, double lo, double hi)
 {
-if (modes_writing) { modes_put(section, key, "" + value); return; }
 double v = 0;
 if (mode_read(f, section, key, v, lo, hi, false)) value = v;
 }
 // true or false, any case.
 void mode_bool(ini@ f, const string&in section, const string&in key, bool &inout value)
 {
-if (modes_writing) { modes_put(section, key, value ? "true" : "false"); return; }
 if (!f.key_exists(section, key)) return;
 string s = f.get_string(section, key).trim_whitespace().lower();
 if (s == "true") value = true;
@@ -476,7 +431,6 @@ else if (s == "false") value = false;
 lo to hi and the switch true or false, any case; anything else keeps both. */
 void mode_count_switch(ini@ f, const string&in section, const string&in key, int &inout count, bool &inout on, int lo, int hi)
 {
-if (modes_writing) { modes_put(section, key, "" + count + ":" + (on ? "true" : "false")); return; }
 if (!f.key_exists(section, key)) return;
 string[]@ parts = f.get_string(section, key).split(":");
 if (parts.length() != 2) return;
@@ -489,14 +443,12 @@ on = s == "true";
 }
 void mode_ints(ini@ f, const string&in section, const string&in key, int[]@ values, int lo, int hi)
 {
-if (modes_writing) { modes_put(section, key, modes_join_ints(values)); return; }
 double[] v;
 if (!mode_list(f, section, key, values.length(), lo, hi, true, v)) return;
 for (uint i = 0; i < v.length(); i++) values[i] = int(v[i]);
 }
 void mode_doubles(ini@ f, const string&in section, const string&in key, double[]@ values, double lo, double hi)
 {
-if (modes_writing) { modes_put(section, key, modes_join_doubles(values)); return; }
 double[] v;
 if (!mode_list(f, section, key, values.length(), lo, hi, false, v)) return;
 for (uint i = 0; i < v.length(); i++) values[i] = v[i];
@@ -505,7 +457,6 @@ for (uint i = 0; i < v.length(); i++) values[i] = v[i];
 random(min, max) or a range never turns inside out. */
 void mode_int_pair(ini@ f, const string&in section, const string&in min_key, const string&in max_key, int &inout low, int &inout high, int lo, int hi, bool strict = false)
 {
-if (modes_writing) { modes_put(section, min_key, "" + low); modes_put(section, max_key, "" + high); return; }
 int new_low = low, new_high = high;
 double v = 0;
 if (mode_read(f, section, min_key, v, lo, hi, true)) new_low = int(v);
@@ -517,7 +468,6 @@ high = new_high;
 // Two lists of mins and maxes, by level: both kept only if no min is above its max.
 void mode_ints_pair(ini@ f, const string&in section, const string&in min_key, const string&in max_key, int[]@ lows, int[]@ highs, int lo, int hi)
 {
-if (modes_writing) { modes_put(section, min_key, modes_join_ints(lows)); modes_put(section, max_key, modes_join_ints(highs)); return; }
 int[] new_lows = lows;
 int[] new_highs = highs;
 double[] v;
@@ -530,7 +480,6 @@ highs = new_highs;
 // The same for two lists of decimal mins and maxes, by level.
 void mode_doubles_pair(ini@ f, const string&in section, const string&in min_key, const string&in max_key, double[]@ lows, double[]@ highs, double lo, double hi)
 {
-if (modes_writing) { modes_put(section, min_key, modes_join_doubles(lows)); modes_put(section, max_key, modes_join_doubles(highs)); return; }
 double[] new_lows = lows;
 double[] new_highs = highs;
 double[] v;
@@ -543,7 +492,6 @@ highs = new_highs;
 // The autopilot's stumble split, times in ten: both kept only if they add up to 10 or less.
 void mode_tenths(ini@ f, const string&in section, const string&in first_key, const string&in second_key, int &inout first, int &inout second)
 {
-if (modes_writing) { modes_put(section, first_key, "" + first); modes_put(section, second_key, "" + second); return; }
 int new_first = first, new_second = second;
 double v = 0;
 if (mode_read(f, section, first_key, v, 0, 10, true)) new_first = int(v);

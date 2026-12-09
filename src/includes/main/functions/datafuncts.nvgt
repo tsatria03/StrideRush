@@ -1,0 +1,51 @@
+/* The config files (keyboard.ini, joystick.ini, modes.ini, achievements.ini) live in two places: loose under
+data/decompiled/config, and packed in data/compiled/config.srf, which a release ships instead of the loose files. A loose
+file always wins, so a decompiled file's edits take effect; the pack is only read when the loose file is missing. Paths
+are given as the loose path, such as data/decompiled/config/game/modes.ini; the pack holds each under the rest of that
+path, game/modes.ini. Language files are never packed. */
+const string config_loose_dir = "data/decompiled/config/";
+const string config_pack_path = "data/compiled/config.srf";
+pack_file config_pack;
+bool config_pack_open = false;
+
+bool open_config_pack()
+{
+if (config_pack_open) return true;
+if (!file_exists(config_pack_path)) return false;
+config_pack_open = config_pack.open(config_pack_path, PACK_OPEN_MODE_READ);
+return config_pack_open;
+}
+void close_config_pack()
+{
+if (config_pack_open) config_pack.close();
+config_pack_open = false;
+}
+// A loose path's name inside the pack: data/decompiled/config/game/modes.ini is game/modes.ini.
+string config_pack_name(const string&in path)
+{
+if (path.find(config_loose_dir) == 0) return path.substr(config_loose_dir.length());
+return path;
+}
+// True when the file is there to read, loose or in the pack.
+bool config_exists(const string&in path)
+{
+if (file_exists(path)) return true;
+return open_config_pack() and config_pack.file_exists(config_pack_name(path));
+}
+// A config file's whole text, from the loose file if there is one, otherwise from the pack. False if it's in neither.
+bool read_config(const string&in path, string &out text)
+{
+text = "";
+if (file_exists(path))
+{
+file f;
+if (!f.open(path, "rb")) return false;
+text = f.read();
+f.close();
+return true;
+}
+string name = config_pack_name(path);
+if (!open_config_pack() or !config_pack.file_exists(name)) return false;
+text = config_pack.read_file(name, 0, config_pack.get_file_size(name));
+return true;
+}

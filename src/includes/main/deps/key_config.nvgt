@@ -471,10 +471,8 @@ class key_config {
 		// Bypass ini.nvgt — read the file line by line and treat every action=value
 		// line as a binding regardless of section header. This matches what the
 		// old C++ input_bind did and handles arbitrary section organization.
-		file f;
-		if (!f.open(path, "rb")) return false;
-		string content = f.read();
-		f.close();
+		string content;
+		if (!read_config(path, content)) return false; // loose or packed (datafuncts.nvgt)
 		content = string_replace(content, "\r\n", "\n", true);
 		string[] lines = content.split("\n", true);
 		bool loaded = false;
@@ -518,10 +516,8 @@ class key_config {
 	the sections only group the actions. An action with no buttons ("weapon_1=") still exists, so it can be bound later.
 	False if the file can't be read or holds no action lines. */
 	bool load_joystick_file(const string&in path) {
-		file f;
-		if (!f.open(path, "rb")) return false;
-		string content = f.read();
-		f.close();
+		string content;
+		if (!read_config(path, content)) return false; // loose or packed (datafuncts.nvgt)
 		content = string_replace(content, "\r\n", "\n", true);
 		string[] lines = content.split("\n", true);
 		bool loaded = false;

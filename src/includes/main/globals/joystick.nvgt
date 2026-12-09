@@ -1,8 +1,8 @@
-/* The joystick: one, handed to controls at startup, its buttons set in data/config/main/joystick.ini. A run reads it through
+/* The joystick: one, handed to controls at startup, its buttons set in data/decompiled/config/main/joystick.ini. A run reads it through
 controls like the keys, with the left stick counting as the d-pad; menus get fixed buttons turned into keys. Plugging in and out is noticed once a second, in
 menus and runs, and each change is said once; unplugging it during a run pauses the run. If joystick.ini is missing or
 can't be read, no joystick is opened and the game plays with the keyboard only. */
-const string joystick_ini_path = "data/config/main/joystick.ini";
+const string joystick_ini_path = "data/decompiled/config/main/joystick.ini"; // loose, or packed in config.srf (datafuncts.nvgt)
 joystick@ joy = null;
 bool joy_announced = false; // the connection last spoken
 timer joy_check_timer;
@@ -24,7 +24,7 @@ void start_joystick()
 through this hook, which returns early with no joystick, so a missing or broken joystick.ini leaves them working. */
 @form_frame_hook = joystick_menu_frame;
 string jpath = joystick_ini_path;
-if (!file_exists(jpath))
+if (!config_exists(jpath)) // loose or packed (datafuncts.nvgt)
 {
 alert("Warning", "Missing joystick.ini at " + jpath + ", so the game will run with the keyboard only.");
 return;

@@ -26,10 +26,8 @@ live bindings as "action = keys" (or buttons by name), with "(unbound)" for an a
 string bindings_text(const string&in path, bool for_joystick)
 {
 string body = "";
-file f;
-if (!f.open(path, "rb")) return "Could not read " + path + ".";
-string content = f.read();
-f.close();
+string content;
+if (!read_config(path, content)) return "Could not read " + path + "."; // loose or packed (datafuncts.nvgt)
 content = string_replace(content, "\r\n", "\n", true);
 string[] lines = content.split("\n", true);
 for (uint i = 0; i < lines.length(); i++)

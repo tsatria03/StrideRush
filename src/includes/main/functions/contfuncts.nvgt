@@ -1,5 +1,5 @@
 // Where the key bindings live, read at startup and written back by the rebind screen.
-const string keyboard_ini_path = "data/config/main/keyboard.ini";
+const string keyboard_ini_path = "data/decompiled/config/main/keyboard.ini"; // loose, or packed in config.srf (datafuncts.nvgt)
 /* fire and duck each do all their own jobs (press, held and release), read by trigger in weapons.nvgt and player.nvgt. A
 keyboard.ini or joystick.ini from before that still has fire_held, duck_held or duck_release: any key on those lines that
 fire or duck lacks joins them, the old lines go, and a trigger on fire or duck is dropped, since it no longer means anything. */
@@ -30,7 +30,8 @@ seen.insert_last(part.upper());
 names.insert_last(part);
 }
 }
-// From load_controls() and start_joystick(), before the file is read. It only writes the file when something changed.
+// From load_controls() and start_joystick(), before the file is read. It only writes the file when something changed, and
+// only a loose file: a packed one is left as it is.
 void merge_old_actions(const string&in path)
 {
 file f;
@@ -91,7 +92,7 @@ fw.close();
 bool load_controls()
 {
 string kpath = keyboard_ini_path;
-if (!file_exists(kpath))
+if (!config_exists(kpath)) // loose or packed (datafuncts.nvgt)
 {
 alert("Error", "Missing keyboard.ini at " + kpath + ".");
 return false;
@@ -115,10 +116,8 @@ return ini_actions_in_order(keyboard_ini_path);
 string[]@ ini_actions_in_order(const string&in path)
 {
 string[] result;
-file f;
-if (!f.open(path, "rb")) return result;
-string content = f.read();
-f.close();
+string content;
+if (!read_config(path, content)) return result; // loose or packed (datafuncts.nvgt)
 content = string_replace(content, "\r\n", "\n", true);
 string[] lines = content.split("\n", true);
 for (uint i = 0; i < lines.length(); i++)
