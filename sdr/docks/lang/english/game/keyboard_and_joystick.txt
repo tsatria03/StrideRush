@@ -4,7 +4,7 @@ You can play Stride Rush with the keyboard, or with a joystick or game controlle
 
 Keyboard commands.
 
-These are the keys to start with, and you can change any of them in the keyboard tab of the settings menu, though not during a run. The readouts, including your ammo, the inventory keys and the volume keys repeat while you hold them, at your keyboard's repeat rate, while jumping, changing lanes, your hands and reloading act once for each press, and you can change any key's trigger in the keyboard tab of the settings menu. These are the following:
+These are the keys to start with, and you can change any of them in the keyboard tab of the settings menu once the game's config is decompiled, as the readme explains, though not during a run. The readouts, including your ammo, the inventory keys and the volume keys repeat while you hold them, at your keyboard's repeat rate, while jumping, changing lanes, your hands and reloading act once for each press, and you can change any key's trigger in the keyboard tab of the settings menu. These are the following:
 
 Space, up arrow or letter W: Jumps.
 Down arrow or letter S: Crouches, to duck under projectiles and to fight insects.
@@ -62,7 +62,7 @@ Shift plus backslash: Exports the current buffer to a text file, then clears it.
 
 Joystick commands.
 
-Stride Rush works with most game controllers, such as Xbox, PlayStation and Switch Pro controllers. Plug one in before or after starting the game: plugging one in or unplugging it is announced once, and unplugging it during a run pauses the run. In a run, these are the buttons to start with, and you can change them in the joystick tab of the settings menu. The left stick always works the same as the d-pad. If your controller can vibrate, it gives a light tap when your shield takes a blow, a rumble when you're hurt, a stronger one when you lose a life, and the strongest when you die, so the harder it shakes, the worse the blow, and you can turn it off in the game tab of the settings menu. These are the following:
+Stride Rush works with most game controllers, such as Xbox, PlayStation and Switch Pro controllers. Plug one in before or after starting the game: plugging one in or unplugging it is announced once, and unplugging it during a run pauses the run. In a run, these are the buttons to start with, and you can change them in the joystick tab of the settings menu once the game's config is decompiled. The left stick always works the same as the d-pad. If your controller can vibrate, it gives a light tap when your shield takes a blow, a rumble when you're hurt, a stronger one when you lose a life, and the strongest when you die, so the harder it shakes, the worse the blow, and you can turn it off in the game tab of the settings menu. These are the following:
 
 D-pad up: Jumps.
 D-pad down: Crouches, to duck under projectiles and to fight insects.
@@ -98,5 +98,5 @@ Y button: In a message that says to press enter to continue, copies the message,
 
 The joystick.ini file.
 
-Your joystick's buttons are kept in joystick.ini, in the data/config/main folder, which you can also edit by hand. Each line is an action, an equals sign, then its buttons by name, separated by commas, such as jump=DPAD_UP, the same way keyboard.ini names its keys. The names are A, B, X and Y for the four face buttons, BACK, GUIDE and START, LEFT_STICK and RIGHT_STICK for the stick clicks, LEFT_SHOULDER and RIGHT_SHOULDER, LEFT_TRIGGER and RIGHT_TRIGGER, and DPAD_UP, DPAD_DOWN, DPAD_LEFT and DPAD_RIGHT, in capitals or not; any other button your controller has, such as a touchpad or a mute button, is BUTTON_ followed by its number, such as BUTTON_15.
+Your joystick's buttons are kept in joystick.ini, which you can also edit by hand once the game's config is decompiled, in the data/config/decompiled/main folder. Each line is an action, an equals sign, then its buttons by name, separated by commas, such as jump=DPAD_UP, the same way keyboard.ini names its keys. The names are A, B, X and Y for the four face buttons, BACK, GUIDE and START, LEFT_STICK and RIGHT_STICK for the stick clicks, LEFT_SHOULDER and RIGHT_SHOULDER, LEFT_TRIGGER and RIGHT_TRIGGER, and DPAD_UP, DPAD_DOWN, DPAD_LEFT and DPAD_RIGHT, in capitals or not; any other button your controller has, such as a touchpad or a mute button, is BUTTON_ followed by its number, such as BUTTON_15.
 A button can end with :down, :release or :up, such as reload=X:release, and with none, it's a press, though fire and duck ignore this, since each handles its own triggers. A file with the old numbers instead of names still works. If joystick.ini is missing or can't be read, the game tells you when it starts, then runs with the keyboard only.

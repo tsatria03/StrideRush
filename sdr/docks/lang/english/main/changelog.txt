@@ -1,4 +1,7 @@
 New in 4.4.
+Made it so the keyboard and joystick tabs of the settings menu only appear once the game's config is decompiled, since rebinding can only be saved to the loose files.
+Removed the option to write modes.ini again when it's missing, since a missing modes.ini now falls back to the packed copy.
+Added a miscellaneous menu to the main menu, where you can decompile the game's config files to edit them, or compile them back into one file, since the game now ships its config packed into one file.
 Made it so the option to enable joystick vibration is now in the game tab of the settings menu, instead of the joystick tab.
 Added a choice of menu navigation mode to the menu tab of the settings menu, so up and down, left and right, or both move through menus, on the keyboard or a controller, left and right by default.
 Added an option to the menu tab of the settings menu to turn home and end on or off in menus, on by default.

@@ -14,7 +14,7 @@ An earned achievement shows by name, and pressing enter on it tells you what you
 
 Hidden achievements.
 
-Some achievements are hidden: they stay out of the achievements menu and achievement statistics until you earn them, then show like any other. They still count in every total, so you can tell how many are left to find, but not what they are. Whether an achievement is hidden is set for each one in achievements.ini, in the game's data/config/game folder, with hidden set to true or false.
+Some achievements are hidden: they stay out of the achievements menu and achievement statistics until you earn them, then show like any other. They still count in every total, so you can tell how many are left to find, but not what they are. Whether an achievement is hidden is set for each one in achievements.ini, which you can edit once the game's config is decompiled, in the data/config/decompiled/game folder, with hidden set to true or false.
 
 Your progress.
 
