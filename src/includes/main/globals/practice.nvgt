@@ -34,6 +34,7 @@ do nothing (weapons.nvgt). */
 const string[] practice_weapon_choices = {"insects", "walls", "mixed_walls", "fake_doors", "mixed_doors", "fake_doors_and_walls", "vehicles", "aircrafts", "combinations", "trampolines", "mixed_obstacles", "rhythmic_steps_obstacles"};
 bool practice_weapons_off()
 {
+if (mini_run) return !mini_game_armed(); // a minigame with nothing to break draws none either (minirun.nvgt)
 return practice_run and practice_weapon_choices.find(practice_choice) < 0;
 }
 // Hazards are always open; rhythmic steps (rhythmic_steps_empty) with rhythmic steps in endless runs; any other choice once the one before has its passes.

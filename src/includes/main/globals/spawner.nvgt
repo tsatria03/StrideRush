@@ -232,7 +232,9 @@ for (uint i = 0; i < obstacle_types.length(); i++)
 bool mixed_wall = spawn_only == "mixed_walls" and (obstacle_types[i] == "walls" or obstacle_types[i] == "ladders");
 // "fake_doors_and_walls" (a debug choice, and practice's fake doors and walls) picks fake walls and fake doors, half and half.
 bool fake_mix = spawn_only == "fake_doors_and_walls" and (obstacle_types[i] == "walls" or obstacle_types[i] == "fake_doors");
-if (spawn_only != "all" and spawn_only != "practice_trampolines" and !mixed_wall and !fake_mix and obstacle_types[i] != spawn_only) continue;
+// "steel_barrage" (the mini run game, minirun.nvgt) picks spikes and projectiles, half and half.
+bool barrage_mix = spawn_only == "steel_barrage" and (obstacle_types[i] == "spikes" or obstacle_types[i] == "projectiles");
+if (spawn_only != "all" and spawn_only != "practice_trampolines" and !mixed_wall and !fake_mix and !barrage_mix and obstacle_types[i] != spawn_only) continue;
 if (obstacle_types[i] == "ladders" and !ladders_ready()) continue; // its real wall needs a walls theme too
 if (!has_joined(obstacle_types[i])) continue; // the difficulty schedule (difficulty.nvgt); a new type is an equal pick once in
 if (get_pack_sound_folders(type_folder(obstacle_types[i]) + "*").length() > 0)
@@ -279,6 +281,8 @@ else
 type = available.length() > 0 ? available[random(0, available.length() - 1)] : "";
 // Sometimes a pair takes the obstacle's place (combo.nvgt), in a normal run only.
 if (type != "" and spawn_only == "all" and random(1, 100) <= combo_percent() and choose_combo()) type = "combinations";
+// Steel Barrage's own pair, spikes and projectiles either way, from its combination level (minirun.nvgt).
+else if (type != "" and spawn_only == "steel_barrage" and random(1, 100) <= barrage_combo_percent() and choose_barrage_combo()) type = "combinations";
 }
 return type;
 }

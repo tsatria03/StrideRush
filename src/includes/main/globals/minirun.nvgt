@@ -5,12 +5,52 @@ rhythmic steps (choose_steps()), then standard or hardcore once hardcore is open
 game menu. Its values are modes.ini's [mini_runs], shared, and one section per game, such as [breakthrough]. */
 bool mini_run = false;
 string mini_game = ""; // the game's id, such as "breakthrough"
-// Every game, in menu order: its id (and modes.ini section), its name, and its description.
-const string[] mini_game_ids = {"breakthrough"};
-const string[] mini_game_names = {"Breakthrough"};
-const string[] mini_game_descriptions = {"Break as many fake doors and walls as you can, as they get tougher and hit harder with every level."};
-const string[] mini_game_spawns = {"fake_doors_and_walls"}; // what each game's belt brings (set_spawn_only(), spawner.nvgt)
-const string[] mini_game_win_lines = {"You've shattered them all"}; // each game's win, before ", winning <total> in all."
+/* Every game built, in menu order, which is practice's order by each game's first obstacle and the order they open in:
+its id (and modes.ini section), its name, and its description. */
+const string[] mini_game_ids = {"steel_barrage", "breakthrough"};
+const string[] mini_game_names = {"Steel Barrage", "Breakthrough"};
+const string[] mini_game_descriptions = {"Jump over spikes and crouch under missiles for as long as you can, as they hit harder and start coming together.", "Break as many fake doors and walls as you can, as they get tougher and hit harder with every level."};
+const string[] mini_game_spawns = {"steel_barrage", "fake_doors_and_walls"}; // what each game's belt brings (set_spawn_only(), spawner.nvgt)
+const string[] mini_game_win_lines = {"You've survived the onslaught", "You've shattered them all"}; // each game's win, before ", winning <total> in all."
+// Whether each game keeps its weapons, as practice does for what weapons can hit; the rest draw none (practice_weapons_off(), practice.nvgt).
+const bool[] mini_game_weapons = {false, true};
+bool mini_game_armed()
+{
+int i = mini_game_ids.find(mini_game);
+return i >= 0 and mini_game_weapons[i];
+}
+/* The first game is always open; every other once the game before it in the list has reached mini_unlock_level in a
+single game, any steps and survival, and then for good (mini_kept_open, saved as mini_open_<game>), so a game built in
+between later never locks one again. */
+bool[] mini_kept_open(1);
+// The best level a game has reached in any of its four ways.
+int mini_best_any(uint game)
+{
+int best = 0;
+for (uint w = 0; w < 4; w++) if (game * 4 + w < mini_best_level.length() and mini_best_level[game * 4 + w] > best) best = mini_best_level[game * 4 + w];
+return best;
+}
+bool mini_game_open(uint i)
+{
+if (i == 0) return true;
+if (i < mini_kept_open.length() and mini_kept_open[i]) return true;
+return mini_best_any(i - 1) >= mini_unlock_level;
+}
+// "after you reach level 5 in Steel Barrage."
+string mini_game_lock_reason(uint i)
+{
+return "after you reach level " + mini_unlock_level + " in " + (i == 0 ? "" : mini_game_names[i - 1]) + ".";
+}
+// After a game's records are in: each game that has just opened is kept open and announced before the results (difficulty.nvgt).
+void check_mini_unlocks()
+{
+for (uint i = 1; i < mini_game_ids.length() and i < mini_kept_open.length(); i++)
+{
+if (mini_kept_open[i] or !mini_game_open(i)) continue;
+mini_kept_open[i] = true;
+pending_unlocks.insert_last("Minigame unlocked: " + mini_game_names[i] + " is now available to play.");
+}
+}
 /* Opens with rhythmic hard, once medium rhythmic endless runs have their difficulty_unlock_runs counted runs, the step
 free run had before it moved on to rhythmic insane, so mini run always opens first (difficulty.nvgt). */
 bool mini_mode_unlocked()
@@ -30,21 +70,41 @@ string mini_game_name(const string&in id)
 int i = mini_game_ids.find(id);
 return i < 0 ? id : mini_game_names[i];
 }
-/* The minigame menu, after mini run in the mode menu: every game, its name then its description. The cursor starts on
-the last pick until the game closes. Returns the game's id, or "" for escape or back, which step back to the mode menu
-silently. */
+/* The minigame menu, after mini run in the mode menu: every game, its name then its description, or, locked, its name
+and what opens it, left out while show_locked_items is off; choosing a locked game says why in a dialog and stays on
+it. The cursor starts on the last pick until the game closes. Returns the game's id, or "" for escape or back, which
+step back to the mode menu silently. */
 string last_minigame = "";
 string choose_minigame()
 {
+string want = last_minigame;
+while (true)
+{
 setupmenu();
 m.intro_text = "Choose the minigame you'd like to play.";
-for (uint i = 0; i < mini_game_ids.length(); i++) m.add_item(mini_game_names[i] + ". " + mini_game_descriptions[i], mini_game_ids[i]);
+int focus = -1, shown = 0;
+for (uint i = 0; i < mini_game_ids.length(); i++)
+{
+bool open = mini_game_open(i);
+if (!open and !show_locked_items) continue;
+if (mini_game_ids[i] == want) focus = shown;
+m.add_item(mini_game_names[i] + ". " + (open ? mini_game_descriptions[i] : "Unlocked " + mini_game_lock_reason(i)), mini_game_ids[i]);
+shown += 1;
+}
 m.add_item("back", "back");
-int focus = mini_game_ids.find(last_minigame);
 int mres = m.run(focus, false, focus >= 0);
 if (mres < 0 or m.selected_item_id == "back") return "";
+int chosen = mini_game_ids.find(m.selected_item_id);
+if (!mini_game_open(chosen))
+{
+dlgmessage_return("This minigame is unlocked " + mini_game_lock_reason(chosen)); // say why, and stay on it
+want = m.selected_item_id;
+continue;
+}
 last_minigame = m.selected_item_id;
 return last_minigame;
+}
+return "";
 }
 /* The minigame's survival menu, after the game: standard or hardcore, hardcore as hardcore endless runs play it
 (hardcore.nvgt), until it opens reading only what opens it; choosing it then says why in a dialog and stays on it.
@@ -151,6 +211,7 @@ return amount;
 // The level that wins the game being played, from its own modes.ini section.
 int mini_win_level()
 {
+if (mini_game == "steel_barrage") return steel_barrage_win_level;
 if (mini_game == "breakthrough") return breakthrough_win_level;
 return 1000;
 }
@@ -206,6 +267,7 @@ return i < 0 ? -1 : i * 4 + way;
 // From readgame() before anything is read: room for every game's four ways.
 void size_mini_records()
 {
+mini_kept_open.resize(mini_game_ids.length());
 uint n = mini_game_ids.length() * 4;
 mini_played.resize(n);
 mini_wins.resize(n);
@@ -244,6 +306,7 @@ if (mini_new_best_level) mini_best_level[s] = mini_level;
 if (mini_cleared > mini_best_cleared[s]) mini_best_cleared[s] = mini_cleared;
 mini_new_best_gold = mini_earned > mini_best_gold[s];
 if (mini_new_best_gold) mini_best_gold[s] = mini_earned;
+check_mini_unlocks(); // a level 5 here may open the next game
 writegame();
 }
 // The statistics menu's mini run records: each game's four ways in turn, five lines each.
@@ -279,4 +342,21 @@ if (s < 0) return lines;
 lines.insert_last(stat_line("best level", "" + mini_best_level[s] + (!live and mini_new_best_level ? ", a new record" : "")));
 lines.insert_last(stat_line("most gold coins", coins_text(mini_best_gold[s]) + (!live and mini_new_best_gold ? ", a new record" : "")));
 return lines;
+}
+/* Steel Barrage: spikes and projectiles (set_spawn_only("steel_barrage"), spawner.nvgt), single on the first levels, then
+from steel_barrage_combo_level their pair, either way, steel_barrage_combo_percent of the time, steel_barrage_combo_step
+more each level, up to steel_barrage_combo_max ([steel_barrage]). */
+int barrage_combo_percent()
+{
+if (mini_level < steel_barrage_combo_level) return 0;
+return min(steel_barrage_combo_max, steel_barrage_combo_percent + steel_barrage_combo_step * (mini_level - steel_barrage_combo_level));
+}
+// The pair into next_combo_first and next_combo_second (combo.nvgt), a spike first or a projectile first at random.
+bool choose_barrage_combo()
+{
+if (!combo_part_ready("spikes") or !combo_part_ready("projectiles")) return false;
+bool spike_first = random(1, 2) == 1;
+next_combo_first = spike_first ? "spikes" : "projectiles";
+next_combo_second = spike_first ? "projectiles" : "spikes";
+return true;
 }
