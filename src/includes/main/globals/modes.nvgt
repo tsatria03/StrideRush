@@ -1,10 +1,10 @@
-/* modes.ini: the game's own values, from data/decompiled/config/game/modes.ini or the packed copy in config.srf, over tuning.nvgt's defaults. load_modes() runs first
+/* modes.ini: the game's own values, from data/config/decompiled/game/modes.ini or the packed copy in config.srf, over tuning.nvgt's defaults. load_modes() runs first
 thing in main(): every game value in tuning.nvgt that isn't const can be set there, by its own name in its [section],
 a list as comma-separated numbers in its order. A value is taken only when it's a plain number within its safe range
 (the last two numbers of each call below), a list only with exactly its count of numbers, each in range, and a min and
 max pair only when the min isn't above the max; anything else, a missing line or a missing file keeps tuning.nvgt's
 value, silently. Nothing here gates progress: a changed game counts like any other. */
-const string modes_path = "data/decompiled/config/game/modes.ini"; // loose, or packed in config.srf (datafuncts.nvgt)
+const string modes_path = "data/config/decompiled/game/modes.ini"; // loose, or packed in config.srf (datafuncts.nvgt)
 void load_modes()
 {
 ini f;

@@ -1,10 +1,10 @@
 /* The config files (keyboard.ini, joystick.ini, modes.ini, achievements.ini) live in two places: loose under
-data/decompiled/config, and packed in data/compiled/config.srf, which a release ships instead of the loose files. A loose
+data/config/decompiled, and packed in data/config/compiled/config.srf, which a release ships instead of the loose files. A loose
 file always wins, so a decompiled file's edits take effect; the pack is only read when the loose file is missing. Paths
-are given as the loose path, such as data/decompiled/config/game/modes.ini; the pack holds each under the rest of that
+are given as the loose path, such as data/config/decompiled/game/modes.ini; the pack holds each under the rest of that
 path, game/modes.ini. Language files are never packed. */
-const string config_loose_dir = "data/decompiled/config/";
-const string config_pack_path = "data/compiled/config.srf";
+const string config_loose_dir = "data/config/decompiled/";
+const string config_pack_path = "data/config/compiled/config.srf";
 pack_file config_pack;
 bool config_pack_open = false;
 
@@ -20,7 +20,7 @@ void close_config_pack()
 if (config_pack_open) config_pack.close();
 config_pack_open = false;
 }
-// A loose path's name inside the pack: data/decompiled/config/game/modes.ini is game/modes.ini.
+// A loose path's name inside the pack: data/config/decompiled/game/modes.ini is game/modes.ini.
 string config_pack_name(const string&in path)
 {
 if (path.find(config_loose_dir) == 0) return path.substr(config_loose_dir.length());
@@ -50,7 +50,7 @@ text = config_pack.read_file(name, 0, config_pack.get_file_size(name));
 return true;
 }
 
-// Every loose config file by its pack name, such as game/modes.ini, from each folder inside data/decompiled/config.
+// Every loose config file by its pack name, such as game/modes.ini, from each folder inside data/config/decompiled.
 string[] list_loose_config_files()
 {
 string[] names;
@@ -67,7 +67,7 @@ be made. The open read pack is closed first, so its file can be written; the nex
 int compile_config_pack(string[]@ names)
 {
 close_config_pack();
-directory_create("data/compiled");
+directory_create("data/config/compiled");
 pack_file p;
 if (!p.open(config_pack_path, PACK_OPEN_MODE_CREATE)) return -1;
 int added = 0;
@@ -78,7 +78,7 @@ if (p.add_file(config_loose_dir + names[i], names[i], true)) added++;
 p.close();
 return added;
 }
-// Writes every file in config.srf out to data/decompiled/config and returns how many, or -1 with no pack.
+// Writes every file in config.srf out to data/config/decompiled and returns how many, or -1 with no pack.
 int decompile_config_pack()
 {
 if (!open_config_pack()) return -1;

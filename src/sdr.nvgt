@@ -22,7 +22,7 @@ void main()
 // The settings load first, so the chosen sound device is set before any sound plays.
 if (!directory_exists(APPDATA_DIR + "preffs")) directory_create(APPDATA_DIR + "preffs");
 readpreffs();
-load_modes(); // the game's values from data/decompiled/config/game/modes.ini, before anything reads them (modes.nvgt)
+load_modes(); // the game's values from data/config/decompiled/game/modes.ini, before anything reads them (modes.nvgt)
 if (!load_language(language)) language = "fallback"; // a chosen language whose file has gone speaks the code's English (translation.nvgt)
 if (!directory_exists(APPDATA_DIR + "saves")) directory_create(APPDATA_DIR + "saves");
 load_achievements(); // before readgame(), which reads the earned achievements by their ids

@@ -1,7 +1,7 @@
 /* Every tunable number in one place, so playtesting changes are a one-line edit and a relaunch. Times are in
 milliseconds and distances in tiles unless a name says otherwise. Arrays with five entries are by level, easy to chaos.
 How each value came to be is in aidocks (project_tuning_history and the plans). */
-/* The game values here without const can be changed by data/decompiled/config/game/modes.ini, read at startup (modes.nvgt's
+/* The game values here without const can be changed by data/config/decompiled/game/modes.ini, read at startup (modes.nvgt's
 load_modes(), which also holds each one's safe range): these are only their defaults. The const ones (sounds, menus,
 the joystick, ids and the debug options) never change. */
 

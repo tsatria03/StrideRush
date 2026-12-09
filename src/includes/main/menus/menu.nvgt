@@ -35,7 +35,7 @@ return false;
 }
 return true;
 }
-// Messages name the config pack (data/compiled/config.srf) and the decompiled config folder (data/decompiled/config) in words, so they can be translated.
+// Messages name the config pack (data/config/compiled/config.srf) and the decompiled config folder (data/config/decompiled) in words, so they can be translated.
 void compile_data_config()
 {
 string[] names = list_loose_config_files();

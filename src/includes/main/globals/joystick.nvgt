@@ -1,8 +1,8 @@
-/* The joystick: one, handed to controls at startup, its buttons set in data/decompiled/config/main/joystick.ini. A run reads it through
+/* The joystick: one, handed to controls at startup, its buttons set in data/config/decompiled/main/joystick.ini. A run reads it through
 controls like the keys, with the left stick counting as the d-pad; menus get fixed buttons turned into keys. Plugging in and out is noticed once a second, in
 menus and runs, and each change is said once; unplugging it during a run pauses the run. If joystick.ini is missing or
 can't be read, no joystick is opened and the game plays with the keyboard only. */
-const string joystick_ini_path = "data/decompiled/config/main/joystick.ini"; // loose, or packed in config.srf (datafuncts.nvgt)
+const string joystick_ini_path = "data/config/decompiled/main/joystick.ini"; // loose, or packed in config.srf (datafuncts.nvgt)
 joystick@ joy = null;
 bool joy_announced = false; // the connection last spoken
 timer joy_check_timer;

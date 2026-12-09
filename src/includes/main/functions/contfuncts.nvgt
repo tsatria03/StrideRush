@@ -1,5 +1,5 @@
 // Where the key bindings live, read at startup and written back by the rebind screen.
-const string keyboard_ini_path = "data/decompiled/config/main/keyboard.ini"; // loose, or packed in config.srf (datafuncts.nvgt)
+const string keyboard_ini_path = "data/config/decompiled/main/keyboard.ini"; // loose, or packed in config.srf (datafuncts.nvgt)
 /* fire and duck each do all their own jobs (press, held and release), read by trigger in weapons.nvgt and player.nvgt. A
 keyboard.ini or joystick.ini from before that still has fire_held, duck_held or duck_release: any key on those lines that
 fire or duck lacks joins them, the old lines go, and a trigger on fire or duck is dropped, since it no longer means anything. */
