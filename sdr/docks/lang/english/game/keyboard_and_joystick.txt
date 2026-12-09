@@ -62,7 +62,7 @@ Shift plus backslash: Exports the current buffer to a text file, then clears it.
 
 Joystick commands.
 
-Stride Rush works with most game controllers, such as Xbox, PlayStation and Switch Pro controllers. Plug one in before or after starting the game: plugging one in or unplugging it is announced once, and unplugging it during a run pauses the run. In a run, these are the buttons to start with, and you can change them in the joystick tab of the settings menu. The left stick always works the same as the d-pad. If your controller can vibrate, it gives a light tap when your shield takes a blow, a rumble when you're hurt, a stronger one when you lose a life, and the strongest when you die, so the harder it shakes, the worse the blow. These are the following:
+Stride Rush works with most game controllers, such as Xbox, PlayStation and Switch Pro controllers. Plug one in before or after starting the game: plugging one in or unplugging it is announced once, and unplugging it during a run pauses the run. In a run, these are the buttons to start with, and you can change them in the joystick tab of the settings menu. The left stick always works the same as the d-pad. If your controller can vibrate, it gives a light tap when your shield takes a blow, a rumble when you're hurt, a stronger one when you lose a life, and the strongest when you die, so the harder it shakes, the worse the blow, and you can turn it off in the game tab of the settings menu. These are the following:
 
 D-pad up: Jumps.
 D-pad down: Crouches, to duck under projectiles and to fight insects.
