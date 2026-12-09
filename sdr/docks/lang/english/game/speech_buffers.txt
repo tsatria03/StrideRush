@@ -35,12 +35,12 @@ Shift plus backslash: Exports the current buffer to a text file, then clears it.
 
 Muting a buffer.
 
-A muted buffer still keeps its messages, so you can review them, but they aren't spoken as they happen. A muted buffer stays muted the next time you play, until you unmute it. The all buffer can't be muted. From the main menu, the buffer tab of the settings menu lists every buffer to mute at once, under buffer mutes.
+A muted buffer still keeps its messages, so you can review them, but they aren't spoken as they happen. A muted buffer stays muted the next time you play, until you unmute it. The all buffer can't be muted or changed. From the main menu, the buffer tab of the settings menu lists every buffer to mute at once, under buffer mutes.
 
 Interrupting.
 
-A new message cuts off whatever is being said, so you always hear the latest straight away. Under buffer interrupts, in the buffer tab of the settings menu, uncheck a buffer to have its messages wait their turn instead, so each is heard in full, such as practice hints while you step. Every buffer interrupts by default.
+A new message cuts off whatever is being said, so you always hear the latest straight away. Under buffer interrupts, in the buffer tab of the settings menu, uncheck a buffer to have its messages wait their turn instead, so each is heard in full, such as practice hints while you step. You can also change the current buffer from the buffer menu, even during a run, with interrupt buffer or don't interrupt buffer. A buffer that waits its turn says not interrupting as you move to it. Every buffer interrupts by default.
 
 The buffer menu.
 
-The buffer menu lets you copy, export, mute or review a buffer or a single message, all in one place.
+The buffer menu lets you copy, export, interrupt, mute or review a buffer or a single message, all in one place.

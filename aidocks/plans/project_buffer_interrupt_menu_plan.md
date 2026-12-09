@@ -1,6 +1,6 @@
 ---
 name: project_buffer_interrupt_menu_plan
-description: SETTLED (2026-12-08, for 4.5's 1st entry, 2 sections): an interrupt option in the buffer menu (Shift+B), before mute, turning the current buffer's interrupt on or off, the same flag as the settings' Buffer interrupts list; Q&A log
+description: COMPLETE (2026-12-08, 4.5's 1st entry, 2 sections): an interrupt option in the buffer menu (Shift+B), before mute, turning the current buffer's interrupt on or off, the same flag as the settings' Buffer interrupts list; Q&A log
 metadata:
   type: project
 ---
@@ -43,3 +43,5 @@ Step 2 (Mute buffer on all: "This buffer can not be changed."): PASSED.
 Step 3 (a filled buffer reads as before, then Don't interrupt buffer: toggle off and "<name> not interrupting"): PASSED.
 Step 4 (readout "<name>, not interrupting, x of y.", the item now Interrupt buffer before mute): PASSED.
 Step 5 (the Buffer tab's interrupts list shows the buffer unchecked; rechecked and saved): PASSED. SECTION 1 COMPLETE (2026-12-08).
+
+Section 2 BUILT (2026-12-08): changelog "New in 4.5." with the agreed entry (1 of 10); build/version.txt 4.5; speech_buffers.txt (all "can't be muted or changed", the Interrupting part gains the buffer menu's interrupt buffer or don't interrupt buffer, even during a run, and the not interrupting readout; the buffer menu line adds interrupt); keyboard_and_joystick.txt's Shift+B line adds interrupt. The alerts cleanup and the shared refusal have no entries. PLAN COMPLETE.
