@@ -653,6 +653,8 @@ int mini_obstacle_gold = 10;
 int mini_level_gold = 50;
 int mini_win_multiplier = 2;
 int mini_unlock_level = 5;
+// How often a mini run speeds up, in ms: a standard one, then a hardcore one, which reaches full speed twice as soon.
+int[] mini_speedup_periods = {10000, 5000};
 int breakthrough_win_level = 20;
 // Steel Barrage: its win level, and its spike and projectile pairs from combo_level, combo_percent more each level by combo_step, to combo_max.
 int steel_barrage_win_level = 25;

@@ -350,6 +350,7 @@ mode_int(f, "mini_runs", "level_obstacles", mini_level_obstacles, 1, 100);
 mode_int(f, "mini_runs", "min_spacing", mini_min_spacing, 100, 10000);
 mode_int(f, "mini_runs", "rise_percent", mini_rise_percent, 0, 100);
 mode_int(f, "mini_runs", "spacing_percent", mini_spacing_percent, 0, 50);
+mode_ints(f, "mini_runs", "speedup_periods", mini_speedup_periods, 500, 60000);
 mode_int(f, "mini_runs", "unlock_level", mini_unlock_level, 2, 1000);
 mode_int(f, "mini_runs", "win_multiplier", mini_win_multiplier, 1, 100);
 // [breakthrough]

@@ -350,7 +350,8 @@ if (free_speedup()) return; // a free run's own speeds (freerun.nvgt)
 every practice_rising_period. A practice death leaves step_time alone, so retry practice keeps the speed reached;
 restart run starts from 2 again. */
 if (practice_run and !practice_rising) return;
-if (speeduptimer.elapsed < (practice_run ? practice_rising_period : speedup_period)) return;
+int period = practice_run ? practice_rising_period : (mini_run ? mini_speedup_periods[hardcore_run ? 1 : 0] : speedup_period); // a mini run's own, standard or hardcore (minirun.nvgt)
+if (speeduptimer.elapsed < period) return;
 speeduptimer.restart();
 int top = practice_run ? practice_rising_top : run_top_step_time(); // the level's top speed, so insane stops at 75 (difficulty.nvgt)
 if (step_time > top) step_time = int(max(top, step_time - speedup_amount)); // a debug start already past a rhythmic top stays there
