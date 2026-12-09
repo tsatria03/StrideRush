@@ -327,7 +327,7 @@ lines.insert_last(stat_line(label + " games played", thousands_text(mini_played[
 lines.insert_last(stat_line(label + " games won", thousands_text(mini_wins[s])));
 lines.insert_last(stat_line(label + " best level", "" + mini_best_level[s]));
 lines.insert_last(stat_line(label + " most obstacles cleared", thousands_text(mini_best_cleared[s])));
-lines.insert_last(stat_line(label + " most gold coins", coins_text(mini_best_gold[s])));
+lines.insert_last(stat_line(label + " most gold coins", thousands_text(mini_best_gold[s])));
 }
 return lines;
 }
@@ -342,12 +342,12 @@ lines.insert_last(stat_line("survival", survival_name()));
 if (live) lines.insert_last(stat_line("outcome", "in progress"));
 else if (mini_won) lines.insert_last(stat_line("outcome", "won"));
 else lines.insert_last(stat_line("death outcome", end_cause_text(run_end_cause)));
-lines.insert_last(stat_line("level", "" + mini_level));
+lines.insert_last(stat_line("current level", "" + mini_level));
 lines.insert_last(stat_line("obstacles cleared", thousands_text(mini_cleared)));
-lines.insert_last(stat_line("gold coins earned", coins_text(mini_earned)));
+lines.insert_last(stat_line("gold coins earned", thousands_text(mini_earned)));
 if (s < 0) return lines;
 lines.insert_last(stat_line("best level", "" + mini_best_level[s] + (!live and mini_new_best_level ? ", a new record" : "")));
-lines.insert_last(stat_line("most gold coins", coins_text(mini_best_gold[s]) + (!live and mini_new_best_gold ? ", a new record" : "")));
+lines.insert_last(stat_line("most gold coins", thousands_text(mini_best_gold[s]) + (!live and mini_new_best_gold ? ", a new record" : "")));
 return lines;
 }
 /* Steel Barrage: spikes and projectiles (set_spawn_only("steel_barrage"), spawner.nvgt), single on the first levels, then
