@@ -57,6 +57,7 @@ The [[name]] links across these memories resolve to aidocks/general/<name>.md or
 
 ## Feedback: how the dev wants me to work
 - [Confirm before implementing](general/feedback_confirm_before_implementing.md) — a design discussion is a request for a plan; wait for go-ahead; one step at a time
+- [No rush in names](general/feedback_no_rush_in_names.md) — never use "rush", the game's own title word, in names of modes, games or items
 - [Plans record Q&A](general/feedback_plans_record_qna.md) — several gameplay plans get discussed before any game code; log every Q&A in the plan file
 - [Dialogs close with Enter only](general/project_dlg_enter_only.md) — dlgmessage_return() says " Press enter to continue." and space no longer closes it (dev, 2026-11-09)
 - [No game names in code](general/feedback_no_game_names_in_code.md) — never name ToyMania, SimpleFighter, CookieCraze, CaveDefender or the HeartbeatSimulator in code, data or build files; provenance goes only in aidocks (2026-11-09)
@@ -105,6 +106,7 @@ The [[name]] links across these memories resolve to aidocks/general/<name>.md or
 - [Presets need a driving need](general/feedback_presets_need_driving_need.md) — no presets or type abstractions without a real pain point
 
 ## Plans
+- [Mini run games plan](plans/project_mini_run_games_plan.md) — SETTLED (2026-12-08, design only): the other 11 mini run games named and tuned, plus shared easy start, hardcore choice and doubles from level 4; Q&A log
 - [Minigames plan](plans/project_minigames_plan.md) — SETTLED, held for 4.6 (2026-12-08, 5 sections, 3 entries): Mini run before free run, Breakthrough first of 12 one-obstacle games paying gold by level; Q&A log
 - [Checkbox sounds plan](plans/project_checkbox_sounds_plan.md) — COMPLETE (2026-12-08, 4.5's 5th and 6th entries, 2 sections): enable and disable sounds on every checkbox and checkable list item; Q&A log
 - [Buffer interrupt key plan](plans/project_buffer_interrupt_key_plan.md) — COMPLETE (2026-12-08, 4.5's 4th entry, 2 sections): Alt+Shift+M toggles the current buffer's interrupt; Q&A log
