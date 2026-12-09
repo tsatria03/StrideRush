@@ -1,6 +1,6 @@
 ---
 name: project_bug_hunt_plan
-description: SETTLED (2026-12-09, 4.7's 5th entry): build Bug Hunt, the insects minigame, sixth in practice order between Stampede and Breakthrough, with the hover before the dive shrinking each level; one go; Q&A log
+description: COMPLETE (2026-12-09, 4.7's 5th entry): build Bug Hunt, the insects minigame, sixth in practice order between Stampede and Breakthrough, with the hover before the dive shrinking each level; one go; Q&A log
 metadata:
   type: project
 ---
@@ -25,3 +25,6 @@ Code: minirun.nvgt's lists gain bug_hunt after stampede (spawn insects, weapons,
 
 Q1 (Claude): the description "Swat insects for as long as you can, as they get tougher and give you less time before they sting.", and the entry: "Added bug hunt, a minigame where you crouch and swat insects, which give you less time before they sting with every level."
 A1 (dev): "that works." PLAN SETTLED (2026-12-09): one go, 4.7's 5th entry.
+
+BUILT in one go (2026-12-09): minirun.nvgt's lists gain bug_hunt sixth (insects, weapons, no items), mini_win_level(), insect_hover_time(); insect.nvgt's dive check and autopilot.nvgt's two reads use it; tuning, modes.nvgt and modes.ini [bug_hunt] hover_floor=400, hover_percent=5, win_level=25; the entry; new bug_hunt_minigame.txt; mini_runs.txt (list, weapons); breakthrough_minigame.txt opens from bug hunt; game_values.txt.
+Test (insects only, fist drawn, killed crouched, a hover of about a second before the dive): PASSED. PLAN COMPLETE (4.7 at 5 of 10).
