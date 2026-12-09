@@ -15,7 +15,7 @@ Breakthrough: break as many fake doors and walls as you can, as they get tougher
 
 How a mini run plays.
 
-Every minigame starts like an easy endless run: at 2 steps a second, with easy's damage and toughness, and easy's room between obstacles. The belt speeds up a little every 10 seconds, all the way up to 20 steps a second, and only that minigame's obstacles come.
+Every minigame starts like an easy endless run: at 2 steps a second, with easy's damage and toughness, and easy's room between obstacles. The belt speeds up a little every 10 seconds, all the way up to 20 steps a second in 7 and a half minutes, and only that minigame's obstacles come.
 You have 1,000 health, no shield and one life, and your inventory starts empty. Nothing turns up on the belt to pick up, so in a minigame that brings no items the inventory keys do nothing, there's no player shop, and what you've bought for your character in endless runs, such as attack or defence, doesn't count here. As in practice runs, you only have weapons in a minigame whose obstacles they can hit, such as breakthrough: then you have all ten, with the fist drawn, and your guns never run out of reserve rounds, though you still reload. In any other minigame, no weapon is drawn and the weapon keys do nothing.
 
 Levels.
@@ -33,7 +33,7 @@ Reach a minigame's last level and you win: everything the minigame has earned yo
 
 Hardcore.
 
-Hardcore mini runs work as hardcore endless runs do: every obstacle hits twice as hard and is twice as tough, the plain belt between obstacles is a quarter shorter, and no obstacle plays its warning notes. In return, hardcore pays twice the gold coins, for every obstacle and every level.
+Hardcore mini runs work as hardcore endless runs do: every obstacle hits twice as hard and is twice as tough, the plain belt between obstacles is a quarter shorter, and no obstacle plays its warning notes. The belt also speeds up twice as often, every 5 seconds, so you reach 20 steps a second in under 4 minutes. In return, hardcore pays twice the gold coins, for every obstacle and every level.
 
 When a minigame ends.
 

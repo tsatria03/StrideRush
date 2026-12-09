@@ -1,4 +1,5 @@
 New in 4.6.
+Made it so hardcore mini runs now speed up twice as often as standard ones, reaching full speed in under 4 minutes.
 Made it so the inventory keys now do nothing in minigames and practice runs that never give you anything to use, such as practicing hazards or floor breakers.
 Made it so a minigame now only gives you weapons when its obstacles can be hit with them, as practice runs do.
 Made it so each minigame now opens once you reach level 5 in the one before it, starting with steel barrage, which opens breakthrough.

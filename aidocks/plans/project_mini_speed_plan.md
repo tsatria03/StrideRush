@@ -1,6 +1,6 @@
 ---
 name: project_mini_speed_plan
-description: SETTLED (2026-12-09, 4.6's 5th entry, 2 sections): hardcore mini runs speed up every 5 seconds, standard every 10 ([mini_runs] speedup_periods=10000,5000); Q&A log
+description: COMPLETE (2026-12-09, 4.6's 5th entry, 2 sections): hardcore mini runs speed up every 5 seconds, standard every 10 ([mini_runs] speedup_periods=10000,5000); Q&A log
 metadata:
   type: project
 ---
@@ -28,3 +28,7 @@ A3 (dev): "Yes." PLAN SETTLED (2026-12-09): 2 sections, 4.6's 5th entry; the dev
 
 Section 1 BUILT (2026-12-09): tuning.nvgt int[] mini_speedup_periods {10000, 5000}; modes.nvgt reads [mini_runs] speedup_periods (two numbers, each 500 to 60,000); modes.ini speedup_periods=10000,5000; speedup_check() (game.nvgt) waits a mini run's first in standard, its second in hardcore.
 The dev: "Remember that I cannot pess C for the speed." (C is a lane key; speed is read in the pause menu's view session statuses.) Found: session_status_lines() (stats_menu.nvgt) gave any run with no level outside practice and free runs a debug run's "milliseconds per step"; a mini run is left out now and says steps a second.
+The dev moved on to the docks after testing and committing Section 1 (a13be63). SECTION 1 COMPLETE.
+
+Section 2 BUILT (2026-12-09): the entry on top of "New in 4.6." (5 of 10); mini_runs.txt (standard reaches 20 steps a second in 7 and a half minutes; hardcore speeds up every 5 seconds, under 4 minutes); game_values.txt (speedup_periods). PLAN COMPLETE.
+The dev afterwards: "I forgot to tell you that your test passed." Test step 1 (hardcore about 2.2 steps a second after 20 seconds, in the pause menu's statuses, steps a second): PASSED.
