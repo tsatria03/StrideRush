@@ -23,15 +23,30 @@ name=n;
 }
 void toggle_mute()
 {
-if(name=="alerts" or name=="all")
+if(name=="all")
 {
-speak("This buffer can not be muted.",true);
+speak("This buffer can not be changed.",true);
 }
 else
 {
 muted = !muted;
 spool.play_stationary(get_pack_sound(muted ? "main/ui/other/*toggleoff*" : "main/ui/other/*toggleon*"), false);
 speak(name + " " + (muted ? "muted" : "unmuted"), true);
+writepreffs();
+}
+}
+// The buffer menu's interrupt option, the same flag as the settings' buffer interrupts list (speak_buffer() reads it).
+void toggle_interrupt()
+{
+if(name=="all")
+{
+speak("This buffer can not be changed.",true);
+}
+else
+{
+interrupt = !interrupt;
+spool.play_stationary(get_pack_sound(interrupt ? "main/ui/other/*toggleon*" : "main/ui/other/*toggleoff*"), false);
+speak(name + " " + (interrupt ? "interrupting" : "not interrupting"), true);
 writepreffs();
 }
 }
@@ -137,14 +152,19 @@ else{
 buffers[bufferpos].toggle_mute();
 }
 }
-/* A buffer only shows up in the category rotation once it has something in it, EXCEPT "all" and "alerts", which
-always show (they're the two buffers that can't be muted). So an empty category is skipped over rather than stopped
+void toggle_buffer_interrupt()
+{
+if(bufferpos<0 or bufferpos>=int(buffers.length())) return;
+buffers[bufferpos].toggle_interrupt();
+}
+/* A buffer only shows up in the category rotation once it has something in it, EXCEPT "all", which
+always shows (it's the one buffer that can't be muted). So an empty category is skipped over rather than stopped
 on with an "empty" readout, and it appears the instant its first message lands. New messages still speak live and
 still land in "all" regardless, so nothing is missed while a category is hidden. */
 bool buffer_visible(int i)
 {
 if(i < 0 or i >= int(buffers.length())) return false;
-return buffers[i].name=="all" or buffers[i].name=="alerts" or buffers[i].items.length()>0;
+return buffers[i].name=="all" or buffers[i].items.length()>0;
 }
 // How many categories are currently visible (drives the switch cue's spatial pan/pitch, so it reflects the shortened list).
 int visible_buffer_count()
@@ -166,7 +186,7 @@ void announce_buffer()
 if(bufferpos<0 or bufferpos>=int(buffers.length())) return;
 int vc=visible_buffer_count(), vp=visible_buffer_position();
 spool.play_stationary_extended(get_pack_sound("main/ui/buffer/*switch*"),false,0,convert_to_pan(vc+1,vp,-50,50),0,max(20,convert_to_pitch(vc+1,vp,20,200)),false);
-string binfo = buffers[bufferpos].name + (buffers[bufferpos].muted ? ", muted, " : ", ") + (buffers[bufferpos].items.length() > 0 ? "" + (buffers[bufferpos].bpos + 1) + " of " + buffers[bufferpos].items.length() : "empty") + ".";
+string binfo = buffers[bufferpos].name + (buffers[bufferpos].muted ? ", muted, " : ", ") + (buffers[bufferpos].interrupt ? "" : "not interrupting, ") + (buffers[bufferpos].items.length() > 0 ? "" + (buffers[bufferpos].bpos + 1) + " of " + buffers[bufferpos].items.length() : "empty") + ".";
 if (buffers[bufferpos].items.length() > 0) binfo += " " + buffers[bufferpos].items[buffers[bufferpos].bpos].name;
 speak(binfo, true);
 }
@@ -339,7 +359,7 @@ string label = buffers[bufferpos].name + ", " + count + (count==1 ? " message" :
 vd.info_box("Buffer review", label, data);
 }
 /* A "Buffer menu" front-end over the buffer actions, so they're discoverable without the hotkeys. Every option always
-shows; empty or unmuteable cases just speak the same refusal the hotkeys do. Export buffer exports THEN clears (like the
+shows; empty, unmuteable or fixed-interrupt cases just speak the same refusal the hotkeys do. Export buffer exports THEN clears (like the
 export hotkey), so re-exporting can't append duplicate entries to the log. Export buffer item exports only. */
 void buffer_menu()
 {
@@ -350,6 +370,7 @@ m.add_item("Copy buffer", "copy");
 m.add_item("Copy buffer item", "copyitem");
 m.add_item("Export buffer", "export");
 m.add_item("Export buffer item", "exportitem");
+m.add_item(buffers[bufferpos].interrupt ? "Don't interrupt buffer" : "Interrupt buffer", "interrupt"); // by state, like mute
 m.add_item(buffers[bufferpos].muted ? "Unmute buffer" : "Mute buffer", "mute"); // label reflects current state
 m.add_item("Review buffer", "review");
 m.add_item("Review buffer item", "reviewitem");
@@ -359,6 +380,7 @@ if(choice == "copy") copy_current_buffer();
 else if(choice == "copyitem") copy_buffer_item();
 else if(choice == "export") { if(export_current_buffer()) clear_current_buffer(); } // export then clear, so a re-export can't duplicate what's already logged
 else if(choice == "exportitem") export_current_item(); // single item: export only
+else if(choice == "interrupt") toggle_buffer_interrupt();
 else if(choice == "mute") toggle_buffer();
 else if(choice == "review") review_current_buffer();
 else if(choice == "reviewitem") review_buffer_item();
@@ -370,7 +392,7 @@ if (bufferpos < 0 || bufferpos >= int(buffers.length()))
 return;
 buffers[bufferpos].items.resize(0);
 buffers[bufferpos].bpos = 0;
-if(!buffer_visible(bufferpos)) bufferpos = 0; // the cleared category is now empty and hidden (not all/alerts); fall back to the always-present all buffer
+if(!buffer_visible(bufferpos)) bufferpos = 0; // the cleared category is now empty and hidden (not all); fall back to the always-present all buffer
 }
 void clear_all_buffers()
 {
@@ -379,7 +401,7 @@ for (uint i = 0; i < buffers.length(); i++)
 buffers[i].items.resize(0);
 buffers[i].bpos = 0;
 }
-bufferpos = 0; // every category but all/alerts is now hidden; focus the always-present all buffer
+bufferpos = 0; // every category but all is now hidden; focus the always-present all buffer
 }
 
 /* Buffer keys come from the [buffer] actions in keyboard.ini. key_config's consumed-key rule stops a plain key (comma,

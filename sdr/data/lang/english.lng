@@ -104,9 +104,11 @@ You were moved * 1 step.=You were moved $1 1 step.
 You were moved * * steps.=You were moved $1 $2 steps.
 
 // Speech buffers
-This buffer can not be muted.=This buffer can not be muted.
+This buffer can not be changed.=This buffer can not be changed.
 * muted=$1 muted
 * unmuted=$1 unmuted
+* interrupting=$1 interrupting
+* not interrupting=$1 not interrupting
 There's nothing to export in this buffer.=There's nothing to export in this buffer.
 * exported=$1 exported
 All buffers exported=All buffers exported
@@ -122,6 +124,8 @@ Copy buffer=Copy buffer
 Copy buffer item=Copy buffer item
 Export buffer=Export buffer
 Export buffer item=Export buffer item
+Don't interrupt buffer=Don't interrupt buffer
+Interrupt buffer=Interrupt buffer
 Unmute buffer=Unmute buffer
 Mute buffer=Mute buffer
 Review buffer=Review buffer

@@ -352,7 +352,7 @@ gs.save();
 }
 /* Writes every setting to settings.srf. Called whenever one changes: the menu music volume (form_menu) and the run
 volumes (Home, End, Page Up and Page Down). Muting a buffer calls it too, and each buffer's mute is saved as
-buffer_muted_<name>, and its interrupt as buffer_interrupt_<name> (all and alerts can't be changed, so they're skipped). */
+buffer_muted_<name>, and its interrupt as buffer_interrupt_<name> (all can't be changed, so it's skipped). */
 void writepreffs()
 {
 st.add("menumusvolume",menumusvolume);
@@ -400,7 +400,7 @@ st.add("tts_config",tts_dump_config(tts, true));
 st.add("soundcard",soundcard);
 for (uint i = 0; i < buffers.length(); i++)
 {
-if (buffers[i].name == "all" or buffers[i].name == "alerts") continue;
+if (buffers[i].name == "all") continue;
 st.add("buffer_muted_" + buffers[i].name, buffers[i].muted);
 st.add("buffer_interrupt_" + buffers[i].name, buffers[i].interrupt);
 }
@@ -413,7 +413,7 @@ void load_buffer_mutes()
 {
 for (uint i = 0; i < buffers.length(); i++)
 {
-if (buffers[i].name == "all" or buffers[i].name == "alerts") continue;
+if (buffers[i].name == "all") continue;
 string key = "buffer_muted_" + buffers[i].name;
 if (st.d.exists(key)) buffers[i].muted = st.read_bool(key);
 key = "buffer_interrupt_" + buffers[i].name;

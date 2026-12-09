@@ -12,13 +12,13 @@ int new_amb_vol = ambience_volume, new_char_vol = character_volume, new_step_vol
 int new_nav_keys = menu_nav_keys_position(), new_gender = character_gender, new_code_fmt = code_format, new_health_fmt = health_format, new_shield_fmt = shield_format; // the door code format (paper.nvgt), then the readout formats (lives.nvgt's format_readout())
 string new_language = language; // the General tab's Language list (translation.nvgt)
 int tab_shown = -1; // opens on General from the main menu, Game from F2, set once the tabs are counted
-/* The Buffer tab's two lists, the speech buffers but "all" and "alerts" (which only collect or can't be changed), in their
+/* The Buffer tab's two lists, the speech buffers but "all" (which only collects copies of the others), in their
 order: buffer_at holds each one's place in buffers, and its unsaved checks are carried across a rebuild. */
 int[] buffer_at;
 bool[] new_interrupts, new_mutes;
 for (uint i = 0; i < buffers.length(); i++)
 {
-if (buffers[i].name == "all" or buffers[i].name == "alerts") continue;
+if (buffers[i].name == "all") continue;
 buffer_at.insert_last(int(i));
 new_interrupts.insert_last(buffers[i].interrupt);
 new_mutes.insert_last(buffers[i].muted);
