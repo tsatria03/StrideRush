@@ -99,7 +99,7 @@ if(mres<0 or main=="ex")
 {
 speak("exiting");
 m.fade_music();
-exit();
+close_game();
 }
 if(main=="docks") docksmenu();
 else if(main=="game") gamemenu();
@@ -495,7 +495,7 @@ if (!started)
 alert("Error", "Unable to restart Stride Rush.");
 return;
 }
-exit();
+close_game();
 }
 /* The mode menu: the foundation every way to play lands on. Debug run comes first and only from source (SCRIPT_COMPILED
 hides it), then endless run, timed run, free run and practice run, in that order, each followed by a description.

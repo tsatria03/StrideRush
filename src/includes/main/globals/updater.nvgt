@@ -120,7 +120,7 @@ if (!run(filename, "", false, false))
 alert("Error", "Could not launch the installer.");
 return false;
 }
-exit(); // the installer replaces this copy once the game has closed
+close_game(); // the installer replaces this copy once the game has closed
 return true;
 }
 wait(500);
@@ -138,7 +138,7 @@ return false;
 }
 if (file_exists(filename)) file_delete(filename);
 alert("Update Complete", "The update has been extracted to the sdr folder inside your game folder. Please run the new version from there.");
-exit();
+close_game();
 return true;
 }
 /* Asks which build to download and returns its URL in the V<version>0 release, or "" if canceled. The names match

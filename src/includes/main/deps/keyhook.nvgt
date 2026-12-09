@@ -1,0 +1,30 @@
+/* The keyboard hook: install_keyhook() hides most key presses from the screen reader (all but Insert, Caps Lock, Num Lock,
+Control and Shift), so the arrows and every game key can't make it stop talking, while the game still gets every key.
+Installed once at startup whenever a screen reader is running (main() in sdr.nvgt) and released by close_game() as the
+game closes; the engine also removes it while the game is out of focus and puts it back after. */
+class kh
+{
+bool already_installed;
+void install()
+{
+if (screen_reader_detect() != "" and !already_installed) // any screen reader: NVDA, JAWS or System Access
+{
+install_keyhook();
+already_installed=true;
+}
+}
+void uninstall()
+{
+if (already_installed)
+{
+uninstall_keyhook();
+already_installed=false;
+}
+}
+}
+// Every way the game closes goes through here, so the hook is released before exit() rather than left to Windows.
+void close_game()
+{
+game_keyhook.uninstall();
+exit();
+}

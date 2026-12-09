@@ -31,12 +31,13 @@ dummy.load("dummy"); // must load before sound_global_hrtf is set, or HRTF doesn
 sound_global_hrtf = hrtf;
 initialize_sound_pools();
 show_window("Stride Rush, version "+version);
+game_keyhook.install(); // keeps the screen reader from going quiet at every key press (deps/keyhook.nvgt)
 if(gamstence.is_already_running)
 {
 alert("Error", "You can only have one instance of this game running!");
-exit();
+close_game();
 }
-if (!load_controls()) exit();
+if (!load_controls()) close_game();
 /* The speech buffers, alphabetical after "all", which the first one creates. Each stays out of the
 bracket-key rotation until its first message (buffer_visible()); achievements waits for achievements. */
 string[] buffer_names = {"achievements", "doors", "items", "misc", "powerups", "practice", "status", "weapons"}; // practice: the practice hints (practice_hints.nvgt)
