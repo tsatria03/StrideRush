@@ -107,6 +107,7 @@ The [[name]] links across these memories resolve to aidocks/general/<name>.md or
 
 ## Plans
 - [Mini run games plan](plans/project_mini_run_games_plan.md) — SETTLED (2026-12-08, design only): the other 11 mini run games named and tuned, plus shared easy start, hardcore choice and doubles from level 4; Q&A log
+- [Short Circuit plan](plans/project_short_circuit_plan.md) — COMPLETE (2026-12-09, 4.7's 1st entry, one go): the force fields minigame; Q&A log
 - [Blast Radius plan](plans/project_blast_radius_plan.md) — COMPLETE (2026-12-09, 4.6's 10th entry, 2 sections): the mines minigame, second in order; Q&A log
 - [Minigame split plan](plans/project_minigame_split_plan.md) — COMPLETE (2026-12-09, 4.6's 6th to 9th entries, 2 sections): 12 minigames split into 15, one per health-taking obstacle; Q&A log
 - [Mini run speed plan](plans/project_mini_speed_plan.md) — COMPLETE (2026-12-09, 4.6's 5th entry, 2 sections): hardcore mini runs speed up every 5 seconds, standard every 10; Q&A log
