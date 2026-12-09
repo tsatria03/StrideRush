@@ -7,20 +7,20 @@ bool mini_run = false;
 string mini_game = ""; // the game's id, such as "breakthrough"
 /* Every game built, in menu order, which is practice's order by each game's first obstacle and the order they open in:
 its id (and modes.ini section), its name, and its description. */
-const string[] mini_game_ids = {"razors_edge", "blast_radius", "steel_barrage", "short_circuit", "breakthrough", "crash_course"};
-const string[] mini_game_names = {"Razor's Edge", "Blast Radius", "Steel Barrage", "Short Circuit", "Breakthrough", "Crash Course"};
-const string[] mini_game_descriptions = {"Jump over swinging spikes for as long as you can, as they hit harder and start coming in pairs.", "Jump over mines for as long as you can, as they hit harder and start coming in pairs.", "Crouch under missiles for as long as you can, as they hit harder and start coming in pairs.", "Switch off force fields for as long as you can, as they hit harder and start coming back to back.", "Break as many fake walls as you can, as they get tougher and start coming back to back.", "Break as many fake doors as you can, as they get tougher and start coming back to back."};
-const string[] mini_game_spawns = {"spikes", "mines", "projectiles", "force_fields", "walls", "fake_doors"}; // what each game's belt brings, one obstacle each (set_spawn_only(), spawner.nvgt)
-const string[] mini_game_win_lines = {"You've cleared every blade", "You've made it across the minefield", "You've survived the onslaught", "You've powered down every field", "You've shattered them all", "You've battered your way through"}; // each game's win, before ", winning <total> in all."
+const string[] mini_game_ids = {"razors_edge", "blast_radius", "steel_barrage", "short_circuit", "stampede", "breakthrough", "crash_course"};
+const string[] mini_game_names = {"Razor's Edge", "Blast Radius", "Steel Barrage", "Short Circuit", "Stampede", "Breakthrough", "Crash Course"};
+const string[] mini_game_descriptions = {"Jump over swinging spikes for as long as you can, as they hit harder and start coming in pairs.", "Jump over mines for as long as you can, as they hit harder and start coming in pairs.", "Crouch under missiles for as long as you can, as they hit harder and start coming in pairs.", "Switch off force fields for as long as you can, as they hit harder and start coming back to back.", "Scare off animals for as long as you can, as they hit harder and start coming in herds.", "Break as many fake walls as you can, as they get tougher and start coming back to back.", "Break as many fake doors as you can, as they get tougher and start coming back to back."};
+const string[] mini_game_spawns = {"spikes", "mines", "projectiles", "force_fields", "animals", "walls", "fake_doors"}; // what each game's belt brings, one obstacle each (set_spawn_only(), spawner.nvgt)
+const string[] mini_game_win_lines = {"You've cleared every blade", "You've made it across the minefield", "You've survived the onslaught", "You've powered down every field", "You've scattered the herd", "You've shattered them all", "You've battered your way through"}; // each game's win, before ", winning <total> in all."
 // Whether each game keeps its weapons, as practice does for what weapons can hit; the rest draw none (practice_weapons_off(), practice.nvgt).
-const bool[] mini_game_weapons = {false, false, false, false, true, true};
+const bool[] mini_game_weapons = {false, false, false, false, false, true, true};
 bool mini_game_armed()
 {
 int i = mini_game_ids.find(mini_game);
 return i >= 0 and mini_game_weapons[i];
 }
 // Whether each game puts items on the belt to use from the inventory; the rest leave the inventory keys off (inventory_off(), inventory.nvgt).
-const bool[] mini_game_has_items = {false, false, false, false, false, false};
+const bool[] mini_game_has_items = {false, false, false, false, false, false, false};
 bool mini_game_items()
 {
 int i = mini_game_ids.find(mini_game);
@@ -37,11 +37,18 @@ int best = 0;
 for (uint w = 0; w < 4; w++) if (game * 4 + w < mini_best_level.length() and mini_best_level[game * 4 + w] > best) best = mini_best_level[game * 4 + w];
 return best;
 }
+// Whether a game has been won in any of its four ways.
+bool mini_won_any(uint game)
+{
+for (uint w = 0; w < 4; w++) if (game * 4 + w < mini_wins.length() and mini_wins[game * 4 + w] > 0) return true;
+return false;
+}
+// A win counts as passing too, so a game whose win level is under mini_unlock_level still opens the next.
 bool mini_game_open(uint i)
 {
 if (i == 0) return true;
 if (i < mini_kept_open.length() and mini_kept_open[i]) return true;
-return mini_best_any(i - 1) >= mini_unlock_level;
+return mini_best_any(i - 1) >= mini_unlock_level or mini_won_any(i - 1);
 }
 // "after you reach level 5 in Steel Barrage."
 string mini_game_lock_reason(uint i)
@@ -204,6 +211,20 @@ mini_apply_spacing();
 p.play_stationary(get_pack_sound("main/misc/global/*levpass*"), false);
 p.play_stationary(coin_sound_file(bonus), false);
 speak_buffer("Level " + mini_level + " reached, gained " + coins_text(bonus) + ".", "status");
+mini_unlock_now();
+}
+/* Reaching mini_unlock_level opens the next game at once, as practice opens its next obstacle: the unlock sound, and the line
+in the misc buffer, queued after the level's; kept open and saved straight away, so the run's end has nothing left to announce. */
+void mini_unlock_now()
+{
+int i = mini_game_ids.find(mini_game);
+if (i < 0 or mini_level < mini_unlock_level) return;
+uint next = i + 1;
+if (next >= mini_game_ids.length() or next >= mini_kept_open.length() or mini_kept_open[next]) return;
+mini_kept_open[next] = true;
+writegame();
+p.play_stationary(get_pack_sound("main/misc/global/*unlock*"), false);
+speak_buffer("Minigame unlocked: " + mini_game_names[next] + " is now available to play.", "misc", false);
 }
 // Adds gold coins to your saved coins at once, times hardcore's gold multiplier, and returns what was added.
 int64 mini_pay(int64 amount)
@@ -222,6 +243,7 @@ if (mini_game == "razors_edge") return razors_edge_win_level;
 if (mini_game == "blast_radius") return blast_radius_win_level;
 if (mini_game == "steel_barrage") return steel_barrage_win_level;
 if (mini_game == "short_circuit") return short_circuit_win_level;
+if (mini_game == "stampede") return stampede_win_level;
 if (mini_game == "breakthrough") return breakthrough_win_level;
 if (mini_game == "crash_course") return crash_course_win_level;
 return 1000;
@@ -368,5 +390,7 @@ bool choose_mini_double(const string&in type)
 if (!combo_part_ready(type)) return false;
 next_combo_first = type;
 next_combo_second = type;
+// Stampede's herds of three: from stampede_triple_level, stampede_triple_percent of its herds bring a third (combo.nvgt).
+next_combo_extra = mini_game == "stampede" and mini_level >= stampede_triple_level and random(1, 100) <= stampede_triple_percent ? 1 : 0;
 return true;
 }

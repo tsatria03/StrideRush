@@ -665,6 +665,10 @@ int razors_edge_win_level = 25;
 int blast_radius_win_level = 20;
 int steel_barrage_win_level = 20;
 int short_circuit_win_level = 25;
+// Stampede: its win level, and from triple_level, triple_percent of its herds come in threes.
+int stampede_win_level = 30;
+int stampede_triple_level = 10;
+int stampede_triple_percent = 50;
 int breakthrough_win_level = 20;
 int crash_course_win_level = 15;
 

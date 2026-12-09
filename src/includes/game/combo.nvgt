@@ -1,5 +1,6 @@
 /* Combined obstacles: sometimes the spawner places a pair, two obstacles close together that need two actions in a row,
-in place of one ordinary obstacle. Pairs only, never three, and never with real doors. The pairs are combo_firsts[i] then
+in place of one ordinary obstacle. Pairs, never with real doors; only a minigame's doubling adds more of the same
+(next_combo_extra, minirun.nvgt). The pairs are combo_firsts[i] then
 combo_seconds[i] (tuning.nvgt), and each also comes reversed. A pair can come once both its obstacles have joined the
 run and the current environment has both. The second part sits after the first by the first action's gap
 (combo_gap_ms()), so each part keeps its own countdown, the two overlapping, with no extra cue. A pair's barrier is a
@@ -7,6 +8,7 @@ single one in your lane. */
 
 // The pair the spawner will place next (next_type "combinations"), first then second.
 string next_combo_first = "", next_combo_second = "";
+int next_combo_extra = 0; // more parts of the second's kind after it, each a further gap along (a minigame's threes)
 // How far past the first part the last placed pair's second part was, so the next spawn comes after it.
 int last_pair_span = 0;
 /* Clearing a pair. While place_pair() places its parts, placing_pair is that pair's id, and each part keeps it
@@ -24,6 +26,7 @@ pair_ids.resize(0);
 pair_parts_left.resize(0);
 pair_spoiled.resize(0);
 placing_pair = 0;
+next_combo_extra = 0;
 }
 void pair_part_cleared(int id)
 {
@@ -92,6 +95,7 @@ ones, or both (a normal run). only narrows it, for a free run's random pick in o
 order (normal) only, 2 the reversed only. False when none is ready. */
 bool choose_combo(int only = 0)
 {
+next_combo_extra = 0;
 string[] firsts, seconds;
 bool forward = spawn_only != "combinations_reverse" and only != 2;
 bool reverse = spawn_only != "combinations" and only != 1;
@@ -143,10 +147,14 @@ int span = combo_gap_tiles(next_combo_first, next_combo_second);
 last_pair_id += 1;
 placing_pair = last_pair_id; // each part keeps it
 pair_ids.insert_last(placing_pair);
-pair_parts_left.insert_last(2);
+pair_parts_left.insert_last(2 + next_combo_extra);
 pair_spoiled.insert_last(false);
 place_pair_part(x, next_combo_first, countdown);
 place_pair_part(x + span, next_combo_second, countdown);
+int extra_span = combo_gap_tiles(next_combo_second, next_combo_second);
+for (int k = 1; k <= next_combo_extra; k++) place_pair_part(x + span + extra_span * k, next_combo_second, countdown);
+span += extra_span * next_combo_extra;
+next_combo_extra = 0;
 placing_pair = 0;
 last_pair_span = span;
 practice_pair_placed(x + span); // a combinations practice run's closing line counts pairs (practice_hints.nvgt)

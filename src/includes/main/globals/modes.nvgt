@@ -362,6 +362,9 @@ mode_int(f, "razors_edge", "win_level", razors_edge_win_level, 2, 1000);
 mode_int(f, "blast_radius", "win_level", blast_radius_win_level, 2, 1000);
 mode_int(f, "steel_barrage", "win_level", steel_barrage_win_level, 2, 1000);
 mode_int(f, "short_circuit", "win_level", short_circuit_win_level, 2, 1000);
+mode_int(f, "stampede", "triple_level", stampede_triple_level, 1, 1000);
+mode_int(f, "stampede", "triple_percent", stampede_triple_percent, 0, 100);
+mode_int(f, "stampede", "win_level", stampede_win_level, 2, 1000);
 mode_int(f, "breakthrough", "win_level", breakthrough_win_level, 2, 1000);
 mode_int(f, "crash_course", "win_level", crash_course_win_level, 2, 1000);
 }
