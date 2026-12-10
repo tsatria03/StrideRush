@@ -1,13 +1,13 @@
 ---
 name: project_two_at_once_plan
-description: SETTLED (2026-12-09, 4.8's first entry, one go): the shared two-at-once mechanic for the chasing minigames, two chasers side by side in different lanes with one lane always clear, used by Wild Gust, Road Rage and Takedown; Q&A log
+description: DROPPED (2026-12-09, built, tested twice, then reverted): the shared two-at-once mechanic for the chasing minigames, two chasers side by side in different lanes with one lane always clear, dropped for the shared back to back doubling; Q&A log
 metadata:
   type: project
 ---
 
 # Two-at-once plan
 
-Status: SETTLED (2026-12-09), waiting for the dev's commit before building. Opens 4.8 as its own changelog entry ("I like the new macanic as a new entry like the real doors"), before Wild Gust, Road Rage and Takedown ([[project_mini_run_games_plan]], [[project_minigame_split_plan]]).
+Status: DROPPED (2026-12-09). Built twice (both chasing, then one chasing and one holding its lane), tested fully by the dev, who preferred back to back (A6); the uncommitted code, docks and version bump were restored to 37214ea with git restore. The language files' catch-up with 4.7's minigame document renames was kept. 4.8 is 3 entries, one per game; the chasers use the shared back to back doubling, with an aircraft's second waiting for the first to land (built with Takedown).
 
 What it is: from mini_double_level (4), instead of the shared back-to-back doubling (combo.nvgt's next_combo_first and next_combo_second), a chasing obstacle sometimes comes as two at the same meeting tile in different lanes, one lane always clear, at the shared doubling share (10 percent, 5 more a level, up to 60).
 
@@ -24,6 +24,14 @@ A3 (dev): "option A." The mechanic is its own go first, in wind.nvgt, vehicle.nv
 Q4 (Claude): the changelog entry: "Added side by side chasers to minigames, where winds, vehicles and aircraft can come two at once from level 4, each in its own lane, always leaving one lane clear." (recommended), or the dev's own wording?
 A4 (dev): "it's good". The entry stands as worded; it opens 4.8, so build/version.txt goes to 4.8 with it.
 PLAN SETTLED (2026-12-09).
+
+TEST (dev, 2026-12-09, all three debug choices): "now it's extrmely hard to deal with one. Take vehicles for example." Claude's diagnosis: both partners chase, so whichever lane you take, the nearer one follows within a beat and the other slides into the lane you left; the clear lane exists but never stays clear, and a vehicle is lined up with you nearly all the time, so its bursts rarely stop.
+Q5 (Claude): (a) only one of the pair chases, the one that starts nearer your lane; its partner holds the lane it spawned in all the way, firing, hovering or landing there as usual, so it closes one lane and the chaser plays as a single does (recommended). (b) Keep both chasing but slow the pair's lane moves, half as often. (c) The locked pair from Q1's option (b).
+The dev asked whether the holder waits its turn or still shoots: it arrives with the chaser, never waiting, and does its own job in its own lane (a vehicle fires only while you're in that lane and rams there; an aircraft hovers, shoots and lands there; a wind hits and shoves only there), so it closes one lane like a barrier.
+A5 (dev): "I agree with option A." REVISES A1: the pair member starting nearer your lane chases (a random one when both are as near); its partner holds its spawn lane all the way (holds); the chaser still never moves into the holder's lane.
+TEST 2 (dev, 2026-12-09, tested fully): "I think I rather have the back to back option better." Side by side is dropped in favour of the shared back to back doubling.
+Q6 (Claude): (a) remove the side by side code, its debug choices and its changelog entry, so 4.8 is back to 3 entries; the chasers take the shared back to back doubling like every other game, the second chaser a quick gap after the first's meeting tile, and an aircraft's second waiting until the first has hovered and landed (recommended). (b) Keep a mechanic entry for back to back chasers, built now with three debug choices, as its own 4.8 entry.
+A6 (dev): "I completely agree with this." The dev asked to reset rather than hand revert; nothing was committed, so the changed files were restored with git restore. PLAN DROPPED.
 
 ## Build (one go: code and docks together, tested, then committed by the dev)
 

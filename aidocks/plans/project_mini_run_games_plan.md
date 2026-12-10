@@ -1,13 +1,13 @@
 ---
 name: project_mini_run_games_plan
-description: IN PROGRESS (designs settled 2026-12-08; 12 of 15 games built through 4.7): the mini run games after Breakthrough, each settled on top of the shared rules in project_minigames_plan; 4.8 builds the two-at-once mechanic, Wild Gust, Road Rage and Takedown; Q&A log
+description: IN PROGRESS (designs settled 2026-12-08; 12 of 15 games built through 4.7): the mini run games after Breakthrough, each settled on top of the shared rules in project_minigames_plan; 4.8 builds Wild Gust, Road Rage and Takedown, the chasers doubling back to back; Q&A log
 metadata:
   type: project
 ---
 
 # Mini run games plan
 
-Status: IN PROGRESS (2026-12-09). 12 of 15 games built and closed in 4.5 to 4.7 (V4.70); left for 4.8: the two-at-once mechanic (its own entry), Wild Gust, Road Rage and Takedown, 4 entries. The designs below are the source; later renames and the 15-game split are recorded at the end and in [[project_minigame_split_plan]].
+Status: IN PROGRESS (2026-12-09). 12 of 15 games built and closed in 4.5 to 4.7 (V4.70); left for 4.8: Wild Gust, Road Rage and Takedown, 3 entries (side by side dropped). The designs below are the source; later renames and the 15-game split are recorded at the end and in [[project_minigame_split_plan]].
 
 The dev (2026-12-08, after settling [[project_minigames_plan]] for 4.6): "I also want to plan the other minigames, but they will not be built. What's the next one in the list?"
 
@@ -158,3 +158,6 @@ The dev considered "Stampede Crew", then: "I think wild Stampede may be better."
 The dev asked if Wild Gust is easy: its wind (damage, a quicker lane move per level) is, its double gusts side by side are the shared two-at-once mechanic. Offered building it now with back-to-back doubling; the dev agreed to keep it for 4.8 with Road Rage and Takedown, as designed. 4.7 at 8 of 10 after the six easier games.
 RENAME (dev, 2026-12-09): Doorway Dash names its obstacle ("it mentions doors"); offered Open Sesame, Key Code, Lock Master, Lock and Key, Master Key, Code Breaker (the dev: only fits code doors); the dev asked about Locksmith, then, on two-word versions: "breakthrough is one word." The real doors game is LOCKSMITH (id locksmith); its win line "You've unlocked them all" stands.
 4.8 (dev, 2026-12-09, after V4.70): the two-at-once mechanic gets its own entry, as Swift Locksmith's codes did ("I like the new macanic as a new entry like the real doors"): 4 entries, the mechanic and one for each of Wild Gust, Road Rage and Takedown.
+CHANGED (dev, 2026-12-09, after testing it): side by side was dropped ([[project_two_at_once_plan]]); the chasers take the shared back to back doubling, an aircraft's second waiting for the first to land. 4.8 is 3 entries, one per game; Wild Gust's double gusts (Q25/A25) are back to back too.
+RENAME (dev, 2026-12-09, before building it): "I want to change the wild gust name. Think of some good first words." Gust stays; Wild is already Wild Stampede's. Offered Howling Gust (recommended, the wind heard coming), Rogue Gust, Raging Gust, Sudden Gust, Fierce Gust, Storm Gust.
+A (dev): "I like this one. Fierce Gust". The winds game is FIERCE GUST (id fierce_gust, document fierce_gust_minigame.txt); its win line "You've weathered the storm" stands.

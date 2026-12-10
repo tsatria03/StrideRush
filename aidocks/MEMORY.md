@@ -107,8 +107,8 @@ The [[name]] links across these memories resolve to aidocks/general/<name>.md or
 - [Presets need a driving need](general/feedback_presets_need_driving_need.md) — no presets or type abstractions without a real pain point
 
 ## Plans
-- [Two-at-once plan](plans/project_two_at_once_plan.md) — SETTLED (2026-12-09, 4.8's first entry, one go): two chasers side by side in different lanes, one lane always clear, for Wild Gust, Road Rage and Takedown; Q&A log
-- [Mini run games plan](plans/project_mini_run_games_plan.md) — IN PROGRESS (designs settled 2026-12-08; 12 of 15 built through 4.7): every mini run game named and tuned, shared easy start, hardcore choice, doubles from level 4; 4.8 builds the two-at-once mechanic, Wild Gust, Road Rage and Takedown (4 entries); Q&A log
+- [Two-at-once plan](plans/project_two_at_once_plan.md) — DROPPED (2026-12-09, built, tested, reverted): side by side chasers, replaced by the shared back to back doubling, so 4.8 is 3 entries; Q&A log
+- [Mini run games plan](plans/project_mini_run_games_plan.md) — IN PROGRESS (designs settled 2026-12-08; 12 of 15 built through 4.7): every mini run game named and tuned, shared easy start, hardcore choice, doubles from level 4; 4.8 builds Wild Gust, Road Rage and Takedown (3 entries, back to back doubling); Q&A log
 - [Swift Locksmith plan](plans/project_locksmith_plan.md) — COMPLETE (2026-12-09, 4.7's 9th and 10th entries, 3 sections): the real doors minigame, keys and papers, codes to 10 digits, a per-digit keypad; Q&A log
 - [Quick Swerve plan](plans/project_quick_swerve_plan.md) — COMPLETE (2026-12-09, 4.7's 8th entry): the barriers minigame, side-by-side pairs to 90 percent, and Stampede renamed Wild Stampede; Q&A log
 - [Leak Patcher plan](plans/project_leak_patcher_plan.md) — COMPLETE (2026-12-09, 4.7's 7th entry): the pipes minigame, more turns every other level, no doubling; Q&A log
