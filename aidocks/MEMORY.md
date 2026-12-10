@@ -107,12 +107,12 @@ The [[name]] links across these memories resolve to aidocks/general/<name>.md or
 - [Presets need a driving need](general/feedback_presets_need_driving_need.md) — no presets or type abstractions without a real pain point
 
 ## Plans
-- [Takedown plan](plans/project_takedown_plan.md) — SETTLED (2026-12-09, 4.8's 4th and 5th entries, with the helicopter's gear and land sounds): the aircraft minigame, 15th and last, back to back from level 4 with the second arriving as the first lands; Q&A log
+- [Takedown plan](plans/project_takedown_plan.md) — COMPLETE (2026-12-09, 4.8's 4th and 5th entries, with the helicopter's gear and land sounds): the aircraft minigame, 15th and last, back to back from level 4 with the second arriving as the first lands; Q&A log
 - [Road Rage plan](plans/project_road_rage_plan.md) — COMPLETE (2026-12-09, 4.8's 3rd entry): the vehicles minigame, 14th after Fierce Gust, back to back from level 4, nothing new in the code; Q&A log
 - [Name clash plan](plans/project_name_clash_plan.md) — COMPLETE (2026-12-09, 4.8's 2nd entry): the achievements Quick Swerve, Locksmith and Blast Radius, which share names with minigames, renamed Sidestep, Open Sesame and Chain Reaction; Q&A log
 - [Fierce Gust plan](plans/project_fierce_gust_plan.md) — COMPLETE (2026-12-09, 4.8's 1st entry): the winds minigame, 13th after Quick Swerve, quickening lane moves, back to back from level 4; Q&A log
 - [Two-at-once plan](plans/project_two_at_once_plan.md) — DROPPED (2026-12-09, built, tested, reverted): side by side chasers, replaced by the shared back to back doubling, so 4.8 is 3 entries; Q&A log
-- [Mini run games plan](plans/project_mini_run_games_plan.md) — IN PROGRESS (designs settled 2026-12-08; 12 of 15 built through 4.7): every mini run game named and tuned, shared easy start, hardcore choice, doubles from level 4; 4.8 builds Wild Gust, Road Rage and Takedown (3 entries, back to back doubling); Q&A log
+- [Mini run games plan](plans/project_mini_run_games_plan.md) — COMPLETE (2026-12-09; all 15 built, the last three in 4.8 doubling back to back): every mini run game named and tuned, shared easy start, hardcore choice, doubles from level 4; Q&A log
 - [Swift Locksmith plan](plans/project_locksmith_plan.md) — COMPLETE (2026-12-09, 4.7's 9th and 10th entries, 3 sections): the real doors minigame, keys and papers, codes to 10 digits, a per-digit keypad; Q&A log
 - [Quick Swerve plan](plans/project_quick_swerve_plan.md) — COMPLETE (2026-12-09, 4.7's 8th entry): the barriers minigame, side-by-side pairs to 90 percent, and Stampede renamed Wild Stampede; Q&A log
 - [Leak Patcher plan](plans/project_leak_patcher_plan.md) — COMPLETE (2026-12-09, 4.7's 7th entry): the pipes minigame, more turns every other level, no doubling; Q&A log

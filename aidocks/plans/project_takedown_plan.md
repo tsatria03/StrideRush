@@ -1,13 +1,13 @@
 ---
 name: project_takedown_plan
-description: SETTLED (2026-12-09, 4.8's 4th and 5th entries): build Takedown, the aircraft minigame, 15th and last in practice order after Road Rage, two aircraft back to back from level 4, the second arriving as the first lands; one go; Q&A log
+description: COMPLETE (2026-12-09, 4.8's 4th and 5th entries): build Takedown, the aircraft minigame, 15th and last in practice order after Road Rage, two aircraft back to back from level 4, the second arriving as the first lands; one go; Q&A log
 metadata:
   type: project
 ---
 
 # Takedown plan
 
-Status: SETTLED (2026-12-09), waiting for the dev's commit before building. The last of 4.8's three chasing games and of the 15 minigames ([[project_mini_run_games_plan]] Q13/A13 for aircraft; [[project_minigame_split_plan]] A1 and Q4: win level 15, "You've cleared the skies"; back to back, with an aircraft's second waiting for the first to land, [[project_two_at_once_plan]] A6), built in one go, code and docks together, tested, then committed by the dev.
+Status: COMPLETE (2026-12-09), 4.8 at 5 of 10; all 15 minigames built. The last of 4.8's three chasing games and of the 15 minigames ([[project_mini_run_games_plan]] Q13/A13 for aircraft; [[project_minigame_split_plan]] A1 and Q4: win level 15, "You've cleared the skies"; back to back, with an aircraft's second waiting for the first to land, [[project_two_at_once_plan]] A6), built in one go, code and docks together, tested, then committed by the dev.
 
 ## As designed
 
@@ -31,3 +31,5 @@ The dev: "Let's take a step back. I fixed the folder. rescan it again." Q2 and Q
 The dev asked when land plays: once, as the hover ends (the air loop stops, land plays, the ground loop starts); gear.ogg replaces it there. A4 (dev): "That's right. land.ogg will play if you are not on it's lain. hit.ogg plays when the copter crashes on top of you." SETTLED: hover's end gear; touchdown in another lane land (a dodge); touchdown in your lane hit, as today. Every aircraft, endless runs too; aircrafts.txt's landing line updated. Folded into Takedown's build.
 Q5 (Claude): a changelog entry of its own, 4.8's 5th after Takedown's: "Made it so a helicopter now lowers its landing gear as its hover ends, and you hear it land when it touches down in another lane." (recommended), or no entry?
 A5 (dev): "This is a new thing not part of minigames, so yes, 2 entries." PLAN SETTLED again (2026-12-09): one go, 4.8's 4th (Takedown) and 5th (the helicopter sounds) entries.
+BUILT in one go (2026-12-09): aircraft.nvgt plays gear as the hover ends and land at a touchdown in another lane (hit on you unchanged); combo_gap_tiles() gives an aircraft first part aircraft_stay_tiles(); spawn_check() adds aircraft_stay_tiles() after anything ending in an aircraft; minirun.nvgt's lists gain takedown 15th (aircrafts, weapons, no items, doubles), mini_win_level(); tuning, modes.nvgt and modes.ini [takedown] win_level=15; both entries (sounds above Takedown); new takedown_minigame.txt; mini_runs.txt (list, weapons); game_values.txt; aircrafts.txt (back to back in takedown, gear and land); language files refreshed.
+Tests (test values level_obstacles 1, unlock_level 2, double_percent 60, restored after): 1 opens from Road Rage, last; 2 gear at the hover's end, land on a dodge, hit on you; 3 weapons only in the air, kills counted, endless reserves; 4 back to back from level 4, the second arriving as the first lands, never two over you; 5 the win at 15, and gear and land in an endless run. All PASSED. PLAN COMPLETE (4.8 at 5 of 10).

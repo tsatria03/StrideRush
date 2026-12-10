@@ -1,13 +1,13 @@
 ---
 name: project_mini_run_games_plan
-description: IN PROGRESS (designs settled 2026-12-08; 12 of 15 games built through 4.7): the mini run games after Breakthrough, each settled on top of the shared rules in project_minigames_plan; 4.8 builds Wild Gust, Road Rage and Takedown, the chasers doubling back to back; Q&A log
+description: COMPLETE (2026-12-09; all 15 games built, the last three in 4.8): the mini run games after Breakthrough, each settled on top of the shared rules in project_minigames_plan; 4.8 builds Wild Gust, Road Rage and Takedown, the chasers doubling back to back; Q&A log
 metadata:
   type: project
 ---
 
 # Mini run games plan
 
-Status: IN PROGRESS (2026-12-09). 12 of 15 games built and closed in 4.5 to 4.7 (V4.70); left for 4.8: Wild Gust, Road Rage and Takedown, 3 entries (side by side dropped). The designs below are the source; later renames and the 15-game split are recorded at the end and in [[project_minigame_split_plan]].
+Status: COMPLETE (2026-12-09). All 15 games built: 12 in 4.5 to 4.7 (V4.70), Fierce Gust, Road Rage and Takedown in 4.8, the chasers doubling back to back (side by side dropped, [[project_two_at_once_plan]]). The designs below are the source; later renames and the 15-game split are recorded at the end and in [[project_minigame_split_plan]].
 
 The dev (2026-12-08, after settling [[project_minigames_plan]] for 4.6): "I also want to plan the other minigames, but they will not be built. What's the next one in the list?"
 
@@ -162,3 +162,4 @@ CHANGED (dev, 2026-12-09, after testing it): side by side was dropped ([[project
 RENAME (dev, 2026-12-09, before building it): "I want to change the wild gust name. Think of some good first words." Gust stays; Wild is already Wild Stampede's. Offered Howling Gust (recommended, the wind heard coming), Rogue Gust, Raging Gust, Sudden Gust, Fierce Gust, Storm Gust.
 A (dev): "I like this one. Fierce Gust". The winds game is FIERCE GUST (id fierce_gust, document fierce_gust_minigame.txt); its win line "You've weathered the storm" stands.
 NEXT (dev, 2026-12-09): after Fierce Gust, a plan for the achievement and minigame name clashes (achievements Quick Swerve, Blast Radius and Locksmith, achievements.ini), before Road Rage.
+COMPLETE (2026-12-09): Takedown built ([[project_takedown_plan]]), the 15th and last; every game in this plan is built.
