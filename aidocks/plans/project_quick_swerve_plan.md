@@ -1,6 +1,6 @@
 ---
 name: project_quick_swerve_plan
-description: SETTLED (2026-12-09, 4.7's 8th entry): build Quick Swerve, the barriers minigame, last of those built (after Leak Patcher), with side-by-side pairs from level 4 rising to 90 percent; and rename Stampede to Wild Stampede; one go; Q&A log
+description: COMPLETE (2026-12-09, 4.7's 8th entry): build Quick Swerve, the barriers minigame, last of those built (after Leak Patcher), with side-by-side pairs from level 4 rising to 90 percent; and rename Stampede to Wild Stampede; one go; Q&A log
 metadata:
   type: project
 ---
@@ -29,3 +29,6 @@ Code: minirun.nvgt's lists gain quick_swerve last (spawn barriers_multiple, no w
 
 Q1 (Claude): the description "Switch lanes to dodge barriers for as long as you can, as they hit harder and start coming side by side.", and the entry: "Added quick swerve, a minigame where you switch lanes to dodge barriers, which start coming side by side from level 4."
 The dev asked what makes it harder (Claude: hits rising to about 294 by level 20, pairs to 90 percent leaving one safe lane, shrinking spacing, speed, two barriers blending to sound straight ahead, hardcore). A1 (dev): "yes". PLAN SETTLED (2026-12-09): one go, 4.7's 8th entry.
+
+BUILT in one go (2026-12-09): minirun.nvgt's lists gain quick_swerve last (barriers_multiple, no weapons, items or doubles), the name Wild Stampede, mini_win_level(), barrier_pair_chance(); barrier.nvgt's pair roll uses it; tuning, modes.nvgt and modes.ini [quick_swerve] pair_max=90, pair_percent=20, win_level=20 (pair values capped at 99, one lane always open anyway); the entry, and the Stampede entry reworded to wild stampede; new quick_swerve_minigame.txt; stampede_minigame.txt renamed wild_stampede_minigame.txt (git mv) with its name; mini_runs.txt, bug_hunt_minigame.txt and game_values.txt.
+Test (Wild Stampede in the menu; Quick Swerve's barriers in random lanes, no weapon, dodged by switching): PASSED. PLAN COMPLETE (4.7 at 8 of 10; the six easier games done).

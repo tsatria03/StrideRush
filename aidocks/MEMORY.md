@@ -107,7 +107,7 @@ The [[name]] links across these memories resolve to aidocks/general/<name>.md or
 
 ## Plans
 - [Mini run games plan](plans/project_mini_run_games_plan.md) — SETTLED (2026-12-08, design only): the other 11 mini run games named and tuned, plus shared easy start, hardcore choice and doubles from level 4; Q&A log
-- [Quick Swerve plan](plans/project_quick_swerve_plan.md) — SETTLED (2026-12-09, 4.7's 8th entry): the barriers minigame, side-by-side pairs to 90 percent, and Stampede renamed Wild Stampede; Q&A log
+- [Quick Swerve plan](plans/project_quick_swerve_plan.md) — COMPLETE (2026-12-09, 4.7's 8th entry): the barriers minigame, side-by-side pairs to 90 percent, and Stampede renamed Wild Stampede; Q&A log
 - [Leak Patcher plan](plans/project_leak_patcher_plan.md) — COMPLETE (2026-12-09, 4.7's 7th entry): the pipes minigame, more turns every other level, no doubling; Q&A log
 - [Sky Climber plan](plans/project_sky_climber_plan.md) — COMPLETE (2026-12-09, 4.7's 6th entry): the real walls minigame, taller ladders and a shorter rung window, no doubling; Q&A log
 - [Bug Hunt plan](plans/project_bug_hunt_plan.md) — COMPLETE (2026-12-09, 4.7's 5th entry): the insects minigame, the hover shrinking each level; Q&A log
