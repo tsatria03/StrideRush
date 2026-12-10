@@ -1,6 +1,6 @@
 Barriers.
 
-Barriers, such as boulders, firewalls and power lines, each fill a single lane. Jumping, crouching, your hands and your weapons are no use against one: the only way past a barrier is to be in another lane when it reaches you.
+Barriers, such as boulders, firewalls, poles and power lines, each fill a single lane. Jumping, crouching, your hands and your weapons are no use against one: the only way past a barrier is to be in another lane when it reaches you.
 
 How a barrier works.
 
