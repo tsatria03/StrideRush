@@ -429,7 +429,7 @@ string placed = next_type;
 string last_part = placed == "combinations" ? next_combo_second : placed;
 int span = placed == "combinations" ? last_pair_span : 0;
 if (placed == "ladders") span = ladder_wall_gap; // its real wall stands ladder_wall_gap past the ladder, so the next spawn counts from there
-if (placed == "aircrafts") span = aircraft_stay_tiles(); // it stays with you through its hover and landing, so the next spawn waits until it's gone (aircraft.nvgt)
+if (last_part == "aircrafts") span += aircraft_stay_tiles(); // it stays with you through its hover and landing, so the next spawn waits until it's gone, a pair's second too (aircraft.nvgt)
 choose_next_obstacle();
 next_spawn_x += span + next_gap(next_countdown);
 // A force field's throw needs room after it, so the gap after one gets that many extra tiles.

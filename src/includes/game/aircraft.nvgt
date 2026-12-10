@@ -1,6 +1,7 @@
 /* Aircrafts: a transport (environments.nvgt's transport_types), its sounds in game/environments/<env>/transports/
 aircrafts, like vehicles: each folder in aircrafts/general is a kind (helicopters), each folder inside a kind one
-aircraft, with air (its loop in the air), shoot, land (touching down), ground (its loop moving on the ground), impact (a
+aircraft, with air (its loop in the air), shoot, gear (lowered as its hover ends), ground (its loop moving on the ground), land (touching down
+in another lane), impact (a
 shot striking you), hit (the crash), hurt and death; its layered countdown in aircrafts/countdown. Each spawn is a
 random kind, an equal share whatever its number of aircraft, then one of them. Every kind behaves the same, in three
 phases:
@@ -144,13 +145,13 @@ if (h.phase == aircraft_hovering)
 {
 if (runtimer.elapsed >= h.phase_end)
 {
-/* Its hover is over: it lands, no longer firing, and chases your lane along the ground. Its air loop cuts off, its land
+/* Its hover is over: it lands, no longer firing, and chases your lane along the ground. Its air loop cuts off, its gear
 plays once, and its ground loop takes the air loop's slot, so it follows the aircraft's lane as it moves. */
 h.phase = aircraft_landing;
 h.phase_end = runtimer.elapsed + aircraft_land_time;
 h.next_beat = runtimer.elapsed + aircraft_land_beat;
 stop_aircraft(h);
-aircraft_sound(h, "land");
+aircraft_sound(h, "gear");
 h.loopslot = aircraftpool.play_2d(get_pack_sound(aircraft_folder(h.env) + h.theme + "/*ground*"), 0, me.x, 0, aircraft_x(h), true);
 place_aircraft_sound(h, h.loopslot);
 }
@@ -252,7 +253,7 @@ if (impact_clip != "") aircraftpool.play_stationary(impact_clip, false);
 if (blow != blow_shielded) play_voice("hit");
 }
 /* Touchdown: in your lane, the crash, its hit as a barrier's (through p when fatal, since end_run_hit() silences the run);
-in another lane, a clean dodge. Either way it's gone; a shot it fired just before landing still lands. */
+in another lane, a clean dodge, its land heard in that lane. Either way it's gone; a shot it fired just before landing still lands. */
 void aircraft_touchdown(uint i)
 {
 aircraft@ h = aircrafts[i];
@@ -261,6 +262,7 @@ string hit_clip = get_pack_sound(aircraft_folder(h.env) + h.theme + "/*hit*");
 remove_aircraft(i);
 if (!crash)
 {
+aircraft_sound(h, "land");
 if (!carried()) stat_add("aircrafts_dodged");
 return;
 }

@@ -689,6 +689,7 @@ int fierce_gust_win_level = 30;
 int fierce_gust_beat_percent = 5;
 int fierce_gust_beat_floor = 400;
 int road_rage_win_level = 20;
+int takedown_win_level = 15;
 int breakthrough_win_level = 20;
 int crash_course_win_level = 15;
 int swift_locksmith_win_level = 15;

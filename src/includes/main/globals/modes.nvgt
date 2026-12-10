@@ -388,6 +388,7 @@ mode_int(f, "fierce_gust", "beat_floor", fierce_gust_beat_floor, 50, 10000);
 mode_int(f, "fierce_gust", "beat_percent", fierce_gust_beat_percent, 0, 50);
 mode_int(f, "fierce_gust", "win_level", fierce_gust_win_level, 2, 1000);
 mode_int(f, "road_rage", "win_level", road_rage_win_level, 2, 1000);
+mode_int(f, "takedown", "win_level", takedown_win_level, 2, 1000);
 }
 // The globals that copied a value before main() ran, set again from what was loaded.
 void modes_after()

@@ -135,6 +135,7 @@ return combo_gap_quick; // barriers, walls, fake doors, force fields, animals
 instead of throwing you over it. */
 int combo_gap_tiles(const string&in first, const string&in second)
 {
+if (first == "aircrafts") return aircraft_stay_tiles(); // a minigame's second aircraft arrives as the first touches down, never two over you (aircraft.nvgt)
 int tiles = int(max(1, ceil(double(combo_gap_ms(first, second)) / current_step_time())));
 if (first == "force_fields") tiles += forcefield_knockback_tiles;
 return tiles;
