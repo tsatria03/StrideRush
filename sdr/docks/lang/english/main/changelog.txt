@@ -1,10 +1,11 @@
 New in 4.7.
+Added quick swerve, a minigame where you switch lanes to dodge barriers, which start coming side by side from level 4.
 Added leak patcher, a minigame where you screw leaking pipes back in, which take more turns of the wrench every other level.
 Added sky climber, a minigame where you climb the ladders up real walls, which grow taller and give you less time on each rung with every level.
 Added bug hunt, a minigame where you crouch and swat insects, which give you less time before they sting with every level.
 Made it so winning a minigame now opens the next one too, even when its last level comes before level 5.
 Fixed a bug where reaching level 5 in a minigame didn't tell you the next one had opened until the game ended.
-Added stampede, a minigame where you clap to scare off animals, which start coming in herds from level 4, and in threes from level 10.
+Added wild stampede, a minigame where you clap to scare off animals, which start coming in herds from level 4, and in threes from level 10.
 Added short circuit, a minigame where you switch off force fields, which start coming back to back from level 4.
 New in 4.6.
 Added blast radius, a minigame where you jump over mines, which start coming in pairs from level 4.

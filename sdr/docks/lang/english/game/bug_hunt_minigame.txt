@@ -1,6 +1,6 @@
 Bug hunt minigame.
 
-Bug hunt is a minigame in mini runs where only insects come at you, and you swat as many of them as you can with your weapons, all ten of them. It opens as you play stampede, the minigame before it. The mini runs document explains what every minigame shares.
+Bug hunt is a minigame in mini runs where only insects come at you, and you swat as many of them as you can with your weapons, all ten of them. It opens as you play wild stampede, the minigame before it. The mini runs document explains what every minigame shares.
 
 How it plays.
 

@@ -522,9 +522,9 @@ speedup_periods: two numbers, the milliseconds between speed-ups in a standard m
 unlock_level: the level a minigame must reach in a single game to open the next one, from 2 to 1,000.
 win_multiplier: how many times over a win pays everything the minigame earned, from 1 to 100.
 
-Razor's edge, blast radius, steel barrage, short circuit, stampede, bug hunt, breakthrough, sky climber, crash course and leak patcher.
+Razor's edge, blast radius, steel barrage, short circuit, wild stampede, bug hunt, breakthrough, sky climber, crash course, leak patcher and quick swerve.
 
-Each has its own section, holding its win_level: the level that wins it, from 2 to 1,000. Stampede's also holds:
+Each has its own section, holding its win_level: the level that wins it, from 2 to 1,000. Wild stampede's, in its stampede section, also holds:
 triple_level: the level its herds start bringing a third animal, from 1 to 1,000.
 triple_percent: the percent of its herds that bring a third, from 0 to 100.
 And bug hunt's:
@@ -535,3 +535,6 @@ window_floor: the least milliseconds a ladder gives you for each rung, from 100 
 window_percent: the percent shorter each rung's time gets each level, from 0 to 50.
 And leak patcher's:
 turns_every: how many levels bring one more turn of the wrench, from 1 to 100.
+And quick swerve's:
+pair_percent: the percent of barriers that bring a second beside them on the level pairs start, from 0 to 99.
+pair_max: the most percent that ever do, from 0 to 99.

@@ -14,12 +14,13 @@ Razor's edge: jump over swinging spikes for as long as you can, as the razor's e
 Blast radius: jump over mines for as long as you can, as the blast radius minigame document explains.
 Steel barrage: crouch under missiles for as long as you can, as the steel barrage minigame document explains.
 Short circuit: switch off force fields for as long as you can, as the short circuit minigame document explains.
-Stampede: scare off animals for as long as you can, as the stampede minigame document explains.
+Wild stampede: scare off animals for as long as you can, as the wild stampede minigame document explains.
 Bug hunt: swat insects for as long as you can, as the bug hunt minigame document explains.
 Breakthrough: break as many fake walls as you can, as the breakthrough minigame document explains.
 Sky climber: climb real walls by their ladders for as long as you can, as the sky climber minigame document explains.
 Crash course: break as many fake doors as you can, as the crash course minigame document explains.
 Leak patcher: screw leaking pipes back in for as long as you can, as the leak patcher minigame document explains.
+Quick swerve: switch lanes to dodge barriers for as long as you can, as the quick swerve minigame document explains.
 
 How a mini run plays.
 

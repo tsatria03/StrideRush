@@ -1,10 +1,10 @@
-Stampede minigame.
+Wild stampede minigame.
 
-Stampede is a minigame in mini runs where only animals come at you, birds, cats and dogs, and you scare off as many of them as you can. It opens as you play short circuit, the minigame before it. The mini runs document explains what every minigame shares.
+Wild stampede is a minigame in mini runs where only animals come at you, birds, cats and dogs, and you scare off as many of them as you can. It opens as you play short circuit, the minigame before it. The mini runs document explains what every minigame shares.
 
 How it plays.
 
-Each animal fills the whole belt, calling as it comes, and you clap, pressing both hand keys together during its countdown, to scare it off, as the animals document explains. You have no weapons in stampede, since there's nothing to break.
+Each animal fills the whole belt, calling as it comes, and you clap, pressing both hand keys together during its countdown, to scare it off, as the animals document explains. You have no weapons in wild stampede, since there's nothing to break.
 Each animal you scare off counts toward your next level and pays its gold coins. At level 1, an animal that reaches you takes 6 of your health, twice that in hardcore.
 
 Getting harder.
