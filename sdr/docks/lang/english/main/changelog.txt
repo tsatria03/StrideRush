@@ -1,4 +1,6 @@
 New in 4.8.
+Made it so your session and lifetime statistics are now split into tabs, such as items, obstacles, deaths and the records for each kind of run, with each minigame's records on their own, so long lists are easier to move through.
+Made it so your achievement statistics are now split into complete and incomplete tabs, each with its own count, and your progress on the ones still to earn.
 Made it so the menu tab's options to show clear, copy and export options and learn sounds are now one list of hidden menu items, which can also hide the data menu, documentation menu, restart game and test speakers, with the data menu hidden by default.
 Removed reset settings from the general tab of the settings menu, since delete settings in the data menu now does the same.
 Added manage user data to the data menu, where you can delete, export or import your save and your settings, each on its own, or open your user data folder.

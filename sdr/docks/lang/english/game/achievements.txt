@@ -18,5 +18,5 @@ Some achievements are hidden: they stay out of the achievements menu and achieve
 
 Your progress.
 
-Achievement statistics, first in the statistics menu, tells you how many achievements you've unlocked, then lists each one you can see as complete, or incomplete with how far you've got. An incomplete session achievement shows your best record, the most you've managed in a single run.
+Achievement statistics, first in the statistics menu, has three tabs. General tells you how many achievements are complete and how many are incomplete, hidden ones counted. Complete and incomplete each have your session and lifetime achievements, with how many there are; press enter on one to list them, the incomplete ones with how far you've got, and escape takes you back to the tab. If a list has nothing in it yet, you're told so instead. An incomplete session achievement shows your best record, the most you've managed in a single run.
 Clear game progresses, in the game menu, clears every achievement you've earned, along with your stats and records, after asking you first. Copy all game progresses to clipboard and export all game progresses to file include your achievement stats.

@@ -4,8 +4,10 @@ View game statistics, in the game menu, keeps track of how you play. Only endles
 
 The statistics menu.
 
-Achievement statistics comes first, with how many achievements you've unlocked and how far you've got with each, as described under achievements.
-Session statistics shows your last endless run, starting with its difficulty and its death outcome, which names the obstacle that killed you, or says none if you quit or restarted. Session statistics ends with your best distance on that run's difficulty, marked as a new record when that run set it. Lifetime statistics adds up every endless run you've played, starting with when you last played, how many runs you've played on each difficulty, and your best distance on each difficulty. After how often each obstacle hit you, it lists your deaths by cause: your total deaths, then how many endless runs ended in each way, from falling into a hazard to falling off the back of the belt, counting every endless run that ended in a death, on classic or rhythmic steps, standard or hardcore, while a quit or a restart counts nothing.
+Achievement statistics comes first, with how many achievements are complete and how far you've got with each, as described under achievements.
+Session statistics and lifetime statistics are each split into tabs, like the player shop's: move between the tabs, then through the stats on the one you're on. When you come back to one, it opens on the tab and stat you left.
+Session statistics shows your last endless run in three tabs. General has its difficulty, its death outcome, which names the obstacle that killed you, or says none if you quit or restarted, your running stats, and your best distance on that run's difficulty, marked as a new record when that run set it. Items has the items, gold coins, powerups, bonus rounds and weapons, and obstacles has every obstacle you got past and how often each caught you.
+Lifetime statistics adds up every endless run you've played, in eight tabs. General comes first, with when you last played, how many runs you've played on each difficulty, your best distance on each difficulty and your running stats. Then, in alphabetical order, come deaths, hardcore, items, minigames, obstacles, rhythmic steps and timed runs. Deaths lists your deaths by cause: your total deaths, then how many endless runs ended in each way, from falling into a hazard to falling off the back of the belt, counting every endless run that ended in a death, on classic or rhythmic steps, standard or hardcore, while a quit or a restart counts nothing.
 Each stat is a short label and its value, such as "steps ran, 87", or "total steps ran, 4,000" in the lifetime list.
 
 What's counted.
@@ -15,19 +17,19 @@ Your stats are saved whenever an endless run ends, however it ends.
 
 Timed run records.
 
-At the end of lifetime statistics come your timed run records, level by level: timed runs played, wins, time-outs, deaths and your best finish. They're saved whenever a timed run ends, and clearing your lifetime stats clears them too.
+The timed runs tab of lifetime statistics holds your timed run records, level by level: timed runs played, wins, time-outs, deaths and your best finish. They're saved whenever a timed run ends, and clearing your lifetime stats clears them too.
 
 Rhythmic records.
 
-After your timed run records come your rhythmic records: rhythmic endless runs played and your best distance on each level, rhythmic timed runs played, wins, time-outs, deaths and your best finish on each level, then your total good steps, drags, stumbles, trips and falls off the belt, as described under rhythmic steps. They're saved whenever a rhythmic run ends, and clearing your lifetime stats clears them too.
+The rhythmic steps tab holds your rhythmic records: rhythmic endless runs played and your best distance on each level, rhythmic timed runs played, wins, time-outs, deaths and your best finish on each level, then your total good steps, drags, stumbles, trips and falls off the belt, as described under rhythmic steps. They're saved whenever a rhythmic run ends, and clearing your lifetime stats clears them too.
 
 Hardcore records.
 
-After your rhythmic records come your hardcore records: hardcore runs played and your best hardcore distance on each level on classic steps, then the same on rhythmic steps, as the hardcore runs document describes. A hardcore run still counts in your stats or your rhythmic records like any other endless run.
+The hardcore tab holds your hardcore records: hardcore runs played and your best hardcore distance on each level on classic steps, then the same on rhythmic steps, as the hardcore runs document describes. A hardcore run still counts in your stats or your rhythmic records like any other endless run.
 
 Mini run records.
 
-After your hardcore records come your mini run records: for each minigame, on classic and rhythmic steps, standard and hardcore, the games played and won, your best level, and the most obstacles cleared and gold coins in a single game, as the mini runs document describes. Mini runs never change your other stats or records.
+The minigames tab lists every minigame. Press enter on one to see its records: on classic and rhythmic steps, standard and hardcore, the games played and won, your best level, and the most obstacles cleared and gold coins in a single game, as the mini runs document describes. Escape takes you back to the tab. Mini runs never change your other stats or records.
 
 Clearing, copying and exporting.
 
