@@ -1,6 +1,6 @@
 Learning sounds.
 
-Learn sounds, in the game menu, lets you play the game's sounds before you run into them, so you can learn what each obstacle, item and weapon sounds like. It's there by default, and turning off show learn sounds in the game menu, in the menu tab of the settings menu, takes it out of the game menu.
+Learn sounds, in the game menu, lets you play the game's sounds before you run into them, so you can learn what each obstacle, item and weapon sounds like. It's there by default, and checking learn sounds in the hidden menu items list, in the menu tab of the settings menu, takes it out of the game menu.
 
 The categories.
 
