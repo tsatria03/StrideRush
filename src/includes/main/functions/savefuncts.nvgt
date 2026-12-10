@@ -80,6 +80,10 @@ if(st.d.exists("show_copy_options")) show_copy_options=st.read_bool("show_copy_o
 if(st.d.exists("show_export_options")) show_export_options=st.read_bool("show_export_options");
 if(st.d.exists("show_locked_items")) show_locked_items=st.read_bool("show_locked_items");
 if(st.d.exists("show_learn_sounds")) show_learn_sounds=st.read_bool("show_learn_sounds");
+if(st.d.exists("show_data_menu")) show_data_menu=st.read_bool("show_data_menu");
+if(st.d.exists("show_docs_menu")) show_docs_menu=st.read_bool("show_docs_menu");
+if(st.d.exists("show_restart")) show_restart=st.read_bool("show_restart");
+if(st.d.exists("show_test_speakers")) show_test_speakers=st.read_bool("show_test_speakers");
 if(st.d.exists("auto_check_updates"))
 {
 auto_check_updates=st.read_bool("auto_check_updates");
@@ -407,6 +411,10 @@ st.add("show_copy_options",show_copy_options);
 st.add("show_export_options",show_export_options);
 st.add("show_locked_items",show_locked_items);
 st.add("show_learn_sounds",show_learn_sounds);
+st.add("show_data_menu",show_data_menu);
+st.add("show_docs_menu",show_docs_menu);
+st.add("show_restart",show_restart);
+st.add("show_test_speakers",show_test_speakers);
 st.add("auto_check_updates",auto_check_updates);
 st.add("ask_quit_on_escape",ask_quit_on_escape);
 st.add("pause_unfocused",pause_unfocused);

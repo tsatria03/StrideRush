@@ -195,8 +195,9 @@ m.play_music();
 void mainmenu()
 {
 setupmenu(true);
-m.add_item("data menu", "data"); // game data and user data (datafuncts.nvgt)
-m.add_item("documentation menu", "docks");
+// The data menu, documentation menu, restart game and test speakers each only while not hidden (the Menu tab's Hidden menu items).
+if (show_data_menu) m.add_item("data menu", "data"); // game data and user data (datafuncts.nvgt)
+if (show_docs_menu) m.add_item("documentation menu", "docks");
 m.add_item("game menu", "game");
 m.add_item("settings menu", "settings");
 // Both left out while the game checks at every start: change game version only serves check for updates (globals/updater.nvgt).
@@ -205,8 +206,8 @@ if (!auto_check_updates)
 m.add_item("Change game version. Currently set to " + version, "version");
 m.add_item("check for updates", "updates");
 }
-m.add_item("test speakers", "speakers");
-m.add_item("restart game", "rx");
+if (show_test_speakers) m.add_item("test speakers", "speakers");
+if (show_restart) m.add_item("restart game", "rx");
 m.add_item("exit game", "ex");
 m.intro_text="Main menu. Choose an option with your arrow keys, then press enter to activate one.";
 int mres=m.run();

@@ -24,6 +24,11 @@ bool show_clear_options = false;
 bool show_copy_options = false;
 bool show_export_options = false;
 bool show_learn_sounds = true; // the Menu tab, on by default: off leaves learn sounds out of the game menu (menu.nvgt)
+// The Menu tab's Hidden menu items list too (each checked there while false): the main menu's data menu (hidden by default), documentation menu, restart game and test speakers.
+bool show_data_menu = false;
+bool show_docs_menu = true;
+bool show_restart = true;
+bool show_test_speakers = true;
 bool show_locked_items = false; // the Menu tab, off by default so what opens what stays a surprise: off hides the locked modes, levels and practice choices (menu.nvgt)
 bool show_demo_options = true; // the Game tab, on by default: a practice demo ends asking whether to show it again (practice_demo_end())
 bool show_practice_retry = true; // on by default: a practice death asks whether to retry; off, it sets you down past what caught you (practice_death())

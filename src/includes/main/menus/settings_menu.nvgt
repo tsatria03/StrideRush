@@ -6,7 +6,7 @@ open something of their own (reset, the sound device, the voice, the key screens
 rebuilds the window afterwards, so the unsaved ticks are carried in locals across the rebuild. */
 void settingsmenu(bool ingame = false)
 {
-bool new_ask = ask_quit_on_escape, new_wrap = menuwrap, new_letter = first_letter, new_home_end = home_and_end, new_position = speak_menu_position, new_scroll = side_scrolling, new_fade = fademode == 1, new_behind = behind_pitch, new_hrtf = hrtf, new_loop = loop_previews, new_variants = variant_descriptions, new_clear = show_clear_options, new_copy = show_copy_options, new_export = show_export_options, new_locked = show_locked_items, new_learn = show_learn_sounds, new_updates = auto_check_updates, new_death_results = show_death_results, new_practice_retry = show_practice_retry, new_vibration = joystick_vibration, new_mute_audio = mute_audio_unfocused, new_mute_speech = mute_speech_unfocused, new_gives = item_give_sounds, new_pass_sounds = obstacle_pass_sounds, new_collect = item_collect_speech, new_pause_unfocused = pause_unfocused, new_demo_options = show_demo_options;
+bool new_ask = ask_quit_on_escape, new_wrap = menuwrap, new_letter = first_letter, new_home_end = home_and_end, new_position = speak_menu_position, new_scroll = side_scrolling, new_fade = fademode == 1, new_behind = behind_pitch, new_hrtf = hrtf, new_loop = loop_previews, new_variants = variant_descriptions, new_clear = show_clear_options, new_copy = show_copy_options, new_export = show_export_options, new_locked = show_locked_items, new_learn = show_learn_sounds, new_data = show_data_menu, new_docs = show_docs_menu, new_restart = show_restart, new_speakers = show_test_speakers, new_updates = auto_check_updates, new_death_results = show_death_results, new_practice_retry = show_practice_retry, new_vibration = joystick_vibration, new_mute_audio = mute_audio_unfocused, new_mute_speech = mute_speech_unfocused, new_gives = item_give_sounds, new_pass_sounds = obstacle_pass_sounds, new_collect = item_collect_speech, new_pause_unfocused = pause_unfocused, new_demo_options = show_demo_options;
 // The volume sliders, in dB from min_volume to 0, shown as 0 to 100 percent.
 int new_amb_vol = ambience_volume, new_char_vol = character_volume, new_step_vol = footstep_volume, new_mus_vol = music_volume, new_heart_vol = heartbeat_volume, new_menu_vol = menumusvolume, new_master_vol = master_volume;
 int new_nav_keys = menu_nav_keys_position(), new_gender = character_gender, new_code_fmt = code_format, new_health_fmt = health_format, new_shield_fmt = shield_format; // the door code format (paper.nvgt), then the readout formats (lives.nvgt's format_readout())
@@ -146,7 +146,26 @@ setform.assign_to_tab(rebind_btn, tabs, tab_keyboard);
 view_btn = setform.create_button("&View current keyboard bindings");
 setform.assign_to_tab(view_btn, tabs, tab_keyboard);
 }
-// The Menu tab's first: which arrow keys move through menus, 0 up and down only, 1 left and right only (the default), 2 both.
+/* First, from the main menu only, Hidden menu items, a checkable list (space checks or unchecks), checked meaning hidden, in
+the dev's order: the game and statistics menus' clear, copy and export items, then the main menu's data menu and
+documentation menu, the game menu's learn sounds, then the main menu's test speakers and restart game (the settings menu
+is never hidden). The settings behind it keep their show_ meaning, so each item is checked when its setting is off. Lists
+come before checkboxes in a tab. */
+int hidden_list = -1;
+if (!ingame)
+{
+hidden_list = setform.create_list("Hidden menu items", 8, true);
+setform.add_list_item(hidden_list, "Clear options", -1, !new_clear);
+setform.add_list_item(hidden_list, "Copy options", -1, !new_copy);
+setform.add_list_item(hidden_list, "Export options", -1, !new_export);
+setform.add_list_item(hidden_list, "Data menu", -1, !new_data);
+setform.add_list_item(hidden_list, "Documentation menu", -1, !new_docs);
+setform.add_list_item(hidden_list, "Learn sounds", -1, !new_learn);
+setform.add_list_item(hidden_list, "Test speakers", -1, !new_speakers);
+setform.add_list_item(hidden_list, "Restart game", -1, !new_restart);
+setform.assign_to_tab(hidden_list, tabs, tab_menu);
+}
+// Then which arrow keys move through menus, 0 up and down only, 1 left and right only (the default), 2 both.
 int nav_keys_list = setform.create_list("Menu navigation mode", 3);
 setform.add_list_item(nav_keys_list, "Up and down only. Left and right do nothing in a menu.");
 setform.add_list_item(nav_keys_list, "Left and right only. Up and down do nothing in a menu.");
@@ -170,24 +189,12 @@ if (!ingame)
 variants_box = setform.create_checkbox("Enable variant descriptions in the learn sounds menu", new_variants);
 setform.assign_to_tab(variants_box, tabs, tab_menu);
 }
-// After the enable boxes, the three that show or hide the game and statistics menus' clear, copy and export items.
-int clear_box = -1; // the game and statistics menus' clear, from the main menu only
+// After the enable boxes, from the main menu only: show locked items, about locked choices rather than menu items.
+int locked_box = -1;
 if (!ingame)
 {
-clear_box = setform.create_checkbox("Show clear options in menus", new_clear);
-setform.assign_to_tab(clear_box, tabs, tab_menu);
-}
-int copy_box = -1, export_box = -1, locked_box = -1, learn_box = -1; // from the main menu only
-if (!ingame)
-{
-copy_box = setform.create_checkbox("Show copy options in menus", new_copy);
-setform.assign_to_tab(copy_box, tabs, tab_menu);
-export_box = setform.create_checkbox("Show export options in menus", new_export);
-setform.assign_to_tab(export_box, tabs, tab_menu);
 locked_box = setform.create_checkbox("Show locked items in menus", new_locked); // the mode, steps, survival, difficulty and practice menus
 setform.assign_to_tab(locked_box, tabs, tab_menu);
-learn_box = setform.create_checkbox("Show learn sounds in the game menu", new_learn);
-setform.assign_to_tab(learn_box, tabs, tab_menu);
 }
 /* The Sound tab: the behind pitch and HRTF, from F2 too; then from the main menu only volume fading, the learn sounds
 menu's looping, and the device button last. */
@@ -270,11 +277,18 @@ new_pass_sounds = setform.is_checked(pass_sounds_box);
 if (hrtf_box != -1) new_hrtf = setform.is_checked(hrtf_box);
 if (loop_box != -1) new_loop = setform.is_checked(loop_box);
 if (variants_box != -1) new_variants = setform.is_checked(variants_box);
-if (clear_box != -1) new_clear = setform.is_checked(clear_box);
-if (copy_box != -1) new_copy = setform.is_checked(copy_box);
-if (export_box != -1) new_export = setform.is_checked(export_box);
+if (hidden_list != -1) // in the list's own order; checked is hidden, so each show_ setting is the opposite
+{
+new_clear = !setform.is_list_item_checked(hidden_list, 0);
+new_copy = !setform.is_list_item_checked(hidden_list, 1);
+new_export = !setform.is_list_item_checked(hidden_list, 2);
+new_data = !setform.is_list_item_checked(hidden_list, 3);
+new_docs = !setform.is_list_item_checked(hidden_list, 4);
+new_learn = !setform.is_list_item_checked(hidden_list, 5);
+new_speakers = !setform.is_list_item_checked(hidden_list, 6);
+new_restart = !setform.is_list_item_checked(hidden_list, 7);
+}
 if (locked_box != -1) new_locked = setform.is_checked(locked_box);
-if (learn_box != -1) new_learn = setform.is_checked(learn_box);
 if (updates_box != -1) new_updates = setform.is_checked(updates_box);
 if (death_results_box != -1) new_death_results = setform.is_checked(death_results_box);
 if (practice_retry_box != -1) new_practice_retry = setform.is_checked(practice_retry_box);
@@ -339,6 +353,10 @@ show_copy_options = new_copy;
 show_export_options = new_export;
 show_locked_items = new_locked;
 show_learn_sounds = new_learn;
+show_data_menu = new_data;
+show_docs_menu = new_docs;
+show_restart = new_restart;
+show_test_speakers = new_speakers;
 if (!ingame) auto_check_updates = new_updates;
 show_death_results = new_death_results;
 show_practice_retry = new_practice_retry;
