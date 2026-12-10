@@ -16,7 +16,7 @@ On a slide or a trampoline flight, a vehicle and its shots pass you by.
 
 Vehicles in a run.
 
-Vehicles join an endless run once the belt reaches 5 steps a second, in any environment that has them. They never come as part of a combination.
+Vehicles join an endless run once the belt reaches 5 steps a second, in any environment that has them. They never come as part of a combination, though the road rage minigame brings them back to back.
 Destroying one counts toward vehicles destroyed in your statistics, letting one drive past toward vehicles dodged, a ram toward times hit by vehicles, and each shot that reaches you toward vehicle shots taken.
 
 Vehicles in practice and free runs.
