@@ -1,13 +1,13 @@
 ---
 name: project_road_rage_plan
-description: SETTLED (2026-12-09, 4.8's 3rd entry): build Road Rage, the vehicles minigame, 14th in practice order after Fierce Gust, two vehicles back to back from level 4; one go; Q&A log
+description: COMPLETE (2026-12-09, 4.8's 3rd entry): build Road Rage, the vehicles minigame, 14th in practice order after Fierce Gust, two vehicles back to back from level 4; one go; Q&A log
 metadata:
   type: project
 ---
 
 # Road Rage plan
 
-Status: SETTLED (2026-12-09), waiting for the dev's commit before building. The second of 4.8's three chasing games ([[project_mini_run_games_plan]], Takedown's design Q13/A13 for vehicles; named in [[project_minigame_split_plan]] A2c; side by side dropped for back to back in [[project_two_at_once_plan]]), built in one go, code and docks together, tested, then committed by the dev.
+Status: COMPLETE (2026-12-09), 4.8 at 3 of 10. The second of 4.8's three chasing games ([[project_mini_run_games_plan]], Takedown's design Q13/A13 for vehicles; named in [[project_minigame_split_plan]] A2c; side by side dropped for back to back in [[project_two_at_once_plan]]), built in one go, code and docks together, tested, then committed by the dev.
 
 ## As designed
 
@@ -25,3 +25,5 @@ Code: minirun.nvgt's lists gain road_rage after fierce_gust (spawn vehicles, wea
 
 Q1 (Claude): the description "Shoot down or dodge vehicles for as long as you can, as they get tougher, hit harder and start coming back to back.", and the entry: "Added road rage, a minigame where you shoot down or dodge vehicles chasing you across the lanes, which start coming back to back from level 4."
 A1 (dev): "I agree." PLAN SETTLED (2026-12-09): one go, 4.8's 3rd entry.
+BUILT in one go (2026-12-09): minirun.nvgt's lists gain road_rage 14th (vehicles, weapons, no items, doubles), mini_win_level(); tuning, modes.nvgt and modes.ini [road_rage] win_level=20; the entry, 4.8's 3rd; new road_rage_minigame.txt; mini_runs.txt (list, weapons); game_values.txt; vehicles.txt (back to back in road rage); language files refreshed.
+Tests (test values level_obstacles 1, unlock_level 2, double_percent 60, restored after): 1 opens from Fierce Gust, last with its description; 2 vehicles only, weapons with endless reserves, no inventory, kills and dodges counted, bursts and rams; 3 back to back from level 4 only, each counted; 4 the win at 20. All PASSED. PLAN COMPLETE (4.8 at 3 of 10). Takedown next.
