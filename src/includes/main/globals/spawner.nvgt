@@ -129,7 +129,7 @@ bool choose_debug_spawn()
 {
 /* "real doors, key locked" and "real doors, code locked": a key or a paper, then a real door, in turn, so opening one
 needn't wait for a speed mark. */
-if (spawn_only == "real_doors" or spawn_only == "real_doors_code")
+if (spawn_only == "real_doors" or spawn_only == "real_doors_code" or spawn_only == "swift_locksmith") // Swift Locksmith's too (minirun.nvgt)
 {
 if (key_before_door and door_items_available()) next_type = door_item_type();
 else next_type = doors_available() ? "real_doors" : "";
@@ -347,7 +347,7 @@ time in mixed doors, and in the real game at the level's code_locked_percents (e
 bool roll_code_lock()
 {
 if (spawn_only == "real_doors_code" or spawn_only == "real_doors_code_spread") return true;
-if (spawn_only == "practice_doors") return random(1, 2) == 1; // mixed doors: either kind
+if (spawn_only == "practice_doors" or spawn_only == "swift_locksmith") return random(1, 2) == 1; // mixed doors and Swift Locksmith: either kind
 if (spawn_only != "all" and spawn_only != "free") return false; // a free run's either rolls like the real game, at its difficulty
 int level = scaling_level() < 0 ? 0 : scaling_level(); // difficulty.nvgt
 return random(1, 100) <= code_locked_percents[level];
@@ -508,7 +508,7 @@ return;
 }
 int first = random(lane_left, lane_right);
 spawn_item(type, x, countdown, first);
-if (item_lane_mode == "random" or random(1, 100) > item_pair_percent) return;
+if (mini_run or item_lane_mode == "random" or random(1, 100) > item_pair_percent) return; // a mini run's key comes alone (minirun.nvgt)
 int second = random(lane_left, lane_right - 1);
 if (second >= first) second += 1; // any lane but the first one's
 if (item_lane_mode == "multiple")

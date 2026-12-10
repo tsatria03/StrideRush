@@ -686,6 +686,7 @@ int quick_swerve_pair_percent = 20;
 int quick_swerve_pair_max = 90;
 int breakthrough_win_level = 20;
 int crash_course_win_level = 15;
+int swift_locksmith_win_level = 15;
 
 /* Sound and menu values, not game rules: every pool's falloff step and the pitch drop for what's behind you
 (decpool.nvgt), the share of belt_fade_ms the belt's falloff is tuned to, the inventory's pan from one end to the

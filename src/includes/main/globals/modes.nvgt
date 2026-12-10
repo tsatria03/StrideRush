@@ -373,6 +373,7 @@ mode_int(f, "sky_climber", "window_floor", sky_climber_window_floor, 100, 10000)
 mode_int(f, "sky_climber", "window_percent", sky_climber_window_percent, 0, 50);
 mode_int(f, "sky_climber", "win_level", sky_climber_win_level, 2, 1000);
 mode_int(f, "crash_course", "win_level", crash_course_win_level, 2, 1000);
+mode_int(f, "swift_locksmith", "win_level", swift_locksmith_win_level, 2, 1000);
 mode_int(f, "leak_patcher", "turns_every", leak_patcher_turns_every, 1, 100);
 mode_int(f, "leak_patcher", "win_level", leak_patcher_win_level, 2, 1000);
 mode_int(f, "quick_swerve", "pair_max", quick_swerve_pair_max, 0, 99);

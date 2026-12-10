@@ -25,3 +25,4 @@ EMPTY TODO PLACEHOLDER (dev, 2026-11-20: "Save that placeholder line in your mem
 Nothing is waiting here right now. New bugs, planned changes and anything still to be decided will be listed here as they come up.
 
 Remove it when a new unfinished item is added, and put it back whenever the section empties again.
+Restated (dev, 2026-12-09, after Claude renamed a game document in a code section): "the dock changes are supposed to be for section 3." In a multi-section build every docks change, renames of game documents included, waits for the docks section; code sections touch no docks.
