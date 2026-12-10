@@ -680,6 +680,10 @@ int sky_climber_window_floor = 600;
 // Leak Patcher: its win level, and one more wrench turn every turns_every levels.
 int leak_patcher_win_level = 15;
 int leak_patcher_turns_every = 2;
+// Quick Swerve: its win level, and its side-by-side pairs from mini_double_level, pair_percent rising mini_double_step a level to pair_max.
+int quick_swerve_win_level = 20;
+int quick_swerve_pair_percent = 20;
+int quick_swerve_pair_max = 90;
 int breakthrough_win_level = 20;
 int crash_course_win_level = 15;
 

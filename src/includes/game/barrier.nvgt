@@ -57,7 +57,7 @@ return;
 }
 int first = random(lane_left, lane_right);
 spawn_barrier(bx, theme, countdown, first);
-if (spawn_only == "barriers_random" or random(1, 100) > barrier_pair_percent) return;
+if (spawn_only == "barriers_random" or random(1, 100) > barrier_pair_chance()) return; // a Quick Swerve level's own share (minirun.nvgt)
 int second = random(lane_left, lane_right - 1);
 if (second >= first) second += 1; // any lane but the first one's
 string[] themes = get_pack_sound_folders(barrier_folder(current_env) + "*");
