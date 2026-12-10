@@ -1,6 +1,6 @@
 Game values.
 
-The numbers behind how every part of Stride Rush plays, from what you start with, the belt's speed and every obstacle's timing and damage to the items, the shop's prices, the powerups and the autopilot, are kept in modes.ini, packed with the game's other config files. To change them, decompile the config from the miscellaneous menu, as the readme explains, then edit modes.ini in the data/config/decompiled/game folder, at your own risk: they can make achievements, records, unlocks and gold far easier to get, or leave runs unplayable, and nothing stops a changed game from counting toward your progress.
+The numbers behind how every part of Stride Rush plays, from what you start with, the belt's speed and every obstacle's timing and damage to the items, the shop's prices, the powerups and the autopilot, are kept in modes.ini, packed with the game's other config files. To change them, decompile the config from manage game data in the data menu, as the readme explains, then edit modes.ini in the data/config/decompiled/game folder, at your own risk: they can make achievements, records, unlocks and gold far easier to get, or leave runs unplayable, and nothing stops a changed game from counting toward your progress.
 
 How the file works.
 

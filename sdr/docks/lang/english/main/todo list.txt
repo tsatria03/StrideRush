@@ -7,7 +7,7 @@
 **Finished. Split the minigames into one for each of the 15 obstacles that take your health, so fake doors and fake walls, spikes and missiles, and vehicles and aircraft each get a minigame of their own.
 **Finished. Add a mini run mode, with small games built around one kind of obstacle each, such as breaking fake doors and walls or climbing real walls, that pay gold coins for every level you reach.
 **Finished. Add a buffer tab to the settings menu, with one list to choose which speech buffers interrupt what's being said, and another to choose which ones are muted.
-**Finished. Add compiled data configs, packing the game's config files into one file that can be decompiled from a miscellaneous menu in the main menu, so they can only be edited on purpose.
+**Finished. Add compiled data configs, packing the game's config files into one file that can be decompiled from a data menu in the main menu, so they can only be edited on purpose.
 **Finished. Add a way to hide an achievement from the achievements menu until you unlock it, set for each one in the achievements file.
 **Finished. Make each bonus round fill the belt with one kind of item at random, either ammo packs, gold packs, life capsules, steel shields, health potions or hand teleporters, or sometimes all of them at once.
 **Finished. Make the pass sound rise in pitch in practice runs too, as you keep getting past obstacles.

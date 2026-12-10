@@ -1,4 +1,6 @@
 New in 4.8.
+Removed reset settings from the general tab of the settings menu, since delete settings in the data menu now does the same.
+Added manage user data to the data menu, where you can delete, export or import your save and your settings, each on its own, or open your user data folder.
 Made it so a helicopter now lowers its landing gear as its hover ends, and you hear it land when it touches down in another lane.
 Added takedown, a minigame where you jump to shoot down aircraft or dodge their landings, which start coming back to back from level 4, the second arriving as the first lands.
 Added road rage, a minigame where you shoot down or dodge vehicles chasing you across the lanes, which start coming back to back from level 4.
@@ -41,7 +43,7 @@ New in 4.4.
 Added a buffer tab to the settings menu, with buffer interrupts, to choose which speech buffers cut off what's being said, and buffer mutes, to choose which ones stay silent.
 Made it so the keyboard and joystick tabs of the settings menu only appear once the game's config is decompiled, since rebinding can only be saved to the loose files.
 Removed the option to write modes.ini again when it's missing, since a missing modes.ini now falls back to the packed copy.
-Added a miscellaneous menu to the main menu, where you can decompile the game's config files to edit them, or compile them back into one file, since the game now ships its config packed into one file.
+Added a data menu, first in the main menu, where manage game data lets you decompile the game's config files to edit them, or compile them back into one file, since the game now ships its config packed into one file.
 Made it so the option to enable joystick vibration is now in the general tab of the settings menu, right after the update check, instead of the joystick tab.
 Added a choice of menu navigation mode to the menu tab of the settings menu, so up and down, left and right, or both move through menus, on the keyboard or a controller, left and right by default.
 Added an option to the menu tab of the settings menu to turn home and end on or off in menus, on by default.
