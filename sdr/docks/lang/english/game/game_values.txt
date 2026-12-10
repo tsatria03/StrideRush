@@ -522,7 +522,7 @@ speedup_periods: two numbers, the milliseconds between speed-ups in a standard m
 unlock_level: the level a minigame must reach in a single game to open the next one, from 2 to 1,000.
 win_multiplier: how many times over a win pays everything the minigame earned, from 1 to 100.
 
-Razor's edge, blast radius, steel barrage, short circuit, wild stampede, bug hunt, brutal breakthrough, sky climber, crash course, swift locksmith, leak patcher, quick swerve, fierce gust and road rage.
+Razor's edge, blast radius, steel barrage, short circuit, wild stampede, bug hunt, brutal breakthrough, sky climber, crash course, swift locksmith, leak patcher, quick swerve, fierce gust, road rage and takedown.
 
 Each has its own section, holding its win_level: the level that wins it, from 2 to 1,000. Wild stampede's, in its stampede section, also holds:
 triple_level: the level its herds start bringing a third animal, from 1 to 1,000.

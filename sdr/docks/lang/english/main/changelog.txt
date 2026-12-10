@@ -1,4 +1,6 @@
 New in 4.8.
+Made it so a helicopter now lowers its landing gear as its hover ends, and you hear it land when it touches down in another lane.
+Added takedown, a minigame where you jump to shoot down aircraft or dodge their landings, which start coming back to back from level 4, the second arriving as the first lands.
 Added road rage, a minigame where you shoot down or dodge vehicles chasing you across the lanes, which start coming back to back from level 4.
 Made it so the Quick Swerve and Locksmith achievements are now called Sidestep and Open Sesame, and a hidden one has a new name too, so no achievement shares a name with a minigame.
 Added fierce gust, a minigame where you switch lanes to dodge winds, which change lanes faster with every level and start coming back to back from level 4.

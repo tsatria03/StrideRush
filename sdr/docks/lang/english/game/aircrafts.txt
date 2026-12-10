@@ -6,7 +6,7 @@ How an aircraft works.
 
 An aircraft starts in a random lane and moves one lane toward yours about every half second, both as it flies in and while it hovers. You hear it in its lane from the moment it appears, and its countdown, the same five cues as most obstacles with two notes at once, plays as it flies in.
 When it reaches you, it hovers over you for 4 seconds, moving with you. A second into its hover, it fires a quick burst of 5 shots down at its lane, then waits a second and a half before the next, so a hover brings two bursts. Each shot lands half a second after you hear it fire, in the lane it was fired at, and each one that lands while you're still in that lane takes 5 of your health.
-Once its hover is over, it stops shooting and comes down to land, which takes 3 seconds. You hear it land, then hear it moving on the ground, still following you a lane at a time, about every three quarters of a second. If it touches down in your lane, it takes 40 of your health. If it touches down in another lane, you've dodged it, and it's left behind as you run on.
+Once its hover is over, it stops shooting and comes down to land, which takes 3 seconds. You hear its landing gear come down, then hear it moving on the ground, still following you a lane at a time, about every three quarters of a second. If it touches down in your lane, it crashes onto you and takes 40 of your health. If it touches down in another lane, you hear it land there: you've dodged it, and it's left behind as you run on.
 Only one aircraft is ever with you at a time, and nothing else comes down the belt until it's gone.
 
 Getting past an aircraft.
@@ -18,7 +18,7 @@ On a slide or a trampoline flight, an aircraft and its shots pass you by, and yo
 
 Aircrafts in a run.
 
-Aircrafts join an endless run once the belt reaches 5 steps a second, in any environment that has them. They never come as part of a combination.
+Aircrafts join an endless run once the belt reaches 5 steps a second, in any environment that has them. They never come as part of a combination, though the takedown minigame brings them back to back.
 Destroying one counts toward aircrafts destroyed in your statistics, dodging its landing toward aircrafts dodged, a landing on you toward times landed on by aircrafts, and each shot that reaches you toward aircraft shots taken.
 
 Aircrafts in practice and free runs.

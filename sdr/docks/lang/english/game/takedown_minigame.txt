@@ -1,0 +1,16 @@
+Takedown minigame.
+
+Takedown is a minigame in mini runs where only aircraft come at you, and you shoot down or dodge as many of them as you can, with all ten of your weapons. It opens as you play road rage, the minigame before it, and it's the last minigame. The mini runs document explains what every minigame shares.
+
+How it plays.
+
+Each aircraft flies in down a lane toward yours, then hovers over you for 4 seconds, firing bursts of shots down at its lane. Then you hear its landing gear come down, and it comes down to land over 3 seconds, still following you a lane at a time along the ground, as the aircrafts document explains. Your weapons only reach it while you're in the air from your own jump and in its lane. If it touches down in your lane, it crashes onto you; if it touches down in another lane, you hear it land there, and you've dodged it.
+Each aircraft you shoot down or dodge counts toward your next level and pays its gold coins. At level 1, a crash takes 24 of your health and each shot 3, twice that in hardcore.
+
+Getting harder.
+
+Aircraft get tougher as the belt speeds up, as they do in an endless run, and each level makes them 10 percent tougher again and their crashes and shots 10 percent harder. For the first 3 levels they come one at a time; from level 4, some come back to back, the second arriving just as the first touches down, so you never have two over you at once: 10 percent of them at first, 5 percent more each level, up to 60 percent. Your guns never run out of reserve rounds.
+
+Winning.
+
+Reach level 15 to win, with "You've cleared the skies", followed by the gold coins you won in all.
