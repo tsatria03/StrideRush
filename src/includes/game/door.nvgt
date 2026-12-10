@@ -183,10 +183,11 @@ void play_pad(door@ d, const string&in clip)
 {
 doorpool.play_stationary_extended(get_pack_sound(door_pad_folder(d) + "*" + clip + "*"), false, 0, 0, 0, d.pitch, false);
 }
-// How long the keypad gives you, in ms: keypad_times by level (easy's with no level) times standard or hardcore's multiplier, or practice_keypad_time.
-int keypad_time()
+// How long the keypad gives you, in ms: keypad_times by level (easy's with no level) times standard or hardcore's multiplier, or practice_keypad_time; in Swift Locksmith, a time for each of the code's digits (minirun.nvgt).
+int keypad_time(int digits = 0)
 {
 if (practice_run) return practice_keypad_time;
+if (mini_run and mini_game == "swift_locksmith") return int(swift_locksmith_digit_ms() * max(1, digits) * survival_multiplier(keypad_time_multipliers));
 int level = scaling_level() < 0 ? 0 : scaling_level(); // difficulty.nvgt
 return int(keypad_times[level] * survival_multiplier(keypad_time_multipliers)); // hardcore.nvgt
 }
@@ -235,7 +236,7 @@ pause_timers(); // pause_menu.nvgt
 speak("Door code.", true);
 speak("Enter the door code.", false);
 string typed = "";
-int limit = keypad_time();
+int limit = keypad_time(d.code.length());
 timer clock;
 bool timed_out = false;
 int dial = 0;

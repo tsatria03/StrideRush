@@ -50,7 +50,8 @@ return;
 papers.insert_last(sp);
 }
 /* A new door code: digits by level, code_digits_min to code_digits_max (easy's with no level), plus hardcore's
-code_digits_extra, at most 6; practice_code_digits in practice. Any digit 0 to 9 in any place. */
+code_digits_extra, at most 6; practice_code_digits in practice; Swift Locksmith's own, up to swift_locksmith_digits_max
+(minirun.nvgt). Any digit 0 to 9 in any place. */
 string make_door_code()
 {
 int count = practice_code_digits;
@@ -59,7 +60,8 @@ if (!practice_run)
 int level = scaling_level() < 0 ? 0 : scaling_level(); // difficulty.nvgt
 count = random(code_digits_min[level], code_digits_max[level]) + code_digits_extra[hardcore_run ? 1 : 0];
 }
-if (count > 6) count = 6;
+if (mini_run and mini_game == "swift_locksmith") count = swift_locksmith_digits(); // growing every level (minirun.nvgt)
+else if (count > 6) count = 6;
 if (count < 1) count = 1;
 string code = "";
 for (int i = 0; i < count; i++) code += random(0, 9);

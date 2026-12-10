@@ -441,3 +441,15 @@ if (!mini_run or mini_game != "quick_swerve") return barrier_pair_percent;
 if (mini_level < mini_double_level) return 0;
 return min(quick_swerve_pair_max, quick_swerve_pair_percent + mini_double_step * (mini_level - mini_double_level));
 }
+/* Swift Locksmith's codes (paper.nvgt): easy's shortest, then one more digit every swift_locksmith_digits_every levels,
+plus hardcore's code_digits_extra, at most swift_locksmith_digits_max; and the keypad's time for each digit (door.nvgt),
+swift_locksmith_digit_time shrunk swift_locksmith_digit_percent a level, never under swift_locksmith_digit_floor. */
+int swift_locksmith_digits()
+{
+int count = code_digits_min[0] + (mini_level - 1) / max(1, swift_locksmith_digits_every) + code_digits_extra[hardcore_run ? 1 : 0];
+return max(1, min(swift_locksmith_digits_max, count));
+}
+double swift_locksmith_digit_ms()
+{
+return max(double(swift_locksmith_digit_floor), swift_locksmith_digit_time * pow(1 - swift_locksmith_digit_percent / 100.0, mini_level - 1));
+}

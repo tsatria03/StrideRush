@@ -45,6 +45,7 @@ The [[name]] links across these memories resolve to aidocks/general/<name>.md or
 ## NVGT / AngelScript gotchas
 - [Braceless if](general/project_angelscript_braceless_if.md) — a braceless branch holds one statement; a second orphans the else and breaks the compile
 - [Reserved words](general/project_angelscript_reserved_words.md) — never name a variable out, in, inout, shared, final, from; nor after a type such as sound, any or joystick
+- [AngelScript name clash](general/project_angelscript_name_clash.md) — a global variable and a global function can't share a name; name a computing function apart from its tuning value
 - [while(true) return](general/project_angelscript_while_true_return.md) — a non-void function returning only inside while(true) still needs a trailing return
 - [Block comment star-slash](general/project_angelscript_block_comment_star_slash.md) — an asterisk followed by a slash inside /* */ closes the comment early
 - [key_pressed one-shot](general/project_nvgt_key_pressed_oneshot.md) — read a key once per frame and branch inside

@@ -687,6 +687,12 @@ int quick_swerve_pair_max = 90;
 int breakthrough_win_level = 20;
 int crash_course_win_level = 15;
 int swift_locksmith_win_level = 15;
+// Swift Locksmith's codes, one more digit every digits_every levels up to digits_max, and the keypad's digit_time ms a digit, digit_percent shorter a level, never under digit_floor.
+int swift_locksmith_digits_every = 1;
+int swift_locksmith_digits_max = 12;
+int swift_locksmith_digit_time = 7500;
+int swift_locksmith_digit_percent = 5;
+int swift_locksmith_digit_floor = 1000;
 
 /* Sound and menu values, not game rules: every pool's falloff step and the pitch drop for what's behind you
 (decpool.nvgt), the share of belt_fade_ms the belt's falloff is tuned to, the inventory's pan from one end to the
