@@ -1,6 +1,6 @@
 ---
 name: project_leak_patcher_plan
-description: SETTLED (2026-12-09, 4.7's 7th entry): build Leak Patcher, the pipes minigame, last of those built in practice order (after Crash Course), with wrench turns past the level tables and no doubling; one go; Q&A log
+description: COMPLETE (2026-12-09, 4.7's 7th entry): build Leak Patcher, the pipes minigame, last of those built in practice order (after Crash Course), with wrench turns past the level tables and no doubling; one go; Q&A log
 metadata:
   type: project
 ---
@@ -25,3 +25,6 @@ Code: minirun.nvgt's lists gain leak_patcher last (spawn pipes, no weapons, no i
 
 Q1 (Claude): the description "Screw leaking pipes back in for as long as you can, as they take more turns of the wrench.", and the entry: "Added leak patcher, a minigame where you screw leaking pipes back in, which take more turns of the wrench every other level."
 A1 (dev): "that works." PLAN SETTLED (2026-12-09): one go, 4.7's 7th entry.
+
+BUILT in one go (2026-12-09): minirun.nvgt's lists gain leak_patcher last (pipes, no weapons, items or doubles), mini_win_level(), leak_patcher_turns(); pipe.nvgt's turn count uses it; tuning, modes.nvgt and modes.ini [leak_patcher] turns_every=2, win_level=15; the entry; new leak_patcher_minigame.txt; mini_runs.txt's list; game_values.txt.
+Test (pipes only, one at a time, no weapon, tightened by steady turns, a late grab bursting and a wrong or rushed turn slipping): PASSED. PLAN COMPLETE (4.7 at 7 of 10).
