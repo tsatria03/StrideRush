@@ -1,4 +1,6 @@
 New in 4.7.
+Made it so swift locksmith's codes grow a digit every level, up to 12, with the keypad giving you time for each digit.
+Added swift locksmith, a minigame where you unlock key locked and code locked real doors, picking up their keys and small papers on the way.
 Added quick swerve, a minigame where you switch lanes to dodge barriers, which start coming side by side from level 4.
 Added leak patcher, a minigame where you screw leaking pipes back in, which take more turns of the wrench every other level.
 Added sky climber, a minigame where you climb the ladders up real walls, which grow taller and give you less time on each rung with every level.
@@ -10,19 +12,19 @@ Added short circuit, a minigame where you switch off force fields, which start c
 New in 4.6.
 Added blast radius, a minigame where you jump over mines, which start coming in pairs from level 4.
 Added crash course, a minigame where you break fake doors, which start coming back to back from level 4.
-Made it so breakthrough now only brings fake walls, which start coming back to back from level 4.
+Made it so brutal breakthrough now only brings fake walls, which start coming back to back from level 4.
 Made it so steel barrage now only brings missiles, which start coming in pairs from level 4.
 Added razor's edge, a minigame where you jump over spikes, now the first one open.
 Made it so hardcore mini runs now speed up twice as often as standard ones, reaching full speed in under 4 minutes.
 Made it so the inventory keys now do nothing in minigames and practice runs that never give you anything to use, such as practicing hazards or floor breakers.
 Made it so a minigame now only gives you weapons when its obstacles can be hit with them, as practice runs do.
-Made it so each minigame now opens once you reach level 5 in the one before it, starting with steel barrage, which opens breakthrough.
+Made it so each minigame now opens once you reach level 5 in the one before it, starting with steel barrage, which opens brutal breakthrough.
 Added steel barrage, a minigame where you jump over spikes and crouch under missiles, which start coming together from level 4.
 New in 4.5.
 Added shift plus L in mini runs to hear your level and obstacles cleared, which you can rebind, while Y now tells you the gold the game has earned.
 Added hardcore to mini runs, where obstacles hit twice as hard, are twice as tough, give no warning notes and pay twice the gold.
 Made it so free run now opens a little later, after mini runs, while anyone who already has it keeps it.
-Added mini runs, a mode before free run with small games on classic or rhythmic steps that pay gold coins for every level you reach and double them all if you win, each keeping its own records, starting with breakthrough, where you break as many fake doors and walls as you can.
+Added mini runs, a mode before free run with small games on classic or rhythmic steps that pay gold coins for every level you reach and double them all if you win, each keeping its own records, starting with brutal breakthrough, where you break as many fake doors and walls as you can.
 Fixed a bug where pressing control A or control U again in a checkable list kept saying every item was selected or unselected, even when nothing changed.
 Added sounds for ticking and unticking every check box and list item, including a whole list at once.
 Added alt plus shift plus M to choose whether the current buffer interrupts, which you can rebind like the other buffer keys.

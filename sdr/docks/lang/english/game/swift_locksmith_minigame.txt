@@ -1,0 +1,16 @@
+Swift locksmith minigame.
+
+Swift locksmith is a minigame in mini runs where only real doors come at you, key locked and code locked, half and half at random, and you unlock as many of them as you can. It opens as you play crash course, the minigame before it. The mini runs document explains what every minigame shares.
+
+How it plays.
+
+Each door's key or small paper comes first, alone on the belt. Pick it up with a hand to put it in your inventory. For a key locked door, use the key from your inventory once the door is close, then open the door with a hand, as the key locked doors document explains. For a code locked door, use the small paper once the door is close to open the keypad, then type the code, as the code locked doors document explains. Swift locksmith is the one minigame where your inventory keys work. You have no weapons, since a real door can't be broken.
+Each door you get through counts toward your next level and pays its gold coins. At level 1, crashing into a locked door takes 42 of your health, twice that in hardcore.
+
+Getting harder.
+
+Codes start at 2 digits and grow one longer every level, up to 12, with one more in hardcore. The keypad gives you time for each digit: 7 and a half seconds a digit at level 1, 5 percent less every level, never less than 1 second a digit, three quarters of that in hardcore, and twice that once you turn a controller's dial. Each level also makes a crash hurt 10 percent more, and brings the doors a little closer together. Doors always come one at a time.
+
+Winning.
+
+Reach level 15 to win, with "You've unlocked them all", followed by the gold coins you won in all.

@@ -5,7 +5,7 @@ Mini runs are small games, each built around one kind of obstacle. Each minigame
 Starting one.
 
 Mini run, in play game after timed run, opens later as you play, and the run that opens it tells you so as it ends, with "Mode unlocked: Mini run is now available to play." Choosing it asks which minigame you'd like to play, then how you'd like to step, classic steps or rhythmic steps, as described under rhythmic steps, then standard or hardcore, as described below. Until hardcore opens in endless runs, the survival menu is skipped, with standard, unless the menu tab of the settings menu shows locked items. Escape steps back one menu at a time.
-The first minigame is open from the start, and each one after it opens as you play the one before it, then stays open. Until then, the minigame menu leaves it out, unless the menu tab of the settings menu shows locked items: then it reads what opens it, and choosing it tells you the same. The run that opens one tells you so as it ends, such as "Minigame unlocked: Breakthrough is now available to play."
+The first minigame is open from the start, and each one after it opens as you play the one before it, then stays open. Until then, the minigame menu leaves it out, unless the menu tab of the settings menu shows locked items: then it reads what opens it, and choosing it tells you the same. The run that opens one tells you so as it ends, such as "Minigame unlocked: Brutal Breakthrough is now available to play."
 
 The minigames.
 
@@ -16,16 +16,17 @@ Steel barrage: crouch under missiles for as long as you can, as the steel barrag
 Short circuit: switch off force fields for as long as you can, as the short circuit minigame document explains.
 Wild stampede: scare off animals for as long as you can, as the wild stampede minigame document explains.
 Bug hunt: swat insects for as long as you can, as the bug hunt minigame document explains.
-Breakthrough: break as many fake walls as you can, as the breakthrough minigame document explains.
+Brutal breakthrough: break as many fake walls as you can, as the brutal breakthrough minigame document explains.
 Sky climber: climb real walls by their ladders for as long as you can, as the sky climber minigame document explains.
 Crash course: break as many fake doors as you can, as the crash course minigame document explains.
+Swift locksmith: unlock real doors with their keys and codes for as long as you can, as the swift locksmith minigame document explains.
 Leak patcher: screw leaking pipes back in for as long as you can, as the leak patcher minigame document explains.
 Quick swerve: switch lanes to dodge barriers for as long as you can, as the quick swerve minigame document explains.
 
 How a mini run plays.
 
 Every minigame starts like an easy endless run: at 2 steps a second, with easy's damage and toughness, and easy's room between obstacles. The belt speeds up a little every 10 seconds, all the way up to 20 steps a second in 7 and a half minutes, and only that minigame's obstacles come.
-You have 1,000 health, no shield and one life, and your inventory starts empty. Nothing turns up on the belt to pick up, so in a minigame that brings no items the inventory keys do nothing, there's no player shop, and what you've bought for your character in endless runs, such as attack or defence, doesn't count here. As in practice runs, you only have weapons in a minigame whose obstacles they can hit, such as bug hunt, breakthrough and crash course: then you have all ten, with the fist drawn, and your guns never run out of reserve rounds, though you still reload. In any other minigame, no weapon is drawn and the weapon keys do nothing.
+You have 1,000 health, no shield and one life, and your inventory starts empty. Nothing turns up on the belt to pick up, except swift locksmith's keys and small papers, so in any other minigame the inventory keys do nothing, there's no player shop, and what you've bought for your character in endless runs, such as attack or defence, doesn't count here. As in practice runs, you only have weapons in a minigame whose obstacles they can hit, such as bug hunt, brutal breakthrough and crash course: then you have all ten, with the fist drawn, and your guns never run out of reserve rounds, though you still reload. In any other minigame, no weapon is drawn and the weapon keys do nothing.
 
 Levels.
 

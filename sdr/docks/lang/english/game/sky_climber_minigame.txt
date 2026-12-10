@@ -1,6 +1,6 @@
 Sky climber minigame.
 
-Sky climber is a minigame in mini runs where only real walls come at you, and you climb as many of them as you can by their ladders. It opens as you play breakthrough, the minigame before it. The mini runs document explains what every minigame shares.
+Sky climber is a minigame in mini runs where only real walls come at you, and you climb as many of them as you can by their ladders. It opens as you play brutal breakthrough, the minigame before it. The mini runs document explains what every minigame shares.
 
 How it plays.
 

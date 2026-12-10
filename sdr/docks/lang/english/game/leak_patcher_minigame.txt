@@ -1,6 +1,6 @@
 Leak patcher minigame.
 
-Leak patcher is a minigame in mini runs where only leaking pipes come at you, and you screw as many of them back in as you can. It opens as you play crash course, the minigame before it. The mini runs document explains what every minigame shares.
+Leak patcher is a minigame in mini runs where only leaking pipes come at you, and you screw as many of them back in as you can. It opens as you play swift locksmith, the minigame before it. The mini runs document explains what every minigame shares.
 
 How it plays.
 

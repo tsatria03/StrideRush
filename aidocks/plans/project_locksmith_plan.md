@@ -1,6 +1,6 @@
 ---
 name: project_locksmith_plan
-description: SETTLED (2026-12-09, 4.7's 9th and 10th entries, 3 sections): build Swift Locksmith (was Doorway Dash), the real doors minigame, between Crash Course and Leak Patcher, with keys and papers on the belt, codes up to 12 digits and a keypad timed per digit; Q&A log
+description: COMPLETE (2026-12-09, 4.7's 9th and 10th entries, 3 sections): build Swift Locksmith (was Doorway Dash), the real doors minigame, between Crash Course and Leak Patcher, with keys and papers on the belt, codes up to 12 digits and a keypad timed per digit; Q&A log
 metadata:
   type: project
 ---
@@ -44,3 +44,5 @@ The dev: "the dock changes are supposed to be for section 3." The game document 
 Section 2 BUILT (2026-12-09): minirun.nvgt swift_locksmith_digits() (easy's 2 plus one a level, hardcore's extra, at most 12) and swift_locksmith_digit_time() (7.5 seconds shrinking 5 percent a level, never under 1); paper.nvgt's make_door_code() uses the first in Swift Locksmith (other runs still at most 6); door.nvgt's keypad_time(digits) gives Swift Locksmith the digit time times the code's length times hardcore's keypad multiplier, enter_door_code() passing the length; the dial still multiplies it. tuning, modes.nvgt and modes.ini [swift_locksmith] digit_floor=1000, digit_percent=5, digit_time=7500, digits_every=1, digits_max=12. Code only.
 First launch failed: swift_locksmith_digit_time was both the tuning value and the function; the function is now swift_locksmith_digit_ms() (saved as [[project_angelscript_name_clash]]).
 Test (2-digit codes with about 15 seconds at level 1, 3 digits with about 21 at level 2): PASSED. SECTION 2 COMPLETE (2026-12-09).
+
+Section 3 BUILT (2026-12-09): the two entries on top of "New in 4.7." (4.7 FULL, 10 of 10); Breakthrough's entries reworded to brutal breakthrough (two in 4.6, one in 4.5; none public, checked against the GitHub releases); breakthrough_minigame.txt renamed brutal_breakthrough_minigame.txt with its name; new swift_locksmith_minigame.txt; mini_runs.txt (the list, the unlock example, weapons, items only in swift locksmith); sky_climber_minigame.txt and leak_patcher_minigame.txt (opens from brutal breakthrough, swift locksmith); game_values.txt (names, swift locksmith's five values). PLAN COMPLETE. The version history's 4.7 section waits for the dev's commit of these entries.
