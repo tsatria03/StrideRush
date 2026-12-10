@@ -14,7 +14,7 @@ Crouching as it reaches you braces you, so you stay in your lane, though you sti
 
 Winds in a run.
 
-Winds join an endless run once the belt reaches 5 steps a second, in any environment that has them. They never come as part of a combination.
+Winds join an endless run once the belt reaches 5 steps a second, in any environment that has them. They never come as part of a combination, though the fierce gust minigame brings them back to back.
 
 Winds in practice and free runs.
 

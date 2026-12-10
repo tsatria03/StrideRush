@@ -1,0 +1,16 @@
+Fierce gust minigame.
+
+Fierce gust is a minigame in mini runs where only winds come at you, and you dodge as many of them as you can. It opens as you play quick swerve, the minigame before it. The mini runs document explains what every minigame shares.
+
+How it plays.
+
+Each wind chases you across the lanes, moving one lane toward yours at a steady beat, and the way past it is to wait for its last move, then switch lanes so it can't follow, as the winds document explains. Its countdown only plays while it's in your lane. You have no weapons in fierce gust, since winds can't be hit.
+Each wind you dodge counts toward your next level and pays its gold coins. At level 1, a wind that reaches you takes 3 of your health, twice that in hardcore, and shoves you one lane, unless you're crouching as it arrives, which braces you in your lane though you still take the hit.
+
+Getting harder.
+
+At level 1, a wind moves a lane about every three quarters of a second; each level it moves 5 percent sooner, but never more often than every 0.4 seconds, so its last move comes later and you have less time to get away. For the first 3 levels, winds come one at a time. From level 4, some come back to back, a second wind half a second behind the first: 10 percent of them at first, 5 percent more each level, up to 60 percent. A shove from the first can put you in the second one's path, so bracing against the first is often the safer choice. Each level also makes them hit 10 percent harder, and brings them a little closer together.
+
+Winning.
+
+Reach level 30 to win, with "You've weathered the storm", followed by the gold coins you won in all.
