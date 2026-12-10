@@ -1,13 +1,13 @@
 ---
 name: project_data_menu_plan
-description: SETTLED (2026-12-09, 4.8's 6th and 7th entries, 4.4's entry reworded, 2 sections): the miscellaneous menu renamed the data menu, first in the main menu before the documentation menu, gaining export save, import save, delete save and open data folder after compile and decompile; Q&A log
+description: COMPLETE (2026-12-09, 4.8's 6th and 7th entries, 4.4's entry reworded, 2 sections): the miscellaneous menu renamed the data menu, first in the main menu before the documentation menu, gaining export save, import save, delete save and open data folder after compile and decompile; Q&A log
 metadata:
   type: project
 ---
 
 # Data menu plan
 
-Status: SECTION 2 BUILT (2026-12-09), waiting for the dev's check.
+Status: COMPLETE (2026-12-09), 4.8 at 7 of 10.
 
 How it came up (dev, 2026-12-09, after Takedown): "I wanted to add some more buttons to the general tabs of the settings menu, but I'm not sure what to add. Have any suggestions? Here's an example. A way to import/export/delete your game save." This brings back suggestion 21, progress backup and restore, declined 2026-12-02 ([[project_suggestions]]), at the dev's own wish. Claude offered: export, import and delete save; open the data folder; export and import settings; moving compile and decompile into General. The dev: "Note that the clear buttons only modifies your achievements and stats, and coins. It never actually deletes your save data." Checked: clear_all_progress() (achievements_menu.nvgt) clears session and lifetime statistics, earned achievements and gold, and keeps the unlocks, shop purchases and upgrades and opened minigames, so delete save (a full new game) doesn't overlap it. The dev then weighed a Data tab, then: "One other option is to put menu items in my new misc menu since the local data buttons are there." Claude agreed (one place for file actions, misc_confirm() and result dialogs already there, main menu only, no settings form control limit). The dev: "If that's the case, then renaming the menu is what we should think about, like data menu for example. THat ould go before the docks menu."
 
@@ -62,3 +62,4 @@ TEST (dev): open user data folder said "Unable to open your user data folder." e
 The dev asked for a 500 ms wait before a restart: restart_game() had none (it said "restarting", faded the music, already faded from the user data menu, and closed at once, cutting the word off). Added wait(500) after the fade, for every restart (main menu, imports, deletes), as the updater pauses between its steps.
 Section 1 tests: 1 open user data folder (after the WINDIR fix); 2 the menus, intros and order, Reset settings gone; 3 export save and settings, folders made, the replace question on a second export; 4 import settings and the restart; 5 delete save to a new game, import save back; 6 delete settings to the defaults, bindings kept, import settings back. All PASSED. SECTION 1 COMPLETE.
 SECTION 2 BUILT (2026-12-09): the 4.4 entry reworded and 4.8's 6th and 7th entries; the readme: the main menu line names the data menu and its two submenus, the config paragraph says data menu then manage game data, a new "Your user data." section (game data versus user data, what user data holds, every manage user data item), the General line now lists the language, the update check and joystick vibration with delete settings in place of Reset settings, and vibration left the Game paragraph (moved to General earlier in 4.8, the readme hadn't followed); game_values.txt and the todo list's finished line name the data menu.
+Section 2 committed by the dev (43b82fa). PLAN COMPLETE (4.8 at 7 of 10). Follow-on: [[project_data_menu_setting_plan]].

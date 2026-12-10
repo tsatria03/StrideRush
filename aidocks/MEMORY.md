@@ -107,7 +107,8 @@ The [[name]] links across these memories resolve to aidocks/general/<name>.md or
 - [Presets need a driving need](general/feedback_presets_need_driving_need.md) — no presets or type abstractions without a real pain point
 
 ## Plans
-- [Data menu plan](plans/project_data_menu_plan.md) — SETTLED (2026-12-09, 4.8's 6th and 7th entries, 2 sections): the miscellaneous menu renamed the data menu, first in the main menu, with manage game data and manage user data (delete, export and import save and settings, open user data folder), Reset settings removed; Q&A log
+- [Data menu setting plan](plans/project_data_menu_setting_plan.md) — SETTLED (2026-12-09, 4.8's 8th entry, one go): Shown menu items, a Menu tab checkable list in place of the four show checkboxes, adding the data menu (hidden by default), documentation menu, restart game and test speakers; Q&A log
+- [Data menu plan](plans/project_data_menu_plan.md) — COMPLETE (2026-12-09, 4.8's 6th and 7th entries, 2 sections): the miscellaneous menu renamed the data menu, first in the main menu, with manage game data and manage user data (delete, export and import save and settings, open user data folder), Reset settings removed; Q&A log
 - [Takedown plan](plans/project_takedown_plan.md) — COMPLETE (2026-12-09, 4.8's 4th and 5th entries, with the helicopter's gear and land sounds): the aircraft minigame, 15th and last, back to back from level 4 with the second arriving as the first lands; Q&A log
 - [Road Rage plan](plans/project_road_rage_plan.md) — COMPLETE (2026-12-09, 4.8's 3rd entry): the vehicles minigame, 14th after Fierce Gust, back to back from level 4, nothing new in the code; Q&A log
 - [Name clash plan](plans/project_name_clash_plan.md) — COMPLETE (2026-12-09, 4.8's 2nd entry): the achievements Quick Swerve, Locksmith and Blast Radius, which share names with minigames, renamed Sidestep, Open Sesame and Chain Reaction; Q&A log
