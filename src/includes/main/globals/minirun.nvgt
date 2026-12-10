@@ -356,16 +356,29 @@ writegame();
 string[] mini_record_lines()
 {
 string[] lines;
-for (uint s = 0; s < mini_played.length(); s++)
+for (uint s = 0; s < mini_played.length(); s++) add_mini_slot_lines(lines, s, mini_game_names[s / 4].lower() + " " + mini_way_names[s % 4]);
+return lines;
+}
+/* One game's records, its four ways, for the lifetime statistics' Minigames tab (stats_menu.nvgt): the same lines
+without the game's name, since you chose it to get here ("classic standard games played, 4"). */
+string[] mini_game_record_lines(uint game)
 {
-string label = mini_game_names[s / 4].lower() + " " + mini_way_names[s % 4];
+string[] lines;
+for (uint w = 0; w < 4; w++)
+{
+uint s = game * 4 + w;
+if (s < mini_played.length()) add_mini_slot_lines(lines, s, mini_way_names[w]);
+}
+return lines;
+}
+// One way's five record lines, each label starting with label.
+void add_mini_slot_lines(string[]@ lines, uint s, const string&in label)
+{
 lines.insert_last(stat_line(label + " games played", thousands_text(mini_played[s])));
 lines.insert_last(stat_line(label + " games won", thousands_text(mini_wins[s])));
 lines.insert_last(stat_line(label + " best level", "" + mini_best_level[s]));
 lines.insert_last(stat_line(label + " most obstacles cleared", thousands_text(mini_best_cleared[s])));
 lines.insert_last(stat_line(label + " most gold coins", thousands_text(mini_best_gold[s])));
-}
-return lines;
 }
 // A mini run's results, so far (live) or at its end, for the pause menu and the question after it.
 string[] mini_result_lines(bool live = false)

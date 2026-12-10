@@ -7,7 +7,7 @@ void view_session_results()
 if (mini_run) show_stat_lines("Session results menu. You can see the results from your current minigame so far.", mini_result_lines(true)); // minirun.nvgt
 else if (rhythmic_steps) show_stat_lines("Session results menu. You can see the results from your current rhythmic run so far.", current_result_lines(true));
 else if (timed_run) show_stat_lines("Session results menu. You can see the results from your current timed run so far.", current_result_lines(true));
-else show_stat_lines("Session results menu. You can see the stats from your current run so far.", current_result_lines(true));
+else show_session_tabs("Session results menu. You can see the stats from your current run so far.", true); // in tabs (stats_menu.nvgt)
 }
 // A run whose results the pause menu can show: a classic endless run counting its stats, or a timed or rhythmic run on a level.
 bool run_has_results()
@@ -38,7 +38,7 @@ bool mini_results = mini_run and show_death_results;
 if (mini_results) show_stat_lines(mini_end_line() + " Here are your results for this minigame.", mini_result_lines());
 // The Game tab's "Show session results after dying" brings the results up by themselves first.
 bool results_shown = endless and show_death_results;
-if (results_shown) show_stat_lines("You have died. Here are your current results for this session.", session_stat_lines());
+if (results_shown) show_session_tabs("You have died. Here are your current results for this session.", false);
 // A timed run's own results, under the same setting: how it ended, its clock, the level's best.
 bool timed_results = timed_run and !rhythmic_steps and show_death_results;
 if (timed_results) show_stat_lines(timed_end_line() + " Here are your results for this timed run.", timed_result_lines());

@@ -19,12 +19,12 @@ m.add_item("back", "back");
 int mres = m.run(focus, false, focus >= 0);
 if (mres < 0 or m.selected_item_id == "back") return;
 focus = mres;
-if (m.selected_item_id == "achievements") show_stat_lines("Achievement statistics menu. You can see your progress on every achievement.", achievement_stat_lines());
+if (m.selected_item_id == "achievements") show_stat_tabs("Achievement statistics menu. You can see your progress on every achievement.", @build_achievement_tabs);
 else if (m.selected_item_id == "clear") clear_stats_menu();
 else if (m.selected_item_id == "copy") copy_all_stats();
 else if (m.selected_item_id == "export") export_all_stats();
-else if (m.selected_item_id == "session") show_stat_lines("Session statistics menu. You can see the stats from your last endless run.", session_stat_lines());
-else show_stat_lines("Lifetime statistics menu. You can see your total stats across all of your endless runs, then your timed run records.", lifetime_stat_lines());
+else if (m.selected_item_id == "session") show_session_tabs("Session statistics menu. You can see the stats from your last endless run.", false);
+else show_stat_tabs("Lifetime statistics menu. You can see your total stats across all of your runs, a tab for each kind.", @build_lifetime_tabs);
 }
 }
 /* The pause menu's session statuses: what the status keys say, and your lane, as "label, value" lines like the
@@ -73,6 +73,117 @@ if (mres < 0 or m.selected_item_id == "back") return;
 focus = mres;
 }
 }
+/* A tabbed stat menu, as the player shop's (shop_menu.nvgt): build adds the tabs and their lines (written out in each
+builder, so the language template finds the names); a line with an id opens its own list (open_stat_item()), any other
+keeps you on it. Coming back from one, or from enter on a line, it reopens on the same tab and line, with no intro.
+Escape steps back silently, as every nested menu does; no back items, as in the shop. live goes to the session builder. */
+funcdef void stat_tabs_builder(bool live);
+void show_stat_tabs(const string&in intro, stat_tabs_builder@ build, bool live = false)
+{
+int saved_tab = 0;
+int saved_pos = -1;
+bool first = true;
+while (true)
+{
+setupmenu();
+m.intro_text = first ? intro : "";
+m.tab_caption = "Category";
+build(live);
+if (saved_tab > 0) m.set_active_tab_silent(saved_tab);
+int mres = first ? m.run(-1, true, false) : m.run(saved_pos, false, saved_pos >= 0);
+first = false;
+if (mres < 0) return;
+saved_tab = m.selected_tab;
+if (saved_tab < 0) saved_tab = 0;
+saved_pos = mres;
+if (m.selected_item_id != "") open_stat_item(m.selected_item_id);
+}
+}
+// Session statistics in tabs, or the one line saying there's no session yet. live: the run so far (results_menu.nvgt).
+void show_session_tabs(const string&in intro, bool live)
+{
+if (!has_session) show_stat_lines(intro, session_stat_lines(live));
+else show_stat_tabs(intro, @build_session_tabs, live);
+}
+// Adds each line of a list to a tab.
+void add_tab_lines(int tab, string[]@ lines)
+{
+for (uint i = 0; i < lines.length(); i++) m.add_item_to_tab(tab, lines[i]);
+}
+/* Achievement statistics: general (how many are complete and incomplete, hidden ones counted), then complete and
+incomplete, each holding the session and lifetime groups with their counts; enter opens a group's list. */
+void build_achievement_tabs(bool live)
+{
+int total = int(achievements.length());
+int done = earned_count("");
+int general = m.add_tab("general");
+m.add_item_to_tab(general, stat_line("complete achievements", done + " of " + total));
+m.add_item_to_tab(general, stat_line("incomplete achievements", (total - done) + " of " + total));
+int complete = m.add_tab("complete");
+m.add_item_to_tab(complete, stat_line("session achievements", earned_count("session") + " of " + group_count("session")), "ach_session_complete");
+m.add_item_to_tab(complete, stat_line("lifetime achievements", earned_count("lifetime") + " of " + group_count("lifetime")), "ach_lifetime_complete");
+int incomplete = m.add_tab("incomplete");
+m.add_item_to_tab(incomplete, stat_line("session achievements", (group_count("session") - earned_count("session")) + " of " + group_count("session")), "ach_session_incomplete");
+m.add_item_to_tab(incomplete, stat_line("lifetime achievements", (group_count("lifetime") - earned_count("lifetime")) + " of " + group_count("lifetime")), "ach_lifetime_incomplete");
+}
+// Session statistics: general (the run, its running and its best distance), then items and obstacles.
+void build_session_tabs(bool live)
+{
+dictionary@ stats = @session_stats;
+if (live) @stats = live_session_stats();
+int general = m.add_tab("general");
+add_tab_lines(general, session_general_lines(live));
+string[] items;
+add_item_and_weapon_lines(items, stats, false);
+add_tab_lines(m.add_tab("items"), items);
+string[] obstacles;
+add_obstacle_lines(obstacles, stats, false);
+add_tab_lines(m.add_tab("obstacles"), obstacles);
+}
+/* Lifetime statistics: general first, then the rest in alphabetical order; minigames lists the games, enter opening
+one's records. */
+void build_lifetime_tabs(bool live)
+{
+add_tab_lines(m.add_tab("general"), lifetime_general_lines());
+string[] deaths;
+add_death_lines(deaths, lifetime_stats);
+add_tab_lines(m.add_tab("deaths"), deaths);
+add_tab_lines(m.add_tab("hardcore"), hardcore_record_lines());
+string[] items;
+add_item_and_weapon_lines(items, lifetime_stats, true);
+add_tab_lines(m.add_tab("items"), items);
+int minigames = m.add_tab("minigames");
+for (uint g = 0; g < mini_game_names.length(); g++) m.add_item_to_tab(minigames, mini_game_names[g], "mini_" + g);
+string[] obstacles;
+add_obstacle_lines(obstacles, lifetime_stats, true);
+add_tab_lines(m.add_tab("obstacles"), obstacles);
+add_tab_lines(m.add_tab("rhythmic steps"), rhythm_record_lines());
+add_tab_lines(m.add_tab("timed runs"), timed_record_lines());
+}
+// Enter on a tab line that opens a list: one minigame's records, or one group's complete or incomplete achievements.
+void open_stat_item(const string&in id)
+{
+if (id.find("mini_") == 0)
+{
+int g = parse_int(id.substr(5));
+show_stat_lines(mini_game_names[g] + " records menu. You can see your records in this minigame, each way you can play it.", mini_game_record_lines(g)); // its name first, as you chose it
+return;
+}
+string[] lines;
+if (id == "ach_session_complete") lines = achievement_group_lines("session", true);
+else if (id == "ach_lifetime_complete") lines = achievement_group_lines("lifetime", true);
+else if (id == "ach_session_incomplete") lines = achievement_group_lines("session", false);
+else lines = achievement_group_lines("lifetime", false);
+if (lines.length() == 0)
+{
+dlgmessage_return("There are no achievements here yet."); // a dialog, as the documentation menu says it has none
+return;
+}
+if (id == "ach_session_complete") show_stat_lines("Complete session achievements menu.", lines);
+else if (id == "ach_lifetime_complete") show_stat_lines("Complete lifetime achievements menu.", lines);
+else if (id == "ach_session_incomplete") show_stat_lines("Incomplete session achievements menu. You can see your progress on each.", lines);
+else show_stat_lines("Incomplete lifetime achievements menu. You can see your progress on each.", lines);
+}
 /* The stat lines: each is a short label, a comma, then the value, all lowercase like the other menus. Lifetime labels
 start with "total", except top speed and the last played date and time; session labels drop it. Copy and export reuse them. */
 string stat_line(const string&in label, const string&in value)
@@ -90,17 +201,33 @@ return lines;
 }
 dictionary@ stats = @session_stats;
 if (live) @stats = live_session_stats();
+string[] head = session_general_lines(live, false);
+for (uint i = 0; i < head.length(); i++) lines.insert_last(head[i]);
+add_obstacle_and_hit_lines(lines, stats, false);
+add_session_best_line(lines, live); // last, as before the tabs
+return lines;
+}
+/* The session's general lines: the difficulty, survival and death outcome, then the running lines, then (with_best,
+the General tab's) the best distance. */
+string[] session_general_lines(bool live, bool with_best = true)
+{
+string[] lines;
+dictionary@ stats = @session_stats;
+if (live) @stats = live_session_stats();
 lines.insert_last(stat_line("difficulty", last_run_difficulty));
 if (last_run_survival != "") lines.insert_last(stat_line("survival", last_run_survival)); // a session from before hardcore runs has none
 // Right after the difficulty, so a death's results say what ended the run first.
 if (!live) lines.insert_last(stat_line("death outcome", end_cause_text(session_end_cause)));
 add_running_lines(lines, stats, false);
-add_obstacle_and_hit_lines(lines, stats, false);
-// Last, the level's best distance, marked when this run set it; not mid-run, before the run has ended.
+if (with_best) add_session_best_line(lines, live);
+return lines;
+}
+// The level's best distance, marked when this run set it; not mid-run, before the run has ended.
+void add_session_best_line(string[]@ lines, bool live)
+{
 int level = difficulty_names.find(last_run_difficulty);
 if (!live and level >= 0 and last_run_survival == "hardcore") lines.insert_last(stat_line("hardcore best distance", rhythm_steps_text(hardcore_best[level], true) + (hardcore_session_new_best ? ", a new record" : ""))); // hardcore.nvgt
 else if (!live and level >= 0) lines.insert_last(stat_line("best distance", rhythm_steps_text(classic_best[level], true) + (session_new_best ? ", a new record" : "")));
-return lines;
 }
 /* A copy of the session so far, with the three stats end_run_stats() only measures at the end filled in live, as
 achievements read them. A copy, so the real session is never touched mid-run. */
@@ -116,17 +243,7 @@ return stats;
 // Every endless run added up, starting with when the last one ended.
 string[] lifetime_stat_lines()
 {
-string[] lines;
-lines.insert_last(stat_line("last played date", last_played_date == "" ? "never" : last_played_date));
-lines.insert_last(stat_line("last played time", last_played_time == "" ? "never" : last_played_time));
-lines.insert_last(stat_line("total runs played", thousands_text(stat_value(lifetime_stats, "runs_played"))));
-for (uint i = 0; i < difficulty_names.length(); i++)
-{
-lines.insert_last(stat_line("total " + difficulty_names[i] + " runs", thousands_text(stat_value(lifetime_stats, "runs_" + difficulty_names[i]))));
-}
-// Then each level's best distance (stats.nvgt's classic_best).
-for (uint i = 0; i < difficulty_names.length(); i++) lines.insert_last(stat_line(difficulty_names[i] + " best distance", rhythm_steps_text(classic_best[i], true)));
-add_running_lines(lines, lifetime_stats, true);
+string[] lines = lifetime_general_lines();
 add_obstacle_and_hit_lines(lines, lifetime_stats, true);
 // Then the timed run records, level by level (timerun.nvgt).
 string[] timed = timed_record_lines();
@@ -140,6 +257,22 @@ for (uint i = 0; i < hardcore.length(); i++) lines.insert_last(hardcore[i]);
 // Then the mini run records (minirun.nvgt).
 string[] mini = mini_record_lines();
 for (uint i = 0; i < mini.length(); i++) lines.insert_last(mini[i]);
+return lines;
+}
+// The lifetime's general lines, its General tab: when you last played, runs played, each level's best distance, then running.
+string[] lifetime_general_lines()
+{
+string[] lines;
+lines.insert_last(stat_line("last played date", last_played_date == "" ? "never" : last_played_date));
+lines.insert_last(stat_line("last played time", last_played_time == "" ? "never" : last_played_time));
+lines.insert_last(stat_line("total runs played", thousands_text(stat_value(lifetime_stats, "runs_played"))));
+for (uint i = 0; i < difficulty_names.length(); i++)
+{
+lines.insert_last(stat_line("total " + difficulty_names[i] + " runs", thousands_text(stat_value(lifetime_stats, "runs_" + difficulty_names[i]))));
+}
+// Then each level's best distance (stats.nvgt's classic_best).
+for (uint i = 0; i < difficulty_names.length(); i++) lines.insert_last(stat_line(difficulty_names[i] + " best distance", rhythm_steps_text(classic_best[i], true)));
+add_running_lines(lines, lifetime_stats, true);
 return lines;
 }
 // A count stat's line: "total " first in the lifetime, then the label and the count.
@@ -156,9 +289,17 @@ lines.insert_last(stat_line(total + "time ran", time_phrase(stat_value(stats, "t
 lines.insert_last(stat_line("top speed", tenths_text(stat_value(stats, "top_speed")) + " steps a second"));
 add_count_line(lines, stats, lifetime, "lanes changed", "lane_changes");
 }
-/* The Obstacles and Hits lines, for either menu: what you got past, then damage and lives, then how often each kind of
-obstacle caught you, every kind even at 0, like every other stat. */
+/* The whole text's obstacle part, for copy and export and the lists without tabs: the obstacle lines, then in the
+lifetime the deaths by cause, then the items and weapons. */
 void add_obstacle_and_hit_lines(string[]@ lines, dictionary@ stats, bool lifetime)
+{
+add_obstacle_lines(lines, stats, lifetime);
+if (lifetime) add_death_lines(lines, stats);
+add_item_and_weapon_lines(lines, stats, lifetime);
+}
+/* The Obstacles tab, for either menu: what you got past, then damage and lives, then how often each kind of obstacle
+caught you, every kind even at 0, like every other stat, then the shots and wrench slips. */
+void add_obstacle_lines(string[]@ lines, dictionary@ stats, bool lifetime)
 {
 add_count_line(lines, stats, lifetime, "hazards jumped", "hazards_jumped");
 add_count_line(lines, stats, lifetime, "spikes jumped", "spikes_jumped");
@@ -190,11 +331,9 @@ for (uint i = 0; i < kinds.length(); i++)
 {
 add_count_line(lines, stats, lifetime, label[i], "caught_" + kinds[i]);
 }
-if (lifetime) add_death_lines(lines, stats);
 add_count_line(lines, stats, lifetime, "vehicle shots taken", "vehicle_shots_taken"); // each shot that reached you
 add_count_line(lines, stats, lifetime, "aircraft shots taken", "aircraft_shots_taken");
 add_count_line(lines, stats, lifetime, "wrench slips", "wrench_slips"); // each spray from a slipped wrench
-add_item_and_weapon_lines(lines, stats, lifetime);
 }
 /* The Items and Weapons lines: each inventory item picked up, broken (run onto, landed on or hit) and used, then
 powerups, then swings, shots and reloads. */

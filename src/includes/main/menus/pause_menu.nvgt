@@ -134,7 +134,7 @@ if (live) view_session_results();
 else if (mini_run) show_stat_lines("Here are your results for this minigame.", mini_result_lines()); // minirun.nvgt
 else if (rhythmic_steps) show_stat_lines("Here are your results for this rhythmic run.", rhythm_result_lines());
 else if (timed_run) show_stat_lines("Here are your results for this timed run.", timed_result_lines());
-else show_stat_lines("Session statistics menu. You can see the stats from the run you just played.", session_stat_lines());
+else show_session_tabs("Session statistics menu. You can see the stats from the run you just played.", false); // in tabs (stats_menu.nvgt)
 }
 /* The results menu, like the statistics menu: session statistics, copy and export (each unless the Menu tab hides it),
 then back, reopening on the item chosen; back or escape steps back to the menu it came from silently. */

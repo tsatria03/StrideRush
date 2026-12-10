@@ -114,6 +114,14 @@ if (achievement_earned(a))
 lines.insert_last(a.name.lower() + ", complete");
 continue;
 }
+lines.insert_last(achievement_progress_line(a));
+}
+}
+return lines;
+}
+// An incomplete achievement's line, with your progress: "side stepper, incomplete, 120 of 500 lane changes".
+string achievement_progress_line(achievement@ a)
+{
 int64 value = 0;
 if (a.scope == "session") best_runs.get(a.stat, value);
 else if (a.scope == "timed") value = timed_stat_value(a.stat); // timerun.nvgt
@@ -122,8 +130,26 @@ else if (rhythm_scope(a)) value = rhythm_stat_value(a.stat);
 else value = stat_value(lifetime_stats, a.stat);
 string amount = stat_amount_text(a.stat, value) + " of " + stat_threshold_text(a) + stat_unit(a.stat, a.threshold);
 if (a.scope == "session" or a.stat == "rhythm_run_steps") amount = "best record, " + amount; // your best single run
-lines.insert_last(a.name.lower() + ", incomplete, " + amount);
+return a.name.lower() + ", incomplete, " + amount;
 }
+// How many achievements a group holds, hidden ones too.
+int group_count(const string&in scope)
+{
+int count = 0;
+for (uint i = 0; i < achievements.length(); i++) if (achievement_in_group(achievements[i], scope)) count += 1;
+return count;
+}
+/* One group's complete or incomplete achievements, for the achievement statistics tabs (stats_menu.nvgt): the complete
+ones by name alone, the tab saying they're complete; the incomplete ones with your progress; hidden ones left out until
+earned. */
+string[] achievement_group_lines(const string&in scope, bool complete)
+{
+string[] lines;
+for (uint i = 0; i < achievements.length(); i++)
+{
+achievement@ a = achievements[i];
+if (!achievement_in_group(a, scope) or achievement_secret(a) or achievement_earned(a) != complete) continue;
+lines.insert_last(complete ? a.name.lower() : achievement_progress_line(a));
 }
 return lines;
 }
