@@ -1,13 +1,13 @@
 ---
 name: project_stats_tabs_plan
-description: SETTLED (2026-12-09, 4.8's 9th and 10th entries, 2 sections): achievement, session and lifetime statistics split into form_menu tabs, as the free run console and player shop are, the todo list's last open item; Q&A log
+description: COMPLETE (2026-12-10, 4.8's 9th and 10th entries, 2 sections): achievement, session and lifetime statistics split into form_menu tabs, as the free run console and player shop are, the todo list's last open item; Q&A log
 metadata:
   type: project
 ---
 
 # Statistics tabs plan
 
-Status: SECTION 2 BUILT (2026-12-10), waiting for the dev's check; 4.8 at 10 of 10. The todo list's one open item: "Split the statistics into sections or menu tabs, so long lists, such as the records for every minigame, are easier to find."
+Status: COMPLETE (2026-12-10), 4.8 full at 10 of 10. The todo list's one open item: "Split the statistics into sections or menu tabs, so long lists, such as the records for every minigame, are easier to find."
 
 The dev asked whether it fits 4.8's last two entries; Claude: yes, 1 or 2. The dev: "I remember we had the exact same problem with the free run console as you can recall, but now that's fixed with tabs." The settled rule ([[project_shop_tabs_plan]], [[project_free_console_tabs_plan]]): form_menu tabs (m.add_tab(), m.add_item_to_tab()) for menus you choose from or read through, the form's own tab panel for windows you change.
 
@@ -47,3 +47,4 @@ The dev: "Please make these dlgs, not menu items. There are no achievements here
 The dev: each minigame's records menu had the same intro. Now it names the game: "<Game> records menu. You can see your records in this minigame, each way you can play it."
 Section 1 tests (2026-12-10): 1 the statistics menu's tabs, the achievement groups and the empty-group dialog, each minigame's records with its name; 2 session tabs in the pause menu's results and after a death, copy still one text. Both PASSED. SECTION 1 COMPLETE.
 SECTION 2 BUILT (2026-12-10): the 9th and 10th entries (4.8 full at 10); statistics.txt describes the tabs (session's three, lifetime's eight, the records sections naming their tabs, the minigames tab's games); achievements.txt describes the three achievement tabs and the empty-list dialog; the todo list's last open item moved to finished, the open section back to its placeholder line ([[feedback_docks_later]]).
+Section 2 committed by the dev (1651947). PLAN COMPLETE; 4.8 FULL.
