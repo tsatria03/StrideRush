@@ -1,0 +1,16 @@
+Leak patcher minigame.
+
+Leak patcher is a minigame in mini runs where only leaking pipes come at you, and you screw as many of them back in as you can. It opens as you play crash course, the minigame before it. The mini runs document explains what every minigame shares.
+
+How it plays.
+
+Each pipe leaks across the whole belt. Grab the wrench with a hand during its countdown, then turn it a quarter at a time in the right direction at a steady pace until the pipe is tight, as the pipes document explains; in hardcore you turn it the other way. You have no weapons in leak patcher, since there's nothing to break.
+Each pipe you fix counts toward your next level and pays its gold coins. At level 1, a pipe that bursts takes 30 of your health and a wrench that slips 15, twice that in hardcore.
+
+Getting harder.
+
+Pipes start needing 1 or 2 full turns of the wrench, and need one more every other level, with no limit. Each level also makes a burst or a slip hurt 10 percent more, and brings the pipes a little closer together. Pipes always come one at a time.
+
+Winning.
+
+Reach level 15 to win, with "You've stopped the flood", followed by the gold coins you won in all.

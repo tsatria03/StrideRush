@@ -19,6 +19,7 @@ Bug hunt: swat insects for as long as you can, as the bug hunt minigame document
 Breakthrough: break as many fake walls as you can, as the breakthrough minigame document explains.
 Sky climber: climb real walls by their ladders for as long as you can, as the sky climber minigame document explains.
 Crash course: break as many fake doors as you can, as the crash course minigame document explains.
+Leak patcher: screw leaking pipes back in for as long as you can, as the leak patcher minigame document explains.
 
 How a mini run plays.
 
