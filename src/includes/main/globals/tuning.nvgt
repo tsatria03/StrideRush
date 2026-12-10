@@ -684,6 +684,10 @@ int leak_patcher_turns_every = 2;
 int quick_swerve_win_level = 20;
 int quick_swerve_pair_percent = 20;
 int quick_swerve_pair_max = 90;
+// Fierce Gust: its win level, and the wind's lane move, beat_percent quicker a level, never under beat_floor ms.
+int fierce_gust_win_level = 30;
+int fierce_gust_beat_percent = 5;
+int fierce_gust_beat_floor = 400;
 int breakthrough_win_level = 20;
 int crash_course_win_level = 15;
 int swift_locksmith_win_level = 15;

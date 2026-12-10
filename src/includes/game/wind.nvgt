@@ -1,7 +1,7 @@
 /* Winds: a gust that chases you across the lanes and shoves you sideways. Each is timed to a meeting tile, meet_x, like
 a projectile, and closes in wind_speed_factor times as fast as a still obstacle, so it reaches meet_x on the same step
 you do. It appears in a random lane, its loop placed in its
-lane like a barrier's (place_lane_sound()), and every wind_beat_time (on runtimer, so pausing freezes it) it moves one
+lane like a barrier's (place_lane_sound()), and every wind_beat_ms() (wind_beat_time, quicker in Fierce Gust, minirun.nvgt; on runtimer, so pausing freezes it) it moves one
 lane toward the lane you're in, remembering which way it went. Its countdown (the layered traps/winds/countdown set)
 plays only on steps when it's in your lane, so the cues start when it catches you and stop when you lose it.
 On meet_x: in another lane, it passes you, a clean dodge (winds_dodged). In your lane, its hit and wind_damage (scaled
@@ -36,7 +36,7 @@ w.env = current_env;
 w.pair = placing_pair;
 w.lane = random(lane_left, lane_right);
 practice_hint("winds", w.lane, mx); // practice_hints.nvgt, a practice run only
-w.next_beat = runtimer.elapsed + wind_beat_time;
+w.next_beat = runtimer.elapsed + wind_beat_ms();
 w.countdown_start = mx - countdown;
 w.loopslot = windpool.play_2d(get_pack_sound(trap_folder(current_env, "winds") + theme + "/*loop*"), 0, me.x, 0, wind_x(w), true);
 place_wind_sound(w);
@@ -66,7 +66,7 @@ if (@winds[i] == null) continue;
 wind@ w = winds[i];
 if (!w.spent and runtimer.elapsed >= w.next_beat)
 {
-w.next_beat += wind_beat_time;
+w.next_beat += wind_beat_ms();
 if (w.lane != current_lane)
 {
 w.drift_dir = current_lane > w.lane ? 1 : -1;
