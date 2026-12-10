@@ -109,3 +109,66 @@ merge_old_actions(joystick_ini_path);
 controls.load_joystick_file(joystick_ini_path);
 }
 }
+
+/* User data: the player's own files in APPDATA_DIR, kept apart from the game folder so updates never touch them. A backup
+mirrors their layout under backups/: the save is saves/game.srf, the settings preffs/settings.srf, with preffs/debug.srf
+too in a source build (the debug options). Lang, stats and logs are the player's own files and exports, never backed up,
+restored or deleted here. Paths below are relative to APPDATA_DIR. */
+const string user_backup_dir = "backups/";
+// The files the save or the settings cover.
+string[] user_data_files(bool settings)
+{
+string[] files;
+if (!settings)
+{
+files.insert_last("saves/game.srf");
+return files;
+}
+files.insert_last("preffs/settings.srf");
+if (!SCRIPT_COMPILED) files.insert_last("preffs/debug.srf");
+return files;
+}
+// Whether any of the files is there, in user data or in its backups.
+bool user_files_exist(const string[]&in files, bool in_backup)
+{
+for (uint i = 0; i < files.length(); i++)
+{
+if (file_exists(APPDATA_DIR + (in_backup ? user_backup_dir : "") + files[i])) return true;
+}
+return false;
+}
+// Makes each missing folder on the way to a file, one level at a time, such as backups, then backups/saves.
+void make_user_folders(const string&in file_path)
+{
+string[]@ parts = file_path.split("/");
+string dir = APPDATA_DIR;
+for (uint i = 0; i + 1 < parts.length(); i++)
+{
+dir += (i == 0 ? "" : "/") + parts[i];
+if (!directory_exists(dir)) directory_create(dir);
+}
+}
+// Copies each of the files there is from user data into its backups, or back; returns how many.
+int copy_user_files(const string[]&in files, bool to_backup)
+{
+int copied = 0;
+for (uint i = 0; i < files.length(); i++)
+{
+string from_path = (to_backup ? "" : user_backup_dir) + files[i];
+string to_path = (to_backup ? user_backup_dir : "") + files[i];
+if (!file_exists(APPDATA_DIR + from_path)) continue;
+make_user_folders(to_path);
+if (file_copy(APPDATA_DIR + from_path, APPDATA_DIR + to_path, true)) copied++;
+}
+return copied;
+}
+// Deletes each of the files there is from user data (never its backups); returns how many.
+int delete_user_files(const string[]&in files)
+{
+int deleted = 0;
+for (uint i = 0; i < files.length(); i++)
+{
+if (file_exists(APPDATA_DIR + files[i]) and file_delete(APPDATA_DIR + files[i])) deleted++;
+}
+return deleted;
+}

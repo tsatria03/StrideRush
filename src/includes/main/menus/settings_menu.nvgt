@@ -52,11 +52,11 @@ if (!ingame) { setform.add_list_item(tabs, "Window"); tab_window = tab_count++; 
 if (tab_shown < 0) tab_shown = ingame ? tab_game : tab_general;
 int language_list = -1;
 string[] language_choices = {"fallback"};
-int mute_audio_box = -1, vibration_box = -1, joy_rebind_btn = -1, joy_view_btn = -1, reset_btn = -1, view_btn = -1, rebind_btn = -1, fade_box = -1, hrtf_box = -1, device_btn = -1, loop_box = -1, menu_vol_slider = -1, master_vol_slider = -1, updates_box = -1, behind_box = -1;
+int mute_audio_box = -1, vibration_box = -1, joy_rebind_btn = -1, joy_view_btn = -1, view_btn = -1, rebind_btn = -1, fade_box = -1, hrtf_box = -1, device_btn = -1, loop_box = -1, menu_vol_slider = -1, master_vol_slider = -1, updates_box = -1, behind_box = -1;
 if (!ingame)
 {
 /* The General tab: the language first (fallback, then every language found), then the startup update check and
-joystick vibration, then reset; checkboxes always come before buttons in a tab. */
+joystick vibration; checkboxes always come before buttons in a tab. Every setting back to its default is the data menu's delete settings (menu.nvgt). */
 string[] found_languages = language_names();
 for (uint i = 0; i < found_languages.length(); i++) language_choices.insert_last(found_languages[i]);
 language_list = setform.create_list("Language");
@@ -69,8 +69,6 @@ setform.assign_to_tab(updates_box, tabs, tab_general);
 // Joystick vibration, after the update check: kept apart from the Joystick tab's bindings.
 vibration_box = setform.create_checkbox("Enable joystick vibration", new_vibration);
 setform.assign_to_tab(vibration_box, tabs, tab_general);
-reset_btn = setform.create_button("&Reset settings");
-setform.assign_to_tab(reset_btn, tabs, tab_general);
 }
 /* The Buffer tab, from the main menu only: buffer interrupts, then buffer mutes, checkable lists (space checks or unchecks).
 A checked interrupt cuts off current speech with that buffer's messages (speak_buffer(), speech.nvgt); a checked mute
@@ -370,59 +368,6 @@ writepreffs();
 dlgmessage_return("Settings saved."); // a dialog you dismiss, like Preview voice
 return;
 }
-if (reset_btn != -1 && setform.is_pressed(reset_btn))
-{
-if (confirm_reset_settings())
-{
-reset_settings();
-for (uint k = 0; k < buffer_at.length(); k++)
-{
-new_interrupts[k] = buffers[buffer_at[k]].interrupt;
-new_mutes[k] = buffers[buffer_at[k]].muted;
-}
-new_ask = ask_quit_on_escape;
-new_pause_unfocused = pause_unfocused;
-new_wrap = menuwrap;
-new_letter = first_letter;
-new_home_end = home_and_end;
-new_nav_keys = menu_nav_keys_position();
-new_position = speak_menu_position;
-new_scroll = side_scrolling;
-new_fade = fademode == 1;
-new_mute_audio = mute_audio_unfocused;
-new_mute_speech = mute_speech_unfocused;
-new_behind = behind_pitch;
-new_collect = item_collect_speech;
-new_gives = item_give_sounds;
-new_pass_sounds = obstacle_pass_sounds;
-new_hrtf = hrtf;
-new_loop = loop_previews;
-new_variants = variant_descriptions;
-new_clear = show_clear_options;
-new_copy = show_copy_options;
-new_export = show_export_options;
-new_locked = show_locked_items;
-new_learn = show_learn_sounds;
-new_updates = auto_check_updates;
-new_death_results = show_death_results;
-new_practice_retry = show_practice_retry;
-new_demo_options = show_demo_options;
-new_vibration = joystick_vibration;
-new_gender = character_gender;
-new_code_fmt = code_format;
-new_health_fmt = health_format;
-new_shield_fmt = shield_format;
-new_language = language;
-new_amb_vol = ambience_volume;
-new_char_vol = character_volume;
-new_mus_vol = music_volume;
-new_heart_vol = heartbeat_volume;
-new_step_vol = footstep_volume;
-new_menu_vol = menumusvolume;
-new_master_vol = master_volume;
-}
-break;
-}
 if (joy_view_btn != -1 && setform.is_pressed(joy_view_btn))
 {
 view_joystick_bindings();
@@ -461,82 +406,6 @@ break;
 }
 }
 }
-}
-// Yes then No; anything but Yes says "canceled".
-bool confirm_reset_settings()
-{
-setupmenu();
-m.intro_text = "Are you sure you want to reset all settings to their defaults?";
-m.add_item("Yes", "yes");
-m.add_item("No", "no");
-int mres = m.run();
-if (mres >= 0 and m.selected_item_id == "yes") return true;
-speak("canceled");
-return false;
-}
-/* Puts every setting back to its default and saves, then restarts the game, so every default, the sound device and HRTF included, starts fresh. Key bindings are left alone: they live in keyboard.ini,
-not settings.srf. Reset is only offered from the main menu, so no run is ever cut off. */
-void reset_settings()
-{
-menumusvolume = menu_music_start_volume;
-music_volume = music_start_volume;
-ambience_volume = ambience_start_volume;
-heartbeat_volume = 0;
-footstep_volume = 0;
-character_volume = 0;
-master_volume = 0;
-sound_master_volume = master_volume;
-menuwrap = true;
-first_letter = true;
-home_and_end = true;
-up_and_down = false; // left and right only by default
-left_and_right = true;
-side_scrolling = false;
-speak_menu_position = false;
-fademode = 1;
-mute_audio_unfocused = false;
-mute_speech_unfocused = false;
-ask_quit_on_escape = true;
-pause_unfocused = true;
-show_death_results = false;
-show_practice_retry = true;
-show_demo_options = true;
-joystick_vibration = true;
-character_gender = 0;
-code_format = 0;
-health_format = 0;
-shield_format = 0;
-language = "fallback";
-load_language(language);
-behind_pitch = true;
-apply_behind_pitch();
-item_collect_speech = true;
-item_give_sounds = true;
-obstacle_pass_sounds = true;
-hrtf = true;
-sound_global_hrtf = hrtf;
-loop_previews = false;
-variant_descriptions = true;
-show_clear_options = false;
-show_copy_options = false;
-show_export_options = false;
-show_locked_items = false; // off by default
-show_learn_sounds = true; // on by default
-auto_check_updates = true; // on by default
-for (uint i = 0; i < buffers.length(); i++)
-{
-buffers[i].muted = false; // every buffer unmuted and waiting its turn, saved below
-buffers[i].interrupt = false;
-}
-use_sr = true;
-tts.set_rate(0);
-tts.set_pitch(0);
-tts.set_volume(100);
-soundcard = "Default";
-sound_output_device = 1;
-writepreffs();
-dlgmessage_return("Settings reset.");
-restart_game(); // "restarting", then a fresh copy of the game; if that fails, its alert shows and the settings stay open
 }
 /* The device chooser: every output device but the first entry, which isn't a real device. The choice takes
 effect and is saved at once; escape steps back to the settings silently (a nested menu). */
