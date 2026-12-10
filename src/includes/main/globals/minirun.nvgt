@@ -7,22 +7,22 @@ bool mini_run = false;
 string mini_game = ""; // the game's id, such as "breakthrough"
 /* Every game built, in menu order, which is practice's order by each game's first obstacle and the order they open in:
 its id (and modes.ini section), its name, and its description. */
-const string[] mini_game_ids = {"razors_edge", "blast_radius", "steel_barrage", "short_circuit", "stampede", "bug_hunt", "breakthrough", "sky_climber", "crash_course"};
-const string[] mini_game_names = {"Razor's Edge", "Blast Radius", "Steel Barrage", "Short Circuit", "Stampede", "Bug Hunt", "Breakthrough", "Sky Climber", "Crash Course"};
-const string[] mini_game_descriptions = {"Jump over swinging spikes for as long as you can, as they hit harder and start coming in pairs.", "Jump over mines for as long as you can, as they hit harder and start coming in pairs.", "Crouch under missiles for as long as you can, as they hit harder and start coming in pairs.", "Switch off force fields for as long as you can, as they hit harder and start coming back to back.", "Scare off animals for as long as you can, as they hit harder and start coming in herds.", "Swat insects for as long as you can, as they get tougher and give you less time before they sting.", "Break as many fake walls as you can, as they get tougher and start coming back to back.", "Climb real walls by their ladders for as long as you can, as the ladders grow taller and give you less time on each rung.", "Break as many fake doors as you can, as they get tougher and start coming back to back."};
-const string[] mini_game_spawns = {"spikes", "mines", "projectiles", "force_fields", "animals", "insects", "walls", "ladders", "fake_doors"}; // what each game's belt brings, one obstacle each (set_spawn_only(), spawner.nvgt)
-const string[] mini_game_win_lines = {"You've cleared every blade", "You've made it across the minefield", "You've survived the onslaught", "You've powered down every field", "You've scattered the herd", "You've swatted the last one", "You've shattered them all", "You've reached the top", "You've battered your way through"}; // each game's win, before ", winning <total> in all."
+const string[] mini_game_ids = {"razors_edge", "blast_radius", "steel_barrage", "short_circuit", "stampede", "bug_hunt", "breakthrough", "sky_climber", "crash_course", "leak_patcher"};
+const string[] mini_game_names = {"Razor's Edge", "Blast Radius", "Steel Barrage", "Short Circuit", "Stampede", "Bug Hunt", "Breakthrough", "Sky Climber", "Crash Course", "Leak Patcher"};
+const string[] mini_game_descriptions = {"Jump over swinging spikes for as long as you can, as they hit harder and start coming in pairs.", "Jump over mines for as long as you can, as they hit harder and start coming in pairs.", "Crouch under missiles for as long as you can, as they hit harder and start coming in pairs.", "Switch off force fields for as long as you can, as they hit harder and start coming back to back.", "Scare off animals for as long as you can, as they hit harder and start coming in herds.", "Swat insects for as long as you can, as they get tougher and give you less time before they sting.", "Break as many fake walls as you can, as they get tougher and start coming back to back.", "Climb real walls by their ladders for as long as you can, as the ladders grow taller and give you less time on each rung.", "Break as many fake doors as you can, as they get tougher and start coming back to back.", "Screw leaking pipes back in for as long as you can, as they take more turns of the wrench."};
+const string[] mini_game_spawns = {"spikes", "mines", "projectiles", "force_fields", "animals", "insects", "walls", "ladders", "fake_doors", "pipes"}; // what each game's belt brings, one obstacle each (set_spawn_only(), spawner.nvgt)
+const string[] mini_game_win_lines = {"You've cleared every blade", "You've made it across the minefield", "You've survived the onslaught", "You've powered down every field", "You've scattered the herd", "You've swatted the last one", "You've shattered them all", "You've reached the top", "You've battered your way through", "You've stopped the flood"}; // each game's win, before ", winning <total> in all."
 // Whether each game keeps its weapons, as practice does for what weapons can hit; the rest draw none (practice_weapons_off(), practice.nvgt).
-const bool[] mini_game_weapons = {false, false, false, false, false, true, true, false, true};
+const bool[] mini_game_weapons = {false, false, false, false, false, true, true, false, true, false};
 bool mini_game_armed()
 {
 int i = mini_game_ids.find(mini_game);
 return i >= 0 and mini_game_weapons[i];
 }
 // Whether each game puts items on the belt to use from the inventory; the rest leave the inventory keys off (inventory_off(), inventory.nvgt).
-const bool[] mini_game_has_items = {false, false, false, false, false, false, false, false, false};
-// Whether each game's obstacles come doubled up from mini_double_level; a ladder's real wall leaves no room for a second.
-const bool[] mini_game_doubles = {true, true, true, true, true, true, true, false, true};
+const bool[] mini_game_has_items = {false, false, false, false, false, false, false, false, false, false};
+// Whether each game's obstacles come doubled up from mini_double_level; a ladder's real wall, or a pipe's hold, leaves no room for a second.
+const bool[] mini_game_doubles = {true, true, true, true, true, true, true, false, true, false};
 bool mini_game_items()
 {
 int i = mini_game_ids.find(mini_game);
@@ -250,6 +250,7 @@ if (mini_game == "bug_hunt") return bug_hunt_win_level;
 if (mini_game == "breakthrough") return breakthrough_win_level;
 if (mini_game == "sky_climber") return sky_climber_win_level;
 if (mini_game == "crash_course") return crash_course_win_level;
+if (mini_game == "leak_patcher") return leak_patcher_win_level;
 return 1000;
 }
 /* Reaching the win level: the game's total so far is paid again mini_win_multiplier minus one times, the run goes quiet,
@@ -424,4 +425,9 @@ return random(ladder_rungs_min[0], ladder_rungs_max[0]) + mini_level - 1;
 double sky_climber_rung_time()
 {
 return max(double(sky_climber_window_floor), ladder_rung_max_times[0] * pow(1 - sky_climber_window_percent / 100.0, mini_level - 1));
+}
+// Leak Patcher's pipes (pipe.nvgt): easy's wrench turns plus one at both ends every leak_patcher_turns_every levels.
+int leak_patcher_turns()
+{
+return random(wrench_turns_min[0], wrench_turns_max[0]) + (mini_level - 1) / max(1, leak_patcher_turns_every);
 }

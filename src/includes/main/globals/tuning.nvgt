@@ -677,6 +677,9 @@ int bug_hunt_hover_floor = 400;
 int sky_climber_win_level = 10;
 int sky_climber_window_percent = 5;
 int sky_climber_window_floor = 600;
+// Leak Patcher: its win level, and one more wrench turn every turns_every levels.
+int leak_patcher_win_level = 15;
+int leak_patcher_turns_every = 2;
 int breakthrough_win_level = 20;
 int crash_course_win_level = 15;
 

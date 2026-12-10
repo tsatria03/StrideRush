@@ -66,7 +66,7 @@ pp.x = x;
 pp.theme = theme;
 pp.env = current_env;
 int level = scaling_level() < 0 ? 0 : scaling_level(); // easy's turns with no level (difficulty.nvgt)
-pp.presses = random(wrench_turns_min[level], wrench_turns_max[level]) * 4; // whole turns only
+pp.presses = (mini_run and mini_game == "leak_patcher" ? leak_patcher_turns() : random(wrench_turns_min[level], wrench_turns_max[level])) * 4; // whole turns only; more every other Leak Patcher level (minirun.nvgt)
 pp.countdown_start = x - countdown;
 practice_hint("pipes", -1, x); // practice_hints.nvgt, a practice run only
 pipepool.play_2d(get_pack_sound(pipe_folder(pp) + "*spawn*"), 0, me.x, 0, x, false);
