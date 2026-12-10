@@ -107,6 +107,7 @@ The [[name]] links across these memories resolve to aidocks/general/<name>.md or
 - [Presets need a driving need](general/feedback_presets_need_driving_need.md) — no presets or type abstractions without a real pain point
 
 ## Plans
+- [Road Rage plan](plans/project_road_rage_plan.md) — SETTLED (2026-12-09, 4.8's 3rd entry): the vehicles minigame, 14th after Fierce Gust, back to back from level 4, nothing new in the code; Q&A log
 - [Name clash plan](plans/project_name_clash_plan.md) — COMPLETE (2026-12-09, 4.8's 2nd entry): the achievements Quick Swerve, Locksmith and Blast Radius, which share names with minigames, renamed Sidestep, Open Sesame and Chain Reaction; Q&A log
 - [Fierce Gust plan](plans/project_fierce_gust_plan.md) — COMPLETE (2026-12-09, 4.8's 1st entry): the winds minigame, 13th after Quick Swerve, quickening lane moves, back to back from level 4; Q&A log
 - [Two-at-once plan](plans/project_two_at_once_plan.md) — DROPPED (2026-12-09, built, tested, reverted): side by side chasers, replaced by the shared back to back doubling, so 4.8 is 3 entries; Q&A log
