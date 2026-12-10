@@ -29,7 +29,7 @@ The [[name]] links across these memories resolve to aidocks/general/<name>.md or
 
 - [Plan status from plan file](general/feedback_plan_status_from_plan_file.md) — report a plan's status from its own file, never its index line here, which can go stale; update the description, Status line and index line together (2026-12-07)
 
-- [Forum release post](general/reference_forum_release_post.md) — the dev's audiogames.net post for 4.0 to 4.2, word for word, the model for release posts: the three kinds of post (major, multi-version, single minor), the varying greetings from the topic history, how the 10 items are picked, the dev's wording fixes
+- [Forum release post](general/reference_forum_release_post.md) — the dev's audiogames.net posts for 4.0 to 4.2 (major) and 4.3 to 4.8 (multi-version), word for word, the models for release posts: the three kinds of post (major, multi-version, single minor), the varying greetings from the topic history, how the 10 items are picked, the dev's wording fixes
 
 ## Reference repos (read only)
 - [SimpleFighter reference](general/reference_simplefighter_readonly.md) — games/SimpleFighter is object/entity reference material; strictly read only, never modify
