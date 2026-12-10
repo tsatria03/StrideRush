@@ -1,13 +1,13 @@
 ---
 name: project_data_menu_setting_plan
-description: SETTLED (2026-12-09, 4.8's 8th entry, one go): a Menu tab checkable list, Shown menu items, alphabetical, in place of the four show checkboxes, adding the data menu (hidden by default), documentation menu, restart game and test speakers; Q&A log
+description: COMPLETE (2026-12-09, 4.8's 8th entry, one go): a Menu tab checkable list, Hidden menu items, alphabetical, in place of the four show checkboxes, adding the data menu (hidden by default), documentation menu, restart game and test speakers; Q&A log
 metadata:
   type: project
 ---
 
 # Data menu setting plan (Shown menu items)
 
-Status: SETTLED (2026-12-09), waiting for the dev's commit before building. Follows [[project_data_menu_plan]].
+Status: COMPLETE (2026-12-09), 4.8 at 8 of 10. Follows [[project_data_menu_plan]].
 
 The dev (2026-12-09): "I have one mor setting. Showing/hidding the data menu. I'm guessing it would go in the menu tab? I want it off by default. off=hidden."
 
@@ -24,3 +24,10 @@ A3 (dev): "It's good." PLAN SETTLED (2026-12-09).
 
 Code: settings_menu.nvgt's Menu tab: the clear, copy, export and learn sounds checkboxes become one checkable list, "Shown menu items" (create_list(..., true), as the Buffer tab's), its eight items alphabetical, read back into new_clear, new_copy, new_export and new_learn plus four new settings, show_data_menu (false), show_docs_menu, show_restart and show_test_speakers (true), saved and read in savefuncts.nvgt like the others, their defaults the code's so delete settings brings them back; the list from the main menu and from F2 alike, as the four checkboxes were. menu.nvgt's main menu leaves out the data menu, documentation menu, restart game and test speakers while they're hidden; the settings menu is never hidden. The language template refreshed.
 Docks: the entry; the readme: the main menu's option count (now as many as are shown), the data menu line, the config paragraph and the user data section saying to show the data menu first, and the Menu tab's paragraph describing the list in place of the four show options.
+BUILT in one go (2026-12-09): dec.nvgt's show_data_menu (false), show_docs_menu, show_restart and show_test_speakers (true), read and saved in savefuncts.nvgt; settings_menu.nvgt's Menu tab: the clear, copy, export and learn sounds checkboxes replaced by the checkable list "Shown menu items" (8 items, alphabetical, read back by index), then show locked items; main menu only, as the four checkboxes were (the plan's "from F2 alike" was wrong: they were never in F2); menu.nvgt's main menu leaves out the four hidden items. Docks: the entry; the readme's main menu count, data menu line, config paragraph, user data section and Menu tab paragraph; learning_sounds.txt names the list. Language files refreshed (9 added, 4 removed).
+The dev: "Please put this list after the menu nav list. Recall that lists always come first." Moved: the Menu tab is the navigation mode list, Shown menu items, then the checkboxes, show locked items last; the readme's Menu paragraphs follow that order.
+ORDER (dev, 2026-12-09, replacing A2's alphabetical order): "I decided the list should be this." clear options, copy options, export options, data menu, documentation menu, learn sounds, test speakers, restart game. Not alphabetical; new items go where the dev says.
+DEFAULTS (dev, 2026-12-09): "These should be on by default. data menu, documenataion menu, learn sounds, test speakers, restart game." show_data_menu is now true like the rest; only clear, copy and export start hidden. The entry drops "with the data menu hidden by default"; the readme no longer says to show the data menu first.
+DEFAULTS CORRECTED (dev): "Oh sorry. the data menu will be hidden, but the dock/learn sounds/test/restart items will be shown. clear/copy/export will be hidden too". Back to the settled defaults: data menu, clear, copy and export hidden; documentation menu, learn sounds, test speakers and restart game shown. The entry and readme restored to match.
+RENAME (dev, 2026-12-09): "This should be renamed to hidden menu items, not, Shown menu items. It can go before menu navigation." The list is HIDDEN MENU ITEMS, checked meaning hidden (the show_ settings keep their meaning; the list shows and reads each one's opposite), first in the Menu tab before the navigation mode list; the entry, readme and learning_sounds.txt follow. Defaults unchanged: clear, copy, export and data menu checked (hidden).
+Tests: 1 the Menu tab order (Hidden menu items, then navigation, then checkboxes), the item order and defaults, old choices carried over; 2 hiding and showing the data menu, documentation menu, test speakers and restart game in the main menu; 3 learn sounds and the clear, copy and export items in the game and statistics menus. All PASSED. PLAN COMPLETE (4.8 at 8 of 10).

@@ -96,6 +96,7 @@ The [[name]] links across these memories resolve to aidocks/general/<name>.md or
 - [Menus say canceled](general/feedback_menus_say_canceled.md) — every escape, Back or No path speaks "canceled", except nested menus stepping back to their parent (silent, even back to the main menu)
 - [Alphabetical menus](general/feedback_alphabetical_menus.md) — alphabetical only where the dev asked (kept sorted there); new menus use their natural order unless asked; numbered names sort naturally
 - [Yes/No menu labels](general/feedback_yes_no_menu_labels.md) — items exactly Yes then No; context in the prompt
+- [Settings tab order](general/feedback_settings_tab_order.md) — in every settings tab, lists first, then checkboxes, then buttons; a new list goes after the tab's lists (dev, 2026-12-09)
 - [Named menu choices](general/feedback_named_menu_choices.md) — settings menus list named choices (silent hints, unlimited rounds), never bare off and on
 - [Multiline comment style](general/feedback_multiline_comment_style.md) — multi-line comments are one /* */ block
 - [Short code comments](general/feedback_short_code_comments.md) — comments say what and why only; no dated dev quotes, dates or decision history in code (2026-11-15)
@@ -107,7 +108,7 @@ The [[name]] links across these memories resolve to aidocks/general/<name>.md or
 - [Presets need a driving need](general/feedback_presets_need_driving_need.md) — no presets or type abstractions without a real pain point
 
 ## Plans
-- [Data menu setting plan](plans/project_data_menu_setting_plan.md) — SETTLED (2026-12-09, 4.8's 8th entry, one go): Shown menu items, a Menu tab checkable list in place of the four show checkboxes, adding the data menu (hidden by default), documentation menu, restart game and test speakers; Q&A log
+- [Data menu setting plan](plans/project_data_menu_setting_plan.md) — COMPLETE (2026-12-09, 4.8's 8th entry, one go): Shown menu items, a Menu tab checkable list in place of the four show checkboxes, adding the data menu (hidden by default), documentation menu, restart game and test speakers; Q&A log
 - [Data menu plan](plans/project_data_menu_plan.md) — COMPLETE (2026-12-09, 4.8's 6th and 7th entries, 2 sections): the miscellaneous menu renamed the data menu, first in the main menu, with manage game data and manage user data (delete, export and import save and settings, open user data folder), Reset settings removed; Q&A log
 - [Takedown plan](plans/project_takedown_plan.md) — COMPLETE (2026-12-09, 4.8's 4th and 5th entries, with the helicopter's gear and land sounds): the aircraft minigame, 15th and last, back to back from level 4 with the second arriving as the first lands; Q&A log
 - [Road Rage plan](plans/project_road_rage_plan.md) — COMPLETE (2026-12-09, 4.8's 3rd entry): the vehicles minigame, 14th after Fierce Gust, back to back from level 4, nothing new in the code; Q&A log
