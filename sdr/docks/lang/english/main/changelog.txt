@@ -1,4 +1,5 @@
 New in 4.8.
+Made it so the Quick Swerve and Locksmith achievements are now called Sidestep and Open Sesame, and a hidden one has a new name too, so no achievement shares a name with a minigame.
 Added fierce gust, a minigame where you switch lanes to dodge winds, which change lanes faster with every level and start coming back to back from level 4.
 New in 4.7.
 Made it so swift locksmith's codes grow a digit every level, up to 12, with the keypad giving you time for each digit.

@@ -1,13 +1,13 @@
 ---
 name: project_name_clash_plan
-description: SETTLED (2026-12-09, 4.8's 2nd entry): three achievements share names with minigames (Quick Swerve, Blast Radius, and Locksmith inside Swift Locksmith); which side is renamed and the new names; Q&A log
+description: COMPLETE (2026-12-09, 4.8's 2nd entry): three achievements share names with minigames (Quick Swerve, Blast Radius, and Locksmith inside Swift Locksmith); which side is renamed and the new names; Q&A log
 metadata:
   type: project
 ---
 
 # Name clash plan
 
-Status: SETTLED (2026-12-09), waiting for the dev's commit before building. Found while building Fierce Gust ([[project_fierce_gust_plan]]); the dev: "I think we'll need todo this after this plan." Before Road Rage.
+Status: COMPLETE (2026-12-09), 4.8 at 2 of 10. Found while building Fierce Gust ([[project_fierce_gust_plan]]); the dev: "I think we'll need todo this after this plan." Before Road Rage.
 
 The clashes (achievements.ini, sdr/data/config/decompiled/game):
 - [barriers_*] lifetime ladder rung "Quick Swerve": "Dodge %threshold% barriers over all your runs." Same name as the barriers minigame (4.7).
@@ -31,3 +31,5 @@ achievements.ini's three name lines: barriers_10 Quick Swerve to Sidestep, keys_
 The dev: "For the change log, look and see if achivements are named. If they are, then you can add one." They are: Swatter and Pest Control (the insects entry) and Every Door Open (a fix). So the rename gets an entry, 4.8's 2nd. The mine one is hidden, so naming it would spoil it ([[feedback_no_achievement_spoilers]]).
 Q4 (Claude): the entry "Made it so the Quick Swerve and Locksmith achievements are now called Sidestep and Open Sesame, and a hidden one has a new name too, so no achievement shares a name with a minigame." (recommended), or naming all three?
 A4 (dev): "I like that, keep one of the names hidden." The entry stands as worded. PLAN SETTLED (2026-12-09).
+BUILT in one go (2026-12-09): the three name lines in achievements.ini; the entry, 4.8's 2nd; the language template refreshed and english.lng synced (6 lines each way). No code names the three.
+Test (achievements menu: Sidestep and Open Sesame with their descriptions, the old names gone, earned ones kept): PASSED. PLAN COMPLETE (4.8 at 2 of 10). Road Rage next.
