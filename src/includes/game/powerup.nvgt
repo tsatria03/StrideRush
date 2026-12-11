@@ -98,9 +98,10 @@ double current_fire_gap(int gap)
 {
 string faster = is_gun(current_weapon) ? "Rapid Fire" : "Quick Swings";
 string slower = is_gun(current_weapon) ? "Sticky Trigger" : "Clumsy Swings";
-if (powerup_active(faster)) return gap * powerup_fire_faster;
-if (powerup_active(slower)) return gap * powerup_fire_slower;
-return gap;
+double timed = gap * mini_weapon_speed(is_gun(current_weapon)); // a minigame's level speed-up first (minirun.nvgt)
+if (powerup_active(faster)) return timed * powerup_fire_faster;
+if (powerup_active(slower)) return timed * powerup_fire_slower;
+return timed;
 }
 // Damage to a worn shield (Sturdy Shield, Brittle Shield) or to your health (Tough Hide, Soft Hide), at least 1.
 int powerup_damage(int damage, string tougher, string weaker)

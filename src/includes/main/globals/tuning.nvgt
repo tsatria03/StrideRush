@@ -662,6 +662,9 @@ const int mini_win_floor = 10;
 const int mini_win_ceiling = 30;
 // How often a mini run speeds up, in ms: a standard one, then a hardcore one, which reaches full speed twice as soon.
 int[] mini_speedup_periods = {10000, 5000};
+// How much quicker your swings and gunshots get each level past the first, in percent, compounding: standard, then hardcore.
+int[] mini_swing_speedup_percents = {5, 7};
+int[] mini_fire_speedup_percents = {5, 7};
 // Every game's doubling: from double_level, double_percent of obstacles come twice, double_step more each level, up to double_max.
 int mini_double_level = 4;
 int mini_double_percent = 10;

@@ -438,6 +438,16 @@ next_combo_second = type;
 next_combo_extra = mini_game == "stampede" and mini_level >= stampede_triple_level and random(1, 100) <= stampede_triple_percent ? 1 : 0;
 return true;
 }
+/* How much of a weapon's usual time a swing or a shot takes at this minigame level: fire_speedup_percents for a gun,
+swing_speedup_percents for a melee weapon, standard's or hardcore's, quicker every level past the first, compounding;
+1 in any other run. current_fire_gap() (powerup.nvgt) multiplies by it beside the weapon powerups. */
+double mini_weapon_speed(bool gun)
+{
+if (!mini_run) return 1;
+int way = hardcore_run ? 1 : 0;
+int percent = gun ? mini_fire_speedup_percents[way] : mini_swing_speedup_percents[way];
+return pow(1 - percent / 100.0, mini_level - 1);
+}
 // The [mini_runs] multipliers on every obstacle's damage and health in a minigame, 1 in any other run.
 double mini_damage_scale()
 {
