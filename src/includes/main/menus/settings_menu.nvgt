@@ -128,7 +128,7 @@ if (!ingame)
 {
 practice_retry_box = setform.create_checkbox("Show retry options after a practice death", new_practice_retry);
 setform.assign_to_tab(practice_retry_box, tabs, tab_game);
-demo_options_box = setform.create_checkbox("Show retry options after a practice demo", new_demo_options);
+demo_options_box = setform.create_checkbox("Show retry options after a minigame or practice demo", new_demo_options);
 setform.assign_to_tab(demo_options_box, tabs, tab_game);
 }
 // The Joystick tab, before Keyboard, built the same way: rebind first, then view; each only while its tab is there.

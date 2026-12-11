@@ -628,7 +628,11 @@ int life_count = practicing ? practice_lives : mini_run ? 1 : (free_run ? (hardc
 start_run(speed, life_count, only_type, can_run_out == 1, practicing, level);
 show_end_achievements(); // achievements earned as the run ended, first (achievements.nvgt)
 show_unlocks(); // a difficulty or mode the run just opened, before the results (difficulty.nvgt)
-if (run_died and !restart_run_requested and after_death_menu()) restart_run_requested = true;
+if (run_died and !restart_run_requested and after_death_menu())
+{
+restart_run_requested = true;
+if (mini_run) practice_demo_wanted = false; // a minigame's replay goes straight to level 1, while restart run shows its demo again (practice_demo.nvgt)
+}
 }
 while (restart_run_requested);
 timed_run = false; // back at the game menu, no run is timed

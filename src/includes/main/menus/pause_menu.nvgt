@@ -71,7 +71,7 @@ while (true)
 setupmenu();
 m.intro_text = lead == "" ? "Pause menu." : lead + " Pause menu.";
 m.add_item("resume run", "resume");
-if (practice_demo_active) m.add_item("skip practice demo", "skip_demo"); // only while a practice demo plays (practice_demo.nvgt)
+if (practice_demo_active) m.add_item(mini_run ? "skip minigame demo" : "skip practice demo", "skip_demo"); // only while a demo plays (practice_demo.nvgt)
 /* The session results, with copying and exporting them, in a menu of their own: a classic endless run's statistics, or a
 timed or rhythmic run's own results so far (run_has_results(), results_menu.nvgt). */
 if (run_has_results()) m.add_item("view session results", "results");
@@ -93,7 +93,7 @@ if (choice == "results")
 open_session_results(true);
 continue;
 }
-// Skip practice demo: resumes, and the demo hands over once you're safely past, with no show-again menu.
+// Skip practice demo or skip minigame demo: resumes, and the demo hands over once you're safely past, with no show-again menu.
 if (choice == "skip_demo")
 {
 practice_demo_skip();
