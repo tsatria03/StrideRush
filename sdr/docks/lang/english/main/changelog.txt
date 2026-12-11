@@ -1,4 +1,5 @@
 New in 4.9.
+Made it so the health format and shield format lists in the game tab of the settings menu now show amount first, then percentage, while percentage is still how they start.
 Made it so Y in a minigame now tells you all of your gold coins too, and lifetime statistics shows them in its general tab, so you can find them without starting another run.
 Made it so shift plus L in a mini run now tells you the level that wins the minigame too, such as level 5 of 25.
 Added damage and health multipliers for minigames to modes.ini, both set to 2, so obstacles in every minigame now hit twice as hard and take twice as much to break, while hardcore still doubles them.

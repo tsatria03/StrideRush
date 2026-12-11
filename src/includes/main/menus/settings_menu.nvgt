@@ -96,16 +96,16 @@ setform.add_list_item(code_fmt_list, "Whole numbers. Example, 1532.");
 setform.set_list_position(code_fmt_list, new_code_fmt);
 setform.assign_to_tab(code_fmt_list, tabs, tab_game);
 int health_fmt_list = setform.create_list("Health format", 3);
-setform.add_list_item(health_fmt_list, "Percentage. Example, 80 percent.");
 setform.add_list_item(health_fmt_list, "Amount. Example, 160 of 200 health.");
+setform.add_list_item(health_fmt_list, "Percentage. Example, 80 percent.");
 setform.add_list_item(health_fmt_list, "Percentage and amount. Example, 80 percent, 160 of 200 health.");
-setform.set_list_position(health_fmt_list, new_health_fmt);
+setform.set_list_position(health_fmt_list, format_list_swap(new_health_fmt));
 setform.assign_to_tab(health_fmt_list, tabs, tab_game);
 int shield_fmt_list = setform.create_list("Shield format", 3);
-setform.add_list_item(shield_fmt_list, "Percentage. Example, 80 percent.");
 setform.add_list_item(shield_fmt_list, "Amount. Example, 320 of 400 endurance.");
+setform.add_list_item(shield_fmt_list, "Percentage. Example, 80 percent.");
 setform.add_list_item(shield_fmt_list, "Percentage and amount. Example, 80 percent, 320 of 400 endurance.");
-setform.set_list_position(shield_fmt_list, new_shield_fmt);
+setform.set_list_position(shield_fmt_list, format_list_swap(new_shield_fmt));
 setform.assign_to_tab(shield_fmt_list, tabs, tab_game);
 // After the lists: the "Enable" checkboxes first (item giving announcements and sounds), then the Escape question.
 int collect_box = setform.create_checkbox("Enable item giving announcements", new_collect);
@@ -299,9 +299,9 @@ if (gender_now >= 0) new_gender = gender_now;
 int code_fmt_now = setform.get_list_position(code_fmt_list);
 if (code_fmt_now >= 0) new_code_fmt = code_fmt_now;
 int health_fmt_now = setform.get_list_position(health_fmt_list);
-if (health_fmt_now >= 0) new_health_fmt = health_fmt_now;
+if (health_fmt_now >= 0) new_health_fmt = format_list_swap(health_fmt_now);
 int shield_fmt_now = setform.get_list_position(shield_fmt_list);
-if (shield_fmt_now >= 0) new_shield_fmt = shield_fmt_now;
+if (shield_fmt_now >= 0) new_shield_fmt = format_list_swap(shield_fmt_now);
 new_amb_vol = int(setform.get_slider(amb_vol_slider)) - 100;
 if (char_vol_slider != -1) new_char_vol = int(setform.get_slider(char_vol_slider)) - 100;
 new_mus_vol = int(setform.get_slider(mus_vol_slider)) - 100;
@@ -424,6 +424,13 @@ break;
 }
 }
 }
+}
+/* The health and shield format lists show amount first, then percentage, then both, while the saved formats keep their
+meaning (0 percentage, 1 amount, 2 both, format_readout() in lives.nvgt), so a list position and a format swap the first
+two either way. */
+int format_list_swap(int value)
+{
+return value < 2 ? 1 - value : value;
 }
 /* The device chooser: every output device but the first entry, which isn't a real device. The choice takes
 effect and is saved at once; escape steps back to the settings silently (a nested menu). */
