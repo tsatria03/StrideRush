@@ -66,6 +66,7 @@ door_helper: door helpers, the count from 0 to 1000.
 floor_helper: floor helpers, the count from 0 to 1000.
 force_field_helper: force field helpers, the count from 0 to 1000.
 gold_pack_helper: gold pack helpers, the count from 0 to 1000.
+gun_helper: gun helpers, the count from 0 to 1000.
 item_helper: item helpers, the count from 0 to 1000.
 ladder_helper: ladder helpers, the count from 0 to 1000.
 master_helper: master helpers, the count from 0 to 1000.
@@ -396,11 +397,12 @@ Your weapons. The lists go in the weapons' own order, as each line says.
 
 bullet_tile_time: milliseconds for each tile a bullet travels, from 5 to 1000.
 gun_max_reserve: the most rounds a gun's reserve can hold, from 0 to 100,000.
-gun_start_loaded: rounds loaded in each gun as a run starts, and what a reload fills it to, from 0 to 10,000.
 machine_gun_fire_gap: milliseconds between machine gun shots while held, from 10 to 10,000.
+machine_gun_loaded: rounds loaded in the machine gun as a run starts, and what a reload fills it to, from 0 to 10,000.
 melee_recovery_times: milliseconds after a hit before the next swing, in the same order, each from 0 to 10,000.
 melee_swing_times: milliseconds from a swing to its hit, eight numbers, bat, boot, club, dagger, fist, hammer, knife and sword, each from 0 to 10,000.
 pistol_fire_gap: the least milliseconds between pistol shots, from 10 to 10,000.
+pistol_loaded: rounds loaded in the pistol as a run starts, and what a reload fills it to, from 0 to 10,000.
 weapon_damage_multiplier: every weapon's base damage is multiplied by this, from 0 to 1000.
 weapon_reach_times: how far ahead each weapon reaches in milliseconds of belt, ten numbers, bat, boot, club, dagger, fist, hammer, knife, sword, machine gun and pistol, each from 100 to 60,000.
 
@@ -430,7 +432,7 @@ The player shop's prices, in gold coins, each list in the order the shop shows i
 
 sell_percent: the percent of its price you get back for selling something in the player shop, from 1 to 100.
 shop_character_prices: gold coins a point, five numbers, attack, defence, max health, max shield strength and shield defence, each from 0 to 100,000,000.
-shop_helper_prices: twelve numbers, ammo pack, animal, door, floor, force field, gold pack, item, ladder, master, master deluxe, pipe and powerup helpers, each from 0 to 100,000,000.
+shop_helper_prices: thirteen numbers, ammo pack, animal, door, floor, force field, gold pack, gun, item, ladder, master, master deluxe, pipe and powerup helpers, each from 0 to 100,000,000.
 shop_item_prices: six numbers, ammo pack, hand glider, hand teleporter, health potion, life capsule and steel shield, each from 0 to 100,000,000.
 shop_powerup_prices: nine numbers, the Golden Touch, Long Crouch, Moon Jump tokens, the power crystal, then the Quick Swings, Rapid Fire, Slow Motion, Sturdy Shield and Tough Hide tokens, each from 0 to 100,000,000.
 shop_special_prices: two numbers, safety net and trampoline, each from 0 to 100,000,000.

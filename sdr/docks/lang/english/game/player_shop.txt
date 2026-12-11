@@ -36,9 +36,10 @@ Door helper: 3,500 gold coins. Unlocks and opens real doors.
 Floor helper: 5,500 gold coins. Opens and repairs floor breakers.
 Force field helper: 2,500 gold coins. Switches off force fields.
 Gold pack helper: 2,750 gold coins. Opens your gold packs.
+Gun helper: 1,800 gold coins. Reloads the gun you're holding whenever it runs empty.
 Item helper: 4,000 gold coins. Picks up items in your lane.
 Ladder helper: 4,500 gold coins. Grabs and climbs real walls' ladders.
-Master helper: 15,000 gold coins. Does the jobs of all ten other helpers at once.
+Master helper: 15,000 gold coins. Does the jobs of all eleven other helpers at once.
 Master helper deluxe: 20,000 gold coins. Does the master helper's jobs, picking up items in every lane.
 Pipe helper: 5,000 gold coins. Grabs the wrench and screws in pipes.
 Powerup helper: 3,250 gold coins. Collects every powerup, on the ground or in the air.

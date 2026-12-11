@@ -1,0 +1,26 @@
+Gun helpers.
+
+A gun helper reloads your guns for you, so you never have to stop and press R once a gun runs dry. It's a special you buy in the player shop for 1,800 gold coins, the cheapest of the helpers.
+
+How a gun helper works.
+
+While it's on, whenever the gun you're holding has no rounds left loaded and some in its reserve, it reloads that gun straight away, just as pressing R would. You hear the reload and then the ping once it's ready, and it doesn't say anything.
+It only reloads a gun once it's completely empty, never one with rounds still loaded, so it never holds up your firing early. You can still press R yourself whenever you'd like to top up sooner.
+With a melee weapon drawn, or a gun with nothing left in its reserve, it waits quietly. Draw an empty gun, or open an ammo pack into one, and it reloads it at once.
+As with your own reloads, the fire key does nothing and you can't switch weapons until it finishes.
+It waits while a door carries you, while you climb a ladder, repair a floor breaker or screw in a pipe, on a slide, and while you've lost your footing on rhythmic steps, the same times you can't use your weapons yourself, and catches up as soon as you're free.
+
+Using one.
+
+Choose it in your inventory and use it to switch it on or off, and you'll hear its sound and be told which. Your inventory also says whether it's on, such as "gun helper, on." You can still reload yourself while it's off.
+
+Gun helpers in a run.
+
+A gun helper is never used up. It lasts for the rest of the run, even if you lose a life, and extra copies don't make it any stronger. It's gone when the run ends, along with the rest of your inventory.
+Every reload it makes counts toward gun reloads in your statistics, just as if you'd pressed R.
+
+Gun helpers in practice and free runs.
+
+Gun helpers aren't available in practice or timed runs.
+
+In a free run, you can give, set or take gun helpers from modify player inventory, so you can try one without spending anything.

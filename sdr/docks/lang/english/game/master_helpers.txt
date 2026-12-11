@@ -1,6 +1,6 @@
 Master helpers.
 
-The master helper does the jobs of all ten other helpers at once, so one item handles everything your hands would do. It's a special you buy in the player shop for 15,000 gold coins, which is 21,250 less than buying all ten separately.
+The master helper does the jobs of all eleven other helpers at once, so one item handles everything your hands would do. It's a special you buy in the player shop for 15,000 gold coins, which is 23,050 less than buying all eleven separately.
 
 What it covers.
 
@@ -12,6 +12,7 @@ Real doors: it unlocks the next key locked door with the first key in your inven
 Floor breakers: it opens the corridor as soon as a hand could. Once you reach the edge, it lays each piece with alternating hands at the fastest pace your level allows.
 Force fields: it presses a field's switch as soon as the field comes within reach of your hands, and you can run straight through.
 Gold packs: it opens every gold pack you carry as soon as you have one.
+Guns: it reloads the gun you're holding as soon as it has no rounds left loaded and some in its reserve.
 Items: it picks up every item in your lane as soon as a hand could reach it, keys, small papers and gold packs included.
 Pipes: it grabs a pipe's wrench as soon as a hand could. Once you reach the pipe, it turns the wrench the right way round at the fastest pace your level allows, and it never slips.
 Real walls: it grabs the ladder as soon as a hand could. Once you reach it, it climbs with alternating hands at the fastest pace your level allows.
@@ -32,7 +33,7 @@ What it doesn't cover.
 It doesn't protect you from damage, and it never jumps, crouches, changes lanes or fires for you. Hazards, spikes, mines, projectiles, barriers, winds, vehicles, aircrafts and insects are still up to you, and so are fake walls and fake doors, which need your weapons.
 Items in other lanes still pass you by, since it can't move you, while the master helper deluxe, a dearer special described under master helpers deluxe, does every job this one does with items in every lane. Keys, small papers, ammo packs and gold packs are the only things it uses from your inventory, so potions, shields and everything else wait for you to use them.
 Be careful: switching lanes while you're on a ladder still knocks you off, and you'll take the fall and then crash into the wall.
-During a trampoline flight it only picks up items, opens your packs and collects powerups, and leaves the other jobs until you land, since the flight carries you past them safely. It does nothing on a slide, which carries you past them too and catches the items in your lane by itself.
+During a trampoline flight it only picks up items, opens your packs, reloads your gun and collects powerups, and leaves the other jobs until you land, since the flight carries you past them safely. It does nothing on a slide, which carries you past them too and catches the items in your lane by itself.
 
 Using one.
 
@@ -40,7 +41,7 @@ Choose it in your inventory and use it to switch it on or off, and you'll hear i
 
 With your other helpers.
 
-While the master helper is on, all ten jobs get done however your other helpers are set, and having both on never does a job twice or any faster. Each of your other helpers keeps its own on or off setting, which you can still change. When you switch the master helper off, those settings apply again, so a ladder helper you left on carries on by itself.
+While the master helper is on, all eleven jobs get done however your other helpers are set, and having both on never does a job twice or any faster. Each of your other helpers keeps its own on or off setting, which you can still change. When you switch the master helper off, those settings apply again, so a ladder helper you left on carries on by itself.
 
 Master helpers in a run.
 

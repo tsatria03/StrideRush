@@ -12,6 +12,7 @@ Real doors: it unlocks the next key locked door with the first key in your inven
 Floor breakers: it opens the corridor as soon as a hand could. Once you reach the edge, it lays each piece with alternating hands at the fastest pace your level allows.
 Force fields: it presses a field's switch as soon as the field comes within reach of your hands, and you can run straight through.
 Gold packs: it opens every gold pack you carry as soon as you have one.
+Guns: it reloads the gun you're holding as soon as it has no rounds left loaded and some in its reserve.
 Items: it picks up every item in every lane as soon as a hand could reach it, keys, small papers and gold packs included. An item from another lane plays its pickup sound from that lane, so you hear where it came from, and then goes into your inventory as usual.
 Pipes: it grabs a pipe's wrench as soon as a hand could. Once you reach the pipe, it turns the wrench the right way round at the fastest pace your level allows, and it never slips.
 Real walls: it grabs the ladder as soon as a hand could. Once you reach it, it climbs with alternating hands at the fastest pace your level allows.
@@ -25,7 +26,7 @@ What it doesn't cover.
 It doesn't protect you from damage, and it never moves you, jumps, crouches, changes lanes or fires for you. Hazards, spikes, mines, projectiles, barriers, winds, vehicles, aircrafts and insects are still up to you, and so are fake walls and fake doors, which need your weapons.
 Keys, small papers, ammo packs and gold packs are the only things it uses from your inventory, so potions, shields and everything else wait for you to use them. Your own hands still only reach your own lane.
 Be careful: switching lanes while you're on a ladder still knocks you off, and you'll take the fall and then crash into the wall.
-During a trampoline flight it only picks up items, opens your packs and collects powerups, and leaves the other jobs until you land. On a slide, the slide catches the items in every lane while it's on, not just in yours.
+During a trampoline flight it only picks up items, opens your packs, reloads your gun and collects powerups, and leaves the other jobs until you land. On a slide, the slide catches the items in every lane while it's on, not just in yours.
 
 Using one.
 
