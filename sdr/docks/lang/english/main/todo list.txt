@@ -1,7 +1,7 @@
 ####These are the things that need to be finished for future versions of the game.
 
 ****Unfinished. Add achievements for the minigames, for each game on its own and for how you do across all of them, with some kept hidden until you earn them.
-****Unfinished. Add a general section to the minigames tab of your lifetime statistics, with totals across every minigame, such as games played, games won, gold earned and your highest level.
+****Unfinished. Add a minigame statistics menu after lifetime statistics, with a general tab and a tab for each minigame's records.
 
 ##These are the things that are already finished from earlier versions of the game.
 
