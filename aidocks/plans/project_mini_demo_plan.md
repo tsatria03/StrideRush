@@ -5,7 +5,7 @@ metadata:
   type: project
 ---
 
-Status: SETTLED (2026-12-11), 3 sections (the last docks only), waiting for the dev to commit it. Nothing built yet.
+Status: BUILDING (2026-12-11). Section 1 built: mini_scale_level() in every formula, mini_start() at level 0 for a demo, mini_pass() counting the demo's 5 and paying nothing, mini_demo_handover() from practice_demo_end() (level 1, health, reset_weapons(), easy's start speed and the speed-up clock, "Your turn." in the status buffer), Shift+L, Y and the records silent for a demo, the demo question after standard or hardcore in menu.nvgt. The retry question is held back for minigames until Section 2. PASSED (2026-12-11, dev: "section 1 fully passed. it worked."); replays keep showing the demo, as restarts do, the dev raising nothing. Next: Section 2.
 
 From Claude's 5.0 mini run suggestions ([[project_suggestions]], 4): the dev liked minigame demos and had it added to the todo list ("Add demos to the minigames, where you can watch a game being played for a while before it's your turn, as practice demos do."), then asked how it would work.
 
@@ -41,6 +41,7 @@ Section 1, the demo itself:
 Section 2, retry and skip:
 - The shared setting renamed "Show retry options after a minigame or practice demo"; at a minigame demo's end, Yes plays level 0 again (the level held at 0), No hands over, Cancel leaves.
 - pause_menu.nvgt: "Skip minigame demo" in a minigame demo, as skip practice demo is in a practice one.
+- Replay after a game ends (the question after a win or death) clears the demo choice, so it goes straight to level 1; restart run in the pause menu still shows the demo again, as practice's does. The dev asked what the replay point was, then how practice demos work (restart run shows it again, a practice death sets you down without it, the game menu forgets the choice), then for a recommendation: replay skips it (you've seen it and played), restart keeps it (often used mid-demo, matching practice). Dev: "I agree with that."
 
 Section 3, docks only ([[feedback_docks_last_section]]): the changelog entries, mini_runs.txt, wherever the settings document names the retry setting, the language template.
 

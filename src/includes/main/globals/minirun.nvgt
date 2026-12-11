@@ -163,15 +163,21 @@ every mini_level_obstacles cleared; each level's strength, the share of full dam
 rises mini_rise_percent a level, compounding (level_percent(), difficulty.nvgt), and its floor between obstacles starts
 at easy's and shrinks mini_spacing_percent a level, never under mini_min_spacing, both times hardcore's multipliers. */
 int mini_level = 1;
+// The level every formula scales by: level 0, a demo's, plays exactly as level 1, since mini_level - 1 would go below it.
+int mini_scale_level()
+{
+return mini_level < 1 ? 1 : mini_level; // the game's max() works in doubles
+}
 int mini_cleared = 0; // obstacles cleared this game
 int64 mini_earned = 0; // gold coins earned this game, the win's payout included
 bool mini_won = false;
 bool mini_win_due = false; // won on this frame; mini_win_check() ends the game at the next frame's start
-// From start_run(), every game, replays included: back to level 1.
+/* From start_run(), every game, replays included: back to level 1, or level 0 while a minigame demo plays it
+(practice_demo.nvgt), the demo's 5 obstacles taking you to level 1 for your turn. */
 void mini_start()
 {
 roll_mini_target(); // a fresh winning level every start and replay
-mini_level = 1;
+mini_level = practice_demo_active ? 0 : 1;
 mini_cleared = 0;
 mini_earned = 0;
 mini_won = false;
@@ -187,12 +193,12 @@ return i < 0 ? "nothing" : mini_game_spawns[i];
 // The level's share of full damage and toughness, in percent: easy's at level 1, then mini_rise_percent more a level.
 int mini_percent()
 {
-return int(difficulty_damage_percents[0] * pow(1 + mini_rise_percent / 100.0, mini_level - 1));
+return int(difficulty_damage_percents[0] * pow(1 + mini_rise_percent / 100.0, mini_scale_level() - 1));
 }
 // The level's floor between obstacles, easy's shrunk mini_spacing_percent a level, then hardcore's multiplier.
 void mini_apply_spacing()
 {
-double share = pow(1 - mini_spacing_percent / 100.0, mini_level - 1) * survival_multiplier(spacing_multipliers);
+double share = pow(1 - mini_spacing_percent / 100.0, mini_scale_level() - 1) * survival_multiplier(spacing_multipliers);
 run_min_floor_time = max(mini_min_spacing, int(difficulty_min_floor_times[0] * share));
 run_max_floor_time = max(run_min_floor_time, int(difficulty_max_floor_times[0] * share));
 }
@@ -202,6 +208,14 @@ game's win level wins it instead (mini_win()). Hardcore pays gold_multipliers' s
 void mini_pass(const string&in key)
 {
 if (!mini_run or mini_won or timed_pass_stats.find(key) < 0) return;
+// A demo's obstacle: counted toward its end, paying nothing and setting no record (practice_demo_check()).
+if (practice_demo_active)
+{
+if (practice_demo_ready) return;
+practice_demo_done += 1;
+if (practice_demo_done >= mini_level_obstacles) practice_demo_ready = true;
+return;
+}
 mini_cleared += 1;
 mini_pay(mini_level * mini_obstacle_gold);
 if (mini_cleared % mini_level_obstacles != 0) return;
@@ -281,6 +295,21 @@ return 1000;
 }
 /* Reaching the win level: the game's total so far is paid again mini_win_multiplier minus one times, the run goes quiet,
 the total's coin sound plays, and the run ends; after_death_menu() opens with the win line. */
+/* A minigame demo's end, from practice_demo_end() (practice_demo.nvgt): level 1 and your turn, starting fresh, as a game
+with no demo does: full health, the game's start weapon drawn with its guns full, the belt back to its starting speed
+with its speed-up clock from zero, and nothing earned or cleared yet. */
+void mini_demo_handover()
+{
+mini_level = 1;
+mini_cleared = 0;
+mini_earned = 0;
+mini_apply_spacing();
+player_health = max_health();
+reset_weapons();
+step_time = difficulty_start_times[0];
+speeduptimer.restart();
+speak_buffer("Your turn.", "status");
+}
 // From run_loop() (game.nvgt), first thing each frame: a game won on the frame before ends now.
 void mini_win_check()
 {
@@ -311,7 +340,7 @@ return (i < 0 ? "You've won" : mini_game_win_lines[i]) + ", winning " + coins_te
 // Shift+L: "Level 5 of 25, 22 obstacles cleared.", in a mini run only; Y says the gold.
 void speak_mini_level()
 {
-if (!mini_run) return;
+if (!mini_run or practice_demo_active) return; // nothing during a minigame demo
 speak_buffer("Level " + mini_level + " of " + mini_win_level() + ", " + mini_cleared + (mini_cleared == 1 ? " obstacle" : " obstacles") + " cleared.", "status");
 }
 /* The records, for each game in four ways, classic standard, classic hardcore, rhythmic standard and rhythmic hardcore
@@ -366,7 +395,7 @@ void mini_end_records()
 {
 mini_new_best_level = false;
 mini_new_best_gold = false;
-if (!mini_run) return;
+if (!mini_run or practice_demo_active) return; // a game left during its demo was never yours, so it counts nothing
 int s = mini_slot(mini_game, mini_way());
 if (s < 0) return;
 mini_played[s] += 1;
@@ -434,10 +463,10 @@ combination (combo.nvgt's gaps, so a second spike comes just past your landing),
 mini_double_step more each level, up to mini_double_max ([mini_runs]). */
 int mini_double_chance()
 {
-if (!mini_run or mini_level < mini_double_level) return 0;
+if (!mini_run or mini_scale_level() < mini_double_level) return 0;
 int g = mini_game_ids.find(mini_game);
 if (g < 0 or !mini_game_doubles[g]) return 0; // a game that never doubles up
-return min(mini_double_max, mini_double_percent + mini_double_step * (mini_level - mini_double_level));
+return min(mini_double_max, mini_double_percent + mini_double_step * (mini_scale_level() - mini_double_level));
 }
 // The pair into next_combo_first and next_combo_second (combo.nvgt): the picked obstacle, twice.
 bool choose_mini_double(const string&in type)
@@ -446,7 +475,7 @@ if (!combo_part_ready(type)) return false;
 next_combo_first = type;
 next_combo_second = type;
 // Stampede's herds of three: from stampede_triple_level, stampede_triple_percent of its herds bring a third (combo.nvgt).
-next_combo_extra = mini_game == "stampede" and mini_level >= stampede_triple_level and random(1, 100) <= stampede_triple_percent ? 1 : 0;
+next_combo_extra = mini_game == "stampede" and mini_scale_level() >= stampede_triple_level and random(1, 100) <= stampede_triple_percent ? 1 : 0;
 return true;
 }
 /* How much of a weapon's usual time a swing or a shot takes at this minigame level: fire_speedup_percents for a gun,
@@ -457,7 +486,7 @@ double mini_weapon_speed(bool gun)
 if (!mini_run) return 1;
 int way = hardcore_run ? 1 : 0;
 int percent = gun ? mini_fire_speedup_percents[way] : mini_swing_speedup_percents[way];
-return pow(1 - percent / 100.0, mini_level - 1);
+return pow(1 - percent / 100.0, mini_scale_level() - 1);
 }
 // The [mini_runs] multipliers on every obstacle's damage and health in a minigame, 1 in any other run.
 double mini_damage_scale()
@@ -473,7 +502,7 @@ fierce_gust_beat_percent a level past the first, never under fierce_gust_beat_fl
 int wind_beat_ms()
 {
 if (!mini_run or mini_game != "fierce_gust") return wind_beat_time;
-return max(fierce_gust_beat_floor, int(wind_beat_time * pow(1 - fierce_gust_beat_percent / 100.0, mini_level - 1)));
+return max(fierce_gust_beat_floor, int(wind_beat_time * pow(1 - fierce_gust_beat_percent / 100.0, mini_scale_level() - 1)));
 }
 /* How long an insect hovers at your head before it dives: insect_dive_time, or in Bug Hunt that shrunk
 bug_hunt_hover_percent a level past the first, never under bug_hunt_hover_floor ([bug_hunt]). Read by insect.nvgt
@@ -481,7 +510,7 @@ and the autopilot. */
 int insect_hover_time()
 {
 if (!mini_run or mini_game != "bug_hunt") return insect_dive_time;
-return max(bug_hunt_hover_floor, int(insect_dive_time * pow(1 - bug_hunt_hover_percent / 100.0, mini_level - 1)));
+return max(bug_hunt_hover_floor, int(insect_dive_time * pow(1 - bug_hunt_hover_percent / 100.0, mini_scale_level() - 1)));
 }
 /* Sky Climber's ladders (ladder.nvgt): easy's rungs plus one at both ends each level past the first, and easy's time
 for each rung shrunk sky_climber_window_percent a level, never under sky_climber_window_floor ([sky_climber]). */
@@ -491,34 +520,34 @@ return mini_run and mini_game == "sky_climber";
 }
 int sky_climber_rungs()
 {
-return random(ladder_rungs_min[0], ladder_rungs_max[0]) + mini_level - 1;
+return random(ladder_rungs_min[0], ladder_rungs_max[0]) + mini_scale_level() - 1;
 }
 double sky_climber_rung_time()
 {
-return max(double(sky_climber_window_floor), ladder_rung_max_times[0] * pow(1 - sky_climber_window_percent / 100.0, mini_level - 1));
+return max(double(sky_climber_window_floor), ladder_rung_max_times[0] * pow(1 - sky_climber_window_percent / 100.0, mini_scale_level() - 1));
 }
 // Leak Patcher's pipes (pipe.nvgt): easy's wrench turns plus one at both ends every leak_patcher_turns_every levels.
 int leak_patcher_turns()
 {
-return random(wrench_turns_min[0], wrench_turns_max[0]) + (mini_level - 1) / max(1, leak_patcher_turns_every);
+return random(wrench_turns_min[0], wrench_turns_max[0]) + (mini_scale_level() - 1) / max(1, leak_patcher_turns_every);
 }
 /* How often a barrier brings a second beside it (barrier.nvgt): barrier_pair_percent, or in Quick Swerve none below
 mini_double_level, then quick_swerve_pair_percent plus mini_double_step a level, up to quick_swerve_pair_max. */
 int barrier_pair_chance()
 {
 if (!mini_run or mini_game != "quick_swerve") return barrier_pair_percent;
-if (mini_level < mini_double_level) return 0;
-return min(quick_swerve_pair_max, quick_swerve_pair_percent + mini_double_step * (mini_level - mini_double_level));
+if (mini_scale_level() < mini_double_level) return 0;
+return min(quick_swerve_pair_max, quick_swerve_pair_percent + mini_double_step * (mini_scale_level() - mini_double_level));
 }
 /* Swift Locksmith's codes (paper.nvgt): easy's shortest, then one more digit every swift_locksmith_digits_every levels,
 plus hardcore's code_digits_extra, at most swift_locksmith_digits_max; and the keypad's time for each digit (door.nvgt),
 swift_locksmith_digit_time shrunk swift_locksmith_digit_percent a level, never under swift_locksmith_digit_floor. */
 int swift_locksmith_digits()
 {
-int count = code_digits_min[0] + (mini_level - 1) / max(1, swift_locksmith_digits_every) + code_digits_extra[hardcore_run ? 1 : 0];
+int count = code_digits_min[0] + (mini_scale_level() - 1) / max(1, swift_locksmith_digits_every) + code_digits_extra[hardcore_run ? 1 : 0];
 return max(1, min(swift_locksmith_digits_max, count));
 }
 double swift_locksmith_digit_ms()
 {
-return max(double(swift_locksmith_digit_floor), swift_locksmith_digit_time * pow(1 - swift_locksmith_digit_percent / 100.0, mini_level - 1));
+return max(double(swift_locksmith_digit_floor), swift_locksmith_digit_time * pow(1 - swift_locksmith_digit_percent / 100.0, mini_scale_level() - 1));
 }

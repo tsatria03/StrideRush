@@ -503,23 +503,32 @@ stage = 9;
 }
 else if (mode == "mini")
 {
-/* A mini run (minirun.nvgt): the minigame menu, then the steps menu, then standard or hardcore; escaping each steps
-back to the one before (past a skipped one), and escaping the minigame menu stays on the mode menu (stage 0). */
+/* A mini run (minirun.nvgt): the minigame menu, then the steps menu, then standard or hardcore, then whether to be shown
+first (a minigame demo, practice_demo.nvgt); escaping each steps back to the one before (past a skipped one), and
+escaping the minigame menu stays on the mode menu (stage 0). */
 int survival = -1;
-while (survival < 0)
+int demo = -1;
+while (demo < 0)
 {
 mini_game = choose_minigame();
 if (mini_game == "") break;
-while (true)
+while (demo < 0)
 {
 int step_mode = choose_steps();
 if (step_mode < 0) break;
 rhythmic_steps = step_mode == 1;
+while (demo < 0)
+{
 survival = choose_mini_survival(); // skipped with standard while hardcore is locked
-if (survival >= 0 or steps_menu_skipped()) break;
+if (survival < 0) break;
+demo = choose_practice_demo();
+if (demo < 0 and survival_menu_skipped()) break; // nothing to step back to: on to the steps menu
+}
+if (demo < 0 and steps_menu_skipped()) break;
 }
 }
 if (mini_game == "") continue;
+practice_demo_wanted = demo == 1; // practice_demo.nvgt
 hardcore_run = survival == 1;
 mini_run = true;
 practice_choice = ""; // so no practice choice's closing line runs in it (practice_hints.nvgt)

@@ -63,6 +63,7 @@ void speak_coins()
 {
 if (mini_run)
 {
+if (practice_demo_active) return; // nothing during a minigame demo, which earns nothing (practice_demo.nvgt)
 if (mini_earned >= 1) p.play_stationary(get_pack_sound("main/misc/player/global/*money*"), false);
 speak_buffer("You've earned " + coins_text(mini_earned) + " in this minigame, and you have " + thousands_text(player_coins) + " saved in total.", "status"); // minirun.nvgt
 return;

@@ -12,13 +12,13 @@ bool practice_demo_skipping = false; // skip practice demo was chosen: no show-a
 // From start_run(), once practice_run is set and before reset_run() draws the weapon: every new or restarted run.
 void practice_demo_begin()
 {
-practice_demo_active = practice_run and practice_demo_wanted;
+practice_demo_active = (practice_run or mini_run) and practice_demo_wanted; // a minigame demo too, at level 0 (minirun.nvgt)
 practice_demo_done = 0;
 practice_demo_ready = false;
 practice_demo_skipping = false;
 if (!practice_demo_active) return;
 autopilot_level = 0; // none: it never makes a mistake
-speak_buffer("Watch how it's done.", "practice");
+speak_buffer("Watch how it's done.", mini_run ? "status" : "practice");
 }
 /* Once a step from step_check() (game.nvgt): with the count reached, the demo ends only once you're on the ground, standing
 and off any ledge, so a hazard's or floor breaker's ledge is behind you before the menu or your turn, and once nothing
@@ -42,6 +42,7 @@ practice_demo_ready = true;
 void practice_demo_pass(const string&in key)
 {
 if (!practice_demo_active or practice_demo_ready or practice_choice == "rhythmic_steps_empty") return; // that one counts good steps (practice_demo_step())
+if (mini_run) return; // a minigame demo counts in mini_pass() (minirun.nvgt)
 int i = practice_choices.find(practice_choice);
 bool counts = (i >= 0 and practice_goal_stats[i] != "") ? (key == practice_goal_stats[i] or key == practice_goal_stats2[i]) : timed_pass_stats.find(key) >= 0;
 if (!counts) return;
@@ -61,7 +62,7 @@ and leaves for the game menu, as quit run does. Then "Your turn." with what to d
 choice has weapons, since the demo used the sword. */
 void practice_demo_end()
 {
-if (show_demo_options and !practice_demo_skipping)
+if (show_demo_options and !practice_demo_skipping and !mini_run)
 {
 pause_game();
 setupmenu();
@@ -89,6 +90,11 @@ practice_demo_active = false;
 practice_demo_skipping = false;
 ap_picks.delete_all();
 reset_pass_streak(); // the pass sound's climb is yours to earn from here, starting at its normal pitch (stats.nvgt)
+if (mini_run)
+{
+mini_demo_handover(); // level 1 and a fresh start (minirun.nvgt)
+return;
+}
 speak_buffer(practice_demo_turn_line(), "practice");
 if (!practice_weapons_off()) draw_weapon(start_weapon - 1);
 }
