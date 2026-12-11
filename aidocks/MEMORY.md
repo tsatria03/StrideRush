@@ -109,7 +109,7 @@ The [[name]] links across these memories resolve to aidocks/general/<name>.md or
 - [Presets need a driving need](general/feedback_presets_need_driving_need.md) — no presets or type abstractions without a real pain point
 
 ## Plans
-- [Gun helper plan](plans/project_gun_helper_plan.md) — SETTLED (2026-12-11, 4.9's 8th to 10th entries, 4 sections, the last docks only): the pistol at 10 loaded, no switching weapons mid-reload, a gun helper at 1,800 in the player shop reloading your guns, and the pistol holding 10 loaded rounds instead of 50; Q&A log
+- [Gun helper plan](plans/project_gun_helper_plan.md) — COMPLETE (2026-12-11, 4.9's 8th to 10th entries, 4 sections, the last docks only): the pistol at 10 loaded, no switching weapons mid-reload, a gun helper at 1,800 in the player shop reloading your guns, and the pistol holding 10 loaded rounds instead of 50; Q&A log
 - [Minigame weapon speed plan](plans/project_mini_weapon_speed_plan.md) — COMPLETE (2026-12-10, 4.9's 7th entry, 2 sections): swings and gunfire quickening every minigame level, two [mini_runs] values; Q&A log
 - [Random win level plan](plans/project_random_win_level_plan.md) — COMPLETE (2026-12-10, 4.9's 6th entry, 2 sections): each minigame's win level its own plus or minus win_level_spread (5), within 10 to 30, rolled every start; Q&A log
 - [Saved gold plan](plans/project_saved_gold_plan.md) — COMPLETE (2026-12-10, 4.9's 4th entry, 2 sections): Y in a minigame gives your total gold too, and lifetime statistics' General tab shows it; Q&A log
