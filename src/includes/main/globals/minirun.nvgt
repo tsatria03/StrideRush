@@ -169,6 +169,7 @@ bool mini_won = false;
 // From start_run(), every game, replays included: back to level 1.
 void mini_start()
 {
+roll_mini_target(); // a fresh winning level every start and replay
 mini_level = 1;
 mini_cleared = 0;
 mini_earned = 0;
@@ -238,8 +239,23 @@ mini_earned += amount;
 writegame();
 return amount;
 }
-// The level that wins the game being played, from its own modes.ini section.
+/* The level that wins the game being played: its own level rolled within mini_win_level_spread either way as it starts
+(roll_mini_target()), kept from mini_win_floor to mini_win_ceiling, a band widened to take in the game's own level when a
+player has set it outside them. */
+int mini_target_level = 0;
+void roll_mini_target()
+{
+int base = mini_base_win_level();
+int lo = max(min(base, mini_win_floor), base - mini_win_level_spread);
+int hi = min(max(base, mini_win_ceiling), base + mini_win_level_spread);
+mini_target_level = random(lo, max(lo, hi));
+}
 int mini_win_level()
+{
+return mini_target_level > 0 ? mini_target_level : mini_base_win_level();
+}
+// The game's own win level, from its modes.ini section: the middle of its range.
+int mini_base_win_level()
 {
 if (mini_game == "razors_edge") return razors_edge_win_level;
 if (mini_game == "blast_radius") return blast_radius_win_level;

@@ -656,6 +656,10 @@ int mini_unlock_level = 5;
 // Every minigame's obstacles: their damage and their health, times these, before hardcore's own doubling (difficulty.nvgt, wall.nvgt).
 double mini_damage_multiplier = 2;
 double mini_hp_multiplier = 2;
+// Each game's winning level rolled within win_level_spread of its own as it starts, never below 10 or above 30.
+int mini_win_level_spread = 5;
+const int mini_win_floor = 10;
+const int mini_win_ceiling = 30;
 // How often a mini run speeds up, in ms: a standard one, then a hardcore one, which reaches full speed twice as soon.
 int[] mini_speedup_periods = {10000, 5000};
 // Every game's doubling: from double_level, double_percent of obstacles come twice, double_step more each level, up to double_max.

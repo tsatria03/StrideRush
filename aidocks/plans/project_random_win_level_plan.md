@@ -7,7 +7,7 @@ metadata:
 
 # Random win level plan
 
-Status: SETTLED (2026-12-10), waiting for the dev's commit before building.
+Status: SECTION 1 COMPLETE (2026-12-10); Section 2 (docks) next.
 
 The dev: "Another player request. Someone wanted something like the following. min_win_level=x max_win_level=x. The min and max means random ranges. Each game can have one, between 10 and 50 for example. Acording to the player, this adds varriety so a minigame is not fixed to a certain level. What do you think?"
 
@@ -32,3 +32,5 @@ tuning.nvgt mini_win_level_spread = 5, mini_win_floor 10 and mini_win_ceiling 30
 ## Section 2: docks
 
 The entry, 4.9's 6th; each minigame document's Winning section gives its range; mini_runs.txt explains the roll; game_values.txt lists win_level_spread and calls each game's win_level the middle of its range.
+SECTION 1 BUILT (2026-12-10): tuning.nvgt mini_win_level_spread (5) and the consts mini_win_floor (10) and mini_win_ceiling (30); modes.nvgt reads win_level_spread (0 to 20); minirun.nvgt's roll_mini_target() from mini_start() (start_run(), every start and replay), mini_target_level, mini_win_level() returning it, mini_base_win_level() the old lookup; modes.ini gains win_level_spread=5.
+Section 1 test: Razor's Edge rolled 25, then 29 (20 to 30); Sky Climber 14 (10 to 15). PASSED. SECTION 1 COMPLETE.
