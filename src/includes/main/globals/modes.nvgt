@@ -343,6 +343,7 @@ mode_int(f, "autopilot", "ap_shot_dodge_time", ap_shot_dodge_time, 0, 5000);
 mode_int(f, "autopilot", "ap_step_jitter", ap_step_jitter, 0, 50);
 mode_double(f, "autopilot", "ap_step_share", ap_step_share, 0, 1);
 // [mini_runs]
+mode_double(f, "mini_runs", "damage_multiplier", mini_damage_multiplier, 0.1, 10);
 mode_int(f, "mini_runs", "double_level", mini_double_level, 1, 1000);
 mode_int(f, "mini_runs", "double_max", mini_double_max, 0, 100);
 mode_int(f, "mini_runs", "double_percent", mini_double_percent, 0, 100);
@@ -350,6 +351,7 @@ mode_int(f, "mini_runs", "double_step", mini_double_step, 0, 100);
 mode_int(f, "mini_runs", "gold_per_level", mini_level_gold, 0, 1000000);
 mode_int(f, "mini_runs", "gold_per_obstacle", mini_obstacle_gold, 0, 1000000);
 mode_int(f, "mini_runs", "hp", mini_hp, 1, 100000);
+mode_double(f, "mini_runs", "hp_multiplier", mini_hp_multiplier, 0.1, 10);
 mode_int(f, "mini_runs", "level_obstacles", mini_level_obstacles, 1, 100);
 mode_int(f, "mini_runs", "min_spacing", mini_min_spacing, 100, 10000);
 mode_int(f, "mini_runs", "rise_percent", mini_rise_percent, 0, 100);

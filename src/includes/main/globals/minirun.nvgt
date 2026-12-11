@@ -422,6 +422,15 @@ next_combo_second = type;
 next_combo_extra = mini_game == "stampede" and mini_level >= stampede_triple_level and random(1, 100) <= stampede_triple_percent ? 1 : 0;
 return true;
 }
+// The [mini_runs] multipliers on every obstacle's damage and health in a minigame, 1 in any other run.
+double mini_damage_scale()
+{
+return mini_run ? mini_damage_multiplier : 1;
+}
+double mini_hp_scale()
+{
+return mini_run ? mini_hp_multiplier : 1;
+}
 /* How often a wind moves a lane toward yours (wind.nvgt): wind_beat_time, or in Fierce Gust that shrunk
 fierce_gust_beat_percent a level past the first, never under fierce_gust_beat_floor ([fierce_gust]). */
 int wind_beat_ms()

@@ -146,7 +146,7 @@ return difficulty_item_percents[run_difficulty];
 and Soft Hide powerups work on the scaled amount. */
 int level_damage(int damage)
 {
-return int(damage * level_percent() * survival_multiplier(damage_multipliers) / 100.0); // then standard or hardcore's multiplier (hardcore.nvgt)
+return int(damage * level_percent() * mini_damage_scale() * survival_multiplier(damage_multipliers) / 100.0); // a minigame's multiplier (minirun.nvgt), then standard or hardcore's (hardcore.nvgt)
 }
 /* The fastest the belt goes in this run: the level's difficulty_top_step_times in an endless run, min_step_time in a debug
 run. The speed-ups stop there (speedup_check()), and so do the real door and key marks (spawner.nvgt), so there are no
