@@ -265,6 +265,7 @@ string[] lifetime_general_lines()
 string[] lines;
 lines.insert_last(stat_line("last played date", last_played_date == "" ? "never" : last_played_date));
 lines.insert_last(stat_line("last played time", last_played_time == "" ? "never" : last_played_time));
+lines.insert_last(stat_line("gold coins", thousands_text(player_coins))); // your balance, so no "total"
 lines.insert_last(stat_line("total runs played", thousands_text(stat_value(lifetime_stats, "runs_played"))));
 for (uint i = 0; i < difficulty_names.length(); i++)
 {

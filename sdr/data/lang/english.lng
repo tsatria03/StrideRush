@@ -58,7 +58,7 @@ You're already in the air.=You're already in the air.
 // Gold packs
 * gold coin=$1 gold coin
 * gold coins=$1 gold coins
-You've earned * in this minigame.=You've earned $1 in this minigame.
+You've earned * in this minigame, and you have * saved in total.=You've earned $1 in this minigame, and you have $2 saved in total.
 You have * available to spend.=You have $1 available to spend.
 You got *.=You got $1.
 
@@ -1172,6 +1172,7 @@ Incomplete lifetime achievements menu. You can see your progress on each.=Incomp
 You haven't played an endless run yet.=You haven't played an endless run yet.
 last played date=last played date
 last played time=last played time
+gold coins=gold coins
 total runs played=total runs played
 total * runs=total $1 runs
 * best distance=$1 best distance
