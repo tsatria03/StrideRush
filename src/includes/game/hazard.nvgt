@@ -42,35 +42,36 @@ void hazard_check()
 for (uint i = 0; i < hazards.length(); i++)
 {
 if (@hazards[i] == null) continue;
-if (carried() and me.x == hazards[i].x) continue; // on a slide you pass over it (slide.nvgt)
-if (me.x == hazards[i].x and is_grounded())
+hazard@ hz = hazards[i]; // held here, since a pass that wins a minigame empties hazards mid-loop (mini_win())
+if (carried() and me.x == hz.x) continue; // on a slide you pass over it (slide.nvgt)
+if (me.x == hz.x and is_grounded())
 {
-if (safety_net_catch(hazards[i].x)) // specials.nvgt: it passes, neither caught nor cleared
+if (safety_net_catch(hz.x)) // specials.nvgt: it passes, neither caught nor cleared
 {
-pair_part_hit(hazards[i].pair); // so a combination it was part of doesn't count as cleared
+pair_part_hit(hz.pair); // so a combination it was part of doesn't count as cleared
 return;
 }
-string fall_clip = get_pack_sound(trap_folder(hazards[i].env, "hazards") + hazards[i].theme + "/*drop*"); // drop: falling in (the ledge's fall is its own)
+string fall_clip = get_pack_sound(trap_folder(hz.env, "hazards") + hz.theme + "/*drop*"); // drop: falling in (the ledge's fall is its own)
 if (set_down_deaths()) // a practice run, or a free run on practice or no deaths (freerun.nvgt)
 {
 last_caught = "hazards"; // the practice death's line (practice_hints.nvgt); a practice fall counts nothing, so no stat_caught()
-practice_set_down(hazards[i], fall_clip);
+practice_set_down(hz, fall_clip);
 }
 else
 {
 stat_caught("hazards"); // the statistics: times fell into hazards
-pair_part_hit(hazards[i].pair);
+pair_part_hit(hz.pair);
 end_run_hazard(fall_clip);
 }
 return;
 }
-if (me.x == hazards[i].x) // in the air on its tile: cleared (a grounded arrival returned above)
+if (me.x == hz.x) // in the air on its tile: cleared (a grounded arrival returned above)
 {
 stat_add("hazards_jumped");
-pair_part_cleared(hazards[i].pair);
+pair_part_cleared(hz.pair);
 }
 // Kept until it's as far behind as obstacles appear ahead, so its loop fades out behind you instead of cutting off.
-if (me.x > max(hazards[i].ledge_end, hazards[i].x + spawn_distance())) remove_hazard(i);
+if (me.x > max(hz.ledge_end, hz.x + spawn_distance())) remove_hazard(i);
 }
 }
 /* A hazard fall in a practice run is a practice death that gives everything back: the fall plays, "You died.", and

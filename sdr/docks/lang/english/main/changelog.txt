@@ -1,3 +1,5 @@
+New in 4.9.
+Fixed a bug where winning razor's edge could crash the game the moment you jumped the last spike.
 New in 4.8.
 Made it so your session and lifetime statistics are now split into tabs, such as items, obstacles, deaths and the records for each kind of run, with each minigame's records on their own, so long lists are easier to move through.
 Made it so your achievement statistics are now split into complete and incomplete tabs, each with its own count, and your progress on the ones still to earn.

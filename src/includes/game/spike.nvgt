@@ -59,14 +59,15 @@ void spike_check()
 for (uint i = 0; i < spikes.length(); i++)
 {
 if (@spikes[i] == null) continue;
-if (carried() and me.x == spikes[i].x) continue; // on a slide you pass through it (slide.nvgt)
-if (me.x == spikes[i].x and is_grounded())
+spike@ sp = spikes[i]; // held here, since a pass that wins a minigame empties spikes mid-loop (mini_win())
+if (carried() and me.x == sp.x) continue; // on a slide you pass through it (slide.nvgt)
+if (me.x == sp.x and is_grounded())
 {
-string hit_clip = get_pack_sound(trap_folder(spikes[i].env, "spikes") + spikes[i].theme + "/*hit*");
+string hit_clip = get_pack_sound(trap_folder(sp.env, "spikes") + sp.theme + "/*hit*");
 /* A fatal hit plays the spike's hit through p (silence_run() clears spikepool, which cut it off) and no player hit,
 since end_run_hit() plays the player's death instead. */
 stat_caught("spikes");
-pair_part_hit(spikes[i].pair); // the statistics: what caught you, and what ended the run if it's fatal
+pair_part_hit(sp.pair); // the statistics: what caught you, and what ended the run if it's fatal
 int blow = take_damage(spike_damage); // a worn shield, else your health
 if (blow == blow_fatal)
 {
@@ -74,16 +75,16 @@ p.play_stationary(hit_clip, false);
 end_run_hit();
 return;
 }
-spikepool.play_2d(hit_clip, 0, me.x, 0, spikes[i].x, false);
+spikepool.play_2d(hit_clip, 0, me.x, 0, sp.x, false);
 if (blow != blow_shielded) play_voice("hit");
 }
-if (me.x == spikes[i].x and !is_grounded())
+if (me.x == sp.x and !is_grounded())
 {
 stat_add("spikes_jumped"); // in the air on its tile: cleared
-pair_part_cleared(spikes[i].pair);
+pair_part_cleared(sp.pair);
 }
 // Kept swinging until it's as far behind as obstacles appear ahead, so its swings fade out behind you.
-if (me.x > spikes[i].x + spawn_distance()) remove_spike(i);
+if (me.x > sp.x + spawn_distance()) remove_spike(i);
 }
 }
 // The countdown: one spikes countdown warn cue per step before each spike (see play_countdown()). Runs once per step.
