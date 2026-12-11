@@ -5,7 +5,7 @@ Short circuit is a minigame in mini runs where only force fields come at you, an
 How it plays.
 
 Each force field fills the whole belt, humming while it's on, and you press either hand during its countdown to switch it off, as the force fields document explains. You have no weapons in short circuit, since there's nothing to break.
-Each field you switch off counts toward your next level and pays its gold coins. At level 1, a field that reaches you while it's on takes 18 of your health, twice that in hardcore, and throws you 5 steps forward.
+Each field you switch off counts toward your next level and pays its gold coins. At level 1, a field that reaches you while it's on takes 36 of your health, twice that in hardcore, and throws you 5 steps forward.
 
 Getting harder.
 

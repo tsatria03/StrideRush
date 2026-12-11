@@ -5,7 +5,7 @@ Steel barrage is a minigame in mini runs where only missiles come at you, and yo
 How it plays.
 
 Each missile flies in at head height, twice as fast as you run, and you crouch so it passes over you, as the projectiles document explains. You have no weapons in steel barrage, since there's nothing to break.
-Each missile you get past counts toward your next level and pays its gold coins. At level 1, a missile that hits you takes 24 of your health, twice that in hardcore.
+Each missile you get past counts toward your next level and pays its gold coins. At level 1, a missile that hits you takes 48 of your health, twice that in hardcore.
 
 Getting harder.
 

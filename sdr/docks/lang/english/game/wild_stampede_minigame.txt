@@ -5,7 +5,7 @@ Wild stampede is a minigame in mini runs where only animals come at you, birds, 
 How it plays.
 
 Each animal fills the whole belt, calling as it comes, and you clap, pressing both hand keys together during its countdown, to scare it off, as the animals document explains. You have no weapons in wild stampede, since there's nothing to break.
-Each animal you scare off counts toward your next level and pays its gold coins. At level 1, an animal that reaches you takes 6 of your health, twice that in hardcore.
+Each animal you scare off counts toward your next level and pays its gold coins. At level 1, an animal that reaches you takes 12 of your health, twice that in hardcore.
 
 Getting harder.
 

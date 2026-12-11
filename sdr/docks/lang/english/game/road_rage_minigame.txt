@@ -5,7 +5,7 @@ Road rage is a minigame in mini runs where only vehicles come at you, and you sh
 How it plays.
 
 Each vehicle drives at you down a lane, moving one lane toward yours every second. Once it's been lined up with you for a moment, it fires bursts of shots down its lane, and close up it stops firing and comes on to ram you, as the vehicles document explains. Shoot it down while it's in your lane, or switch lanes at the right moment and let it drive past.
-Each vehicle you shoot down or dodge counts toward your next level and pays its gold coins. At level 1, a ram takes 24 of your health and each shot 3, twice that in hardcore.
+Each vehicle you shoot down or dodge counts toward your next level and pays its gold coins. At level 1, a ram takes 48 of your health and each shot 6, twice that in hardcore.
 
 Getting harder.
 

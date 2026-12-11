@@ -5,7 +5,7 @@ Razor's edge is a minigame in mini runs where only spikes come at you, and you j
 How it plays.
 
 Each spike swings across the belt with its own rhythm, and you jump on its last countdown cue to sail over it, as the spikes document explains. You have no weapons in razor's edge, since there's nothing to break.
-Each spike you get past counts toward your next level and pays its gold coins. At level 1, a spike that hits you takes 12 of your health, twice that in hardcore.
+Each spike you get past counts toward your next level and pays its gold coins. At level 1, a spike that hits you takes 24 of your health, twice that in hardcore.
 
 Getting harder.
 

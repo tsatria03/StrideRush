@@ -5,7 +5,7 @@ Fierce gust is a minigame in mini runs where only winds come at you, and you dod
 How it plays.
 
 Each wind chases you across the lanes, moving one lane toward yours at a steady beat, and the way past it is to wait for its last move, then switch lanes so it can't follow, as the winds document explains. Its countdown only plays while it's in your lane. You have no weapons in fierce gust, since winds can't be hit.
-Each wind you dodge counts toward your next level and pays its gold coins. At level 1, a wind that reaches you takes 3 of your health, twice that in hardcore, and shoves you one lane, unless you're crouching as it arrives, which braces you in your lane though you still take the hit.
+Each wind you dodge counts toward your next level and pays its gold coins. At level 1, a wind that reaches you takes 6 of your health, twice that in hardcore, and shoves you one lane, unless you're crouching as it arrives, which braces you in your lane though you still take the hit.
 
 Getting harder.
 

@@ -5,7 +5,7 @@ Leak patcher is a minigame in mini runs where only leaking pipes come at you, an
 How it plays.
 
 Each pipe leaks across the whole belt. Grab the wrench with a hand during its countdown, then turn it a quarter at a time in the right direction at a steady pace until the pipe is tight, as the pipes document explains; in hardcore you turn it the other way. You have no weapons in leak patcher, since there's nothing to break.
-Each pipe you fix counts toward your next level and pays its gold coins. At level 1, a pipe that bursts takes 30 of your health and a wrench that slips 15, twice that in hardcore.
+Each pipe you fix counts toward your next level and pays its gold coins. At level 1, a pipe that bursts takes 60 of your health and a wrench that slips 30, twice that in hardcore.
 
 Getting harder.
 

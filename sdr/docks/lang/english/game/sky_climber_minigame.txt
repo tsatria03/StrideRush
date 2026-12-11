@@ -5,7 +5,7 @@ Sky climber is a minigame in mini runs where only real walls come at you, and yo
 How it plays.
 
 Each real wall fills the whole belt with a ladder 5 steps in front of it. Grab the ladder with a hand during its countdown, then climb it rung by rung, each with the other hand from the last, neither too fast nor too slow, as the real walls document explains. You have no weapons in sky climber, since a real wall can't be broken.
-Each wall you climb counts toward your next level and pays its gold coins. At level 1, a rung that breaks under you takes 36 of your health and a fall from the side 24, twice that in hardcore.
+Each wall you climb counts toward your next level and pays its gold coins. At level 1, a rung that breaks under you takes 72 of your health and a fall from the side 48, twice that in hardcore.
 
 Getting harder.
 

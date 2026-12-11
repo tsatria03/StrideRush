@@ -5,7 +5,7 @@ Swift locksmith is a minigame in mini runs where only real doors come at you, ke
 How it plays.
 
 Each door's key or small paper comes first, alone on the belt. Pick it up with a hand to put it in your inventory. For a key locked door, use the key from your inventory once the door is close, then open the door with a hand, as the key locked doors document explains. For a code locked door, use the small paper once the door is close to open the keypad, then type the code, as the code locked doors document explains. Swift locksmith is the one minigame where your inventory keys work. You have no weapons, since a real door can't be broken.
-Each door you get through counts toward your next level and pays its gold coins. At level 1, crashing into a locked door takes 42 of your health, twice that in hardcore.
+Each door you get through counts toward your next level and pays its gold coins. At level 1, crashing into a locked door takes 84 of your health, twice that in hardcore.
 
 Getting harder.
 

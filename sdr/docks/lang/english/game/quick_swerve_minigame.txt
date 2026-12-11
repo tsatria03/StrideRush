@@ -5,7 +5,7 @@ Quick swerve is a minigame in mini runs where only barriers come at you, boulder
 How it plays.
 
 Each barrier fills a single lane, and the only way past it is to be in another lane when it reaches you, as the barriers document explains. Its countdown only plays while it's in your lane. You have no weapons in quick swerve, since there's nothing to break.
-Each barrier you dodge counts toward your next level and pays its gold coins. At level 1, a barrier that reaches you takes 48 of your health, twice that in hardcore.
+Each barrier you dodge counts toward your next level and pays its gold coins. At level 1, a barrier that reaches you takes 96 of your health, twice that in hardcore.
 
 Getting harder.
 

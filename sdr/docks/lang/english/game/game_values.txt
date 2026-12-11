@@ -507,6 +507,7 @@ Mini runs.
 
 The values every minigame shares. Each minigame's own section follows.
 
+damage_multiplier: how many times over every minigame's obstacles hit you, 2 to start, before hardcore doubles it, from 0.1 to 10.
 double_level: the level obstacles start coming two at once, from 1 to 1,000.
 double_max: the most percent that ever come two at once, from 0 to 100.
 double_percent: the percent that come two at once on that level, from 0 to 100.
@@ -514,6 +515,7 @@ double_step: the percent more that come two at once with each level after it, fr
 gold_per_level: gold coins each new level pays, times the level, from 0 to 1,000,000.
 gold_per_obstacle: gold coins each obstacle cleared pays, times the level, from 0 to 1,000,000.
 hp: your full health, from 1 to 100,000.
+hp_multiplier: how many times over every minigame's breakable obstacles take to break, 2 to start, before hardcore doubles it, from 0.1 to 10.
 level_obstacles: obstacles cleared for each new level, from 1 to 100.
 min_spacing: the least milliseconds of plain belt between obstacles, however high the level, from 100 to 10,000.
 rise_percent: the percent more damage and toughness each level brings, from 0 to 100.

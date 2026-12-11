@@ -1,4 +1,5 @@
 New in 4.9.
+Added damage and health multipliers for minigames to modes.ini, both set to 2, so obstacles in every minigame now hit twice as hard and take twice as much to break, while hardcore still doubles them.
 Fixed a bug where winning razor's edge could crash the game the moment you jumped the last spike.
 New in 4.8.
 Made it so your session and lifetime statistics are now split into tabs, such as items, obstacles, deaths and the records for each kind of run, with each minigame's records on their own, so long lists are easier to move through.

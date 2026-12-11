@@ -5,7 +5,7 @@ Blast radius is a minigame in mini runs where only mines come at you, and you ju
 How it plays.
 
 Each mine fills the whole belt and starts ticking once you get close, and you jump on its last countdown cue to clear it, as the mines document explains. You have no weapons in blast radius, since there's nothing to break.
-Each mine you get past counts toward your next level and pays its gold coins. At level 1, stepping onto a mine takes 36 of your health, twice that in hardcore.
+Each mine you get past counts toward your next level and pays its gold coins. At level 1, stepping onto a mine takes 72 of your health, twice that in hardcore.
 
 Getting harder.
 

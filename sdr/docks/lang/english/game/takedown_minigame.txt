@@ -5,7 +5,7 @@ Takedown is a minigame in mini runs where only aircraft come at you, and you sho
 How it plays.
 
 Each aircraft flies in down a lane toward yours, then hovers over you for 4 seconds, firing bursts of shots down at its lane. Then you hear its landing gear come down, and it comes down to land over 3 seconds, still following you a lane at a time along the ground, as the aircrafts document explains. Your weapons only reach it while you're in the air from your own jump and in its lane. If it touches down in your lane, it crashes onto you; if it touches down in another lane, you hear it land there, and you've dodged it.
-Each aircraft you shoot down or dodge counts toward your next level and pays its gold coins. At level 1, a crash takes 24 of your health and each shot 3, twice that in hardcore.
+Each aircraft you shoot down or dodge counts toward your next level and pays its gold coins. At level 1, a crash takes 48 of your health and each shot 6, twice that in hardcore.
 
 Getting harder.
 
