@@ -394,7 +394,7 @@ rhythm_beat_changed(); // steps.nvgt
 (build/lang_template.py skips the body after this comment). */
 void debug_speed_keys()
 {
-if (SCRIPT_COMPILED or run_difficulty >= 0 or practice_run or free_run) return;
+if (SCRIPT_COMPILED or run_difficulty >= 0 or practice_run or free_run or mini_run) return; // a debug run's only: a mini run has no difficulty either (minirun.nvgt)
 debug_rebuild_belt();
 if (key_pressed(KEY_BACK))
 {
