@@ -13,4 +13,4 @@ Pipes start needing 1 or 2 full turns of the wrench, and need one more every oth
 
 Winning.
 
-Reach level 15 to win, with "You've stopped the flood", followed by the gold coins you won in all.
+Reach a level from 10 to 20, picked at random each time you play, to win, with "You've stopped the flood", followed by the gold coins you won in all.

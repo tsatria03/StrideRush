@@ -13,4 +13,4 @@ For the first 3 levels, mines come one at a time. From level 4, some come as a p
 
 Winning.
 
-Reach level 20 to win, with "You've made it across the minefield", followed by the gold coins you won in all.
+Reach a level from 15 to 25, picked at random each time you play, to win, with "You've made it across the minefield", followed by the gold coins you won in all.

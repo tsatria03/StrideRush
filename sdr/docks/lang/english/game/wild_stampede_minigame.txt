@@ -13,4 +13,4 @@ For the first 3 levels, animals come one at a time. From level 4, some come in a
 
 Winning.
 
-Reach level 30 to win, with "You've scattered the herd", followed by the gold coins you won in all.
+Reach a level from 25 to 30, picked at random each time you play, to win, with "You've scattered the herd", followed by the gold coins you won in all.

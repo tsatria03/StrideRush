@@ -42,7 +42,7 @@ Every obstacle you get past pays the level you're on times 10 gold coins, and ev
 
 Winning.
 
-Reach a minigame's last level and you win: everything the minigame has earned you is paid again, doubling it, with a coin sound, and you hear how much you won in all, such as "You've shattered them all, winning 10,200 gold coins in all." Each minigame's document gives its last level.
+Reach a minigame's last level and you win: everything the minigame has earned you is paid again, doubling it, with a coin sound, and you hear how much you won in all, such as "You've shattered them all, winning 10,200 gold coins in all." Each minigame's last level is picked at random every time you start or replay it, within 5 levels either way of its usual one, never below 10 or above 30, and each minigame's document gives its range. Press shift plus L to hear which level wins this time.
 
 Hardcore.
 

@@ -13,4 +13,4 @@ For the first 3 levels, fields come one at a time. From level 4, some come back 
 
 Winning.
 
-Reach level 25 to win, with "You've powered down every field", followed by the gold coins you won in all.
+Reach a level from 20 to 30, picked at random each time you play, to win, with "You've powered down every field", followed by the gold coins you won in all.

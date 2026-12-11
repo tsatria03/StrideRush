@@ -12,4 +12,4 @@ Fake doors get tougher as the belt speeds up, as they do in an endless run, and 
 
 Winning.
 
-Reach level 15 to win, with "You've battered your way through", followed by the gold coins you won in all.
+Reach a level from 10 to 20, picked at random each time you play, to win, with "You've battered your way through", followed by the gold coins you won in all.

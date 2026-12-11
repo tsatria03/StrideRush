@@ -13,4 +13,4 @@ At level 1, a wind moves a lane about every three quarters of a second; each lev
 
 Winning.
 
-Reach level 30 to win, with "You've weathered the storm", followed by the gold coins you won in all.
+Reach a level from 25 to 30, picked at random each time you play, to win, with "You've weathered the storm", followed by the gold coins you won in all.

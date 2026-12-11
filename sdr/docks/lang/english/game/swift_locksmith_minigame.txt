@@ -13,4 +13,4 @@ Codes start at 2 digits and grow one longer every level, up to 12, with one more
 
 Winning.
 
-Reach level 15 to win, with "You've unlocked them all", followed by the gold coins you won in all.
+Reach a level from 10 to 20, picked at random each time you play, to win, with "You've unlocked them all", followed by the gold coins you won in all.

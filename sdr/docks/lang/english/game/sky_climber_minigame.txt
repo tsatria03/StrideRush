@@ -13,4 +13,4 @@ Ladders start with 6 to 8 rungs and grow one taller every level, with no limit. 
 
 Winning.
 
-Reach level 10 to win, with "You've reached the top", followed by the gold coins you won in all.
+Reach a level from 10 to 15, picked at random each time you play, to win, with "You've reached the top", followed by the gold coins you won in all.

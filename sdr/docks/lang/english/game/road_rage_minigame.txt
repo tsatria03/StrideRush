@@ -13,4 +13,4 @@ Vehicles get tougher as the belt speeds up, as they do in an endless run, and ea
 
 Winning.
 
-Reach level 20 to win, with "You've stopped every last driver", followed by the gold coins you won in all.
+Reach a level from 15 to 25, picked at random each time you play, to win, with "You've stopped every last driver", followed by the gold coins you won in all.

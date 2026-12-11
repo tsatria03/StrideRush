@@ -13,4 +13,4 @@ Aircraft get tougher as the belt speeds up, as they do in an endless run, and ea
 
 Winning.
 
-Reach level 15 to win, with "You've cleared the skies", followed by the gold coins you won in all.
+Reach a level from 10 to 20, picked at random each time you play, to win, with "You've cleared the skies", followed by the gold coins you won in all.
