@@ -8,7 +8,7 @@ Each fake door sounds a little higher or lower in pitch than a real door and won
 
 Getting harder.
 
-Fake doors get tougher as the belt speeds up, as they do in an endless run, and each level makes them 10 percent tougher again and their crashes 10 percent harder. For the first 3 levels they come one at a time; from level 4, some come back to back, a second door right behind the first, and more with every level after. Your guns never run out of reserve rounds, so draw your strongest weapon early and keep it going.
+Fake doors get tougher as the belt speeds up, as they do in an endless run, and each level makes them 10 percent tougher again and their crashes 10 percent harder. For the first 3 levels they come one at a time; from level 4, some come back to back, a second door right behind the first, and more with every level after. Your guns never run out of reserve rounds, so draw your strongest weapon early and keep it going. To keep up, your weapons get quicker with every level too: your swings and gunshots take 5 percent less time each level, or 7 percent in hardcore.
 
 Winning.
 

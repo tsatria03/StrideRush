@@ -9,7 +9,7 @@ Each vehicle you shoot down or dodge counts toward your next level and pays its 
 
 Getting harder.
 
-Vehicles get tougher as the belt speeds up, as they do in an endless run, and each level makes them 10 percent tougher again and their rams and shots 10 percent harder. For the first 3 levels they come one at a time; from level 4, some come back to back, a second vehicle half a second behind the first: 10 percent of them at first, 5 percent more each level, up to 60 percent. Leaving the first one's lane can put you in the second one's sights, so listen for both. Your guns never run out of reserve rounds.
+Vehicles get tougher as the belt speeds up, as they do in an endless run, and each level makes them 10 percent tougher again and their rams and shots 10 percent harder. For the first 3 levels they come one at a time; from level 4, some come back to back, a second vehicle half a second behind the first: 10 percent of them at first, 5 percent more each level, up to 60 percent. Leaving the first one's lane can put you in the second one's sights, so listen for both. Your guns never run out of reserve rounds. To keep up, your weapons get quicker with every level too: your swings and gunshots take 5 percent less time each level, or 7 percent in hardcore.
 
 Winning.
 

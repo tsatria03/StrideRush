@@ -512,6 +512,7 @@ double_level: the level obstacles start coming two at once, from 1 to 1,000.
 double_max: the most percent that ever come two at once, from 0 to 100.
 double_percent: the percent that come two at once on that level, from 0 to 100.
 double_step: the percent more that come two at once with each level after it, from 0 to 100.
+fire_speedup_percents: two numbers, the percent less time between gunshots each level brings in a standard mini run, then in a hardcore one, each from 0 to 20.
 gold_per_level: gold coins each new level pays, times the level, from 0 to 1,000,000.
 gold_per_obstacle: gold coins each obstacle cleared pays, times the level, from 0 to 1,000,000.
 hp: your full health, from 1 to 100,000.
@@ -521,6 +522,7 @@ min_spacing: the least milliseconds of plain belt between obstacles, however hig
 rise_percent: the percent more damage and toughness each level brings, from 0 to 100.
 spacing_percent: the percent less plain belt between obstacles each level brings, from 0 to 50.
 speedup_periods: two numbers, the milliseconds between speed-ups in a standard mini run, then in a hardcore one, each from 500 to 60,000.
+swing_speedup_percents: two numbers, the percent less time a melee swing takes each level brings in a standard mini run, then in a hardcore one, each from 0 to 20.
 unlock_level: the level a minigame must reach in a single game to open the next one, from 2 to 1,000.
 win_level_spread: how many levels either way of a minigame's own win level its winning level is picked from each time it starts, kept from 10 to 30, 0 for always its own, from 0 to 20.
 win_multiplier: how many times over a win pays everything the minigame earned, from 1 to 100.

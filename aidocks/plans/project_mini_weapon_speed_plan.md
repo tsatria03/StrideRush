@@ -1,13 +1,13 @@
 ---
 name: project_mini_weapon_speed_plan
-description: SETTLED (2026-12-10, 4.9's 7th entry, 2 sections): minigame weapons speeding up every level, swings and gunfire, two [mini_runs] values, so weapons keep up in the breaking games and Bug Hunt; Q&A log
+description: COMPLETE (2026-12-10, 4.9's 7th entry, 2 sections): minigame weapons speeding up every level, swings and gunfire, two [mini_runs] values, so weapons keep up in the breaking games and Bug Hunt; Q&A log
 metadata:
   type: project
 ---
 
 # Minigame weapon speed plan
 
-Status: SECTION 1 COMPLETE (2026-12-10); Section 2 (docks) next.
+Status: COMPLETE (2026-12-10), 4.9 at 7 of 10.
 
 The dev: "You know how the weapon powerups increase/decrease swing times, and firing times? I was thinking that for the minigames, you could put them in as globals in the mini runs section. Each time you level up, your weapon swing time decreases, meaning you can swing faster. As for the guns, you can also shoot faster. I recommend 2 named values. What do you think? We can talk about the defaults."
 
@@ -34,3 +34,4 @@ The entry, 4.9's 7th; mini_runs.txt's weapons paragraph; the Getting harder sect
 CHANGED (dev, after settling): "Oh wait, these should have comma pares because of hardcore. put 5,7 for both." Both values are standard and hardcore pairs, swing_speedup_percents=5,7 and fire_speedup_percents=5,7 (plural, as [difficulty]'s pairs and speedup_periods are named). The entry becomes: "Added weapon speed-ups to minigames in modes.ini, so your swings and gunshots get 5 percent quicker with every level, or 7 in hardcore, helping you keep up as the obstacles you break get tougher." PLAN SETTLED again.
 SECTION 1 BUILT (2026-12-10): tuning.nvgt's mini_swing_speedup_percents and mini_fire_speedup_percents {5, 7}; modes.nvgt reads both (mode_ints, 0 to 20, in the section's alphabetical order); minirun.nvgt's mini_weapon_speed(gun); current_fire_gap() multiplies the gap by it before the powerups; modes.ini gains fire_speedup_percents=5,7 and swing_speedup_percents=5,7.
 Section 1 test (level_obstacles 1, restored after): the machine gun and a melee weapon in Road Rage clearly quicker by level 15. PASSED. SECTION 1 COMPLETE.
+SECTION 2 BUILT (2026-12-10): the entry, 4.9's 7th; mini_runs.txt's weapons paragraph; the five weapon minigames' Getting harder sections; game_values.txt's two pairs. PLAN COMPLETE.
