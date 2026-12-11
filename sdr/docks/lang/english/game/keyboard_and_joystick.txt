@@ -31,7 +31,7 @@ Letter M: Announces how strong your shield is, and whether it's off, as a percen
 Letter T: Announces how long you've been running for, or in a timed run, how much time is left on the clock and how long until you reach the finish line.
 Letter B: Announces your heart rate, in beats per minute.
 Letter V: Announces which environment you're in.
-Letter Y: Announces how many gold coins you have available to spend, or in a mini run, how many the minigame has earned you.
+Letter Y: Announces how many gold coins you have available to spend, or in a mini run, how many the minigame has earned you and how many you have saved in total.
 Page up or F4: Raises the in-game music volume by 1 decibel.
 Page down or F3: Lowers the in-game music volume by 1 decibel.
 Home or F6: Raises the in-game ambience volume by 1 decibel.

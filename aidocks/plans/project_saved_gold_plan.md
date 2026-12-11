@@ -1,13 +1,13 @@
 ---
 name: project_saved_gold_plan
-description: SETTLED (2026-12-10, 4.9's 4th entry, 2 sections): hearing your saved gold outside a normal run, Y in a minigame giving your total too and a gold line in lifetime statistics' General tab; Q&A log
+description: COMPLETE (2026-12-10, 4.9's 4th entry, 2 sections): hearing your saved gold outside a normal run, Y in a minigame giving your total too and a gold line in lifetime statistics' General tab; Q&A log
 metadata:
   type: project
 ---
 
 # Saved gold plan
 
-Status: SECTION 1 COMPLETE (2026-12-10); Section 2 (docks) next.
+Status: COMPLETE (2026-12-10), 4.9 at 4 of 10.
 
 The dev: "What's the best way to display saved gold? People do not like the fact that you need to go in a non minigame run to find the total gold." Today Y (speak_coins(), goldpack.nvgt) says "You have N gold coins available to spend." in other runs and only "You've earned N gold coins in this minigame." in a mini run; nothing in the menus gives the balance. mini_pay() adds each payout to player_coins as it comes, so the total is live mid-game.
 
@@ -29,3 +29,4 @@ SECTION 1 BUILT (2026-12-10): speak_coins() in a mini run adds ", and you have M
 The dev, testing: "please change this to say saved, not in all." Y in a minigame now ends ", and you have M saved."
 The dev: "add, in total, after it says saved". Now ", and you have M saved in total."
 Section 1 test: Y in a minigame and the General tab's gold line, PASSED. SECTION 1 COMPLETE.
+SECTION 2 BUILT (2026-12-10): the entry, 4.9's 4th; mini_runs.txt quotes Y's new line; keyboard_and_joystick.txt's Y line; statistics.txt's General tab lists the saved gold. PLAN COMPLETE once the dev commits.

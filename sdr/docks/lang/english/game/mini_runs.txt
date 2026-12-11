@@ -38,7 +38,7 @@ Press shift plus L to hear your level out of the level that wins the minigame, a
 
 Gold coins.
 
-Every obstacle you get past pays the level you're on times 10 gold coins, and every new level pays the level times 50. They go straight into your gold coins as you earn them, so you keep them however the minigame ends. Press Y to hear how much the minigame has earned you so far.
+Every obstacle you get past pays the level you're on times 10 gold coins, and every new level pays the level times 50. They go straight into your gold coins as you earn them, so you keep them however the minigame ends. Press Y to hear how much the minigame has earned you so far, and how many gold coins you have saved in total, such as "You've earned 20 gold coins in this minigame, and you have 262,370 saved in total."
 
 Winning.
 
