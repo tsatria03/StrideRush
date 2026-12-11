@@ -1,13 +1,13 @@
 ---
 name: project_mini_multipliers_plan
-description: SETTLED (2026-12-10, 4.9's 2nd entry, one go): two global [mini_runs] multipliers, obstacle damage and obstacle health, for every minigame, at the request of a player; hardcore doubles on top as it already does; Q&A log
+description: COMPLETE (2026-12-10, 4.9's 2nd entry, one go): two global [mini_runs] multipliers, obstacle damage and obstacle health, for every minigame, at the request of a player; hardcore doubles on top as it already does; Q&A log
 metadata:
   type: project
 ---
 
 # Minigame multipliers plan
 
-Status: SETTLED (2026-12-10), waiting for the dev's commit before building.
+Status: COMPLETE (2026-12-10), 4.9 at 2 of 10.
 
 The dev (2026-12-10): "Do you think minigames could have a new global obstical hp/damage multiplier in the mini runs section? 2 seprat values. A player requested this because they think some of the obsticals do too little damage to you, or there hp is too low and you can kill them easyly. 1 is the default, but a multiplier of 2 or higher means it will take more health, and deal more damage to you. In hardcore, it's twice that of course. ... I know animals do like 10 damage on easy I think, but a mult of 2 makes them do 20, and increasing. On hardcore they do 40 and increasing."
 
@@ -24,3 +24,5 @@ A3 (dev): "It should be 2 by default for both values." Both default to 2, in the
 ## One go
 
 Code: tuning.nvgt mini_damage_multiplier = 2.0 and mini_hp_multiplier = 2.0; modes.nvgt reads [mini_runs] damage_multiplier and hp_multiplier (mode_double, 0.1 to 10); difficulty.nvgt's level_damage() and wall.nvgt's wall_spawn_hp() multiply by them in a mini run only, before hardcore's multiplier; modes.ini gains both lines. Docks: the entry; game_values.txt's [mini_runs] list gains both; mini_runs.txt's opening says twice easy's damage and toughness; each minigame document's level 1 damage doubled (razor's edge 12 to 24, blast radius 36 to 72, steel barrage 24 to 48, short circuit 18 to 36, wild stampede 6 to 12, bug hunt 12 to 24, sky climber 36 and 24 to 72 and 48, swift locksmith 42 to 84, leak patcher 30 and 15 to 60 and 30, quick swerve 48 to 96, fierce gust 3 to 6, road rage 24 and 3 to 48 and 6, takedown 24 and 3 to 48 and 6), and any toughness figures in the breaking games.
+BUILT in one go (2026-12-10): tuning.nvgt's mini_damage_multiplier and mini_hp_multiplier (2.0); modes.nvgt reads [mini_runs] damage_multiplier and hp_multiplier (mode_double, 0.1 to 10, in the section's alphabetical order); minirun.nvgt's mini_damage_scale() and mini_hp_scale() (1 outside a mini run); level_damage() and wall_spawn_hp() multiply by them before hardcore's; modes.ini gains both at 2; the entry, 4.9's 2nd; game_values.txt lists both; mini_runs.txt says twice easy's damage and toughness; the 13 minigame documents with level 1 figures doubled (brutal breakthrough and crash course give none).
+Tests (health format amount): 1 Wild Stampede standard, an animal 12 (988 of 1000); 2 hardcore, 24 (976); 3 a debug run's animal still 10 (190 of 200). All PASSED. PLAN COMPLETE (4.9 at 2 of 10).

@@ -108,7 +108,7 @@ The [[name]] links across these memories resolve to aidocks/general/<name>.md or
 - [Presets need a driving need](general/feedback_presets_need_driving_need.md) — no presets or type abstractions without a real pain point
 
 ## Plans
-- [Minigame multipliers plan](plans/project_mini_multipliers_plan.md) — SETTLED (2026-12-10, 4.9's 2nd entry): [mini_runs] damage and health multipliers, both 2 by default, a player's request; Q&A log
+- [Minigame multipliers plan](plans/project_mini_multipliers_plan.md) — COMPLETE (2026-12-10, 4.9's 2nd entry): [mini_runs] damage and health multipliers, both 2 by default, a player's request; Q&A log
 - [Statistics tabs plan](plans/project_stats_tabs_plan.md) — COMPLETE (2026-12-09, 4.8's 9th and 10th entries, 2 sections): achievement statistics in complete and incomplete tabs, session and lifetime statistics in tabs, each minigame's records on their own; Q&A log
 - [Data menu setting plan](plans/project_data_menu_setting_plan.md) — COMPLETE (2026-12-09, 4.8's 8th entry, one go): Shown menu items, a Menu tab checkable list in place of the four show checkboxes, adding the data menu (hidden by default), documentation menu, restart game and test speakers; Q&A log
 - [Data menu plan](plans/project_data_menu_plan.md) — COMPLETE (2026-12-09, 4.8's 6th and 7th entries, 2 sections): the miscellaneous menu renamed the data menu, first in the main menu, with manage game data and manage user data (delete, export and import save and settings, open user data folder), Reset settings removed; Q&A log
