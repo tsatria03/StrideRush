@@ -2,10 +2,10 @@
 
 ****Unfinished. Add achievements for the minigames, for each game on its own and for how you do across all of them, with some kept hidden until you earn them.
 ****Unfinished. Add a general section to the minigames tab of your lifetime statistics, with totals across every minigame, such as games played, games won, gold earned and your highest level.
-****Unfinished. Add demos to the minigames, where you can watch a game being played for a while before it's your turn, as practice demos do.
 
 ##These are the things that are already finished from earlier versions of the game.
 
+**Finished. Add demos to the minigames, where you can watch a game being played for a while before it's your turn, as practice demos do.
 **Finished. Split the statistics into sections or menu tabs, so long lists, such as the records for every minigame, are easier to find.
 **Finished. Split the minigames into one for each of the 15 obstacles that take your health, so fake doors and fake walls, spikes and missiles, and vehicles and aircraft each get a minigame of their own.
 **Finished. Add a mini run mode, with small games built around one kind of obstacle each, such as breaking fake doors and walls or climbing real walls, that pay gold coins for every level you reach.

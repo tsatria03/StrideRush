@@ -64,7 +64,7 @@ The [[name]] links across these memories resolve to aidocks/general/<name>.md or
 - [No game names in code](general/feedback_no_game_names_in_code.md) — never name ToyMania, SimpleFighter, CookieCraze, CaveDefender or the HeartbeatSimulator in code, data or build files; provenance goes only in aidocks (2026-11-09)
 - [Tell when to commit plans](general/feedback_tell_when_to_commit_plans.md) — flag when a plan is settled so the dev can commit it, then wait for "committed" before building any section
 - [Ask one question at a time](general/feedback_ask_one_question_at_a_time.md) — one question per turn, with a recommendation
-- [Test steps one at a time](general/feedback_test_steps_one_at_a_time.md) — numbered "Test x of y" (2026-11-06); no tests in build summaries; ask "ready for the test steps?" first, then one numbered step per message with what to hear, ask if it passed, wait; tests use the debug run unless the mode itself is under test; a pass needs passed/yes or clear evidence of the whole test (2026-11-23), ask if unsure; explain a fail
+- [Test steps one at a time](general/feedback_test_steps_one_at_a_time.md) — numbered "Test x of y" (2026-11-06); no tests in build summaries; ask "ready for the test steps?" first, then one numbered step per message with what to hear, ask if it passed, wait; tests use the debug run unless the mode itself is under test; optional since 2026-12-11: any answer but yes to the ready question means the dev tested it themselves, so record a pass; a mandatory test is called so, with why; explain a fail
 - [Set test values](general/feedback_set_test_values.md) — Claude sets the modes.ini values a test needs, then restores them; the dev only relaunches and plays (2026-12-02)
 - [Log without Bash](general/feedback_log_without_bash.md) — append test results and small plan or memory notes with Read and Edit, not Bash and Python, so the dev isn't asked to approve each one
 - [No sed -i](general/feedback_no_sed_i.md) — never sed -i (it turns CRLF to LF and sed -i.bak leaves backups); never send a "draft" command to Bash, since every call runs
@@ -109,7 +109,7 @@ The [[name]] links across these memories resolve to aidocks/general/<name>.md or
 - [Presets need a driving need](general/feedback_presets_need_driving_need.md) — no presets or type abstractions without a real pain point
 
 ## Plans
-- [Minigame demo plan](plans/project_mini_demo_plan.md) — SETTLED (2026-12-11, for 5.0, 3 sections): the autopilot plays a minigame's level 0 before your turn at level 1, skip minigame demo in the pause menu; Q&A log
+- [Minigame demo plan](plans/project_mini_demo_plan.md) — COMPLETE (2026-12-11, 5.0's 2nd and 3rd entries, 3 sections): the autopilot plays a minigame's level 0 before your turn at level 1, skip minigame demo in the pause menu; Q&A log
 - [Gun helper plan](plans/project_gun_helper_plan.md) — COMPLETE (2026-12-11, 4.9's 8th to 10th entries, 4 sections, the last docks only): the pistol at 10 loaded, no switching weapons mid-reload, a gun helper at 1,800 in the player shop reloading your guns, and the pistol holding 10 loaded rounds instead of 50; Q&A log
 - [Minigame weapon speed plan](plans/project_mini_weapon_speed_plan.md) — COMPLETE (2026-12-10, 4.9's 7th entry, 2 sections): swings and gunfire quickening every minigame level, two [mini_runs] values; Q&A log
 - [Random win level plan](plans/project_random_win_level_plan.md) — COMPLETE (2026-12-10, 4.9's 6th entry, 2 sections): each minigame's win level its own plus or minus win_level_spread (5), within 10 to 30, rolled every start; Q&A log

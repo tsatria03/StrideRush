@@ -1,4 +1,6 @@
 New in 5.0.
+Made it so show retry options after a practice demo, in the game tab of the settings menu, is now called show retry options after a minigame or practice demo, and works for both.
+Added minigame demos, so you can watch a minigame being played at level 0 before your own turn starts at level 1, with skip minigame demo in the pause menu.
 Fixed a bug where you could still hear an obstacle's sounds after winning a minigame.
 New in 4.9.
 Added a gun helper to the helpers tab of the player shop for 1,800 gold coins, which reloads the gun you're holding whenever it runs empty, and both master helpers now do it for you too.
