@@ -1,4 +1,7 @@
 New in 4.9.
+Added a gun helper to the helpers tab of the player shop for 1,800 gold coins, which reloads the gun you're holding whenever it runs empty, and both master helpers now do it for you too.
+Made it so you can no longer fire or switch weapons while a gun is reloading, in every kind of run, so once a reload starts it always finishes.
+Made it so the pistol now holds 10 loaded rounds instead of 50, with a loaded size for each gun in modes.ini.
 Added weapon speed-ups to minigames in modes.ini, so your swings and gunshots get 5 percent quicker with every level, or 7 in hardcore, helping you keep up as the obstacles you break get tougher.
 Made it so each minigame's winning level is now picked at random every time you play, within 5 levels of its usual one, with a new spread value in modes.ini, and shift plus L tells you which level wins.
 Made it so the health format and shield format lists in the game tab of the settings menu now show amount first, then percentage, while percentage is still how they start.
