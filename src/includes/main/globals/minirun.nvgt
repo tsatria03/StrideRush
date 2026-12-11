@@ -281,11 +281,11 @@ if (!mini_won) return "You have died.";
 int i = mini_game_ids.find(mini_game);
 return (i < 0 ? "You've won" : mini_game_win_lines[i]) + ", winning " + coins_text(mini_earned) + " in all.";
 }
-// Shift+L: "Level 5, 22 obstacles cleared.", in a mini run only; Y says the gold.
+// Shift+L: "Level 5 of 25, 22 obstacles cleared.", in a mini run only; Y says the gold.
 void speak_mini_level()
 {
 if (!mini_run) return;
-speak_buffer("Level " + mini_level + ", " + mini_cleared + (mini_cleared == 1 ? " obstacle" : " obstacles") + " cleared.", "status");
+speak_buffer("Level " + mini_level + " of " + mini_win_level() + ", " + mini_cleared + (mini_cleared == 1 ? " obstacle" : " obstacles") + " cleared.", "status");
 }
 /* The records, for each game in four ways, classic standard, classic hardcore, rhythmic standard and rhythmic hardcore
 (mini_way()): games played and won, and the best level, obstacles cleared and gold coins of any one game. Counted as a
