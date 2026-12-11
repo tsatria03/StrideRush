@@ -70,6 +70,8 @@ if (start_force_field_helpers > 0) give_item("force_field_helper", start_force_f
 if (start_force_field_helpers > 0 and start_force_field_helper_on) set_helper("force_field_helper", true);
 if (start_gold_pack_helpers > 0) give_item("gold_pack_helper", start_gold_pack_helpers);
 if (start_gold_pack_helpers > 0 and start_gold_pack_helper_on) set_helper("gold_pack_helper", true);
+if (start_gun_helpers > 0) give_item("gun_helper", start_gun_helpers);
+if (start_gun_helpers > 0 and start_gun_helper_on) set_helper("gun_helper", true);
 if (start_item_helpers > 0) give_item("item_helper", start_item_helpers);
 if (start_item_helpers > 0 and start_item_helper_on) set_helper("item_helper", true);
 if (start_ladder_helpers > 0) give_item("ladder_helper", start_ladder_helpers);

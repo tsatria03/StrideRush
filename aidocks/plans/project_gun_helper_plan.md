@@ -5,7 +5,7 @@ metadata:
   type: project
 ---
 
-Status: BUILDING (2026-12-11). The plan was committed (950991b). Sections 1 and 2 built together at the dev's word ("Please do sections 1 and 2. They seem small."): gun_loaded_size(w) in weapons.nvgt over machine_gun_loaded and pistol_loaded; switch_weapon() for the weapon keys, ap_draw() waiting a reload out, fire_weapon() silent mid-reload. Both PASSED (2026-12-11, dev: "Now it works. passed."). Next: Section 3, the gun helper.
+Status: BUILDING (2026-12-11). The plan was committed (950991b). Sections 1 and 2 built together at the dev's word ("Please do sections 1 and 2. They seem small."): gun_loaded_size(w) in weapons.nvgt over machine_gun_loaded and pistol_loaded; switch_weapon() for the weapon keys, ap_draw() waiting a reload out, fire_weapon() silent mid-reload. Both PASSED (2026-12-11, dev: "Now it works. passed."). Section 3 built (2026-12-11, after the dev committed bb2cfd8): gun_helper in every helper list at 1,800; begin_reload(w) split out of start_reload(); helper_reload() in weapons.nvgt, called from pack_helpers_update() after the ammo pack helper; the master helper's description says eleven other helpers. All 3 tests PASSED (2026-12-11: the helper reloads an empty pistol, off it leaves R to you, the master helper reloads and the shop lists it at 1,800). Next: Section 4, docks.
 
 The dev, 2026-12-11: "I have 2 suggestions. Make a gun helper that auto reloads ammo based weapons in the helper shop. Make it so you can only have up to 10 loaded ammo in a pistol, not 50."
 

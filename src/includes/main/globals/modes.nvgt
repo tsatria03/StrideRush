@@ -54,6 +54,7 @@ mode_count_switch(f, "helpers", "door_helper", start_door_helpers, start_door_he
 mode_count_switch(f, "helpers", "floor_helper", start_floor_helpers, start_floor_helper_on, 0, 1000);
 mode_count_switch(f, "helpers", "force_field_helper", start_force_field_helpers, start_force_field_helper_on, 0, 1000);
 mode_count_switch(f, "helpers", "gold_pack_helper", start_gold_pack_helpers, start_gold_pack_helper_on, 0, 1000);
+mode_count_switch(f, "helpers", "gun_helper", start_gun_helpers, start_gun_helper_on, 0, 1000);
 mode_count_switch(f, "helpers", "item_helper", start_item_helpers, start_item_helper_on, 0, 1000);
 mode_count_switch(f, "helpers", "ladder_helper", start_ladder_helpers, start_ladder_helper_on, 0, 1000);
 mode_count_switch(f, "helpers", "master_helper", start_master_helpers, start_master_helper_on, 0, 1000);

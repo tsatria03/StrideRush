@@ -315,10 +315,24 @@ p.play_stationary(get_pack_sound(weapon_folder(w) + "*empty*"), false);
 speak_buffer("This weapon has no more reserved ammo to reload.", "weapons");
 return;
 }
+begin_reload(w);
+}
+// The reload itself, from R or the gun helper: its sound, whose length is how long it takes.
+void begin_reload(int w)
+{
 reload_slot = p.play_stationary(get_pack_sound(weapon_folder(w) + "*reload*"), false);
 reload_length = int(p.get_sound_length(reload_slot));
 reloading = true;
 reloadtimer.restart();
+}
+/* The gun helper's job (pack_helpers_update(), specials.nvgt): the drawn gun reloads the normal way once nothing is loaded
+and it has reserve, saying nothing; never where your own weapons are held back (weapon_input()). */
+void helper_reload()
+{
+int w = current_weapon;
+if (!is_gun(w) or reloading or weapon_loaded[w] > 0 or weapon_reserve[w] <= 0) return;
+if (practice_weapons_off() or door_moving or sliding or climbing or repairing or screwing or rhythm_footing_lost()) return;
+begin_reload(w);
 }
 // Once the reload sound has had its full length, the ammo goes in and ping plays.
 void reload_check()
