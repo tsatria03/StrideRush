@@ -166,6 +166,7 @@ int mini_level = 1;
 int mini_cleared = 0; // obstacles cleared this game
 int64 mini_earned = 0; // gold coins earned this game, the win's payout included
 bool mini_won = false;
+bool mini_win_due = false; // won on this frame; mini_win_check() ends the game at the next frame's start
 // From start_run(), every game, replays included: back to level 1.
 void mini_start()
 {
@@ -174,6 +175,7 @@ mini_level = 1;
 mini_cleared = 0;
 mini_earned = 0;
 mini_won = false;
+mini_win_due = false;
 mini_apply_spacing();
 }
 // What the belt brings for the game being played.
@@ -205,9 +207,12 @@ mini_pay(mini_level * mini_obstacle_gold);
 if (mini_cleared % mini_level_obstacles != 0) return;
 mini_level += 1;
 int64 bonus = mini_pay(mini_level * mini_level_gold);
+/* Won: the game ends at the next frame's start (mini_win_check()), not here, since this runs inside an obstacle's own code,
+which may still play its sounds after counting the pass; cleared then, nothing is left playing. */
 if (mini_level >= mini_win_level())
 {
-mini_win();
+mini_won = true;
+mini_win_due = true;
 return;
 }
 mini_apply_spacing();
@@ -276,9 +281,15 @@ return 1000;
 }
 /* Reaching the win level: the game's total so far is paid again mini_win_multiplier minus one times, the run goes quiet,
 the total's coin sound plays, and the run ends; after_death_menu() opens with the win line. */
+// From run_loop() (game.nvgt), first thing each frame: a game won on the frame before ends now.
+void mini_win_check()
+{
+if (!mini_win_due) return;
+mini_win_due = false;
+mini_win();
+}
 void mini_win()
 {
-mini_won = true;
 int64 extra = mini_earned * (mini_win_multiplier - 1);
 if (extra > 0)
 {

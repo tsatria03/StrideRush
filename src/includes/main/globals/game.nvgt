@@ -218,6 +218,8 @@ while (running)
 wait(5);
 focus_mute_check(); // silent while the game isn't in focus, if that's set (soundfuncts.nvgt)
 focus_pause_check(); // and the run frozen meanwhile, if that's set (pause_menu.nvgt)
+mini_win_check(); // a minigame won on the last frame ends here, once every object has finished its own code (minirun.nvgt)
+if (!running) break;
 joystick_run_frame(); // the left stick's presses, before anything reads input (joystick.nvgt)
 autopilot_update(); // the autopilot's play, before anything acts on input (autopilot.nvgt)
 pipe_input(); // at a pipe your direction keys turn the wrench, read before anything else can act on them (pipe.nvgt)

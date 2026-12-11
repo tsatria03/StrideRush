@@ -1,3 +1,5 @@
+New in 5.0.
+Fixed a bug where you could still hear an obstacle's sounds after winning a minigame.
 New in 4.9.
 Added a gun helper to the helpers tab of the player shop for 1,800 gold coins, which reloads the gun you're holding whenever it runs empty, and both master helpers now do it for you too.
 Made it so you can no longer fire or switch weapons while a gun is reloading, in every kind of run, so once a reload starts it always finishes.
