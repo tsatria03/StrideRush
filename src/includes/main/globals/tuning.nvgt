@@ -398,8 +398,9 @@ int switch_min_time = 500;
 
 // Weapons: every hit's damage is the weapon's base damage (weapons.nvgt) times this, for all ten weapons at once.
 int weapon_damage_multiplier = 4;
-// Each gun starts every run with gun_start_loaded loaded, which is also what a reload fills it to, and gun_start_reserve in reserve; ammo packs refill the reserve.
-int gun_start_loaded = 50;
+// Each gun starts every run with its own loaded size (gun_loaded_size(), weapons.nvgt), which is also what a reload fills it to, and gun_start_reserve in reserve; ammo packs refill the reserve.
+int machine_gun_loaded = 50;
+int pistol_loaded = 10;
 int gun_start_reserve = 50;
 /* Melee swings, one entry per melee weapon in weapon_names' order (bat, boot, club, dagger, fist, hammer, knife, sword):
 the swing time runs from the press until the hit lands, then the recovery must pass before the next swing can start.
@@ -448,7 +449,7 @@ int sell_percent = 50; // selling something back in the player shop gives this p
 const int[] shop_pack_sizes = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100, 200, 300, 400, 500, 600, 700, 800, 900, 1000};
 const int[] shop_coin_steps = {1000, 2500, 5000, 10000, 20000};
 const string[] shop_coin_sounds = {"coin1", "coin50", "coin1000", "coin10000", "coin50000", "coin100000"};
-int gun_max_reserve = 500; // a reload still loads at most gun_start_loaded
+int gun_max_reserve = 500; // a reload still loads at most the gun's loaded size
 
 /* Shields. About one spawn in shield_chance is a steel shield. A worn one starts at shield_hp and takes each blow's
 damage (the <type>_damage values above) instead of your health; hazards ignore it. */

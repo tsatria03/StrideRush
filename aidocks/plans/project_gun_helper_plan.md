@@ -5,7 +5,7 @@ metadata:
   type: project
 ---
 
-Status: SETTLED (2026-12-11), 4 sections (the last docks only), waiting for the dev to commit it. Nothing built yet.
+Status: BUILDING (2026-12-11). The plan was committed (950991b). Sections 1 and 2 built together at the dev's word ("Please do sections 1 and 2. They seem small."): gun_loaded_size(w) in weapons.nvgt over machine_gun_loaded and pistol_loaded; switch_weapon() for the weapon keys, ap_draw() waiting a reload out, fire_weapon() silent mid-reload. Both PASSED (2026-12-11, dev: "Now it works. passed."). Next: Section 3, the gun helper.
 
 The dev, 2026-12-11: "I have 2 suggestions. Make a gun helper that auto reloads ammo based weapons in the helper shop. Make it so you can only have up to 10 loaded ammo in a pistol, not 50."
 
@@ -57,7 +57,7 @@ Q6 (a blocked switch): a weapon key pressed while reloading does nothing but say
 Section 2, the reload lock (4.9's 9th entry):
 - weapons.nvgt weapon_keys(): a weapon key for another weapon while reloading says "You can't switch weapons while reloading." and draws nothing; the held weapon's own key stays silent, as now. draw_weapon() itself stays ungated for the three game draws.
 - autopilot.nvgt ap_draw(): returns while reloading, urgent or not, so it waits its reload out.
-- Firing mid-reload is unchanged (fire_weapon() plays the empty sound).
+- Firing mid-reload: first left as it was (the empty sound); after trying it the dev said "it works, but I want the fireing keys to do nothing if a weapon is reloading." So fire_weapon() returns silently while reloading; an empty gun with no reload going still plays empty.
 
 Proposed entry: Made it so you can no longer switch weapons while a gun is reloading, in every kind of run, so once a reload starts it always finishes.
 

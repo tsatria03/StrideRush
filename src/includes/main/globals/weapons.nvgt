@@ -34,6 +34,12 @@ bool is_gun(int w)
 if (w < 0) return false; // no weapon drawn, in a practice run without weapons (practice_weapons_off())
 return weapon_names[w] == "machine_gun" or weapon_names[w] == "pistol";
 }
+// A gun's loaded size: what a run starts it with and what a reload fills it to (modes.ini's machine_gun_loaded and pistol_loaded).
+int gun_loaded_size(int w)
+{
+if (!is_gun(w)) return 0;
+return weapon_names[w] == "pistol" ? pistol_loaded : machine_gun_loaded;
+}
 string weapon_folder(int w)
 {
 return "game/equipments/weapons/" + (is_gun(w) ? "artillery" : "melee") + "/" + weapon_names[w] + "/";
@@ -51,7 +57,7 @@ void reset_weapons()
 {
 for (int w = 0; w < int(weapon_names.length()); w++)
 {
-weapon_loaded[w] = is_gun(w) ? gun_start_loaded : 0;
+weapon_loaded[w] = gun_loaded_size(w);
 weapon_reserve[w] = is_gun(w) ? gun_start_reserve : 0;
 if (free_run and !free_reserve_unlimited[w]) weapon_reserve[w] = free_reserve_set[w]; // a free run's set reserve, kept through replays (freerun.nvgt)
 }
@@ -80,7 +86,7 @@ return;
 }
 for (int k = 1; k <= 10; k++)
 {
-if (you_play() and controls.action_triggered("weapon_" + k)) draw_weapon(k - 1); // the autopilot draws its own (autopilot.nvgt)
+if (you_play() and controls.action_triggered("weapon_" + k)) switch_weapon(k - 1); // the autopilot draws its own (autopilot.nvgt)
 }
 swing_check();
 // The gun fire gaps and both parts of a swing go through current_fire_gap(), so the weapon powerups can speed them up or slow them down.
@@ -97,8 +103,22 @@ else if (you_play() and controls.action_pressed("fire") and !swinging and fireti
 if (you_play() and controls.action_triggered("reload")) start_reload();
 if (controls.action_triggered("ammo_check")) speak_ammo();
 }
+/* A weapon key: the weapon already held does nothing, and while a gun reloads no other can be drawn, so a reload always
+finishes. */
+void switch_weapon(int w)
+{
+if (w == current_weapon) return;
+if (reloading)
+{
+speak_buffer("You can't switch weapons while reloading.", "weapons");
+return;
+}
+draw_weapon(w);
+}
 /* Drawing the weapon already held does nothing. Drawing another silently cancels a swing still winding up, and any
-reload, cutting its sound off so it never sounds finished on a gun that didn't load. */
+reload, cutting its sound off so it never sounds finished on a gun that didn't load: only the game's own draws reach it
+mid-reload (a run's start, a practice demo or the free run's autopilot handing over), since switch_weapon() and ap_draw()
+wait a reload out. */
 void draw_weapon(int w)
 {
 if (w == current_weapon) return;
@@ -113,12 +133,13 @@ draw_sound.close();
 if (draw_sound.load(get_pack_sound(weapon_folder(w) + "*draw*"))) draw_sound.play();
 speak_buffer(weapon_display_name(w) + " equipped.", "weapons");
 }
-// A gun's shot: a bullet that travels (bullet.nvgt), or empty with nothing loaded or mid-reload.
+// A gun's shot: a bullet that travels (bullet.nvgt), or empty with nothing loaded; mid-reload a press does nothing at all.
 void fire_weapon()
 {
+if (reloading) return;
 firetimer.restart();
 int w = current_weapon;
-if (reloading or weapon_loaded[w] <= 0)
+if (weapon_loaded[w] <= 0)
 {
 p.play_stationary(get_pack_sound(weapon_folder(w) + "*empty*"), false);
 return;
@@ -283,7 +304,7 @@ if (!is_gun(w))
 speak_buffer("This weapon doesn't take any ammo.", "weapons");
 return;
 }
-if (weapon_loaded[w] >= gun_start_loaded)
+if (weapon_loaded[w] >= gun_loaded_size(w))
 {
 speak_buffer("This weapon is already fully loaded.", "weapons");
 return;
@@ -307,7 +328,7 @@ reloading = false;
 reload_slot = -1; // its sound has played out
 stat_add("reloads"); // counted when the reload finishes
 int w = current_weapon;
-int amount = int(min(gun_start_loaded - weapon_loaded[w], weapon_reserve[w]));
+int amount = int(min(gun_loaded_size(w) - weapon_loaded[w], weapon_reserve[w]));
 weapon_loaded[w] += amount;
 if (!reserve_unlimited(w)) weapon_reserve[w] -= amount; // a practice run's reserve never runs out, nor an unlimited free run reserve (freerun.nvgt)
 p.play_stationary(get_pack_sound(weapon_folder(w) + "*ping*"), false);
@@ -321,6 +342,6 @@ if (!is_gun(w))
 speak_buffer("This weapon doesn't take any ammo.", "weapons");
 return;
 }
-if (reserve_unlimited(w)) speak_buffer("You have " + weapon_loaded[w] + " out of " + gun_start_loaded + " rounds loaded, and unlimited rounds in reserve.", "weapons");
-else speak_buffer("You have " + weapon_loaded[w] + " out of " + gun_start_loaded + " rounds loaded, and " + weapon_reserve[w] + " rounds in reserve.", "weapons");
+if (reserve_unlimited(w)) speak_buffer("You have " + weapon_loaded[w] + " out of " + gun_loaded_size(w) + " rounds loaded, and unlimited rounds in reserve.", "weapons");
+else speak_buffer("You have " + weapon_loaded[w] + " out of " + gun_loaded_size(w) + " rounds loaded, and " + weapon_reserve[w] + " rounds in reserve.", "weapons");
 }

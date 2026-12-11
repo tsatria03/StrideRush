@@ -256,11 +256,12 @@ mode_double(f, "insects", "insect_speed_factor", insect_speed_factor, 0.5, 10);
 // [weapons]
 mode_int(f, "weapons", "bullet_tile_time", bullet_tile_time, 5, 1000);
 mode_int(f, "weapons", "gun_max_reserve", gun_max_reserve, 0, 100000);
-mode_int(f, "weapons", "gun_start_loaded", gun_start_loaded, 0, 10000);
 mode_int(f, "weapons", "machine_gun_fire_gap", machine_gun_fire_gap, 10, 10000);
+mode_int(f, "weapons", "machine_gun_loaded", machine_gun_loaded, 0, 10000);
 mode_ints(f, "weapons", "melee_recovery_times", melee_recovery_times, 0, 10000);
 mode_ints(f, "weapons", "melee_swing_times", melee_swing_times, 0, 10000);
 mode_int(f, "weapons", "pistol_fire_gap", pistol_fire_gap, 10, 10000);
+mode_int(f, "weapons", "pistol_loaded", pistol_loaded, 0, 10000);
 mode_int(f, "weapons", "weapon_damage_multiplier", weapon_damage_multiplier, 0, 1000);
 mode_ints(f, "weapons", "weapon_reach_times", weapon_reach_times, 100, 60000);
 // [items]

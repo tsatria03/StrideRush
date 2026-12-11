@@ -767,7 +767,7 @@ int hits = 0;
 if (is_gun(w))
 {
 int loaded = weapon_loaded[w];
-int room = gun_start_loaded - loaded;
+int room = gun_loaded_size(w) - loaded;
 int add = weapon_reserve[w] < room ? weapon_reserve[w] : room;
 double reload_wait = 0;
 if (w == current_weapon and reloading)
@@ -852,6 +852,7 @@ timer ap_draw_timer;
 void ap_draw(int w, bool urgent)
 {
 if (swinging or w == current_weapon) return;
+if (reloading) return; // a reload is waited out, urgent or not, as yours is (switch_weapon(), weapons.nvgt)
 if (!urgent and ap_draw_timer.elapsed < ap_draw_gap) return;
 if (!ap_does("draw")) return;
 draw_weapon(w);
@@ -886,7 +887,7 @@ void ap_ammo()
 {
 int w = current_weapon;
 if (!is_gun(w) or reserve_unlimited(w) or item_count("ammo_pack") <= 0) return;
-if (weapon_loaded[w] + weapon_reserve[w] >= gun_start_loaded or weapon_reserve[w] >= gun_max_reserve) return;
+if (weapon_loaded[w] + weapon_reserve[w] >= gun_loaded_size(w) or weapon_reserve[w] >= gun_max_reserve) return;
 if (!ap_does("ammo")) return;
 int opened = use_ammopacks();
 for (int i = 0; i < opened; i++) item_used("ammo_pack");
