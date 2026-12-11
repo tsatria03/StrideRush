@@ -69,4 +69,44 @@ Enjoy, and happy sprinting!
 
 The multi-version model: the 4.3 to 4.8 post, as the dev posted it on 2026-12-10 (drafted by Claude, the dev's one edit "There's a minigame" to "There's now a minigame"):
 
+Hey everybody. I just released another huge update, where I added a lot of new things, fixed some bugs, and made plenty of improvements along the way.
 
+Here's what's new from versions 4.3 to 4.8. I'll only be showing 10 of the 60 changes.
+
+1. Mini Runs
+A new mode joins play game, opening as you play, with small games each built around one kind of obstacle. Every game starts at easy's speed and strength and gets harder with every level you reach, a new level every 5 obstacles you get past, and you have 1,000 health, no shield and one life. Each obstacle and each level pays gold coins, reaching a game's last level wins it and pays everything it earned all over again, and each game keeps its own records on classic or rhythmic steps. Press shift plus L to hear your level and obstacles cleared, and Y for the gold you've earned so far.
+
+2. Fifteen Minigames
+There's now a minigame for every obstacle that can take your health, from jumping swinging spikes in razor's edge to swatting insects in bug hunt, climbing ever taller ladders in sky climber, screwing in pipes in leak patcher, and shooting down helicopters in takedown. From level 4, most of them start throwing their obstacles at you two at a time, and some have twists of their own, such as swift locksmith's door codes growing up to 12 digits long, or fierce gust's winds changing lanes faster with every level. Reach level 5 in one game, or win it, to open the next, and you only get weapons in the games whose obstacles they can hit.
+
+3. Hardcore Minigames
+Once hardcore is open, every minigame can be played in hardcore too. Obstacles hit twice as hard, are twice as tough, give no warning notes and come a little closer together, the belt speeds up twice as often, and everything pays twice the gold, with records of its own.
+
+4. The Data Menu
+A new data menu sits at the top of the main menu once you show it, from the hidden menu items list in the menu tab of the settings menu. Manage game data decompiles the game's config files so you can edit them, then compiles them back into one file, since the game now ships them packed. Manage user data lets you export your save and your settings into a backups folder, import them back, or delete them for a fresh start, each on its own, and opens your user data folder so you can copy your backups somewhere safe.
+
+5. Statistics in Tabs
+Achievement, session and lifetime statistics are now split into tabs, just like the player shop. Achievements are split into complete and incomplete, each with your session and lifetime ones, and lifetime statistics has tabs for deaths, items, obstacles and the records of every kind of run. Each minigame's records open on their own from the minigames tab, so you no longer have to scroll through hundreds of lines to find them.
+
+6. Keeping Things a Surprise
+Some achievements are now hidden until you earn them, though they still count in your totals. Menus can hide the modes, difficulty levels and practice choices you haven't unlocked yet, and the game documents no longer spell out what opens what, so every unlock stays a surprise unless you'd like to see them.
+
+7. Your Menus, Your Way
+The menu tab of the settings menu now lets you choose which arrow keys move through menus, up and down, left and right, or both, on the keyboard or a controller, and turn home and end on or off. A new hidden menu items list lets you hide things you don't use, from the clear, copy and export options to learn sounds, test speakers and restart game. Every check box and list item now plays a sound as you tick or untick it.
+
+8. Speech Buffers Wait Their Turn
+Every speech buffer now waits its turn by default, so messages are heard in full instead of cutting each other off. A new buffer tab in the settings menu chooses which buffers interrupt and which stay silent, the buffer menu has an interrupt option of its own, and alt plus shift plus M switches the current buffer's interrupt, with new on and off sounds for both.
+
+9. Bonus Rounds and Practice
+Each bonus round now brings one kind of item at random, such as ammo packs or health potions, or sometimes all of them at once, telling you which as it starts and how many you got as it ends. In practice runs, the hints now come back once a demo hands the run over to you, and the pass sound rises in pitch as you keep getting past obstacles there too.
+
+10. Fixes and Landings
+Keys and small papers no longer keep turning up after a run's last door, and a bonus round no longer puts back a key you'd already picked up. Helicopters now lower their landing gear as they finish hovering, and you hear them land when they touch down in another lane, so you know you've dodged them.
+
+That's all for today. Stay tuned for more updates!
+
+Here's the download link for the game, on GitHub Pages.
+
+https://tsatria03.github.io/projects/games/StrideRush/
+
+Enjoy, and happy sprinting!

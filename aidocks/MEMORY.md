@@ -96,6 +96,7 @@ The [[name]] links across these memories resolve to aidocks/general/<name>.md or
 - [Menus say canceled](general/feedback_menus_say_canceled.md) — every escape, Back or No path speaks "canceled", except nested menus stepping back to their parent (silent, even back to the main menu)
 - [Alphabetical menus](general/feedback_alphabetical_menus.md) — alphabetical only where the dev asked (kept sorted there); new menus use their natural order unless asked; numbered names sort naturally
 - [Yes/No menu labels](general/feedback_yes_no_menu_labels.md) — items exactly Yes then No; context in the prompt
+- [Docks last section](general/feedback_docks_last_section.md) — every multi-section plan ends with a docks-only section; the code sections touch no docks (dev, 2026-12-11)
 - [Settings tab order](general/feedback_settings_tab_order.md) — in every settings tab, lists first, then checkboxes, then buttons; a new list goes after the tab's lists (dev, 2026-12-09)
 - [Named menu choices](general/feedback_named_menu_choices.md) — settings menus list named choices (silent hints, unlimited rounds), never bare off and on
 - [Multiline comment style](general/feedback_multiline_comment_style.md) — multi-line comments are one /* */ block
@@ -108,6 +109,7 @@ The [[name]] links across these memories resolve to aidocks/general/<name>.md or
 - [Presets need a driving need](general/feedback_presets_need_driving_need.md) — no presets or type abstractions without a real pain point
 
 ## Plans
+- [Gun helper plan](plans/project_gun_helper_plan.md) — SETTLED (2026-12-11, 4.9's 8th to 10th entries, 4 sections, the last docks only): the pistol at 10 loaded, no switching weapons mid-reload, a gun helper at 1,800 in the player shop reloading your guns, and the pistol holding 10 loaded rounds instead of 50; Q&A log
 - [Minigame weapon speed plan](plans/project_mini_weapon_speed_plan.md) — COMPLETE (2026-12-10, 4.9's 7th entry, 2 sections): swings and gunfire quickening every minigame level, two [mini_runs] values; Q&A log
 - [Random win level plan](plans/project_random_win_level_plan.md) — COMPLETE (2026-12-10, 4.9's 6th entry, 2 sections): each minigame's win level its own plus or minus win_level_spread (5), within 10 to 30, rolled every start; Q&A log
 - [Saved gold plan](plans/project_saved_gold_plan.md) — COMPLETE (2026-12-10, 4.9's 4th entry, 2 sections): Y in a minigame gives your total gold too, and lifetime statistics' General tab shows it; Q&A log
