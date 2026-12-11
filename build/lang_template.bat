@@ -1,4 +1,9 @@
 @echo off
 cd /d "%~dp0"
-"C:\Program Files\Python312\python.exe" lang_template.py --details
+where py >nul 2>nul
+if errorlevel 1 (
+    "%LOCALAPPDATA%\Programs\Python\Launcher\py.exe" -3.12 lang_template.py --details
+) else (
+    py -3.12 lang_template.py --details
+)
 pause
