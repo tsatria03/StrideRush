@@ -2,6 +2,7 @@
 
 ****Unfinished. Add achievements for the minigames, for each game on its own and for how you do across all of them, with some kept hidden until you earn them.
 ****Unfinished. Add a general section to the minigames tab of your lifetime statistics, with totals across every minigame, such as games played, games won, gold earned and your highest level.
+****Unfinished. Add demos to the minigames, where you can watch a game being played for a while before it's your turn, as practice demos do.
 
 ##These are the things that are already finished from earlier versions of the game.
 

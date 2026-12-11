@@ -95,7 +95,7 @@ Selling (3) and the practice demo (4) built in 3.9; the dev saved the other two,
 4. Watch it in practice: a practice option where the autopilot plays the chosen obstacle for you a few times before you try, hearing how it's done; uses the free run autopilot.
 
 ## For 5.0 mini runs (offered 2026-12-11)
-The dev asked: "Do you have any mini run suggestions for 5.0? No new minigames." None need sounds, none on the declined list. 1 and 5 LIKED (dev, 2026-12-11: "please add these to the todo list"), copied to the todo list's open section without naming any achievement or how to earn one ([[feedback_no_achievement_spoilers]]); 2, 3 and 4 not picked.
+The dev asked: "Do you have any mini run suggestions for 5.0? No new minigames." None need sounds, none on the declined list. 1 and 5 LIKED (dev, 2026-12-11: "please add these to the todo list"), copied to the todo list's open section without naming any achievement or how to earn one ([[feedback_no_achievement_spoilers]]); 4 LIKED too (dev, 2026-12-11: "The next suggestion I liked was the minigame demos, but how would that work? Add it to my list first."), copied to the todo list; 2 and 3 not picked.
 1. Minigame achievements: none exist today (achievements.ini has no minigame ones); per game, winning it and winning it in hardcore, plus a few across games (win 5, 10, all 15; reach level 20 anywhere), some hidden.
 2. Start from a later level: before a game, a choice of level 1 or any multiple of 5 up to the best you've reached there, paying gold only for levels past where you started, so long games aren't replayed from the bottom.
 3. Random minigame: an item first in the minigame menu picking one of your unlocked games at random, in the standard or hardcore you choose.
