@@ -108,6 +108,7 @@ The [[name]] links across these memories resolve to aidocks/general/<name>.md or
 - [Presets need a driving need](general/feedback_presets_need_driving_need.md) — no presets or type abstractions without a real pain point
 
 ## Plans
+- [Minigame weapon speed plan](plans/project_mini_weapon_speed_plan.md) — SETTLED (2026-12-10, 4.9's 7th entry, 2 sections): swings and gunfire quickening every minigame level, two [mini_runs] values; Q&A log
 - [Random win level plan](plans/project_random_win_level_plan.md) — COMPLETE (2026-12-10, 4.9's 6th entry, 2 sections): each minigame's win level its own plus or minus win_level_spread (5), within 10 to 30, rolled every start; Q&A log
 - [Saved gold plan](plans/project_saved_gold_plan.md) — COMPLETE (2026-12-10, 4.9's 4th entry, 2 sections): Y in a minigame gives your total gold too, and lifetime statistics' General tab shows it; Q&A log
 - [Minigame multipliers plan](plans/project_mini_multipliers_plan.md) — COMPLETE (2026-12-10, 4.9's 2nd entry): [mini_runs] damage and health multipliers, both 2 by default, a player's request; Q&A log
