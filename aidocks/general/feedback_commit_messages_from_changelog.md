@@ -25,4 +25,5 @@ DESCRIPTIONS ONLY FOR SEVERAL ENTRIES (dev, 2026-12-11: "For commit descriptions
 - The commit adds no changelog entry (a code section before its docks section, as a3a5dda): "Major/Minor <area> enhancements." and no description.
 - The commit adds one entry (aea74b7, 57456eb, c67b8eb, each touching changelog.txt): that entry word for word as the summary, no description.
 - The commit adds two or more (063f3e4, 6c9c62a): "Major dock enhancements." as the summary and the entries in the description, newest first, one per line.
+The area names the part of the game as it stands now (dev, 2026-12-11, committing Section 3 of [[project_free_run_memory_plan]] as "Major data menu enhancements." (bd8dd2f) in place of Claude's "Major data management enhancements.": "I changed it up since the data menu is fully built."), not an older commit's name for it.
 So in a plan whose changelog entries land in the last, docks-only section, every code section's commit is a plain "Major <area> enhancements." with no description.

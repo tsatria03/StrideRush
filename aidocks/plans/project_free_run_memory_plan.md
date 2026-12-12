@@ -1,11 +1,11 @@
 ---
 name: project_free_run_memory_plan
-description: SETTLED (2026-12-11, for 5.0, 5 sections with Section 1b, 4 entries): free runs remembering the last setup in saves/freerun.srf, restored at the next free run through a setup form, with delete, export and import free run setup in manage user data; committed in 8e79715; from Claude's 5.0 game suggestions (4); Q&A log
+description: COMPLETE (2026-12-11, 5.0's 16th to 19th entries, 5 sections with Section 1b): free runs remembering the last setup in saves/freerun.srf, restored at the next free run through a setup form, with delete, export and import free run setup in manage user data; committed in 8e79715; from Claude's 5.0 game suggestions (4); Q&A log
 metadata:
   type: project
 ---
 
-Status: SETTLED (2026-12-11), 5 sections (1, 1b, 2, 3, 4, the last docks only), committed by the dev in 8e79715. Sections 1, 1b, 2 and 3 built and passed; Section 4 (docks) next.
+Status: SETTLED (2026-12-11), 5 sections (1, 1b, 2, 3, 4, the last docks only), committed by the dev in 8e79715. COMPLETE (2026-12-11): every section built, 5.0's 16th to 19th entries.
 
 From Claude's 5.0 game suggestions ([[project_suggestions]], 4): named free run setups were put on the maybe list ("managing several free run srf files is going to make this a bit complex"); the simpler shape was taken up. The dev: "I was hoping it would be simpler, like freerun.srf. Do you think that could be possible to do? in the saves folder." Claude: one encrypted saves/freerun.srf holding a single setup (the console's settings, what's queued on the belt, what you carry), saved automatically on leaving a free run, restored at the next, like debug.srf for the debug setup, with a reset setup item in the console back to the defaults. The dev: "Yes. I'd turn this into an actual thing we could do. Add it to my todo list, and then we can plan it. I have some questions of my own."
 Todo line: "Make free runs remember your last setup, so the next free run starts with the same console settings, belt and items, with a way to reset it back to the defaults."
@@ -72,4 +72,8 @@ Section 3 built (2026-12-11, after the dev's 601ac59): datafuncts.nvgt's user_da
 
 Section 3 tested (2026-12-11), 4 of 4 passed, by the dev from the previews ("I tested all the abuv. passed."): the new intro and 11 items in order; export then import of the free run setup, no restart; delete free run setup to the defaults, no restart, the game save untouched; export and import of game settings with the new names and the restart.
 
-Status: SETTLED again (2026-12-11), 5 sections (1, 1b, 2, 3, 4), committed by the dev in 8e79715; Sections 1, 1b, 2 and 3 built and passed, Section 4 (docks) next.
+Section 4 built (2026-12-11, after the dev's "Major data menu enhancements." bd8dd2f): the four changelog entries on top of 5.0 (its 16th to 19th); the todo item to finished, newest first, the unfinished section back to its placeholder line; the readme's data menu line, user data folder line, manage user data paragraph (split into two lines to stay under 1024) and the general tab's delete game settings; free_runs.txt's starting one (the setup window, "your first free run"), a new "Your last setup." section before the console, the gold line and the replay line; the language template refreshed (39 lines added, 24 old save and settings lines gone) and english.lng synced. A stray doubled carriage return in the readme, left by the inventory tab build, fixed; two more found in results_menu.nvgt, flagged to the dev.
+
+Found while refreshing the template: manage user data's result lines, through user_data_done() (menu.nvgt), never reached the language files, old ones included. Claude recommended adding user_data_done to build/lang_template.py's CALLS; dev: "yes." Done: the 9 result lines (exported, imported and deleted, for each of the three kinds) added to template.lng and english.lng.
+
+Status: COMPLETE (2026-12-11), 5 sections (1, 1b, 2, 3, 4), all built; Sections 1 to 3 passed, Section 4 docks only.
