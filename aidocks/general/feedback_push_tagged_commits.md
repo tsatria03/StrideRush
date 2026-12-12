@@ -10,3 +10,5 @@ Claude may push tags to GitHub, with or without --force. Branches (main) are sti
 **Why:** the dev (2026-12-06), after asking Claude to move V4.00 onto the newer docs commit: "You are allowed to push tags, forceful or otherwise." Earlier history: 2026-11-28 allowed pushes only for tagged commits; 2026-12-02 took pushing away when the dev took over tagging.
 
 **How to apply:** when the dev asks to move or fix a tag, move it with git tag -f and push it (git push --force origin <tag>), then confirm with git ls-remote. Don't push main or other branches unless the dev asks for that push outright.
+
+ONE-TIME EXCEPTION (dev, 2026-12-11: "I'll let you force push this one time."): Claude reworded one pushed commit message (56e4609 to 8727358, "just before" to "just after" the escape question, 682e05f rebuilt on it as 60138f4, trees unchanged, author and dates kept) and force-pushed main with a lease on the old commit. This does not extend: branch pushes stay the dev's, and pushed history is left alone unless the dev says otherwise each time.
