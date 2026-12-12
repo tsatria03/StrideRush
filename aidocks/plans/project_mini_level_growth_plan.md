@@ -1,11 +1,11 @@
 ---
 name: project_mini_level_growth_plan
-description: SETTLED (2026-12-12, for 5.1's 5th entry, 2 sections): each minigame level adding flat health, attack, defence and guns' loaded size, five standard,hardcore modes.ini pairs, the dev's idea; Q&A log
+description: COMPLETE (2026-12-12, 5.1's 5th entry, 2 sections): each minigame level adding flat health, attack, defence and guns' loaded size, five standard,hardcore modes.ini pairs, the dev's idea; Q&A log
 metadata:
   type: project
 ---
 
-Status: SETTLED (2026-12-12), 2 sections, for 5.1's 5th entry, waiting for the dev to commit it. Nothing built yet.
+Status: COMPLETE (2026-12-12), both sections built, Section 1 passed.
 
 The dev (2026-12-12): "I have some minigame suggestions. These can be configurable. Each level you reach, your maximum anno count increases by 10. I mean your loaded ammo. The same applies to your health, but 100 instead of 10. That way you can last much longer in levels. Thoughts?"
 
@@ -35,7 +35,9 @@ Claude's own finding, asked with a recommendation: nothing let you hear attack o
 
 Section 1 tested (2026-12-12), 4 of 4 passed, by the dev ("I tested these individually. passed"): the start at 1,000 with no attack or defence; level 2 on standard adding 100 health with no refill, 2 attack and 1 defence; the guns' loaded rounds and reload size; hardcore's doubled gains.
 
-Status: Section 1 built and passed; Section 2 (docks) next.
+Section 2 built (2026-12-12, after the dev's "Major mini run enhancements." a90f9e8): the entry on top of 5.1 (its 5th); mini_runs.txt's new line after the level line (the five gains, no refill, hardcore twice, attack and defence in view session statuses); game_values.txt's five lines in [mini_runs]'s alphabetical order; the language template unchanged (the attack and defence status lines were already there).
+
+Status: COMPLETE (2026-12-12), 2 sections, 5.1's 5th entry.
 
 ## The plan (Claude's names, asked)
 

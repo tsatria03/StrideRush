@@ -516,7 +516,9 @@ Mini runs.
 
 The values every minigame shares. Each minigame's own section follows.
 
+attack_per_level: two numbers, the attack points each new level adds in a standard mini run, then in a hardcore one, each from 0 to 1,000.
 damage_multiplier: how many times over every minigame's obstacles hit you, 2 to start, before hardcore doubles it, from 0.1 to 10.
+defence_per_level: two numbers, the defence points each new level adds in a standard mini run, then in a hardcore one, each from 0 to 1,000.
 double_level: the level obstacles start coming two at once, from 1 to 1,000.
 double_max: the most percent that ever come two at once, from 0 to 100.
 double_percent: the percent that come two at once on that level, from 0 to 100.
@@ -526,8 +528,11 @@ gold_per_level: gold coins each new level pays, times the level, from 0 to 1,000
 gold_per_obstacle: gold coins each obstacle cleared pays on top of each level's, times the level, from 0 to 1,000,000, with 0 paying nothing.
 hp: your full health, from 1 to 100,000.
 hp_multiplier: how many times over every minigame's breakable obstacles take to break, 2 to start, before hardcore doubles it, from 0.1 to 10.
+hp_per_level: two numbers, the health each new level adds to your full health and what you have in a standard mini run, then in a hardcore one, each from 0 to 100,000.
 level_obstacles: obstacles cleared for each new level, from 1 to 100.
+machine_gun_loaded_per_level: two numbers, the rounds each new level adds to how many the machine gun holds loaded, and to what it has loaded, in a standard mini run, then in a hardcore one, each from 0 to 10,000.
 min_spacing: the least milliseconds of plain belt between obstacles, however high the level, from 100 to 10,000.
+pistol_loaded_per_level: two numbers, the rounds each new level adds to how many the pistol holds loaded, and to what it has loaded, in a standard mini run, then in a hardcore one, each from 0 to 10,000.
 rise_percent: the percent more damage and toughness each level brings, from 0 to 100.
 spacing_percent: the percent less plain belt between obstacles each level brings, from 0 to 50.
 speedup_periods: two numbers, the milliseconds between speed-ups in a standard mini run, then in a hardcore one, each from 500 to 60,000.
