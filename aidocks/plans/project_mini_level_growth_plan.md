@@ -37,6 +37,8 @@ Section 1 tested (2026-12-12), 4 of 4 passed, by the dev ("I tested these indivi
 
 Section 2 built (2026-12-12, after the dev's "Major mini run enhancements." a90f9e8): the entry on top of 5.1 (its 5th); mini_runs.txt's new line after the level line (the five gains, no refill, hardcore twice, attack and defence in view session statuses); game_values.txt's five lines in [mini_runs]'s alphabetical order; the language template unchanged (the attack and defence status lines were already there).
 
+After the plan, the dev: "please get rid of this in mini runs. shield, none". Done: session_status_lines() lists the shield only outside a mini run; the readme's session statuses line now says a mini run leaves out your lives and shield; mini_runs.txt's growth line adds the same; and 5.1's 4th entry (the L change, unreleased) reworded to "no longer lists your lives or shield in a mini run" (asked). Dev: "yes. passed." Settled, and tested.
+
 Status: COMPLETE (2026-12-12), 2 sections, 5.1's 5th entry.
 
 ## The plan (Claude's names, asked)

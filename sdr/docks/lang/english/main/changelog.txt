@@ -1,6 +1,6 @@
 New in 5.1.
 Made it so each level you reach in a minigame now raises your health by 100, your attack by 2, your defence by 1 and how many rounds your guns hold loaded, 10 for the machine gun and 5 for the pistol, adding them to what you have, with twice as much in hardcore.
-Made it so L now tells you your level in a mini run, since you only have one life there, in place of shift plus L, which is gone, and view session statuses in the pause menu no longer lists your lives in a mini run.
+Made it so L now tells you your level in a mini run, since you only have one life there, in place of shift plus L, which is gone, and view session statuses in the pause menu no longer lists your lives or shield in a mini run.
 Made it so minigames now pay gold only when you reach a new level, twice as much as before, instead of paying a little for every obstacle you clear as well.
 Added a start running automatically checkbox to the free run setup, off by default, so your free run starts moving as soon as it begins, and again after every replay or restart.
 Made it so play game now opens on the game you last chose, until you close Stride Rush.
