@@ -103,12 +103,18 @@ The dev asked: "Do you have any mini run suggestions for 5.0? No new minigames."
 5. Minigame totals: in lifetime statistics' minigames tab, a general line set across all games: games played, won, won in hardcore, gold earned in minigames, highest level anywhere.
 
 ## For 5.0, game ideas (offered 2026-12-11)
-The dev asked: "Think of 5 new suggestions, and I'll consider them. They can be anything. Also refering to the actual game now." None need new sounds, none on the declined list. Waiting on the dev.
+The dev asked: "Think of 5 new suggestions, and I'll consider them. They can be anything. Also refering to the actual game now." None need new sounds, none on the declined list. 4 BUILT as the free run memory plan; 1, 2, 3 and 5 CLOSED (dev, 2026-12-11: "You can close those other suggestions, as I no longer want them."), listed under declined below.
 1. Practice your toughest obstacle: a practice choice that picks the obstacle that has ended the most of your runs (deaths by cause) or caught you most (statistics), so practice goes where you need it.
 2. Streak rewards: in an endless run, every 25 obstacles passed in a row pays a small gold bonus with a coin sound, the streak already heard through the pass sound's rising pitch; a best streak statistic too.
 3. Keep going after a minigame win: once a game is won, an option to carry on past its win level for higher records, the win's payout already banked, paying at the same rates.
 4. Free run saved setups: save the console's current setup (obstacles, items, speed, difficulty, autopilot) under a name and load it later, so a test or a favourite scenario survives between sessions. MAYBE (dev, 2026-12-11: "I'd put this on the maybee list ... It won't go on the todo list. I like the concept, but managing several free run srf files is going to make this a bit complex."). Not declined: the dev likes it; worth raising again only if a simpler shape comes up (such as one remembered setup, the way debug.srf remembers the debug setup). Then the simpler shape won the dev over: "I was hoping it would be simpler, like freerun.srf." One saves/freerun.srf, saved on leaving a free run and restored at the next, with a reset setup item in the console; LIKED (dev: "Yes. I'd turn this into an actual thing we could do. Add it to my todo list, and then we can plan it."), on the todo list. BUILT (2026-12-11) as [[project_free_run_memory_plan]], COMPLETE, 5.0's 16th to 19th entries; named setups stay a maybe. The earlier named-setups sketch: saves/free runs/<name>.srf, one encrypted file per setup, a line per console setting plus what's queued and carried, missing lines at the free run's defaults; save, load, rename and delete in the console; the data menu's export and import covering them.
 5. Run twists: optional changes picked before an endless run, such as no items, double spacing or every obstacle in pairs, shown in the results and kept apart from records and unlocks.
+
+## For 5.0's last entry, small ones (offered 2026-12-11)
+The dev asked: "suggest something small up to 3 things." 5.0 at 19 of 20. None need sounds, none on the declined list. 1 and 2 LIKED as one plan (dev, 2026-12-11: "I think I like a combo of 1 and 2, but as one plan."): [[project_last_choices_plan]]; 3 not taken up.
+1. The mode menu opens on the mode you last chose (choose_game_mode(), menu.nvgt, opens on its top line today), as the steps and survival menus already remember theirs, kept until the game closes.
+2. Start running right away: a checkbox in the free run setup window, off by default and remembered in freerun.srf, so Okay starts the belt moving at once instead of standing still until the console's start running.
+3. Add again: a free run console belt item repeating your last add (same kind, count, health, lane, pair and continuous choice) in one step, saying what it added.
 
 ## Lane-changing barriers in detail (as explained to the dev, 2026-11-10)
 - In play: a barrier (a car, say) is heard coming in one lane, then plays a swerve cue (tyre squeal, horn) and its sound slides into a neighbouring lane; you track where it ends up and dodge that. The skill is listening for where it lands, not where it started.
@@ -119,6 +125,7 @@ The dev asked: "Think of 5 new suggestions, and I'll consider them. They can be 
 - Uses place_lane_sound() and the existing barrier lane rules; the sounds (a swerve cue per barrier kind) would have to exist first ([[feedback_sounds_before_features]]).
 
 ## Declined: never suggest these again
+- The 5.0 game ideas 1, 2, 3 and 5 (2026-12-11): practice your toughest obstacle, streak rewards, keep going after a minigame win, and run twists; the dev: "You can close those other suggestions, as I no longer want them."
 - Progress backup and restore (2026-12-02, suggestion 21): the dev: "for 2, no."
 - A pursuer or chase run (2026-12-02, suggestion 4): the dev: "I do not want suggestion 3 because I'd have to find chasing sounds."
 - Lane-changing barriers (2026-12-02, suggestion 1): the dev: "aren't winds and vehicles basicly that, but more advanced?" Yes: winds drift lane by lane toward yours and vehicles drift toward your lane, so a barrier swerving once repeats them. Closed as covered; the detail section below is kept as history.
