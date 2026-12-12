@@ -10,6 +10,7 @@ The lines come from four places, each under its own // heading:
 - achievements.ini: each achievement's name, description (its %threshold% as a *) and hint.
 - the documents: each document's name, as the documentation menu says it.
 - the sound folders: names the game reads from folders (environments, obstacle, item and weapon names).
+- the name arrays in NAME_ARRAYS, such as the minigames' names, each as written and lowercased.
 
 template.lng is rewritten in full each run. The language files are never touched; each is compared with the template:
 missing lines (in the template, not the file) and stale lines (in the file, no longer in the template).
@@ -395,6 +396,28 @@ def scan_sound_folders(seen):
     return lines
 
 
+# Names the game keeps in a string array in src, each spoken as written and lowercased (a statistics tab).
+NAME_ARRAYS = ["mini_game_names"]  # the minigames (minirun.nvgt)
+
+
+def scan_name_arrays(seen):
+    lines = []
+    for folder, _, files in os.walk(SRC_DIR):
+        for name in files:
+            if not name.endswith(".nvgt"):
+                continue
+            with open(os.path.join(folder, name), encoding="utf-8", errors="replace") as f:
+                code = f.read()
+            for array in NAME_ARRAYS:
+                m = re.search(r"\b" + array + r"\s*=\s*\{(.*?)\}", code, re.S)
+                if not m:
+                    continue
+                for text in re.findall(r'"((?:[^"\\]|\\.)*)"', m.group(1)):
+                    add_line(lines, seen, unescape(text))
+                    add_line(lines, seen, unescape(text).lower())
+    return lines
+
+
 def translation_of(english):
     """English=English, with each * as $1, $2 on the right."""
     count = [0]
@@ -425,7 +448,8 @@ def main():
     for heading, found in (("// Achievement names, descriptions and hints", scan_achievements(seen)),
                            ("// Document names", scan_documents(seen)),
                            ("// Language names", scan_languages(seen)),
-                           ("// Environment, obstacle, item and weapon names", scan_sound_folders(seen))):
+                           ("// Environment, obstacle, item and weapon names", scan_sound_folders(seen)),
+                           ("// Names kept in arrays, such as the minigames", scan_name_arrays(seen))):
         if found:
             sections.append((heading, found))
     general = [t for t in GENERAL_LINES if t not in seen]
