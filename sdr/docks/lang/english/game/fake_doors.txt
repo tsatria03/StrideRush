@@ -1,6 +1,6 @@
 Fake doors.
 
-Fake doors are doors that won't open. They can turn up anywhere along the belt, and sound slightly higher or lower in pitch than a real door, which is how you tell them apart. Your hands or a key only find one jammed, so the way past a fake door is to break it with your weapons.
+Fake doors are doors that won't open. They can turn up anywhere along the belt, and sound slightly higher or lower in pitch than a real door, which is how you tell them apart. A door's sound carries well ahead of it, so you can hear its pitch from far off. Your hands or a key only find one jammed, so the way past a fake door is to break it with your weapons.
 
 How a fake door works.
 

@@ -8,7 +8,7 @@ metadata:
 The StrideRush topic in audiogames.net's New releases room ("StrideRush, my fifth game."), read 2026-12-11 from New File2.txt in the repo root, at the dev's request: "Please save key detales from the topic that you found to be important and or intresting". Post numbers are the forum's. The release posts themselves are in [[reference_forum_release_post]].
 
 ## Still open (worth raising when the dev asks for ideas)
-- Telling real doors from fake doors (Sky gamer, posts 33 and 46): they couldn't hear the difference. Real doors are pitch 100, fake ones 80 to 120 (the dev, post 47); the dev granted the point ("All doors have loop sounds, but they are quiet."). A distinct cue or a setting could close it.
+- Telling real doors from fake doors (Sky gamer, posts 33 and 46): they couldn't hear the difference. Real doors are pitch 100, fake ones 80 to 120 (the dev, post 47); the dev granted the point ("All doors have loop sounds, but they are quiet."). A distinct cue or a setting could close it. Addressed 2026-12-11 for 5.0 by the loop reach plan ([[project_loop_reach_plan]]): door loops now carry twice as far (door_loop_reach 2), so the pitch is heard sooner; the countdown left at normal pitch at the dev's wish.
 
 ## Asked for and built
 - A learn sounds menu and somewhere to view stats (Dobby, post 2): both in 1.5 and 1.6.

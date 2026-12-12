@@ -159,6 +159,7 @@ Winds drift across the lanes toward yours and shove you sideways when they reach
 
 wind_beat_time: milliseconds between each lane a wind moves toward yours, from 50 to 10,000.
 wind_damage: a wind's blow, from 0 to 10,000.
+wind_loop_reach: how far a wind carries, on top of its speed, so higher is heard from further away and 1 is as fast as it closes in, from 1 to 10.
 wind_speed_factor: how many times faster than a still obstacle a wind closes in, from 0.5 to 10.
 
 Ladders.
@@ -204,10 +205,12 @@ vehicle_aim_delay: milliseconds it waits, lined up with you, before a burst, fro
 vehicle_beat_time: milliseconds between each lane it moves toward yours, from 50 to 10,000.
 vehicle_burst_pause: milliseconds between bursts, from 0 to 60,000.
 vehicle_burst_shots: shots in each burst, from 0 to 100.
+vehicle_engine_fade: how quickly a vehicle's engine fades along the belt, a share of the belt's own fade, so lower is heard from further away, from 0.05 to 1.
 vehicle_min_hp and vehicle_max_hp: a vehicle's health at the slowest speed, and its health at the fastest, each from 1 to 1,000,000.
 vehicle_ram_damage: its ram, from 0 to 10,000.
 vehicle_ram_range: tiles from you where it stops firing and rams, from 0 to 20.
 vehicle_shot_damage: each shot that hits you, from 0 to 10,000.
+vehicle_shot_fade: how quickly a vehicle's shots fade along the belt, a share of the belt's own fade, so lower is heard from further away, from 0.05 to 1.
 vehicle_shot_gap: milliseconds between shots in a burst, from 10 to 5000.
 vehicle_shot_tile_time: milliseconds for each tile a shot travels, from 5 to 1000.
 vehicle_speed_factor: how many times faster than a still obstacle a vehicle closes in, from 0.5 to 10.
@@ -225,6 +228,7 @@ aircraft_hover_beat: milliseconds between each lane it moves toward yours, flyin
 aircraft_hover_time: milliseconds it hovers over you, from 500 to 60,000.
 aircraft_land_beat: milliseconds between each lane it moves toward yours as it lands, from 50 to 10,000.
 aircraft_land_time: milliseconds it takes to land, from 500 to 60,000.
+aircraft_loop_reach: how far an aircraft carries as it flies in, on top of its speed, so higher is heard from further away, from 1 to 10.
 aircraft_min_hp and aircraft_max_hp: an aircraft's health at the slowest speed, and its health at the fastest, each from 1 to 1,000,000.
 aircraft_shot_damage: each shot that hits you, from 0 to 10,000.
 aircraft_shot_delay: milliseconds from a shot to where it lands, from 50 to 10,000.
@@ -333,6 +337,7 @@ Real doors are unlocked with a key or a code and opened by hand, while fake door
 code_digits_min and code_digits_max: the fewest digits in a code locked door's code, by level, and the most digits, each number from 1 to 6.
 code_locked_percents: the percent of real doors that are code locked rather than key locked, by level, each from 0 to 100.
 door_damage: crashing into any door, from 0 to 10,000.
+door_loop_reach: how far a door's loop carries, its fade divided by this, so higher is heard from further away and 1 is the belt's own fade, from 1 to 10.
 door_min_hp and door_max_hp: a fake door's health at the slowest speed, and its health at the fastest, each from 1 to 1,000,000.
 door_section_ms: a real door marks each time the step time drops by this many milliseconds, from 10 to 500.
 key_reach_time: how far ahead a key unlocks a key locked door, or a small paper opens a code locked door's keypad, in milliseconds of belt, from 100 to 60,000.
@@ -351,6 +356,7 @@ Projectiles.
 Projectiles fly toward you, and you crouch under them.
 
 projectile_damage: a projectile, from 0 to 10,000.
+projectile_loop_reach: how far a projectile carries, on top of its speed, so higher is heard from further away, from 1 to 10.
 projectile_speed_factor: how many times faster than a still obstacle a projectile closes in, from 1 to 10.
 
 Force fields.
@@ -387,6 +393,7 @@ Insects fly at you and hover at your head, to be killed while you crouch before 
 
 insect_damage: a sting, from 0 to 10,000.
 insect_dive_time: milliseconds you have to kill a hovering insect before it dives, from 100 to 10,000.
+insect_loop_reach: how far an insect carries, on top of its speed, so higher is heard from further away, from 1 to 10.
 insect_min_hp and insect_max_hp: an insect's health at the slowest speed, and its health at the fastest, each from 1 to 1,000,000.
 insect_rush_time: the most milliseconds a clapped-at insect takes to rush and sting, from 50 to 10,000.
 insect_speed_factor: how many times faster than a still obstacle an insect closes in, from 0.5 to 10.
