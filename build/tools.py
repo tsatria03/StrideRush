@@ -67,8 +67,10 @@ def stale_config_files():
                 newer.append((when, os.path.relpath(path, CONFIG_LOOSE).replace(os.sep, "/")))
     return [name for _when, name in sorted(newer, reverse=True)]
 
-def ask(prompt):
-    return input(f"{prompt} (Y/N): ").strip().upper() == "Y"
+def ask(prompt, enter_yes=False):
+    # With enter_yes, a bare Enter counts as Y, and the prompt says so in words, since a screen reader doesn't voice capitals.
+    answer = input(f"{prompt} {'(Y/N, Enter for yes)' if enter_yes else '(Y/N)'}: ").strip().upper()
+    return answer == "Y" or (enter_yes and answer == "")
 
 def run(args, capture=False):
     return subprocess.run(args, cwd=REPO_DIR, capture_output=capture, text=True)
@@ -112,7 +114,7 @@ def do_commit():
     if not ask("Do you want to commit?"):
         print("Cancelled.")
         return
-    # The summary, confirmed on its own: a blank one or No cancels.
+    # The summary, confirmed on its own, Enter meaning yes: a blank one or No cancels.
     print()
     summary = input("Commit summary: ").strip()
     if not summary:
@@ -120,7 +122,7 @@ def do_commit():
         return
     print()
     print(f"Summary: {summary}")
-    if not ask("Is this correct?"):
+    if not ask("Is this correct?", enter_yes=True):
         print("Cancelled.")
         return
     # Then the description, confirmed on its own too, "none" when left blank: No cancels.

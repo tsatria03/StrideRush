@@ -186,6 +186,7 @@ bool choose_free_setup()
 {
 reset_free_settings(); // a fixed 2 steps a second, difficulty none
 debug_env = ""; // a random environment
+free_memory_load(); // then your last free run's setup over these, where there is one (freememory.nvgt)
 while (true)
 {
 int step_mode = choose_steps(true);

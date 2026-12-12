@@ -548,7 +548,7 @@ practice_choice = ""; // so no practice choice's closing line runs in it (practi
 speed = free_start_step_time();
 only_type = "free"; // only what you add from the console (freebelt.nvgt)
 can_run_out = 1;
-steps = 1;
+steps = free_footsteps_saved ? 1 : 0; // your last free run's footsteps, heard to start (freememory.nvgt)
 beats = 1;
 stage = 9;
 }
@@ -635,6 +635,7 @@ if (mini_run) practice_demo_wanted = false; // a minigame's replay goes straight
 }
 }
 while (restart_run_requested);
+if (free_run) free_memory_save(); // leaving a free run keeps its setup for the next (freememory.nvgt)
 timed_run = false; // back at the game menu, no run is timed
 free_run = false; // or free
 mini_run = false; // or a mini run (minirun.nvgt)

@@ -1,0 +1,154 @@
+/* A free run's remembered setup: saves/freerun.srf, with its own key, holding what a replay keeps (free_prepare_replay(),
+freerun.nvgt): the steps, survival and difficulty, the speed, spacing, environment, death mode, hints, footsteps and
+heartbeat, the autopilot's mode and difficulty, your set health, lives and shield strength, each gun's reserve or
+unlimited rounds, and the belt (every batch at its full count, and the continuous rules). Written as you leave a free
+run for the game menu (play_game(), menu.nvgt), read as the next one's setup opens (choose_free_setup()); a value
+missing or out of range keeps the free run's default. The inventory, gold and player stats aren't kept, as a replay
+doesn't keep them. */
+savedata free_saved(APPDATA_DIR + "saves/freerun.srf", "AVH2kTkTjHhzGyAK3lE8LyzSYpRhucuo4dYOupm6zPlLVxXapgG7UxIzsE3hp8iVegNceuiNMr8pSY8jSy7T314S72rHUCRSFkQWVEvdn2PKX9lbQKx2kWDFMep1Rdgr1jwm0C7kLRKng1zNoM95rhRDgYwEvwGv");
+bool free_footsteps_saved = true; // the remembered footsteps, for play_game() to start the run with (footsteps_on)
+
+// A belt entry as one line: type, group, count (a batch's full count, a rule's share), health, lane and pair.
+string free_entry_text(free_entry@ e, int count)
+{
+return e.type + "|" + e.group + "|" + count + "|" + e.hp + "|" + e.lane + "|" + e.pair;
+}
+// Is this kind still one the console can add to its group? "all", an obstacle tab's all, or a kind in its list.
+bool free_saved_kind(const string&in type, const string&in group)
+{
+if (type == "all") return group == "obstacle" or group == "item" or group == "special";
+if (group == "item") return free_item_ids.find(type) >= 0;
+if (group == "special") return free_special_ids.find(type) >= 0;
+if (group != "obstacle") return false;
+string tab = free_all_tab(type);
+if (tab == "") return free_obstacle_ids.find(type) >= 0;
+for (uint i = 0; i < free_obstacle_ids.length(); i++)
+{
+if (free_obstacle_tab(free_obstacle_ids[i]) == tab) return true;
+}
+return false;
+}
+// A saved line back as an entry, or null if it no longer fits (a kind, lane or pair this version doesn't have).
+free_entry@ free_entry_from(const string&in line, bool rule)
+{
+string[]@ part = line.split("|");
+if (part.length() != 6) return null;
+if (!free_saved_kind(part[0], part[1])) return null;
+int count = int(parse_int(part[2]));
+int hp = int(parse_int(part[3]));
+int lane = int(parse_int(part[4]));
+int pair = int(parse_int(part[5]));
+if (count < 1 or count > free_max_amount or hp < 0 or hp > free_max_hp) return null;
+if (lane != free_lane_random and lane != free_lane_own and (lane < lane_left or lane > lane_right)) return null;
+if (part[0] == "combinations")
+{
+if (pair != -1 and pair != free_pair_random_normal and pair != free_pair_random_reverse and (pair < 0 or pair >= combo_pair_count())) return null;
+}
+else if (part[0] == "real_doors")
+{
+if (pair != -1 and pair != free_door_key and pair != free_door_code) return null;
+}
+else if (pair != -1) return null;
+free_entry e;
+e.type = part[0];
+e.group = part[1];
+e.count = count;
+e.full = rule ? 0 : count;
+e.hp = hp;
+e.lane = lane;
+e.pair = pair;
+return @e;
+}
+// A saved number, if it's there and from low to high; otherwise what it already was.
+int free_saved_int(const string&in key, int now, int low, int high)
+{
+if (!free_saved.d.exists(key)) return now;
+int value = free_saved.read_int(key);
+return value < low or value > high ? now : value;
+}
+bool free_saved_bool(const string&in key, bool now)
+{
+return free_saved.d.exists(key) ? free_saved.read_bool(key) : now;
+}
+// As you leave a free run for the game menu: the setup as a replay would start it, into saves/freerun.srf.
+void free_memory_save()
+{
+free_saved.d.clear();
+free_saved.add("steps", rhythmic_steps ? "rhythmic" : "classic");
+free_saved.add("survival", hardcore_run ? "hardcore" : "standard");
+free_saved.add("difficulty", free_level);
+free_saved.add("speed_mode", free_speed_mode);
+free_saved.add("speed", free_speed);
+free_saved.add("spacing", free_spacing);
+free_saved.add("environment", debug_env == "" ? "random" : debug_env);
+free_saved.add("death_mode", free_death_mode);
+free_saved.add("hints", free_hints);
+free_saved.add("footsteps", footsteps_on);
+free_saved.add("heartbeat", free_heartbeat_on);
+free_saved.add("autopilot", autopilot_on);
+free_saved.add("autopilot_level", autopilot_level);
+free_saved.add("health", free_health);
+free_saved.add("lives", free_lives);
+free_saved.add("shield", free_shield_full);
+for (uint i = 0; i < weapon_names.length() and i < free_reserve_set.length(); i++)
+{
+free_saved.add("reserve_" + weapon_names[i], free_reserve_set[i]); // by name, so a reordered weapon list still finds its own
+free_saved.add("unlimited_" + weapon_names[i], free_reserve_unlimited[i]);
+}
+free_saved.add("batches", int(free_batches.length()));
+for (uint i = 0; i < free_batches.length(); i++) free_saved.add("batch_" + i, free_entry_text(free_batches[i], free_batches[i].full));
+free_saved.add("rules", int(free_rules.length()));
+for (uint i = 0; i < free_rules.length(); i++) free_saved.add("rule_" + i, free_entry_text(free_rules[i], free_rules[i].count));
+if (!directory_exists(APPDATA_DIR + "saves")) directory_create(APPDATA_DIR + "saves");
+free_saved.save();
+}
+/* As a free run's setup opens, after reset_free_settings(): your last setup over the defaults, where there is one. The
+belt comes back as a replay brings it, every batch at its full count, standing still. */
+void free_memory_load()
+{
+free_footsteps_saved = true;
+free_saved.load();
+if (free_saved.d.get_keys().length() == 0) return; // no setup kept: the defaults
+if (free_saved.d.exists("steps")) rhythmic_steps = free_saved.read_string("steps") == "rhythmic";
+if (free_saved.d.exists("survival")) hardcore_run = free_saved.read_string("survival") == "hardcore";
+free_level = free_saved_int("difficulty", free_level, -1, int(difficulty_names.length()) - 1);
+string speed_mode = free_saved.d.exists("speed_mode") ? free_saved.read_string("speed_mode") : free_speed_mode;
+if (speed_mode == "fixed" or speed_mode == "rising" or speed_mode == "normal") free_speed_mode = speed_mode;
+free_speed = free_saved_int("speed", free_speed, 100, max_step_time);
+free_spacing = free_saved_int("spacing", free_spacing, 0, int(free_spacing_names.length()) - 1);
+if (free_saved.d.exists("environment"))
+{
+string env = free_saved.read_string("environment");
+debug_env = env != "random" and env_names().length() > 1 and env_names().find(env) >= 0 ? env : ""; // an environment no longer there is random
+}
+string death = free_saved.d.exists("death_mode") ? free_saved.read_string("death_mode") : free_death_mode;
+if (death == "no" or death == "normal" or death == "practice") free_death_mode = death;
+free_hints = free_saved_bool("hints", free_hints);
+free_footsteps_saved = free_saved_bool("footsteps", true);
+free_heartbeat_on = free_saved_bool("heartbeat", free_heartbeat_on);
+autopilot_on = free_saved_bool("autopilot", autopilot_on);
+autopilot_level = free_saved_int("autopilot_level", autopilot_level, 0, int(autopilot_level_names.length()) - 1);
+free_health = free_saved_int("health", free_health, 1, free_max_hp);
+free_lives = free_saved_int("lives", free_lives, 1, free_max_amount);
+free_shield_full = free_saved_int("shield", free_shield_full, 1, free_max_hp);
+for (uint i = 0; i < weapon_names.length() and i < free_reserve_set.length(); i++)
+{
+free_reserve_set[i] = free_saved_int("reserve_" + weapon_names[i], free_reserve_set[i], 0, free_max_amount);
+free_reserve_unlimited[i] = free_saved_bool("unlimited_" + weapon_names[i], free_reserve_unlimited[i]);
+}
+int batches = free_saved_int("batches", 0, 0, 100000);
+for (int i = 0; i < batches; i++)
+{
+if (!free_saved.d.exists("batch_" + i)) continue;
+free_entry@ e = free_entry_from(free_saved.read_string("batch_" + i), false);
+if (@e != null) free_batches.insert_last(e);
+}
+int rules = free_saved_int("rules", 0, 0, 100000);
+for (int i = 0; i < rules; i++)
+{
+if (!free_saved.d.exists("rule_" + i)) continue;
+free_entry@ e = free_entry_from(free_saved.read_string("rule_" + i), true);
+if (@e != null) free_rules.insert_last(e);
+}
+free_refill_queue(); // the batches onto the queue at their full counts, as a replay does (freebelt.nvgt)
+}
