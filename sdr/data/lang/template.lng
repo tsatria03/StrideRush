@@ -420,6 +420,7 @@ standard=standard
 hardcore=hardcore
 Difficulty=Difficulty
 none=none
+Start running automatically=Start running automatically
 Okay=Okay
 Choose your running difficulty. Currently set to *.=Choose your running difficulty. Currently set to $1.
 Running difficulty set to *, and your speed slowed to * steps a second.=Running difficulty set to $1, and your speed slowed to $2 steps a second.

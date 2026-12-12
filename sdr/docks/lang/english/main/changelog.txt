@@ -1,3 +1,6 @@
+New in 5.1.
+Added a start running automatically checkbox to the free run setup, off by default, so your free run starts moving as soon as it begins, and again after every replay or restart.
+Made it so play game now opens on the game you last chose, until you close Stride Rush.
 New in 5.0.
 Made it so delete, export and import save and settings, in manage user data, are now called delete, export and import game save and game settings.
 Added delete, export and import free run setup to manage user data in the data menu, so your free run setup can be backed up, brought back or cleared on its own, without touching your game save.

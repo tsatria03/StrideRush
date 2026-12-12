@@ -1,11 +1,11 @@
 ---
 name: project_last_choices_plan
-description: SETTLED (2026-12-11, for 5.1's 1st and 2nd entries, 3 sections; moved from 5.0's last entry at the dev's word): the mode menu opening on the mode you last chose, and a start running right away checkbox in the free run setup window, one plan from Claude's small 5.0 suggestions 1 and 2; Q&A log
+description: COMPLETE (2026-12-12, 5.1's 1st and 2nd entries, 3 sections; moved from 5.0's last entry at the dev's word): the mode menu opening on the mode you last chose, and a start running right away checkbox in the free run setup window, one plan from Claude's small 5.0 suggestions 1 and 2; Q&A log
 metadata:
   type: project
 ---
 
-Status: SETTLED (2026-12-11), 3 sections, for 5.1's 1st and 2nd entries. Sections 1 and 2 built and passed (2026-12-12); Section 3 (docks) next.
+Status: SETTLED (2026-12-11), 3 sections, for 5.1's 1st and 2nd entries. COMPLETE (2026-12-12): every section built, 5.1's 1st and 2nd entries.
 
 From Claude's small suggestions for 5.0's last entry ([[project_suggestions]], "For 5.0's last entry, small ones"): 1, the mode menu opens on the mode you last chose; 2, a start running right away checkbox in the free run setup window ([[project_free_run_memory_plan]]). The dev: "I think I like a combo of 1 and 2, but as one plan." 5.0 is at 19 of 20 entries, so this is its last.
 
@@ -50,4 +50,6 @@ Claude's own choice, asked with a recommendation: only an open mode you enter is
 
 Sections 1 and 2 tested (2026-12-12), 4 of 4 passed, by the dev from the previews ("I tested all of this myself, and they all passed."): the mode menu reopening on free run; the top line after a relaunch; the checkbox's place and the belt moving at once on Okay; a replay moving at once, and the checkbox still checked in a new free run.
 
-Status: Sections 1 and 2 built and passed; Section 3 (docks) next.
+Section 3 built (2026-12-12, after the dev's "Major game enhancements." e9849e5): "New in 5.1." opened on top of the changelog with the two entries, newest on top; build/version.txt to 5.1; the readme's play game sentence (free run now "opens its setup window, as the free runs document explains", where it said "asks the same", then "Play game opens on the game you last chose, until you close Stride Rush."); free_runs.txt's checkbox line after the setup window's lists, "Otherwise, it starts with you standing still", and "whether you start running automatically" in your last setup; the language template (one line added, the checkbox).
+
+Status: COMPLETE (2026-12-12), 3 sections, 5.1's 1st and 2nd entries.
