@@ -1,8 +1,9 @@
 /* Free run: a mode in play game, open once hard endless has its difficulty_unlock_runs counted runs (when insane opens),
 with nothing counted: no statistics, achievements, records or unlocks (run_difficulty stays -1, so stats_counting stays
 off). Its own difficulty (free_level) only scales it, through scaling_level() (difficulty.nvgt).
-- The setup: a difficulty, or none (choose_free_difficulty()); the running speed starts at a fixed 2 steps a
-  second and the environment random, both changed from the console. The run starts with you standing still on an empty belt (spawn_only
+- The setup: one window of steps, survival and difficulty (choose_free_setup()), opening on your last free run's
+  choices; the rest of your last setup comes back as you left it (freememory.nvgt), or on a first free run, a fixed 2 steps a
+  second and a random environment, changed from the console. The run starts with you standing still on the belt (spawn_only
   "free", which brings only what you add: freebelt.nvgt): music and ambience only, no footsteps or heartbeat; every key
   works, jump, crouch and hands too, for trying them in place.
 - The console, on the free_console action (backslash and F7), freezes the run while it's open. Its items, alphabetical
@@ -179,27 +180,50 @@ if (mres < 0 or m.selected_item_id == "back") return false;
 debug_env = m.selected_item_id == "random" ? "" : m.selected_item_id; // environments.nvgt holds a run with no difficulty in debug_env
 return true;
 }
-// The setup: only the difficulty, with the speed and environment on their defaults. False if backed out of.
-/* A new free run's setup: the steps menu (choose_steps(), menu.nvgt, always open here), then the difficulty; escaping
-the difficulty steps back to the steps, and escaping the steps returns false, to the mode menu. */
+/* A new free run's setup: one "Free run setup" window, as the debug setup is (debug_setup(), menu.nvgt): Steps,
+Survival and Difficulty lists, every choice always open here, each opening on your last free run's choice
+(free_memory_load(), freememory.nvgt) or the default, then Okay (the default button, so Enter on any list starts the
+run) and Cancel. Escape or Cancel steps back to the mode menu silently, as a nested menu does, and returns false. */
 bool choose_free_setup()
 {
 reset_free_settings(); // a fixed 2 steps a second, difficulty none
 debug_env = ""; // a random environment
 free_memory_load(); // then your last free run's setup over these, where there is one (freememory.nvgt)
+m.fade_music(); // the setup is a window of its own, so the menu music fades as the settings menu's does
+audio_form f;
+f.create_window("Free run setup", false);
+int steps_list = f.create_list("Steps");
+f.add_list_item(steps_list, "classic steps");
+f.add_list_item(steps_list, "rhythmic steps");
+f.set_list_position(steps_list, rhythmic_steps ? 1 : 0);
+int survival_list = f.create_list("Survival");
+f.add_list_item(survival_list, "standard");
+f.add_list_item(survival_list, "hardcore");
+f.set_list_position(survival_list, hardcore_run ? 1 : 0);
+int level_list = f.create_list("Difficulty");
+f.add_list_item(level_list, "none");
+for (uint i = 0; i < difficulty_names.length(); i++) f.add_list_item(level_list, difficulty_names[i]);
+f.set_list_position(level_list, free_level + 1); // none first, then each level
+int ok_btn = f.create_button("&Okay", true);
+int cancel_btn = f.create_button("&Cancel", false, true);
+f.focus(steps_list);
 while (true)
 {
-int step_mode = choose_steps(true);
-if (step_mode < 0) return false;
-rhythmic_steps = step_mode == 1;
-// Then standard or hardcore (hardcore.nvgt), always open here; escaping the difficulty steps back to it.
-while (true)
+wait(5);
+f.monitor();
+if (f.is_pressed(cancel_btn))
 {
-int survival = choose_survival(true);
-if (survival < 0) break;
-hardcore_run = survival == 1;
-if (choose_free_difficulty()) return true;
+m.play_music(); // back for the mode menu
+return false; // silent: back to the mode menu
 }
+if (!f.is_pressed(ok_btn)) continue;
+rhythmic_steps = f.get_list_position(steps_list) == 1;
+hardcore_run = f.get_list_position(survival_list) == 1;
+int level_at = f.get_list_position(level_list);
+free_level = level_at >= 1 and level_at <= int(difficulty_names.length()) ? level_at - 1 : -1;
+last_steps = rhythmic_steps ? 1 : 0; // as the steps and survival menus remember them for the other modes (menu.nvgt)
+last_survival = hardcore_run ? 1 : 0;
+return true;
 }
 return false;
 }
@@ -208,16 +232,16 @@ string free_level_name()
 {
 return free_level < 0 ? "none" : difficulty_names[free_level];
 }
-/* The difficulty menu, at setup and in the console: none, then every level, locked in endless or not, since a
-free run counts nothing. From the console it says what it's currently set to and opens on it. True once one is chosen. */
-bool choose_free_difficulty(bool console = false)
+/* The console's difficulty menu (the setup window has its own list): none, then every level, locked in endless or not,
+since a free run counts nothing. It says what it's currently set to and opens on it. True once one is chosen. */
+bool choose_free_difficulty()
 {
 setupmenu();
-m.intro_text = console ? "Choose your running difficulty. Currently set to " + free_level_name() + "." : "Choose a difficulty for your free run.";
+m.intro_text = "Choose your running difficulty. Currently set to " + free_level_name() + ".";
 m.add_item("none", "none");
 for (uint i = 0; i < difficulty_names.length(); i++) m.add_item(difficulty_names[i], "" + i);
 m.add_item("back", "back");
-int mres = console ? m.run(free_level + 1, false, true) : m.run();
+int mres = m.run(free_level + 1, false, true);
 if (mres < 0 or m.selected_item_id == "back") return false;
 free_level = m.selected_item_id == "none" ? -1 : int(parse_int(m.selected_item_id));
 return true;
@@ -710,7 +734,7 @@ else if (id == "autopilot_level") done = free_autopilot_level_menu();
 else if (id == "death") done = free_death_menu();
 else if (id == "difficulty")
 {
-done = choose_free_difficulty(true);
+done = choose_free_difficulty();
 if (done) free_apply_difficulty();
 }
 else if (id == "footsteps") done = free_footsteps_menu();

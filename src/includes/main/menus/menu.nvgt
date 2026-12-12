@@ -541,7 +541,7 @@ stage = 9;
 }
 else if (mode == "free")
 {
-// A free run (freerun.nvgt): its setup (the steps, then a difficulty), then standing on an empty belt; back out of it to the mode menu.
+// A free run (freerun.nvgt): its setup window (steps, survival and difficulty), then standing on the belt as your last free run left it; cancel steps back to the mode menu.
 if (!choose_free_setup()) continue;
 free_run = true;
 practice_choice = ""; // so no practice choice's closing line runs in it (practice_hints.nvgt)

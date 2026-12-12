@@ -1,6 +1,6 @@
 ---
 name: feedback_commit_messages_from_changelog
-description: The dev uses a feature's changelog entry as its commit message; when flagging a commit point for a player-facing change, suggest that entry as the message
+description: before suggesting a commit message, read git log and match the dev's shape: no changelog entry in the commit, "Major/Minor <area> enhancements." and no description; one entry, the entry as the summary; several, "Major dock enhancements." with the entries as the description
 metadata:
   type: feedback
 ---
@@ -18,3 +18,11 @@ Split commits when code changed during testing (dev, 2026-11-29, the timed balan
 NEVER "MEMORY" IN A COMMIT MESSAGE (dev, 2026-12-01, after Claude committed aidocks changes as "Minor memory enhancements.": "This was supposed to say docks, not memmory. I never mention any claude memmories."): commits of aidocks/ files (and the player docks) say "dock", such as "Minor dock enhancements." or "Major dock enhancements."; the word memory, or Claude's memories, never appears in a commit message. Claude reworded that unpushed commit to "Minor dock enhancements." (ffbd1e0).
 
 When one commit covers several changelog entries (dev, 2026-11-12, the practice guidance plan's four), the dev puts the entries in the commit description, under a short subject line. Suggest that shape for multi-entry commits.
+
+READ THE LOG FIRST (dev, 2026-12-11: "When you suggest commits, look at how I've made commits in the passed in git."): before suggesting a commit message, run git log with bodies and match the dev's recent shape, not the changelog entry alone. At 2026-12-11 the shape was a summary of "Major" or "Minor", then the area changed, then "enhancements.", such as "Major free run enhancements." (a3a5dda), "Major build/game enhancements." (bcee631, two areas joined by a slash), "Major settings menu enhancements.", "Major translation enhancements." or "Minor dock enhancements." for aidocks and docks alone. Major for a feature or a section's build, Minor for small fixes and log updates. Before the suggestion, Claude had been offering the bare changelog entry as the whole message for the free run memory plan's sections.
+
+DESCRIPTIONS ONLY FOR SEVERAL ENTRIES (dev, 2026-12-11: "For commit descriptions, I never put one unless the change log has multiple entries. Look at a commit that has an entry as the commit, and one that has it in the description."). Checked against the log, the entry follows changelog.txt itself:
+- The commit adds no changelog entry (a code section before its docks section, as a3a5dda): "Major/Minor <area> enhancements." and no description.
+- The commit adds one entry (aea74b7, 57456eb, c67b8eb, each touching changelog.txt): that entry word for word as the summary, no description.
+- The commit adds two or more (063f3e4, 6c9c62a): "Major dock enhancements." as the summary and the entries in the description, newest first, one per line.
+So in a plan whose changelog entries land in the last, docks-only section, every code section's commit is a plain "Major <area> enhancements." with no description.

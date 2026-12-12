@@ -5,7 +5,7 @@ metadata:
   type: project
 ---
 
-Status: SETTLED (2026-12-11), 5 sections (1, 1b, 2, 3, 4, the last docks only), committed by the dev in 8e79715. Sections 1 and 1b built and passed; Section 2 (the setup form) next.
+Status: SETTLED (2026-12-11), 5 sections (1, 1b, 2, 3, 4, the last docks only), committed by the dev in 8e79715. Sections 1, 1b and 2 built and passed; Section 3 (user data) next.
 
 From Claude's 5.0 game suggestions ([[project_suggestions]], 4): named free run setups were put on the maybe list ("managing several free run srf files is going to make this a bit complex"); the simpler shape was taken up. The dev: "I was hoping it would be simpler, like freerun.srf. Do you think that could be possible to do? in the saves folder." Claude: one encrypted saves/freerun.srf holding a single setup (the console's settings, what's queued on the belt, what you carry), saved automatically on leaving a free run, restored at the next, like debug.srf for the debug setup, with a reset setup item in the console back to the defaults. The dev: "Yes. I'd turn this into an actual thing we could do. Add it to my todo list, and then we can plan it. I have some questions of my own."
 Todo line: "Make free runs remember your last setup, so the next free run starts with the same console settings, belt and items, with a way to reset it back to the defaults."
@@ -64,4 +64,8 @@ Naming (dev, during Section 1b's tests: "call it player data. I only called it p
 
 Section 1b tested (2026-12-11), 4 of 4 passed: normal speed came back at the speed reached and rose on; health potions, an item helper left on, 500 gold, 5 attack and 50 max health came back, health full with the max health; a worn shield came back on at its strength left, with both shields; a replay after a normal death dropped the player data and started at 2 steps a second, the settings and belt kept.
 
-Status: SETTLED again (2026-12-11), 5 sections (1, 1b, 2, 3, 4), committed by the dev in 8e79715; Sections 1 and 1b built and passed, Section 2 next.
+Section 2 built (2026-12-11, after the dev's a3a5dda): choose_free_setup() (freerun.nvgt) is now one audio_form, "Free run setup": Steps (classic steps, rhythmic steps), Survival (standard, hardcore) and Difficulty (none, then difficulty_names) lists, each on the value free_memory_load() left, then Okay (default) and Cancel (escape), cancel returning false silently; Okay sets rhythmic_steps, hardcore_run and free_level, and last_steps and last_survival as the menus did. choose_free_difficulty() is now the console's only (its setup intro gone). Claude's own choices, asked with recommendations: the lists use the short names the console's modify menus use, not the steps and survival menus' long descriptions; the menu music keeps playing, as it did through the three menus, not faded as the source-only debug setup does. Dev: "for 2, please fade it." Settled: the music fades as the window opens and plays again on cancel, as debug_setup() does (project_menu_music_rule updated); the short names stand, the dev changing only the music.
+
+Section 2 tested (2026-12-11), 4 of 4 passed, by the dev from the previews ("I tested the previews myself, and each one passed."): the music fades and the window opens on the last choices; changed choices used, the rest kept; the next setup opens on them; Escape and Cancel step back silently with the music back.
+
+Status: SETTLED again (2026-12-11), 5 sections (1, 1b, 2, 3, 4), committed by the dev in 8e79715; Sections 1, 1b and 2 built and passed, Section 3 next.
