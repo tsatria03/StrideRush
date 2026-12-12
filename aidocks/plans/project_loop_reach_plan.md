@@ -5,7 +5,7 @@ metadata:
   type: project
 ---
 
-Status: SETTLED (2026-12-11), 2 sections (the last docks only), waiting for the dev to commit it. Nothing built yet.
+Status: BUILDING (2026-12-11). The plan was committed (38b967e). Section 1 built: the seven values in tuning.nvgt, modes.nvgt and modes.ini (alphabetical in their sections); set_door_loop_reach() at spawn and door_loop_sounds() every frame from run_loop(); winds, projectiles, insects and aircraft multiplying their speed factor by their reach; vehicle_fade renamed vehicle_shot_fade, both vehicle fades now doubles read from modes.ini, passed as floats. Both tests PASSED (2026-12-11: doors heard further off with their pitch clear, tried with real and fake; the others unchanged). Next: Section 2, docks.
 
 Where it came from: Sky gamer, in the forum topic ([[reference_forum_topic_feedback]], posts 33 and 46), couldn't tell real doors from fake ones. Claude found two causes: a door's loop, the only sound at the door's pitch (100 real, 80 to 120 fake), fades at the belt's ordinary rate and its files are quiet; and the door warnings (play_countdown(), spawner.nvgt) play at normal pitch for every door. Claude offered A, a door loop reach as pipes have, and B, warnings at the door's pitch. The dev: "Let's do A only. I don't want to modify the countdown. Do the other obsticals have a reach value in modes.ini as well? If pipes only have it, then that needs to be added for those that we already fixed in earlier versions."
 
