@@ -111,7 +111,7 @@ The [[name]] links across these memories resolve to aidocks/general/<name>.md or
 - [Presets need a driving need](general/feedback_presets_need_driving_need.md) — no presets or type abstractions without a real pain point
 
 ## Plans
-- [Free run memory plan](plans/project_free_run_memory_plan.md) — SETTLED (2026-12-11, for 5.0, 4 sections): free runs remembering the last setup in saves/freerun.srf, with a reset setup item; Q&A log
+- [Free run memory plan](plans/project_free_run_memory_plan.md) — SETTLED (2026-12-11, for 5.0, 4 sections): free runs remembering the last setup in saves/freerun.srf, a free run setup form, delete, export and import free run setup in manage user data; committed in 8e79715, Section 1 next; Q&A log
 - [Inventory tab plan](plans/project_inventory_tab_plan.md) — COMPLETE (2026-12-11, 5.0's 14th and 15th entries, 2 sections): a settings Inventory tab, from F2 too, with the item giving checkboxes and an inventory side scrolling checkbox; Q&A log
 - [Channel width plan](plans/project_channel_width_plan.md) — COMPLETE (2026-12-11, 5.0's 10th and 11th entries, 3 sections; a Positioning tab of 12 kinds): a min and max channel width for players hard of hearing in one ear, with every lane sound's pan measured; Q&A log
 - [Loop reach plan](plans/project_loop_reach_plan.md) — COMPLETE (2026-12-11, 5.0's 9th entry, 2 sections): a door loop reach so real and fake doors are heard further off, and a modes.ini reach for each obstacle with a stronger fade; Q&A log

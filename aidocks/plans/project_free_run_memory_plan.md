@@ -1,11 +1,11 @@
 ---
 name: project_free_run_memory_plan
-description: SETTLED (2026-12-11, for 5.0, 4 sections, 4 entries): free runs remembering the last setup in saves/freerun.srf, restored at the next free run, with a reset setup item in the console; from Claude's 5.0 game suggestions (4); Q&A log
+description: SETTLED (2026-12-11, for 5.0, 4 sections, 4 entries): free runs remembering the last setup in saves/freerun.srf, restored at the next free run through a setup form, with delete, export and import free run setup in manage user data; committed in 8e79715; from Claude's 5.0 game suggestions (4); Q&A log
 metadata:
   type: project
 ---
 
-Status: SETTLED (2026-12-11), 4 sections (the last docks only), waiting for the dev to commit it. Nothing built yet.
+Status: SETTLED (2026-12-11), 4 sections (the last docks only), committed by the dev in 8e79715. Nothing built yet; Section 1 is next.
 
 From Claude's 5.0 game suggestions ([[project_suggestions]], 4): named free run setups were put on the maybe list ("managing several free run srf files is going to make this a bit complex"); the simpler shape was taken up. The dev: "I was hoping it would be simpler, like freerun.srf. Do you think that could be possible to do? in the saves folder." Claude: one encrypted saves/freerun.srf holding a single setup (the console's settings, what's queued on the belt, what you carry), saved automatically on leaving a free run, restored at the next, like debug.srf for the debug setup, with a reset setup item in the console back to the defaults. The dev: "Yes. I'd turn this into an actual thing we could do. Add it to my todo list, and then we can plan it. I have some questions of my own."
 Todo line: "Make free runs remember your last setup, so the next free run starts with the same console settings, belt and items, with a way to reset it back to the defaults."
@@ -45,4 +45,4 @@ Proposed changelog entries, newest on top:
 Reopened before the commit: the dev: "Actually, there should be 3 buttons. delete free run setup, export free run setup, and import free run setup. in the user data menu. That way it does not wipe out game.srf." Settled: three items in manage user data, each next to its kind as the menu groups them: delete save, delete settings, delete free run setup; export save, export settings, export free run setup; import save, import settings, import free run setup.
 Q7 (the save's buttons): with the free run setup's own three, the save's delete, export and import go back to game.srf alone, as the settings' cover only settings, so no button touches two kinds. Recommended. Dev: "yes." Settled.
 
-Status: SETTLED (2026-12-11), 4 sections, waiting for the dev to commit it.
+Status: SETTLED (2026-12-11), 4 sections, committed by the dev in 8e79715.
