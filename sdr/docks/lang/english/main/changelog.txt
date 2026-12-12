@@ -1,4 +1,5 @@
 New in 5.0.
+Made it so first letter navigation in menus is now off by default, for new players and after you delete your settings.
 Added a positioning tab to the settings menu, with a minimum and maximum channel width for 12 kinds of sound, from your own sounds and your hands to the items and obstacles in other lanes, narrowing how far each reaches to the left and right for players who hear one side less well, set to half the full width by default, so nothing plays fully in one ear unless you turn it up to 100 percent.
 Made it so your hand sounds now play on the side of the hand you use, such as a woosh, an item pickup, a switch press, a door, a ladder rung, a floor piece or a wrench grab, while a clap stays in the middle and a helper's or the autopilot's stay centred.
 Added loop reach values to modes.ini for doors, winds, projectiles, insects and aircraft, and engine and shot fades for vehicles, so each can be heard from further away, with doors carrying twice as far by default, so you can tell real and fake doors apart by their pitch sooner.

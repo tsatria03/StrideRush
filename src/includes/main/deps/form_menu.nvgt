@@ -19,7 +19,7 @@ return up_and_down ? 0 : 1;
 bool home_and_end=true; // on by default: home and end jump to a menu's first and last items
 
 bool menuwrap=true; // on by default
-bool first_letter=true; // on by default
+bool first_letter=false; // off by default (the Menu tab), so letters never jump you away by accident
 bool side_scrolling=false;
 bool speak_menu_position=false;
 
