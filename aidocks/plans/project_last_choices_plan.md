@@ -52,4 +52,6 @@ Sections 1 and 2 tested (2026-12-12), 4 of 4 passed, by the dev from the preview
 
 Section 3 built (2026-12-12, after the dev's "Major game enhancements." e9849e5): "New in 5.1." opened on top of the changelog with the two entries, newest on top; build/version.txt to 5.1; the readme's play game sentence (free run now "opens its setup window, as the free runs document explains", where it said "asks the same", then "Play game opens on the game you last chose, until you close Stride Rush."); free_runs.txt's checkbox line after the setup window's lists, "Otherwise, it starts with you standing still", and "whether you start running automatically" in your last setup; the language template (one line added, the checkbox).
 
+The dev swapped the two entries in their commit (497aab3), the checkbox (Section 2, built last) on top, as newest on top asks; Claude had put the mode menu entry on top, mistaking build order.
+
 Status: COMPLETE (2026-12-12), 3 sections, 5.1's 1st and 2nd entries.

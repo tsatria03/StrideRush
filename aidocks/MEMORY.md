@@ -112,6 +112,7 @@ The [[name]] links across these memories resolve to aidocks/general/<name>.md or
 - [Presets need a driving need](general/feedback_presets_need_driving_need.md) — no presets or type abstractions without a real pain point
 
 ## Plans
+- [Minigame level gold plan](plans/project_mini_level_gold_plan.md) — SETTLED (2026-12-12, for 5.1's 3rd entry, 2 sections; gold_per_obstacle 0, gold_per_level 100): minigames paying gold only for each level reached, not every obstacle cleared, the dev's idea; Q&A log
 - [Last choices plan](plans/project_last_choices_plan.md) — COMPLETE (2026-12-12, 5.1's 1st and 2nd entries, 3 sections; moved off 5.0's last entry): the mode menu opening on your last mode until the game closes (last_mode), and a "Start running automatically" checkbox in the free run setup window, saved in freerun.srf, every start of the run moving at once; Q&A log
 - [Free run memory plan](plans/project_free_run_memory_plan.md) — COMPLETE (2026-12-11, 5.0's 16th to 19th entries, 5 sections with 1b): free runs remembering the last setup and player data in saves/freerun.srf (freememory.nvgt), the speed reached on normal or rising, a free run setup window, delete, export and import free run setup in manage user data, save and settings renamed game save and game settings; Q&A log
 - [Inventory tab plan](plans/project_inventory_tab_plan.md) — COMPLETE (2026-12-11, 5.0's 14th and 15th entries, 2 sections): a settings Inventory tab, from F2 too, with the item giving checkboxes and an inventory side scrolling checkbox; Q&A log
