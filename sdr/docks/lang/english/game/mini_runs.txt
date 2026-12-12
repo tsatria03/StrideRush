@@ -61,4 +61,4 @@ Quitting from the pause menu or with escape ends the minigame too, keeping every
 
 Records.
 
-Each minigame keeps its own records at the end of lifetime statistics, four ways: classic standard, classic hardcore, rhythmic standard and rhythmic hardcore. For each, you'll find the games played and won, your best level, and the most obstacles cleared and gold coins in a single game. Clearing your lifetime stats clears them too.
+Each minigame keeps its own records in its tab of minigame statistics, in the statistics menu, after a general tab of your totals across every minigame, four ways: classic standard, classic hardcore, rhythmic standard and rhythmic hardcore. For each, you'll find the games played and won, your best level, and the most obstacles cleared and gold coins in a single game. Clearing your lifetime stats clears them too. Minigames have achievements of their own too, under minigame achievements in the achievements menu.

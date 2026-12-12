@@ -110,7 +110,7 @@ The [[name]] links across these memories resolve to aidocks/general/<name>.md or
 - [Presets need a driving need](general/feedback_presets_need_driving_need.md) — no presets or type abstractions without a real pain point
 
 ## Plans
-- [Minigame totals and achievements plan](plans/project_mini_totals_achievements_plan.md) — SETTLED (2026-12-11, for 5.0, 5 sections, 43 achievements, a minigame statistics menu): the todo list's two items as one plan, totals in lifetime statistics' minigames tab and achievements for the minigames; Q&A log
+- [Minigame totals and achievements plan](plans/project_mini_totals_achievements_plan.md) — COMPLETE (2026-12-11, 5.0's 4th to 6th entries, 5 sections, 43 achievements, a minigame statistics menu): the todo list's two items as one plan, totals in lifetime statistics' minigames tab and achievements for the minigames; Q&A log
 - [Minigame demo plan](plans/project_mini_demo_plan.md) — COMPLETE (2026-12-11, 5.0's 2nd and 3rd entries, 3 sections): the autopilot plays a minigame's level 0 before your turn at level 1, skip minigame demo in the pause menu; Q&A log
 - [Gun helper plan](plans/project_gun_helper_plan.md) — COMPLETE (2026-12-11, 4.9's 8th to 10th entries, 4 sections, the last docks only): the pistol at 10 loaded, no switching weapons mid-reload, a gun helper at 1,800 in the player shop reloading your guns, and the pistol holding 10 loaded rounds instead of 50; Q&A log
 - [Minigame weapon speed plan](plans/project_mini_weapon_speed_plan.md) — COMPLETE (2026-12-10, 4.9's 7th entry, 2 sections): swings and gunfire quickening every minigame level, two [mini_runs] values; Q&A log

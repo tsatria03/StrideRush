@@ -5,9 +5,9 @@ View game statistics, in the game menu, keeps track of how you play. Only endles
 The statistics menu.
 
 Achievement statistics comes first, with how many achievements are complete and how far you've got with each, as described under achievements.
-Session statistics and lifetime statistics are each split into tabs, like the player shop's: move between the tabs, then through the stats on the one you're on. When you come back to one, it opens on the tab and stat you left.
+Session, lifetime and minigame statistics are each split into tabs, like the player shop's: move between the tabs, then through the stats on the one you're on. When you come back to one, it opens on the tab and stat you left.
 Session statistics shows your last endless run in three tabs. General has its difficulty, its death outcome, which names the obstacle that killed you, or says none if you quit or restarted, your running stats, and your best distance on that run's difficulty, marked as a new record when that run set it. Items has the items, gold coins, powerups, bonus rounds and weapons, and obstacles has every obstacle you got past and how often each caught you.
-Lifetime statistics adds up every endless run you've played, in eight tabs. General comes first, with when you last played, the gold coins you have saved, how many runs you've played on each difficulty, your best distance on each difficulty and your running stats. Then, in alphabetical order, come deaths, hardcore, items, minigames, obstacles, rhythmic steps and timed runs. Deaths lists your deaths by cause: your total deaths, then how many endless runs ended in each way, from falling into a hazard to falling off the back of the belt, counting every endless run that ended in a death, on classic or rhythmic steps, standard or hardcore, while a quit or a restart counts nothing.
+Lifetime statistics adds up every endless run you've played, in seven tabs. General comes first, with when you last played, the gold coins you have saved, how many runs you've played on each difficulty, your best distance on each difficulty and your running stats. Then, in alphabetical order, come deaths, hardcore, items, obstacles, rhythmic steps and timed runs. Deaths lists your deaths by cause: your total deaths, then how many endless runs ended in each way, from falling into a hazard to falling off the back of the belt, counting every endless run that ended in a death, on classic or rhythmic steps, standard or hardcore, while a quit or a restart counts nothing.
 Each stat is a short label and its value, such as "steps ran, 87", or "total steps ran, 4,000" in the lifetime list.
 
 What's counted.
@@ -27,9 +27,11 @@ Hardcore records.
 
 The hardcore tab holds your hardcore records: hardcore runs played and your best hardcore distance on each level on classic steps, then the same on rhythmic steps, as the hardcore runs document describes. A hardcore run still counts in your stats or your rhythmic records like any other endless run.
 
-Mini run records.
+Minigame statistics.
 
-The minigames tab lists every minigame. Press enter on one to see its records: on classic and rhythmic steps, standard and hardcore, the games played and won, your best level, and the most obstacles cleared and gold coins in a single game, as the mini runs document describes. Escape takes you back to the tab. Mini runs never change your other stats or records.
+Minigame statistics, after lifetime statistics, shows how you're doing in mini runs, in a general tab and a tab for each minigame you've opened, in the minigame menu's order. It shows up once mini run opens, unless you've checked show locked items in the menu tab of the settings menu, which shows it from the start with a tab for every minigame.
+General has your totals across every minigame, on classic and rhythmic steps, standard and hardcore: the games you've played, the games you've won, the games you've won in hardcore, how many different minigames you've won out of 15, the gold coins minigames have paid you, and your highest level with the minigame you reached it in. The gold coins are counted from when this total was added, so gold from minigames played before then isn't in it.
+Each minigame's tab has its records: on classic and rhythmic steps, standard and hardcore, the games played and won, your best level, and the most obstacles cleared and gold coins in a single game, as the mini runs document describes. Clearing your lifetime stats clears your minigame statistics too, and copying or exporting them includes your totals and every minigame's records. Mini runs never change your other stats or records.
 
 Clearing, copying and exporting.
 
