@@ -30,6 +30,7 @@ The [[name]] links across these memories resolve to aidocks/general/<name>.md or
 - [Plan status from plan file](general/feedback_plan_status_from_plan_file.md) — report a plan's status from its own file, never its index line here, which can go stale; update the description, Status line and index line together (2026-12-07)
 
 - [Forum release post](general/reference_forum_release_post.md) — the dev's audiogames.net posts for 4.0 to 4.2 (major) and 4.3 to 4.8 (multi-version), word for word, the models for release posts: the three kinds of post (major, multi-version, single minor), the varying greetings from the topic history, how the 10 items are picked, the dev's wording fixes
+- [Forum topic feedback](general/reference_forum_topic_feedback.md) — players' requests in the StrideRush topic: open (real versus fake doors), skipped (a pan limit), built, turned down; the dev's positions (old engine, no Mac, free, volunteer translators); the praise
 
 ## Reference repos (read only)
 - [SimpleFighter reference](general/reference_simplefighter_readonly.md) — games/SimpleFighter is object/entity reference material; strictly read only, never modify
@@ -110,6 +111,7 @@ The [[name]] links across these memories resolve to aidocks/general/<name>.md or
 - [Presets need a driving need](general/feedback_presets_need_driving_need.md) — no presets or type abstractions without a real pain point
 
 ## Plans
+- [Loop reach plan](plans/project_loop_reach_plan.md) — SETTLED (2026-12-11, for 5.0, 2 sections): a door loop reach so real and fake doors are heard further off, and a modes.ini reach for each obstacle with a stronger fade; Q&A log
 - [Demo question setting plan](plans/project_demo_question_setting_plan.md) — COMPLETE (2026-12-11, 5.0's 8th entry, 2 sections): a setting to skip the "shown what to do first" question before practice and minigames; Q&A log
 - [Minigame totals and achievements plan](plans/project_mini_totals_achievements_plan.md) — COMPLETE (2026-12-11, 5.0's 4th to 6th entries, 5 sections, 43 achievements, a minigame statistics menu): the todo list's two items as one plan, totals in lifetime statistics' minigames tab and achievements for the minigames; Q&A log
 - [Minigame demo plan](plans/project_mini_demo_plan.md) — COMPLETE (2026-12-11, 5.0's 2nd and 3rd entries, 3 sections): the autopilot plays a minigame's level 0 before your turn at level 1, skip minigame demo in the pause menu; Q&A log
