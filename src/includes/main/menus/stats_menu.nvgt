@@ -1,5 +1,5 @@
 /* The statistics menus, as loops instead of menus calling each other. View game statistics in the game menu opens
-statistics_menu(): achievement statistics, session statistics, lifetime statistics, then clear game statistics, copy
+statistics_menu(): achievement statistics, session statistics, lifetime statistics, minigame statistics, then clear game statistics, copy
 all game statistics to clipboard and export all game statistics to file, always shown, then back. Each stat menu is one stat per item, then back. Pressing enter on a stat keeps you
 on it; escape or back steps back one menu silently, as every nested menu does. */
 void statistics_menu()
@@ -12,6 +12,7 @@ m.intro_text = "Statistics menu. You can view the stats from your last endless r
 m.add_item("achievement statistics", "achievements"); // first
 m.add_item("session statistics", "session");
 m.add_item("lifetime statistics", "lifetime");
+if (show_locked_items or mini_mode_unlocked()) m.add_item("minigame statistics", "mini"); // left out until mini run opens while locked items are hidden (minirun.nvgt)
 if (show_clear_options) m.add_item("clear game statistics", "clear"); // each unless the Menu tab hides it
 if (show_copy_options) m.add_item("copy all game statistics to clipboard", "copy");
 if (show_export_options) m.add_item("export all game statistics to file", "export");
@@ -23,6 +24,7 @@ if (m.selected_item_id == "achievements") show_stat_tabs("Achievement statistics
 else if (m.selected_item_id == "clear") clear_stats_menu();
 else if (m.selected_item_id == "copy") copy_all_stats();
 else if (m.selected_item_id == "export") export_all_stats();
+else if (m.selected_item_id == "mini") show_stat_tabs("Minigame statistics menu. You can see your totals across every minigame, and each minigame's records.", @build_minigame_tabs);
 else if (m.selected_item_id == "session") show_session_tabs("Session statistics menu. You can see the stats from your last endless run.", false);
 else show_stat_tabs("Lifetime statistics menu. You can see your total stats across all of your runs, a tab for each kind.", @build_lifetime_tabs);
 }
@@ -142,8 +144,18 @@ string[] obstacles;
 add_obstacle_lines(obstacles, stats, false);
 add_tab_lines(m.add_tab("obstacles"), obstacles);
 }
-/* Lifetime statistics: general first, then the rest in alphabetical order; minigames lists the games, enter opening
-one's records. */
+/* Minigame statistics: general, the totals across every minigame, then a tab for each minigame in the minigame menu's
+order with its records, each way you can play it; a locked minigame's tab is left out while locked items are hidden. */
+void build_minigame_tabs(bool live)
+{
+add_tab_lines(m.add_tab("general"), mini_total_lines());
+for (uint g = 0; g < mini_game_names.length(); g++)
+{
+if (!show_locked_items and !mini_game_open(g)) continue;
+add_tab_lines(m.add_tab(mini_game_names[g].lower()), mini_game_record_lines(g)); // lowercase, as every tab is
+}
+}
+// Lifetime statistics: general first, then the rest in alphabetical order.
 void build_lifetime_tabs(bool live)
 {
 add_tab_lines(m.add_tab("general"), lifetime_general_lines());
@@ -154,23 +166,15 @@ add_tab_lines(m.add_tab("hardcore"), hardcore_record_lines());
 string[] items;
 add_item_and_weapon_lines(items, lifetime_stats, true);
 add_tab_lines(m.add_tab("items"), items);
-int minigames = m.add_tab("minigames");
-for (uint g = 0; g < mini_game_names.length(); g++) m.add_item_to_tab(minigames, mini_game_names[g], "mini_" + g);
 string[] obstacles;
 add_obstacle_lines(obstacles, lifetime_stats, true);
 add_tab_lines(m.add_tab("obstacles"), obstacles);
 add_tab_lines(m.add_tab("rhythmic steps"), rhythm_record_lines());
 add_tab_lines(m.add_tab("timed runs"), timed_record_lines());
 }
-// Enter on a tab line that opens a list: one minigame's records, or one group's complete or incomplete achievements.
+// Enter on a tab line that opens a list: one group's complete or incomplete achievements.
 void open_stat_item(const string&in id)
 {
-if (id.find("mini_") == 0)
-{
-int g = parse_int(id.substr(5));
-show_stat_lines(mini_game_names[g] + " records menu. You can see your records in this minigame, each way you can play it.", mini_game_record_lines(g)); // its name first, as you chose it
-return;
-}
 string[] lines;
 if (id == "ach_session_complete") lines = achievement_group_lines("session", true);
 else if (id == "ach_lifetime_complete") lines = achievement_group_lines("lifetime", true);
