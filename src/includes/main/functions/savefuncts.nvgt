@@ -111,6 +111,11 @@ show_death_results=st.read_bool("show_death_results");
 }
 if(st.d.exists("show_demo_options")) show_demo_options=st.read_bool("show_demo_options");
 if(st.d.exists("ask_demo_question")) ask_demo_question=st.read_bool("ask_demo_question");
+for (uint w = 0; w < width_ids.length(); w++) // the Positioning tab's channel widths (width.nvgt)
+{
+if (st.d.exists("width_min_" + width_ids[w])) width_min_percents[w] = st.read_int("width_min_" + width_ids[w]);
+if (st.d.exists("width_max_" + width_ids[w])) width_max_percents[w] = st.read_int("width_max_" + width_ids[w]);
+}
 if(st.d.exists("show_practice_retry"))
 {
 show_practice_retry=st.read_bool("show_practice_retry");
@@ -425,6 +430,11 @@ st.add("show_death_results",show_death_results);
 st.add("show_practice_retry",show_practice_retry);
 st.add("show_demo_options",show_demo_options);
 st.add("ask_demo_question",ask_demo_question);
+for (uint w = 0; w < width_ids.length(); w++)
+{
+st.add("width_min_" + width_ids[w], width_min_percents[w]);
+st.add("width_max_" + width_ids[w], width_max_percents[w]);
+}
 st.add("joystick_vibration",joystick_vibration);
 st.add("character_gender",character_gender);
 st.add("code_format",code_format);

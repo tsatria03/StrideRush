@@ -1,0 +1,11 @@
+/* Channel width, the settings menu's Positioning tab: how far to the left and right each kind of side sound may reach,
+for players who hear one side less well. Each kind has a minimum (the left end) and a maximum (the right end), 0 to 100
+percent of the full pan, 50 by default for your character's own sounds and 100 for the belt's and your helper's; a sound is scaled into that field rather than cut off, so the centre never moves
+and the sides keep their order. Saved in preffs/settings.srf as width_min_<id> and width_max_<id>. */
+const int width_hands = 0; // the woosh and the hand's presses, on the side of the hand used
+const int width_lanes = 1; // turn and bump as you change lanes
+const int width_belt = 2; // obstacles and items in another lane
+const int width_helper = 3; // the master helper deluxe's pickups from other lanes
+const string[] width_ids = {"hands", "lanes", "belt", "helper"};
+int[] width_min_percents = {50, 50, 100, 100};
+int[] width_max_percents = {50, 50, 100, 100};

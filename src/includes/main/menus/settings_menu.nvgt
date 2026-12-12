@@ -11,6 +11,11 @@ bool new_ask = ask_quit_on_escape, new_wrap = menuwrap, new_letter = first_lette
 int new_amb_vol = ambience_volume, new_char_vol = character_volume, new_step_vol = footstep_volume, new_mus_vol = music_volume, new_heart_vol = heartbeat_volume, new_menu_vol = menumusvolume, new_master_vol = master_volume;
 int new_nav_keys = menu_nav_keys_position(), new_gender = character_gender, new_code_fmt = code_format, new_health_fmt = health_format, new_shield_fmt = shield_format; // the door code format (paper.nvgt), then the readout formats (lives.nvgt's format_readout())
 string new_language = language; // the General tab's Language list (translation.nvgt)
+/* The Positioning tab: every kind's unsaved widths, and the kind the list is on, carried across a rebuild; its two
+sliders show the chosen kind's values (width.nvgt). */
+int[] new_width_min = width_min_percents;
+int[] new_width_max = width_max_percents;
+int width_at = 0;
 int tab_shown = -1; // opens on General from the main menu, Game from F2, set once the tabs are counted
 /* The Buffer tab's two lists, the speech buffers but "all" (which only collects copies of the others), in their
 order: buffer_at holds each one's place in buffers, and its unsaved checks are carried across a rebuild. */
@@ -42,6 +47,8 @@ if (!ingame and file_exists(joystick_ini_path)) { setform.add_list_item(tabs, "J
 if (!ingame and file_exists(keyboard_ini_path)) { setform.add_list_item(tabs, "Keyboard"); tab_keyboard = tab_count++; }
 setform.add_list_item(tabs, "Menu");
 int tab_menu = tab_count++;
+setform.add_list_item(tabs, "Positioning"); // from F2 too, so the widths can be set while hearing the belt
+int tab_positioning = tab_count++;
 setform.add_list_item(tabs, "Sound"); // from F2 too, with only the behind pitch and HRTF
 int tab_sound = tab_count++;
 setform.add_list_item(tabs, "Speech");
@@ -255,6 +262,18 @@ setform.assign_to_tab(menu_vol_slider, tabs, tab_volumes);
 master_vol_slider = setform.create_slider("Master volume,", new_master_vol + 100, 0, 100, "percent", 1);
 setform.assign_to_tab(master_vol_slider, tabs, tab_volumes);
 }
+// The Positioning tab: the kind of sound, then its two widths.
+int width_list = setform.create_list("Sound type");
+setform.add_list_item(width_list, "Character hands");
+setform.add_list_item(width_list, "Character lanes");
+setform.add_list_item(width_list, "Belt lanes");
+setform.add_list_item(width_list, "Helper pickups");
+setform.set_list_position(width_list, width_at);
+setform.assign_to_tab(width_list, tabs, tab_positioning);
+int width_min_slider = setform.create_slider("Minimum channel width,", new_width_min[width_at], 0, 100, "percent", 1);
+setform.assign_to_tab(width_min_slider, tabs, tab_positioning);
+int width_max_slider = setform.create_slider("Maximum channel width,", new_width_max[width_at], 0, 100, "percent", 1);
+setform.assign_to_tab(width_max_slider, tabs, tab_positioning);
 int save_btn = setform.create_button("&Save settings", true);
 int cancel_btn = setform.create_button("&Cancel", false, true);
 setform.set_list_position(tabs, tab_shown);
@@ -316,6 +335,16 @@ new_heart_vol = int(setform.get_slider(heart_vol_slider)) - 100;
 if (step_vol_slider != -1) new_step_vol = int(setform.get_slider(step_vol_slider)) - 100;
 if (menu_vol_slider != -1) new_menu_vol = int(setform.get_slider(menu_vol_slider)) - 100;
 if (master_vol_slider != -1) new_master_vol = int(setform.get_slider(master_vol_slider)) - 100;
+// The sliders hold the kind the list was on; a new kind on the list swaps its own values in.
+new_width_min[width_at] = int(setform.get_slider(width_min_slider));
+new_width_max[width_at] = int(setform.get_slider(width_max_slider));
+int width_now = setform.get_list_position(width_list);
+if (width_now >= 0 and width_now != width_at)
+{
+width_at = width_now;
+setform.set_slider(width_min_slider, new_width_min[width_at]);
+setform.set_slider(width_max_slider, new_width_max[width_at]);
+}
 if (language_list != -1)
 {
 int language_now = setform.get_list_position(language_list);
@@ -369,6 +398,8 @@ show_death_results = new_death_results;
 show_practice_retry = new_practice_retry;
 show_demo_options = new_demo_options;
 ask_demo_question = new_demo_question;
+width_min_percents = new_width_min;
+width_max_percents = new_width_max;
 if (!ingame) joystick_vibration = new_vibration;
 character_gender = new_gender;
 code_format = new_code_fmt;
