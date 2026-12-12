@@ -111,6 +111,7 @@ mode_double(f, "slides", "slide_speed_factor", slide_speed_factor, 1, 10);
 // [winds]
 mode_int(f, "winds", "wind_beat_time", wind_beat_time, 50, 10000);
 mode_int(f, "winds", "wind_damage", wind_damage, 0, 10000);
+mode_double(f, "winds", "wind_loop_reach", wind_loop_reach, 1, 10);
 mode_double(f, "winds", "wind_speed_factor", wind_speed_factor, 0.5, 10);
 // [ladders]
 mode_int(f, "ladders", "ladder_break_damage", ladder_break_damage, 0, 10000);
@@ -140,10 +141,12 @@ mode_int(f, "vehicles", "vehicle_aim_delay", vehicle_aim_delay, 0, 10000);
 mode_int(f, "vehicles", "vehicle_beat_time", vehicle_beat_time, 50, 10000);
 mode_int(f, "vehicles", "vehicle_burst_pause", vehicle_burst_pause, 0, 60000);
 mode_int(f, "vehicles", "vehicle_burst_shots", vehicle_burst_shots, 0, 100);
+mode_double(f, "vehicles", "vehicle_engine_fade", vehicle_engine_fade, 0.05, 1);
 mode_int_pair(f, "vehicles", "vehicle_min_hp", "vehicle_max_hp", vehicle_min_hp, vehicle_max_hp, 1, 1000000);
 mode_int(f, "vehicles", "vehicle_ram_damage", vehicle_ram_damage, 0, 10000);
 mode_double(f, "vehicles", "vehicle_ram_range", vehicle_ram_range, 0, 20);
 mode_int(f, "vehicles", "vehicle_shot_damage", vehicle_shot_damage, 0, 10000);
+mode_double(f, "vehicles", "vehicle_shot_fade", vehicle_shot_fade, 0.05, 1);
 mode_int(f, "vehicles", "vehicle_shot_gap", vehicle_shot_gap, 10, 5000);
 mode_int(f, "vehicles", "vehicle_shot_tile_time", vehicle_shot_tile_time, 5, 1000);
 mode_double(f, "vehicles", "vehicle_speed_factor", vehicle_speed_factor, 0.5, 10);
@@ -157,6 +160,7 @@ mode_int(f, "aircrafts", "aircraft_hover_beat", aircraft_hover_beat, 50, 10000);
 mode_int(f, "aircrafts", "aircraft_hover_time", aircraft_hover_time, 500, 60000);
 mode_int(f, "aircrafts", "aircraft_land_beat", aircraft_land_beat, 50, 10000);
 mode_int(f, "aircrafts", "aircraft_land_time", aircraft_land_time, 500, 60000);
+mode_double(f, "aircrafts", "aircraft_loop_reach", aircraft_loop_reach, 1, 10);
 mode_int_pair(f, "aircrafts", "aircraft_min_hp", "aircraft_max_hp", aircraft_min_hp, aircraft_max_hp, 1, 1000000);
 mode_int(f, "aircrafts", "aircraft_shot_damage", aircraft_shot_damage, 0, 10000);
 mode_int(f, "aircrafts", "aircraft_shot_delay", aircraft_shot_delay, 50, 10000);
@@ -225,6 +229,7 @@ mode_int(f, "mines", "mine_damage", mine_damage, 0, 10000);
 mode_ints_pair(f, "doors", "code_digits_min", "code_digits_max", code_digits_min, code_digits_max, 1, 6);
 mode_ints(f, "doors", "code_locked_percents", code_locked_percents, 0, 100);
 mode_int(f, "doors", "door_damage", door_damage, 0, 10000);
+mode_double(f, "doors", "door_loop_reach", door_loop_reach, 1, 10);
 mode_int_pair(f, "doors", "door_min_hp", "door_max_hp", door_min_hp, door_max_hp, 1, 1000000);
 mode_int(f, "doors", "door_section_ms", door_section_ms, 10, 500);
 mode_int(f, "doors", "key_reach_time", key_reach_time, 100, 60000);
@@ -235,6 +240,7 @@ mode_int(f, "walls", "wall_damage", wall_damage, 0, 10000);
 mode_int_pair(f, "walls", "wall_min_hp", "wall_max_hp", wall_min_hp, wall_max_hp, 1, 1000000);
 // [projectiles]
 mode_int(f, "projectiles", "projectile_damage", projectile_damage, 0, 10000);
+mode_double(f, "projectiles", "projectile_loop_reach", projectile_loop_reach, 1, 10);
 mode_int(f, "projectiles", "projectile_speed_factor", projectile_speed_factor, 1, 10);
 // [force_fields]
 mode_int(f, "force_fields", "forcefield_damage", forcefield_damage, 0, 10000);
@@ -251,6 +257,7 @@ mode_int(f, "hands", "clap_window", clap_window, 10, 2000);
 // [insects]
 mode_int(f, "insects", "insect_damage", insect_damage, 0, 10000);
 mode_int(f, "insects", "insect_dive_time", insect_dive_time, 100, 10000);
+mode_double(f, "insects", "insect_loop_reach", insect_loop_reach, 1, 10);
 mode_int_pair(f, "insects", "insect_min_hp", "insect_max_hp", insect_min_hp, insect_max_hp, 1, 1000000);
 mode_double(f, "insects", "insect_rush_time", insect_rush_time, 50, 10000);
 mode_double(f, "insects", "insect_speed_factor", insect_speed_factor, 0.5, 10);

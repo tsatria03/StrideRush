@@ -83,7 +83,7 @@ void place_wind_sound(wind@ w)
 {
 place_lane_sound(windpool, w.loopslot, w.lane, wind_x(w));
 if (w.loopslot < 0 or w.loopslot >= int(windpool.items.length()) or belt_volume_step <= 0) return;
-windpool.items[w.loopslot].volume_step = float(windpool.items[w.loopslot].volume_step / wind_speed_factor);
+windpool.items[w.loopslot].volume_step = float(windpool.items[w.loopslot].volume_step / (wind_speed_factor * wind_loop_reach)); // its own reach on top (modes.ini)
 windpool.items[w.loopslot].update(windpool.last_listener_x, windpool.last_listener_y, windpool.last_listener_z, windpool.last_listener_rotation, windpool.max_distance);
 }
 // Runs once per step, right after the move: reaching meet_x in its lane is a hit and a shove; in another lane, a dodge.

@@ -79,6 +79,7 @@ d.pitch = real ? 100 : fake_door_pitches[random(0, fake_door_pitches.length() - 
 d.hp = free_obstacle_hp(wall_spawn_hp(door_min_hp, door_max_hp)); // speed-scaled like walls but tougher, or a free run's set health (only fake doors can be broken)
 d.countdown_start = dx - countdown;
 d.loopslot = play_door(d, "loop", dx, true);
+set_door_loop_reach(d); // heard at its reach from its first moment
 for (uint i = 0; i < doors.length(); i++)
 {
 if (@doors[i] == null)
@@ -97,6 +98,25 @@ for (uint i = 0; i < doors.length(); i++)
 {
 if (@doors[i] == null or !door_standing(doors[i])) continue;
 play_countdown(doorpool, "doors", doors[i].x, doors[i].countdown_start, doors[i].env);
+}
+}
+/* A door's loop fades at the belt's rate divided by door_loop_reach (mover_volume_step(), decpool.nvgt), so its pitch,
+which tells a real door from a fake one, carries further; applied only when it differs, as it starts and after a speed
+change resets it (retune_belt_falloff()), as a pipe's leak is (set_pipe_loop_reach(), pipe.nvgt). */
+void set_door_loop_reach(door@ d)
+{
+if (belt_volume_step <= 0 or d.loopslot < 0 or d.loopslot >= int(doorpool.items.length())) return;
+float step = mover_volume_step(door_loop_reach);
+if (doorpool.items[d.loopslot].volume_step == step) return;
+doorpool.update_sound_positioning_values(d.loopslot, -1, step, true);
+}
+// Every frame from run_loop() (game.nvgt): each door's loop kept at its reach.
+void door_loop_sounds()
+{
+for (uint i = 0; i < doors.length(); i++)
+{
+if (@doors[i] == null) continue;
+set_door_loop_reach(doors[i]);
 }
 }
 // A door still blocks the way until it's opened, destroyed or crashed through.

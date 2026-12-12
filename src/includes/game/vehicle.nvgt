@@ -7,7 +7,7 @@ is a random kind, an equal share whatever its number of themes, then one of its 
 - Moving: timed to a meeting tile, meet_x, like a wind, closing vehicle_speed_factor times as fast as a still obstacle;
   every vehicle_beat_time (on runtimer) it moves one lane toward yours, until it reaches you.
 - Firing: once it's been in your lane vehicle_aim_delay, a burst of vehicle_burst_shots shots vehicle_shot_gap apart,
-  shoot playing at the car with a gentler falloff (vehicle_fade) so the shots aren't lost at a distance, then a
+  shoot playing at the car with a gentler falloff (vehicle_shot_fade) so the shots aren't lost at a distance, then a
   vehicle_burst_pause; leaving its lane ends a burst and starts the pause. Each shot flies down the lane it was fired in,
   a tile every vehicle_shot_tile_time, unheard in flight; reaching you still in that lane it does vehicle_shot_damage
   (scaled by level, a shield first); in another lane, or on a slide or a flight, it misses.
@@ -72,7 +72,7 @@ v.hp = free_obstacle_hp(wall_spawn_hp(vehicle_min_hp, vehicle_max_hp)); // or a 
 v.countdown_start = mx - countdown;
 v.next_beat = runtimer.elapsed + vehicle_beat_time;
 v.loopslot = vehiclepool.play_2d(get_pack_sound(vehicle_folder(v.env) + v.theme + "/*loop*"), 0, me.x, 0, vehicle_x(v), true);
-place_vehicle_sound(v, v.loopslot, vehicle_engine_fade);
+place_vehicle_sound(v, v.loopslot, float(vehicle_engine_fade));
 for (uint i = 0; i < vehicles.length(); i++)
 {
 if (@vehicles[i] == null)
@@ -131,7 +131,7 @@ if (v.lane != current_lane) v.lane += current_lane > v.lane ? 1 : -1;
 vehicle_fire(v);
 }
 if (v.loopslot < 0 or !vehiclepool.verify_slot(v.loopslot)) continue;
-place_vehicle_sound(v, v.loopslot, vehicle_engine_fade); // the engine carries, though less far than its shots
+place_vehicle_sound(v, v.loopslot, float(vehicle_engine_fade)); // the engine carries, though less far than its shots
 }
 shot_flight();
 }
@@ -169,7 +169,7 @@ v.burst_charged = false;
 }
 v.burst_left -= 1;
 v.next_shot = runtimer.elapsed + (v.burst_left > 0 ? vehicle_shot_gap : vehicle_burst_pause);
-vehicle_sound(v, "shoot", vehicle_fade); // heard clearly from anywhere it can be
+vehicle_sound(v, "shoot", float(vehicle_shot_fade)); // heard clearly from anywhere it can be
 vehicle_shot s;
 s.x = vehicle_x(v);
 s.lane = v.lane;

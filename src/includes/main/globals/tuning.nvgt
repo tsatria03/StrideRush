@@ -107,6 +107,7 @@ double slide_speed_factor = 2; // how much faster the belt carries you while you
 /* Winds: a wind closes in wind_speed_factor times as fast as a still obstacle (moving toward you at half the belt's
 speed), moves one lane toward yours every wind_beat_time ms, and does wind_damage. */
 double wind_speed_factor = 1.5;
+double wind_loop_reach = 1; // on top of wind_speed_factor's fade: 2 carries twice as far (mover_volume_step(), decpool.nvgt)
 int wind_beat_time = 750;
 int wind_damage = 5;
 /* Ladders: each ladder has a random ladder_rungs_min to ladder_rungs_max rungs, the first taken as you step on; each must
@@ -133,6 +134,8 @@ int pipe_slip_cooldown = 500; // ms after a slip when presses do nothing
 int pipe_burst_damage = 50;
 // A pipe's leak loop fades at the belt's rate divided by this, so it's heard sooner and stronger than a still obstacle's (pipe.nvgt).
 double pipe_loop_reach = 2;
+// A door's loop fades at the belt's rate divided by this, carrying further so its pitch (real or fake) is heard sooner; 1 is the belt's own fade.
+double door_loop_reach = 2;
 /* The hold while you have a pipe's wrench (pipe.nvgt), in dB, never above 0: each good quarter turn lowers it
 pipe_hold_step, down to pipe_hold_floor; a slip raises it pipe_hold_slip; waiting swells it back toward 0 by the burst. */
 int pipe_hold_step = 5;
@@ -160,8 +163,8 @@ int vehicle_shot_gap = 50;
 int vehicle_aim_delay = 500; // lined up with you, it waits this long before a burst, so leaving its lane dodges it
 int vehicle_burst_pause = 2000; // long enough to leave room for shooting back
 int vehicle_shot_tile_time = 50;
-const float vehicle_fade = 0.25; // a vehicle's shots fall off along the belt at a quarter of the belt's rate, so they carry
-const float vehicle_engine_fade = 0.5; // its engine at half the belt's rate
+double vehicle_shot_fade = 0.25; // a vehicle's shots fall off along the belt at a quarter of the belt's rate, so they carry
+double vehicle_engine_fade = 0.5; // its engine at half the belt's rate
 int vehicle_shot_damage = 5;
 int vehicle_ram_damage = 40;
 double vehicle_ram_range = 2; // within this many tiles of you a vehicle stops firing and rams
@@ -175,6 +178,7 @@ aircraft_shot_damage. Then landing for aircraft_land_time, a lane toward yours e
 onto you in your lane. hp far tougher than a fake door's, growing with speed (wall_spawn_hp()): about 1400 where they
 join at 200 ms, before the level's share. */
 double aircraft_speed_factor = 2;
+double aircraft_loop_reach = 1; // on top of aircraft_speed_factor's fade while it flies in
 int aircraft_hover_time = 4000;
 int aircraft_hover_beat = 500; // a lane toward yours this often, flying in and hovering
 int aircraft_first_burst = 1000;
@@ -388,6 +392,7 @@ int door_max_hp = 1000;
 /* A projectile closes in this many times as fast as a still obstacle seems to, scaled with the belt's speed: at 2 it
 starts as far beyond its meeting tile as you are before it, and flies at your own speed. */
 int projectile_speed_factor = 2;
+double projectile_loop_reach = 1; // on top of projectile_speed_factor's fade
 
 /* Running into an active force field throws you this many tiles forward past it. The gap after every force field gets the
 same number of extra tiles, so the throw always lands on clear floor before the next countdown. */
@@ -514,6 +519,7 @@ double insect_rush_time = 500; // a clap sets an insect off: it closes in on you
 2, the same as a projectile, it flies toward you at the belt's speed and is heard as early in its countdown as one. A
 higher factor starts it farther out, and the belt's fade (belt_fade_ms) then hides it until after its countdown begins. */
 double insect_speed_factor = 2;
+double insect_loop_reach = 1; // on top of insect_speed_factor's fade
 int insect_damage = 20;
 int insect_min_hp = 40;
 int insect_max_hp = 100;
