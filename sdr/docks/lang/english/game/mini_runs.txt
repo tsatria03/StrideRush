@@ -10,7 +10,7 @@ The first minigame is open from the start, and each one after it opens as you pl
 Being shown what to do.
 
 If you choose to be shown first, the minigame starts at level 0 with "Watch how it's done.", and its first 5 obstacles are played out for you, exactly as level 1 will bring them, while your own movement and action keys do nothing. Pause and quit still work, but shift plus L and Y say nothing, since level 0 earns no gold, counts nothing toward your records and opens nothing.
-Once it's safely past the 5th, you're asked "Would you like it shown again?": yes plays level 0 again, no starts level 1 with "Your turn.", and cancel or escape takes you back to the game menu. Turn off show retry options after a minigame or practice demo in the game tab of the settings menu to go straight to your turn. To skip the rest of it, choose skip minigame demo in the pause menu, and it hands over as soon as you're safely past, without asking.
+Once it's safely past the 5th, you're asked "Would you like it shown again?": yes plays level 0 again, no starts level 1 with "Your turn.", and cancel or escape takes you back to the game menu. Turn off show retry options after a practice or minigame demo in the game tab of the settings menu to go straight to your turn. To skip the rest of it, choose skip minigame demo in the pause menu, and it hands over as soon as you're safely past, without asking.
 Your turn starts fresh, just like a minigame without a demo: full health, your weapon drawn and your guns full where the minigame has weapons, the belt back at its starting speed, and nothing earned yet. Restarting from the pause menu shows the demo again, while replaying once the minigame ends goes straight to level 1.
 
 The minigames.
