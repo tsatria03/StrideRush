@@ -38,4 +38,8 @@ Added before the commit (dev, 2026-12-12: "get rid of shift L, and make L read t
 
 The L change tested (2026-12-12), 3 of 3 passed: L saying the level in a minigame and Shift+L silent; no lives line in a minigame's session statuses; L and the statuses' lives unchanged in an endless run.
 
+After the commits, the dev: "in keyboard.ini, it says, info_lives=L:repeat. But in a minigame, that's different." Claude offered a rename (recommended) or a comment line; asked whether other context-dependent keys were renamed (no: info_time, info_coins, fire, the hands and item_use keep names that still fit); dev: "I like info_lives__or_level". Built as info_lives_or_level; asked about the two underscores, the dev: "I meant 1 underscore, info_lives_level". Done as info_lives_level, with the rename on load (see [[project_controls_plan]]).
+
+The rename tested (2026-12-12), 3 of 3 passed: F1 listing info_lives_level for L; L giving the level in a minigame and lives in an endless run; keyboard.ini set back to info_lives=L:repeat by Claude, then rewritten to info_lives_level=L:repeat by the game on launch, one line changed, endings kept.
+
 Status: COMPLETE (2026-12-12), 5.1's 3rd and 4th entries, both passed.

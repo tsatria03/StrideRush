@@ -466,7 +466,7 @@ shop_menu();
 return;
 }
 if (controls.action_triggered("info_health")) speak_health(); // H: your health
-if (controls.action_triggered("info_lives"))
+if (controls.action_triggered("info_lives_level"))
 {
 if (mini_run) speak_mini_level(); // L: a mini run's level and obstacles instead, since it has only one life (minirun.nvgt)
 else speak_lives(); // L: your lives
