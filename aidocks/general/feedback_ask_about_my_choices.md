@@ -13,4 +13,6 @@ The dev, 2026-12-11: "Next time, if you make a choice for me, please ask yes or 
 
 WITH A RECOMMENDATION (dev, 2026-12-11: "From now on, if you make an unsettled choice, show recommendations so I don't have to ask."): the closing question comes with Claude's recommendation and its reasons already given, and the other choice named, so the dev never has to ask "what do you recommend". It came after Section 1b of [[project_free_run_memory_plan]], where the shield question went out bare and the dev had to ask for one.
 
+EXCEPT CHANGELOG WORDING (dev, 2026-12-12, after Claude asked about a changelog entry it had worded with a "I recommend it because..." paragraph: "That works. For change logs, no need to show recommendations."): a proposed changelog entry is shown and asked about plainly, "Is it okay?", with no recommendation or reasons.
+
 ORDER WITH TESTS (dev, 2026-12-11: "Also, always show test previews after I answer questions like this."): when a build report has a choice question, it ends on that question alone; the test preview and the ready question come in the next message, after the dev answers it.

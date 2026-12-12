@@ -1,11 +1,11 @@
 ---
 name: project_mini_level_gold_plan
-description: SETTLED (2026-12-12, for 5.1's 3rd entry, 2 sections): minigames paying gold only for each level reached, not for every obstacle cleared, the dev's idea; Q&A log
+description: COMPLETE (2026-12-12, 5.1's 3rd entry, 2 sections): minigames paying gold only for each level reached, not for every obstacle cleared, the dev's idea; Q&A log
 metadata:
   type: project
 ---
 
-Status: SETTLED (2026-12-12), 2 sections, waiting for the dev to commit it. Nothing built yet.
+Status: COMPLETE (2026-12-12), both sections built and passed.
 
 The dev (2026-12-12): "You know how you earn gold every single time you pass an obstical ina minigame? I wish that was moved to earning it on every level instead. Hope this makes sence."
 
@@ -26,4 +26,16 @@ Section 2, docks only ([[feedback_docks_last_section]]): the changelog entry; th
 Changelog entry, 5.1's 3rd (dev: "That's fine."):
 - Made it so minigames now pay gold only when you reach a new level, twice as much as before, instead of paying a little for every obstacle you clear as well.
 
-Status: SETTLED (2026-12-12), 2 sections (the last docks only), waiting for the dev to commit it.
+Status: SETTLED (2026-12-12), 2 sections (the last docks only), committed by the dev (f924da8).
+
+Sections 1 and 2 built together (2026-12-12, the dev: "Commited. DO sections 1 and 2."):
+- Section 1: tuning.nvgt's mini_obstacle_gold 0 and mini_level_gold 100, its [mini_runs] comment, minirun.nvgt's mini_pass() comment; modes.ini's gold_per_level=100 and gold_per_obstacle=0 (loose; the packed config.srf is the dev's to compile); project_tuning_history noted.
+- Section 2: the changelog entry on top of 5.1 (its 3rd); mini_runs.txt (the level line's example now 200, the gold paragraph, Y's example 200, hardcore "for every level"); game_values.txt's gold_per_obstacle line (on top of each level's, 0 paying nothing); the language template unchanged (nothing spoken changed).
+
+Tested (2026-12-12), 3 of 3 passed, by the dev ("My manual tests for this passed. no need for test steps in full."): no pay for obstacles, level 2 paying 200 with its line and coin sound, hardcore's 400.
+
+Added before the commit (dev, 2026-12-12: "get rid of shift L, and make L read the level instead since you only have 1 life in a mini run. Also take out the lives display out of the session statuses menu, but only in a mini run. You can make a second entry for this."), built in one go: game.nvgt's info_lives calls speak_mini_level() in a mini run (still silent in a demo) and speak_lives() otherwise; info_level removed from game.nvgt, keyboard.ini (SHIFT+L) and joystick.ini; session_status_lines() (stats_menu.nvgt) leaves out lives in a mini run; docks: a second entry on top of 5.1 (its 4th), mini_runs.txt (L in the demo line, the level line, the win level line), health_and_lives.txt's L line, the readme's session statuses line; the language template unchanged. Claude's own wording of the entry, asked; dev: "That works." Settled.
+
+The L change tested (2026-12-12), 3 of 3 passed: L saying the level in a minigame and Shift+L silent; no lives line in a minigame's session statuses; L and the statuses' lives unchanged in an endless run.
+
+Status: COMPLETE (2026-12-12), 5.1's 3rd and 4th entries, both passed.
