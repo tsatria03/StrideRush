@@ -112,11 +112,18 @@ def do_commit():
     if not ask("Do you want to commit?"):
         print("Cancelled.")
         return
+    # The summary, confirmed on its own: a blank one or No cancels.
     print()
     summary = input("Commit summary: ").strip()
     if not summary:
-        print("Summary cannot be empty.")
+        print("Summary cannot be empty. Cancelled.")
         return
+    print()
+    print(f"Summary: {summary}")
+    if not ask("Is this correct?"):
+        print("Cancelled.")
+        return
+    # Then the description, confirmed on its own too, "none" when left blank: No cancels.
     print()
     print("Commit description (enter lines one by one, blank line to finish):")
     desc_lines = []
@@ -127,10 +134,7 @@ def do_commit():
         desc_lines.append(line)
     description = "\n".join(desc_lines)
     print()
-    print(f"Summary:     {summary}")
-    if description:
-        print(f"Description: {description}")
-    print()
+    print(f"Description: {description if description else 'none'}")
     if not ask("Is this correct?"):
         print("Cancelled.")
         return
