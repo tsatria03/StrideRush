@@ -114,14 +114,14 @@ int gives_box = setform.create_checkbox("Enable item giving sounds", new_gives);
 setform.assign_to_tab(gives_box, tabs, tab_game);
 int pass_sounds_box = setform.create_checkbox("Enable obstacle passing sounds", new_pass_sounds);
 setform.assign_to_tab(pass_sounds_box, tabs, tab_game);
+int ask_box = setform.create_checkbox("Ask to quit the run when pressing escape", new_ask);
+setform.assign_to_tab(ask_box, tabs, tab_game);
 int demo_question_box = -1; // from the main menu only, as practice and minigames are chosen there
 if (!ingame)
 {
 demo_question_box = setform.create_checkbox("Ask to be shown what to do first before practice and minigames", new_demo_question);
 setform.assign_to_tab(demo_question_box, tabs, tab_game);
 }
-int ask_box = setform.create_checkbox("Ask to quit the run when pressing escape", new_ask);
-setform.assign_to_tab(ask_box, tabs, tab_game);
 // The two death settings after the Escape question, both off by default.
 int death_results_box = -1; // from the main menu only
 if (!ingame)
