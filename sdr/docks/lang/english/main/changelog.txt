@@ -1,9 +1,10 @@
 New in 5.0.
+Added a setting to the game tab of the settings menu, just before the one that asks to quit the run when you press escape, to ask whether you'd like to be shown what to do first before practice runs and minigames, on by default, so you can turn the question off.
 Made it so three hidden achievements have new names, so no two achievements share one and none is named by a number.
 Added a minigame statistics menu after lifetime statistics, with a general tab of totals across every minigame, such as games played and won, gold coins earned and your highest level.
 Made it so each minigame's records now have their own tab in the minigame statistics menu, instead of the minigames tab of lifetime statistics.
 Added 43 achievements for the minigames, some hidden until you earn them, listed under minigame achievements in the achievements menu and your achievement statistics.
-Made it so show retry options after a practice demo, in the game tab of the settings menu, is now called show retry options after a minigame or practice demo, and works for both.
+Made it so show retry options after a practice demo, in the game tab of the settings menu, is now called show retry options after a practice or minigame demo, and works for both.
 Added minigame demos, so you can watch a minigame being played at level 0 before your own turn starts at level 1, with skip minigame demo in the pause menu.
 Fixed a bug where you could still hear an obstacle's sounds after winning a minigame.
 New in 4.9.

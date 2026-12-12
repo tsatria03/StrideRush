@@ -4,6 +4,7 @@ Nothing is waiting here right now. New bugs, planned changes and anything still 
 
 ##These are the things that are already finished from earlier versions of the game.
 
+**Finished. Add a setting to turn off the question asking whether you'd like to be shown what to do first, before practice runs and minigames.
 **Finished. Add a minigame statistics menu after lifetime statistics, with a general tab and a tab for each minigame's records.
 **Finished. Add achievements for the minigames, for each game on its own and for how you do across all of them, with some kept hidden until you earn them.
 **Finished. Add demos to the minigames, where you can watch a game being played for a while before it's your turn, as practice demos do.

@@ -13,7 +13,7 @@ Floor breakers, pipes, pipes, reverse, barriers, winds, vehicles, aircrafts.
 Trampolines, combinations, mixed obstacles.
 Rhythmic steps, rhythmic steps, obstacles.
 
-Then choose a speed of 2, 2.5, 3.3, 5 or 10 steps a second, or rising, and whether you'd like to be shown what to do first, where no starts the run straight away.
+Then choose a speed of 2, 2.5, 3.3, 5 or 10 steps a second, or rising, and whether you'd like to be shown what to do first, where no starts the run straight away. Turn off ask to be shown what to do first before practice and minigames, in the game tab of the settings menu, to skip that question.
 
 Being shown what to do.
 
