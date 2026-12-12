@@ -1,11 +1,11 @@
 ---
 name: project_inventory_tab_plan
-description: SETTLED (2026-12-11, for 5.0, 2 sections, 2 entries): an Inventory tab in the settings menu, shown from F2 too, holding the two item giving checkboxes moved from the Game tab and a new side scrolling checkbox for the inventory's move sounds; Q&A log
+description: COMPLETE (2026-12-11, 5.0's 14th and 15th entries, 2 sections): an Inventory tab in the settings menu, shown from F2 too, holding the two item giving checkboxes moved from the Game tab and a new side scrolling checkbox for the inventory's move sounds; Q&A log
 metadata:
   type: project
 ---
 
-Status: SETTLED (2026-12-11), 2 sections (the last docks only), waiting for the dev to commit it. Nothing built yet.
+Status: COMPLETE (2026-12-11), both sections at the dev's word ("Commited. Do sections 1 and 2.", after 559cbfd): the Inventory tab after Game, from F2 too; the two checkboxes moved; inventory_side_scrolling (dec.nvgt, true, saved) read by inventory.nvgt's pan; the readme's Game paragraph losing the two, an Inventory paragraph before Joystick, inventory in the F2 list; inventory.txt; both changelog entries, 5.0 at 15 of 20; the template refreshed. PASSED (2026-12-11, dev: "I tested this 1 too. All inv settings work the way I like. passed."). COMPLETE.
 
 The dev, 2026-12-11: "Another settings suggestion. The following should belong in a new inventory tab. Enable item giving announcements Check Box Checked. Enable item giving sounds Check Box Checked. This tab can still be accessed with f2. Also, I need a setting similar to the sidescrolling menu checkbox, but for the inventory move sounds, but idk what to call that."
 
