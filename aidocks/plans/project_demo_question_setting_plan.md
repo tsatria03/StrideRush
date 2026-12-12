@@ -5,7 +5,7 @@ metadata:
   type: project
 ---
 
-Status: SETTLED (2026-12-11), 2 sections (the last docks only), waiting for the dev to commit it. Nothing built yet.
+Status: BUILDING (2026-12-11). The plan was committed (93eb277); the dev had a todo entry added first ("Add a setting to turn off the question asking whether you'd like to be shown what to do first, before practice runs and minigames."). Section 1 built: ask_demo_question (dec.nvgt, true), saved in preffs/settings.srf, the checkbox after the Escape question from the main menu only, choose_practice_demo() returning 0 at once while it's off. PASSED (2026-12-11, dev: "The new setting works. Passed."). Then the dev: "Please rename this to say Show retry options after a practice or minigame demo. You can modify my earlier change log entry that mentions it." Done in the checkbox, practice_demo.nvgt's comment, practice_runs.txt, mini_runs.txt, the readme and 5.0's rename entry (unreleased, so its wording can change). Next: Section 2, docks.
 
 The dev, 2026-12-11: "I need a setting to toggle the asking the demo question, butI'm not sure what to call it, or witch setting tab it will go."
 
