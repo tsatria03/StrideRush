@@ -5,7 +5,7 @@ metadata:
   type: project
 ---
 
-Status: SETTLED (2026-12-11), 3 sections, for 5.1's 1st and 2nd entries, waiting for the dev to commit it. Nothing built yet.
+Status: SETTLED (2026-12-11), 3 sections, for 5.1's 1st and 2nd entries. Sections 1 and 2 built and passed (2026-12-12); Section 3 (docks) next.
 
 From Claude's small suggestions for 5.0's last entry ([[project_suggestions]], "For 5.0's last entry, small ones"): 1, the mode menu opens on the mode you last chose; 2, a start running right away checkbox in the free run setup window ([[project_free_run_memory_plan]]). The dev: "I think I like a combo of 1 and 2, but as one plan." 5.0 is at 19 of 20 entries, so this is its last.
 
@@ -39,4 +39,15 @@ Dev: "Actually, let's save this for 5.1 because this is better if it had 2 entri
 - Added a start running automatically checkbox to the free run setup, off by default, so your free run starts moving as soon as it begins, and again after every replay or restart.
 Dev: "the 5.1 entries are good." Settled. (The dev filled 5.0's 20th with its own entry at the bottom of the block, so 5.1 opens with this plan; build/version.txt goes to 5.1 with its first entry.)
 
-Status: SETTLED (2026-12-11), 3 sections (the last docks only), for 5.1's 1st and 2nd entries, waiting for the dev to commit it.
+Status: SETTLED (2026-12-11), 3 sections (the last docks only), for 5.1's 1st and 2nd entries, committed by the dev (af1e82b, after d43b1cf).
+
+The dev held Section 1 until 5.0 was tagged ("Do not do section 1 yet. I did not tag 5.0."), then (2026-12-12): "Okay now it's tagged. Now you can do sections 1 and 2." (V5.00.)
+Sections 1 and 2 built (2026-12-12):
+- Section 1: menu.nvgt's choose_game_mode() keeps last_mode (a global string, "" at launch), focusing it through m.get_item_index() after the items are added, so a hidden locked mode doesn't shift it; a locked mode chosen stays focused after its dialog (want), and only an open mode chosen is remembered.
+- Section 2: freememory.nvgt's free_auto_start (saved as "auto_start", reset to off in free_memory_load() before reading) and free_auto_begin(), called from start_run() right after free_memory_restore(), so every start of a free run (the first, each replay and restart) calls free_start_running() with nothing said; freerun.nvgt's setup window adds the "Start running automatically" checkbox after the Difficulty list, before Okay, its on and off sounds from audio_form (form_check_sound()).
+
+Claude's own choice, asked with a recommendation: only an open mode you enter is remembered; a locked one stays focused only for that visit. Dev: "keep it." Settled.
+
+Sections 1 and 2 tested (2026-12-12), 4 of 4 passed, by the dev from the previews ("I tested all of this myself, and they all passed."): the mode menu reopening on free run; the top line after a relaunch; the checkbox's place and the belt moving at once on Okay; a replay moving at once, and the checkbox still checked in a new free run.
+
+Status: Sections 1 and 2 built and passed; Section 3 (docks) next.

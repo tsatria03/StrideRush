@@ -182,7 +182,8 @@ return true;
 }
 /* A new free run's setup: one "Free run setup" window, as the debug setup is (debug_setup(), menu.nvgt): Steps,
 Survival and Difficulty lists, every choice always open here, each opening on your last free run's choice
-(free_memory_load(), freememory.nvgt) or the default, then Okay (the default button, so Enter on any list starts the
+(free_memory_load(), freememory.nvgt) or the default, the start running automatically checkbox (free_auto_start, off
+to start), then Okay (the default button, so Enter on any list starts the
 run) and Cancel. Escape or Cancel steps back to the mode menu silently, as a nested menu does, and returns false. */
 bool choose_free_setup()
 {
@@ -204,6 +205,7 @@ int level_list = f.create_list("Difficulty");
 f.add_list_item(level_list, "none");
 for (uint i = 0; i < difficulty_names.length(); i++) f.add_list_item(level_list, difficulty_names[i]);
 f.set_list_position(level_list, free_level + 1); // none first, then each level
+int auto_box = f.create_checkbox("Start running automatically", free_auto_start); // after the lists, before the buttons
 int ok_btn = f.create_button("&Okay", true);
 int cancel_btn = f.create_button("&Cancel", false, true);
 f.focus(steps_list);
@@ -221,6 +223,7 @@ rhythmic_steps = f.get_list_position(steps_list) == 1;
 hardcore_run = f.get_list_position(survival_list) == 1;
 int level_at = f.get_list_position(level_list);
 free_level = level_at >= 1 and level_at <= int(difficulty_names.length()) ? level_at - 1 : -1;
+free_auto_start = f.is_checked(auto_box);
 last_steps = rhythmic_steps ? 1 : 0; // as the steps and survival menus remember them for the other modes (menu.nvgt)
 last_survival = hardcore_run ? 1 : 0;
 return true;

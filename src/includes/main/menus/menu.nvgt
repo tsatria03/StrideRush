@@ -691,11 +691,14 @@ close_game();
 }
 /* The mode menu: the foundation every way to play lands on. Debug run comes first and only from source (SCRIPT_COMPILED
 hides it), then endless run, timed run, mini run, free run and practice run, in that order, each followed by a description.
-Choosing a locked mode says why in a dialog and stays in the menu, on that mode. Returns "debug", "endless", "timed",
-"mini", "free", "practice", or "" for escape or back, which step back to the game menu silently. */
+Choosing a locked mode says why in a dialog and stays in the menu, on that mode. The cursor starts on the mode last
+chosen until the game closes (last_mode, found by its item id, since hidden modes shift the positions), as the steps,
+difficulty and minigame menus do; a fresh launch starts on the top line. Returns "debug", "endless", "timed", "mini",
+"free", "practice", or "" for escape or back, which step back to the game menu silently. */
+string last_mode = "";
 string choose_game_mode()
 {
-int focus = -1;
+string want = last_mode;
 while (true)
 {
 setupmenu();
@@ -717,33 +720,32 @@ else if (show_locked_items) m.add_item("Free run. Unlocked " + free_mode_lock_re
 // Practice run, last.
 m.add_item("Practice run. This mode lets you practice one kind of obstacle at a time, for as long as you like. If you die, you try again from just past what caught you, and nothing you do here counts toward your progress, apart from unlocking the next obstacle to practice.", "practice");
 m.add_item("back", "back");
-int mres = m.run(focus, false, focus >= 0); // back on a locked mode, it's focused and spoken
+int focus = want == "" ? -1 : m.get_item_index(want);
+int mres = m.run(focus, false, focus >= 0); // the last mode, or back on a locked one, focused and spoken
 if (mres < 0 or m.selected_item_id == "back") return "";
+want = m.selected_item_id; // a locked mode stays focused after its dialog
 if (m.selected_item_id == "endless" and !endless_unlocked())
 {
 dlgmessage_return("This mode is unlocked " + endless_lock_reason()); // say why, and stay in the menu
-focus = mres;
 continue;
 }
 if (m.selected_item_id == "mini" and !mini_mode_unlocked())
 {
 dlgmessage_return("This mode is unlocked " + mini_mode_lock_reason());
-focus = mres;
 continue;
 }
 if (m.selected_item_id == "free" and !free_mode_unlocked())
 {
 dlgmessage_return("This mode is unlocked " + free_mode_lock_reason());
-focus = mres;
 continue;
 }
 if (m.selected_item_id == "timed" and !timed_mode_unlocked())
 {
 dlgmessage_return("This mode is unlocked " + timed_mode_lock_reason());
-focus = mres;
 continue;
 }
-return m.selected_item_id;
+last_mode = m.selected_item_id; // an open mode, remembered until the game closes
+return last_mode;
 }
 return "";
 }

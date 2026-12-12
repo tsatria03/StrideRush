@@ -12,7 +12,15 @@ stay at the set amounts; running powerups and a slide aren't kept. */
 savedata free_saved(APPDATA_DIR + "saves/freerun.srf", "AVH2kTkTjHhzGyAK3lE8LyzSYpRhucuo4dYOupm6zPlLVxXapgG7UxIzsE3hp8iVegNceuiNMr8pSY8jSy7T314S72rHUCRSFkQWVEvdn2PKX9lbQKx2kWDFMep1Rdgr1jwm0C7kLRKng1zNoM95rhRDgYwEvwGv");
 bool free_footsteps_saved = true; // the remembered footsteps, for play_game() to start the run with (footsteps_on)
 int free_saved_reached = 0; // the step time you were at on normal or rising, for play_game()'s first run, or 0
-bool free_restore_pending = false; // the player data wait for the first run after the setup opens
+bool free_restore_pending = false; // the player data waits for the first run after the setup opens
+/* The setup window's start running automatically checkbox, off to start: while it's on, every start of the free run (the
+first, each replay and restart) begins moving at once, as the console's start running does (free_auto_begin()). */
+bool free_auto_start = false;
+// From start_run(), after reset_run(): the belt moving at once, with nothing said, when the checkbox is on.
+void free_auto_begin()
+{
+if (free_run and free_auto_start) free_start_running(); // freerun.nvgt
+}
 
 // A belt entry as one line: type, group, count (a batch's full count, a rule's share), health, lane and pair.
 string free_entry_text(free_entry@ e, int count)
@@ -91,6 +99,7 @@ free_saved.add("death_mode", free_death_mode);
 free_saved.add("hints", free_hints);
 free_saved.add("footsteps", footsteps_on);
 free_saved.add("heartbeat", free_heartbeat_on);
+free_saved.add("auto_start", free_auto_start);
 free_saved.add("autopilot", autopilot_on);
 free_saved.add("autopilot_level", autopilot_level);
 free_saved.add("health", free_health);
@@ -131,6 +140,7 @@ void free_memory_load()
 free_footsteps_saved = true;
 free_saved_reached = 0;
 free_restore_pending = false;
+free_auto_start = false; // off unless your last setup had it on
 free_saved.load();
 if (free_saved.d.get_keys().length() == 0) return; // no setup kept: the defaults
 if (free_saved.d.exists("steps")) rhythmic_steps = free_saved.read_string("steps") == "rhythmic";
@@ -150,6 +160,7 @@ if (death == "no" or death == "normal" or death == "practice") free_death_mode =
 free_hints = free_saved_bool("hints", free_hints);
 free_footsteps_saved = free_saved_bool("footsteps", true);
 free_heartbeat_on = free_saved_bool("heartbeat", free_heartbeat_on);
+free_auto_start = free_saved_bool("auto_start", false);
 autopilot_on = free_saved_bool("autopilot", autopilot_on);
 autopilot_level = free_saved_int("autopilot_level", autopilot_level, 0, int(autopilot_level_names.length()) - 1);
 free_health = free_saved_int("health", free_health, 1, free_max_hp);
