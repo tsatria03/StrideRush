@@ -1,4 +1,6 @@
 New in 5.0.
+Added an option to the inventory tab to turn off side scrolling in the inventory, so moving through your inventory plays its sound in the middle instead of from left to right, on by default.
+Added an inventory tab to the settings menu, there from F2 during a run too, which now holds the item giving announcement and sound settings that were in the game tab.
 Added four new sound types to the positioning tab, for moving through speech buffer messages, switching between speech buffers, scrolling sideways through menus and moving through your inventory, which can now reach all the way to either side, at half the full width by default like the rest.
 Made it so first letter navigation in menus is now off by default, for new players and after you delete your settings.
 Added a positioning tab to the settings menu, with a minimum and maximum channel width for 12 kinds of sound, from your own sounds and your hands to the items and obstacles in other lanes, narrowing how far each reaches to the left and right for players who hear one side less well, set to half the full width by default, so nothing plays fully in one ear unless you turn it up to 100 percent.
