@@ -67,9 +67,9 @@ shield s;
 s.x = sx;
 s.countdown_start = sx - countdown;
 s.lane = lane < 0 ? random(lane_left, lane_right) : lane;
-shieldpool.play_2d(get_pack_sound(shield_folder + "*spawn*"), 0, me.x, lane_across(s.lane, sx), sx, false);
-s.loopslot = shieldpool.play_2d(get_pack_sound(shield_folder + "*loop*"), 0, me.x, lane_across(s.lane, sx), sx, true);
-place_lane_sound(shieldpool, s.loopslot, s.lane, s.x);
+shieldpool.play_2d(get_pack_sound(shield_folder + "*spawn*"), 0, me.x, lane_across(s.lane, sx, width_items), sx, false);
+s.loopslot = shieldpool.play_2d(get_pack_sound(shield_folder + "*loop*"), 0, me.x, lane_across(s.lane, sx, width_items), sx, true);
+place_lane_sound(shieldpool, s.loopslot, s.lane, s.x, width_items);
 for (uint i = 0; i < shields.length(); i++)
 {
 if (@shields[i] == null)
@@ -95,7 +95,7 @@ if (@target == null) return false;
 target.spent = true;
 stop_shield(target);
 play_pickup_sound(shieldpool, get_pack_sound(shield_folder + "*get*"), target.lane, target.x); // in its lane if it was taken from another (lane.nvgt)
-if (item_give_sounds) p.play_stationary(get_pack_sound("main/misc/player/global/*give*"), false);
+if (item_give_sounds) play_give_sound(); // on the side of the hand that took it, at Character give's width (width.nvgt)
 give_item("steel_shield", 1);
 focus_item("steel_shield"); // the inventory moves onto what you just picked up (inventory.nvgt)
 stat_add("steel_shields_picked_up");
@@ -245,6 +245,6 @@ void shield_lane_sounds()
 for (uint i = 0; i < shields.length(); i++)
 {
 if (@shields[i] == null or shields[i].loopslot < 0) continue;
-place_lane_sound(shieldpool, shields[i].loopslot, shields[i].lane, shields[i].x);
+place_lane_sound(shieldpool, shields[i].loopslot, shields[i].lane, shields[i].x, width_items);
 }
 }

@@ -37,8 +37,8 @@ sp.code = code;
 sp.lane = lane < 0 ? random(lane_left, lane_right) : lane;
 practice_hint("papers", sp.lane, px); // practice_hints.nvgt, a practice run only
 // The wildcard picks at random between its two loops.
-sp.loopslot = paperpool.play_2d(get_pack_sound(paper_folder + "*loop*"), 0, me.x, lane_across(sp.lane, px), px, true);
-place_lane_sound(paperpool, sp.loopslot, sp.lane, sp.x);
+sp.loopslot = paperpool.play_2d(get_pack_sound(paper_folder + "*loop*"), 0, me.x, lane_across(sp.lane, px, width_items), px, true);
+place_lane_sound(paperpool, sp.loopslot, sp.lane, sp.x, width_items);
 for (uint i = 0; i < papers.length(); i++)
 {
 if (@papers[i] == null)
@@ -82,7 +82,7 @@ if (@target == null) return false;
 target.spent = true;
 stop_paper(target);
 play_pickup_sound(paperpool, get_pack_sound(paper_folder + "*get*"), target.lane, target.x); // in its lane if it was taken from another (lane.nvgt)
-if (item_give_sounds) p.play_stationary(get_pack_sound("main/misc/player/global/*give*"), false);
+if (item_give_sounds) play_give_sound(); // on the side of the hand that took it, at Character give's width (width.nvgt)
 give_item("small_paper", 1); // papers stack, but only the newest one's code is right (carried_code)
 carried_code = target.code;
 focus_item("small_paper"); // the inventory moves onto what you just picked up (inventory.nvgt)
@@ -216,6 +216,6 @@ void paper_lane_sounds()
 for (uint i = 0; i < papers.length(); i++)
 {
 if (@papers[i] == null or papers[i].loopslot < 0) continue;
-place_lane_sound(paperpool, papers[i].loopslot, papers[i].lane, papers[i].x);
+place_lane_sound(paperpool, papers[i].loopslot, papers[i].lane, papers[i].x, width_items);
 }
 }

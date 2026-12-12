@@ -29,9 +29,9 @@ ammopack a;
 a.x = ax;
 a.countdown_start = ax - countdown;
 a.lane = lane < 0 ? random(lane_left, lane_right) : lane;
-ammopackpool.play_2d(get_pack_sound(ammopack_folder + "*spawn*"), 0, me.x, lane_across(a.lane, ax), ax, false);
-a.loopslot = ammopackpool.play_2d(get_pack_sound(ammopack_folder + "*loop*"), 0, me.x, lane_across(a.lane, ax), ax, true);
-place_lane_sound(ammopackpool, a.loopslot, a.lane, a.x);
+ammopackpool.play_2d(get_pack_sound(ammopack_folder + "*spawn*"), 0, me.x, lane_across(a.lane, ax, width_items), ax, false);
+a.loopslot = ammopackpool.play_2d(get_pack_sound(ammopack_folder + "*loop*"), 0, me.x, lane_across(a.lane, ax, width_items), ax, true);
+place_lane_sound(ammopackpool, a.loopslot, a.lane, a.x, width_items);
 for (uint i = 0; i < ammopacks.length(); i++)
 {
 if (@ammopacks[i] == null)
@@ -63,7 +63,7 @@ target.spent = true;
 stop_ammopack(target);
 play_pickup_sound(ammopackpool, get_pack_sound(ammopack_folder + "*get*"), target.lane, target.x); // in its lane if it was taken from another (lane.nvgt)
 // The player's give sound as it goes into the inventory, together with get.
-if (item_give_sounds) p.play_stationary(get_pack_sound("main/misc/player/global/*give*"), false);
+if (item_give_sounds) play_give_sound(); // on the side of the hand that took it, at Character give's width (width.nvgt)
 give_item("ammo_pack", 1);
 focus_item("ammo_pack"); // the inventory moves onto what you just picked up (inventory.nvgt)
 stat_add("ammo_packs_picked_up");
@@ -190,6 +190,6 @@ void ammopack_lane_sounds()
 for (uint i = 0; i < ammopacks.length(); i++)
 {
 if (@ammopacks[i] == null or ammopacks[i].loopslot < 0) continue;
-place_lane_sound(ammopackpool, ammopacks[i].loopslot, ammopacks[i].lane, ammopacks[i].x);
+place_lane_sound(ammopackpool, ammopacks[i].loopslot, ammopacks[i].lane, ammopacks[i].x, width_items);
 }
 }

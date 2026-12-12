@@ -28,9 +28,9 @@ teleporter t;
 t.x = tx;
 t.countdown_start = tx - countdown;
 t.lane = lane < 0 ? random(lane_left, lane_right) : lane;
-teleporterpool.play_2d(get_pack_sound(teleporter_folder + "*spawn*"), 0, me.x, lane_across(t.lane, tx), tx, false);
-t.loopslot = teleporterpool.play_2d(get_pack_sound(teleporter_folder + "*loop*"), 0, me.x, lane_across(t.lane, tx), tx, true);
-place_lane_sound(teleporterpool, t.loopslot, t.lane, t.x);
+teleporterpool.play_2d(get_pack_sound(teleporter_folder + "*spawn*"), 0, me.x, lane_across(t.lane, tx, width_items), tx, false);
+t.loopslot = teleporterpool.play_2d(get_pack_sound(teleporter_folder + "*loop*"), 0, me.x, lane_across(t.lane, tx, width_items), tx, true);
+place_lane_sound(teleporterpool, t.loopslot, t.lane, t.x, width_items);
 for (uint i = 0; i < teleporters.length(); i++)
 {
 if (@teleporters[i] == null)
@@ -56,7 +56,7 @@ if (@target == null) return false;
 target.spent = true;
 stop_teleporter(target);
 play_pickup_sound(teleporterpool, get_pack_sound(teleporter_folder + "*get*"), target.lane, target.x); // in its lane if it was taken from another (lane.nvgt)
-if (item_give_sounds) p.play_stationary(get_pack_sound("main/misc/player/global/*give*"), false);
+if (item_give_sounds) play_give_sound(); // on the side of the hand that took it, at Character give's width (width.nvgt)
 give_item("hand_teleporter", 1);
 focus_item("hand_teleporter"); // the inventory moves onto what you just picked up (inventory.nvgt)
 stat_add("hand_teleporters_picked_up");
@@ -220,6 +220,6 @@ void teleporter_lane_sounds()
 for (uint i = 0; i < teleporters.length(); i++)
 {
 if (@teleporters[i] == null or teleporters[i].loopslot < 0) continue;
-place_lane_sound(teleporterpool, teleporters[i].loopslot, teleporters[i].lane, teleporters[i].x);
+place_lane_sound(teleporterpool, teleporters[i].loopslot, teleporters[i].lane, teleporters[i].x, width_items);
 }
 }

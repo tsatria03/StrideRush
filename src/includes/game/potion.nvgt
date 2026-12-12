@@ -28,9 +28,9 @@ healthpotion pot;
 pot.x = px;
 pot.countdown_start = px - countdown;
 pot.lane = lane < 0 ? random(lane_left, lane_right) : lane;
-potionpool.play_2d(get_pack_sound(potion_folder + "*spawn*"), 0, me.x, lane_across(pot.lane, px), px, false);
-pot.loopslot = potionpool.play_2d(get_pack_sound(potion_folder + "*loop*"), 0, me.x, lane_across(pot.lane, px), px, true);
-place_lane_sound(potionpool, pot.loopslot, pot.lane, pot.x);
+potionpool.play_2d(get_pack_sound(potion_folder + "*spawn*"), 0, me.x, lane_across(pot.lane, px, width_items), px, false);
+pot.loopslot = potionpool.play_2d(get_pack_sound(potion_folder + "*loop*"), 0, me.x, lane_across(pot.lane, px, width_items), px, true);
+place_lane_sound(potionpool, pot.loopslot, pot.lane, pot.x, width_items);
 for (uint i = 0; i < potions.length(); i++)
 {
 if (@potions[i] == null)
@@ -56,7 +56,7 @@ if (@target == null) return false;
 target.spent = true;
 stop_potion(target);
 play_pickup_sound(potionpool, get_pack_sound(potion_folder + "*get*"), target.lane, target.x); // in its lane if it was taken from another (lane.nvgt)
-if (item_give_sounds) p.play_stationary(get_pack_sound("main/misc/player/global/*give*"), false);
+if (item_give_sounds) play_give_sound(); // on the side of the hand that took it, at Character give's width (width.nvgt)
 give_item("health_potion", 1);
 focus_item("health_potion"); // the inventory moves onto what you just picked up (inventory.nvgt)
 stat_add("health_potions_picked_up");
@@ -166,6 +166,6 @@ void potion_lane_sounds()
 for (uint i = 0; i < potions.length(); i++)
 {
 if (@potions[i] == null or potions[i].loopslot < 0) continue;
-place_lane_sound(potionpool, potions[i].loopslot, potions[i].lane, potions[i].x);
+place_lane_sound(potionpool, potions[i].loopslot, potions[i].lane, potions[i].x, width_items);
 }
 }

@@ -1,11 +1,42 @@
 /* Channel width, the settings menu's Positioning tab: how far to the left and right each kind of side sound may reach,
 for players who hear one side less well. Each kind has a minimum (the left end) and a maximum (the right end), 0 to 100
-percent of the full pan, 50 by default for your character's own sounds and 100 for the belt's and your helper's; a sound is scaled into that field rather than cut off, so the centre never moves
+percent of the full pan, 50 by default, halfway to each side; a sound is scaled into that field rather than cut off, so the centre never moves
 and the sides keep their order. Saved in preffs/settings.srf as width_min_<id> and width_max_<id>. */
-const int width_hands = 0; // the woosh and the hand's presses, on the side of the hand used
+const int width_give = 0; // the give sound as an item goes into your inventory
 const int width_lanes = 1; // turn and bump as you change lanes
-const int width_belt = 2; // obstacles and items in another lane
-const int width_helper = 3; // the master helper deluxe's pickups from other lanes
-const string[] width_ids = {"hands", "lanes", "belt", "helper"};
-int[] width_min_percents = {50, 50, 100, 100};
-int[] width_max_percents = {50, 50, 100, 100};
+const int width_wooshes = 2; // an empty hand's woosh
+const int width_doors = 3; // a door's open, deny and jam
+const int width_floors = 4; // a floor breaker's opening and every piece laid
+const int width_ladders = 5; // a ladder's grab and every rung climbed
+const int width_wrenches = 6; // a pipe wrench's grab
+const int width_switches = 7; // a force field switch's press
+const int width_helper = 8; // the master helper deluxe's pickups from other lanes
+const int width_pickups = 9; // an item's pickup from your own lane
+const int width_items = 10; // items waiting in another lane, such as ammo packs and potions
+const int width_obstacles = 11; // obstacles in another lane
+const string[] width_ids = {"give", "lanes", "wooshes", "doors", "floors", "ladders", "wrenches", "switches", "helper", "pickups", "items", "obstacles"}; // the Positioning list's order
+int[] width_min_percents = {50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50};
+int[] width_max_percents = {50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50};
+// How much of a side's full width a kind keeps: its minimum's share on the left (side below 0), its maximum's on the right.
+float width_factor(int kind, double side)
+{
+return float((side < 0 ? width_min_percents[kind] : width_max_percents[kind]) / 100.0);
+}
+// A pan from -100 to 100 scaled into a kind's field.
+float width_pan(int kind, double pan)
+{
+return float(pan * width_factor(kind, pan));
+}
+/* The hand a press came from while hand_press() runs (forcefield.nvgt): -1 left, 1 right, 0 both or none (a helper's
+own press, the autopilot's, or a clap), so a hand's sounds play on its side, and a helper's centred. */
+int hand_side = 0;
+// A hand's sound of a kind: on the side of the hand pressed, at that kind's width.
+float side_pan(int kind)
+{
+return width_pan(kind, hand_side * 100);
+}
+// The give sound as an item goes into your inventory, on the side of the hand that took it at Character give's width, centred for a helper or the autopilot.
+void play_give_sound()
+{
+p.play_stationary_extended(get_pack_sound("main/misc/player/global/*give*"), false, 0, width_pan(width_give, hand_side * 100), 0, 100, false);
+}

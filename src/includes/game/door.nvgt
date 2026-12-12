@@ -145,7 +145,7 @@ return true;
 }
 if (target.locked)
 {
-doorpool.play_stationary_extended(get_pack_sound(door_sound_folder(target) + "*deny*"), false, 0, 0, 0, target.pitch, false);
+doorpool.play_stationary_extended(get_pack_sound(door_sound_folder(target) + "*deny*"), false, 0, side_pan(width_doors), 0, target.pitch, false);
 speak_buffer(target.code_locked ? "This door needs a code." : "This door is locked.", "doors");
 return true;
 }
@@ -153,7 +153,7 @@ target.opened = true;
 stat_add("real_doors_opened");
 stop_door(target);
 cancel_movement(); // any jump or crouch ends silently: the door carries you from here
-doorpool.play_stationary_extended(get_pack_sound(door_sound_folder(target) + "*open*"), false, 0, 0, 0, target.pitch, false); // stationary, centered on you
+doorpool.play_stationary_extended(get_pack_sound(door_sound_folder(target) + "*open*"), false, 0, side_pan(width_doors), 0, target.pitch, false); // stationary, on the side of the hand that opened it
 door_moveslot = doorpool.play_stationary_extended(get_pack_sound(door_sound_folder(target) + "*move*"), true, 0, 0, 0, target.pitch, false);
 door_moving = true;
 return true;
@@ -161,7 +161,7 @@ return true;
 // A fake door can't be opened or unlocked: jam1 or jam2 plays centered, at its pitch, and nothing else happens.
 void jam_door(door@ d)
 {
-doorpool.play_stationary_extended(get_pack_sound(door_sound_folder(d) + "*jam*"), false, 0, 0, 0, d.pitch, false);
+doorpool.play_stationary_extended(get_pack_sound(door_sound_folder(d) + "*jam*"), false, 0, side_pan(width_doors), 0, d.pitch, false);
 speak_buffer("This door is jammed.", "doors");
 }
 /* The use key on a small paper (inventory.nvgt): within key_reach() of a code locked door that's still locked and whose

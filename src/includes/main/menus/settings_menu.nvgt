@@ -13,7 +13,7 @@ int new_nav_keys = menu_nav_keys_position(), new_gender = character_gender, new_
 string new_language = language; // the General tab's Language list (translation.nvgt)
 /* The Positioning tab: every kind's unsaved widths, and the kind the list is on, carried across a rebuild; its two
 sliders show the chosen kind's values (width.nvgt). */
-int[] new_width_min = width_min_percents;
+int[] new_width_min = width_min_percents; // in width_ids' order, the list's too
 int[] new_width_max = width_max_percents;
 int width_at = 0;
 int tab_shown = -1; // opens on General from the main menu, Game from F2, set once the tabs are counted
@@ -264,10 +264,18 @@ setform.assign_to_tab(master_vol_slider, tabs, tab_volumes);
 }
 // The Positioning tab: the kind of sound, then its two widths.
 int width_list = setform.create_list("Sound type");
-setform.add_list_item(width_list, "Character hands");
+setform.add_list_item(width_list, "Character give");
 setform.add_list_item(width_list, "Character lanes");
-setform.add_list_item(width_list, "Belt lanes");
+setform.add_list_item(width_list, "Character wooshes");
+setform.add_list_item(width_list, "Door interactions");
+setform.add_list_item(width_list, "Floor repairs");
+setform.add_list_item(width_list, "Ladder climbs");
+setform.add_list_item(width_list, "Wrench grabs");
+setform.add_list_item(width_list, "Switch presses");
 setform.add_list_item(width_list, "Helper pickups");
+setform.add_list_item(width_list, "Item pickups");
+setform.add_list_item(width_list, "Item lanes");
+setform.add_list_item(width_list, "Obstacle lanes");
 setform.set_list_position(width_list, width_at);
 setform.assign_to_tab(width_list, tabs, tab_positioning);
 int width_min_slider = setform.create_slider("Minimum channel width,", new_width_min[width_at], 0, 100, "percent", 1);

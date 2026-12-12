@@ -84,7 +84,7 @@ if (@target == null or f.x < target.x) @target = f;
 }
 if (@target == null) return false;
 target.opened = true;
-floorpool.play_stationary(get_pack_sound(floor_folder(target) + "*open*"), false); // stationary, like a door
+floorpool.play_stationary_extended(get_pack_sound(floor_folder(target) + "*open*"), false, 0, side_pan(width_floors), 0, 100, false); // stationary, on the hand's side
 if (me.x == target.x - 1) start_repair(target);
 return true;
 }
@@ -132,7 +132,7 @@ return;
 repair_last_hand = hand;
 repair_laid += 1;
 repair_last_at = runtimer.elapsed;
-floorpool.play_stationary(get_pack_sound(floor_folder(repair_floor) + "*fix*"), false);
+floorpool.play_stationary_extended(get_pack_sound(floor_folder(repair_floor) + "*fix*"), false, 0, side_pan(width_floors), 0, 100, false); // on the hand's side
 if (repair_laid >= repair_floor.pieces)
 {
 // Whole again: repair, and you're on the mended floor, running on.

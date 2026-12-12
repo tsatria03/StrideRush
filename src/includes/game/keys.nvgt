@@ -36,9 +36,9 @@ k.color = colors[random(0, colors.length() - 1)];
 // The wildcards pick at random among a key's spawn and loop clips (spawn1 and spawn2, loop1 to loop4).
 k.lane = lane < 0 ? random(lane_left, lane_right) : lane;
 practice_hint("keys", k.lane, kx); // practice_hints.nvgt, a practice run only
-keypool.play_2d(get_pack_sound(key_sound_folder(k) + "*spawn*"), 0, me.x, lane_across(k.lane, kx), kx, false);
-k.loopslot = keypool.play_2d(get_pack_sound(key_sound_folder(k) + "*loop*"), 0, me.x, lane_across(k.lane, kx), kx, true);
-place_lane_sound(keypool, k.loopslot, k.lane, k.x);
+keypool.play_2d(get_pack_sound(key_sound_folder(k) + "*spawn*"), 0, me.x, lane_across(k.lane, kx, width_items), kx, false);
+k.loopslot = keypool.play_2d(get_pack_sound(key_sound_folder(k) + "*loop*"), 0, me.x, lane_across(k.lane, kx, width_items), kx, true);
+place_lane_sound(keypool, k.loopslot, k.lane, k.x, width_items);
 for (uint i = 0; i < doorkeys.length(); i++)
 {
 if (@doorkeys[i] == null)
@@ -68,7 +68,7 @@ if (@target == null) return false;
 target.spent = true;
 stop_key(target);
 play_pickup_sound(keypool, get_pack_sound(key_sound_folder(target) + "*get*"), target.lane, target.x); // in its lane if it was taken from another (lane.nvgt)
-if (item_give_sounds) p.play_stationary(get_pack_sound("main/misc/player/global/*give*"), false);
+if (item_give_sounds) play_give_sound(); // on the side of the hand that took it, at Character give's width (width.nvgt)
 give_item(target.color, 1);
 focus_item(target.color); // the inventory moves onto what you just picked up (inventory.nvgt)
 stat_add("keys_picked_up");
@@ -166,6 +166,6 @@ void key_lane_sounds()
 for (uint i = 0; i < doorkeys.length(); i++)
 {
 if (@doorkeys[i] == null or doorkeys[i].loopslot < 0) continue;
-place_lane_sound(keypool, doorkeys[i].loopslot, doorkeys[i].lane, doorkeys[i].x);
+place_lane_sound(keypool, doorkeys[i].loopslot, doorkeys[i].lane, doorkeys[i].x, width_items);
 }
 }

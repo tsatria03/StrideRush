@@ -28,9 +28,9 @@ glider t;
 t.x = tx;
 t.countdown_start = tx - countdown;
 t.lane = lane < 0 ? random(lane_left, lane_right) : lane;
-gliderpool.play_2d(get_pack_sound(glider_folder + "*spawn*"), 0, me.x, lane_across(t.lane, tx), tx, false);
-t.loopslot = gliderpool.play_2d(get_pack_sound(glider_folder + "*loop*"), 0, me.x, lane_across(t.lane, tx), tx, true);
-place_lane_sound(gliderpool, t.loopslot, t.lane, t.x);
+gliderpool.play_2d(get_pack_sound(glider_folder + "*spawn*"), 0, me.x, lane_across(t.lane, tx, width_items), tx, false);
+t.loopslot = gliderpool.play_2d(get_pack_sound(glider_folder + "*loop*"), 0, me.x, lane_across(t.lane, tx, width_items), tx, true);
+place_lane_sound(gliderpool, t.loopslot, t.lane, t.x, width_items);
 for (uint i = 0; i < gliders.length(); i++)
 {
 if (@gliders[i] == null)
@@ -56,7 +56,7 @@ if (@target == null) return false;
 target.spent = true;
 stop_glider(target);
 play_pickup_sound(gliderpool, get_pack_sound(glider_folder + "*get*"), target.lane, target.x); // in its lane if it was taken from another (lane.nvgt)
-if (item_give_sounds) p.play_stationary(get_pack_sound("main/misc/player/global/*give*"), false);
+if (item_give_sounds) play_give_sound(); // on the side of the hand that took it, at Character give's width (width.nvgt)
 give_item("hand_glider", 1);
 focus_item("hand_glider"); // the inventory moves onto what you just picked up (inventory.nvgt)
 stat_add("hand_gliders_picked_up");
@@ -149,7 +149,7 @@ void glider_lane_sounds()
 for (uint i = 0; i < gliders.length(); i++)
 {
 if (@gliders[i] == null or gliders[i].loopslot < 0) continue;
-place_lane_sound(gliderpool, gliders[i].loopslot, gliders[i].lane, gliders[i].x);
+place_lane_sound(gliderpool, gliders[i].loopslot, gliders[i].lane, gliders[i].x, width_items);
 }
 }
 /* Using a glider: refused, keeping it, while you're in the air from a jump or a trampoline flight; otherwise a glide

@@ -96,7 +96,7 @@ if (@target == null or pp.x < target.x) @target = pp;
 }
 if (@target == null) return false;
 target.grabbed = true;
-pipepool.play_stationary(get_pack_sound(pipe_folder(target) + "*grab*"), false);
+pipepool.play_stationary_extended(get_pack_sound(pipe_folder(target) + "*grab*"), false, 0, side_pan(width_wrenches), 0, 100, false); // on the hand's side
 // Grabbed early, the hold comes in quietly and the leak plays on, crossfading as you walk up (pipe_crossfade()).
 bool early = me.x < target.x - 1;
 target.grab_x = me.x;
