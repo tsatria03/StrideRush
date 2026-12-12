@@ -412,6 +412,7 @@ mini_new_best_gold = mini_earned > mini_best_gold[s];
 if (mini_new_best_gold) mini_best_gold[s] = mini_earned;
 check_mini_unlocks(); // a level 5 here may open the next game
 writegame();
+check_mini_achievements(); // with the records in, so a win counts (achievements.nvgt)
 }
 /* The totals across every minigame and way of playing, read from the records (the minigame statistics' general tab,
 the copy and export, and the minigame achievements). hardcore_only: the two hardcore ways alone. */
@@ -458,6 +459,59 @@ best = mini_best_level[s];
 game = s / 4;
 }
 return best;
+}
+/* A minigame achievement's value (scope mini, achievements.ini): mini_win_<game> and mini_hardcore_win_<game>, that game's
+wins (any way, or hardcore only); mini_games_won and mini_hardcore_games_won, different games won; mini_wins, every win;
+mini_played; mini_gold, every coin minigames have paid; mini_best_level, the highest level in any. */
+int64 mini_stat_value(const string&in stat)
+{
+if (stat == "mini_games_won") return mini_games_won();
+if (stat == "mini_hardcore_games_won") return mini_games_won(true);
+if (stat == "mini_wins") return mini_total_wins();
+if (stat == "mini_played") return mini_total_played();
+if (stat == "mini_gold") return mini_gold_total;
+if (stat == "mini_best_level")
+{
+int game;
+return mini_highest_level(game);
+}
+bool hardcore_only = stat.find("mini_hardcore_win_") == 0;
+string id = stat.substr(hardcore_only ? 18 : 9);
+if (!hardcore_only and stat.find("mini_win_") != 0) return 0;
+int g = mini_game_ids.find(id);
+if (g < 0) return 0;
+int64 wins = 0;
+for (uint w = 0; w < 4; w++)
+{
+uint s = uint(g) * 4 + w;
+if (s < mini_wins.length() and (!hardcore_only or w % 2 == 1)) wins += mini_wins[s];
+}
+return wins;
+}
+// As a minigame ends, from mini_end_records(): every minigame achievement its records now reach.
+void check_mini_achievements()
+{
+for (uint i = 0; i < achievements.length(); i++)
+{
+achievement@ a = achievements[i];
+if (a.scope != "mini" or achievement_earned(a)) continue;
+if (mini_stat_value(a.stat) >= a.threshold) earn_achievement(a);
+}
+}
+// The words after a minigame stat's number in achievement statistics: " razor's edge win", " different minigames won".
+string mini_stat_unit(const string&in stat, int64 amount)
+{
+bool one = amount == 1;
+if (stat == "mini_games_won") return one ? " different minigame won" : " different minigames won";
+if (stat == "mini_hardcore_games_won") return one ? " different minigame won in hardcore" : " different minigames won in hardcore";
+if (stat == "mini_wins") return one ? " minigame won" : " minigames won";
+if (stat == "mini_played") return one ? " minigame played" : " minigames played";
+if (stat == "mini_gold") return one ? " gold coin earned in minigames" : " gold coins earned in minigames";
+if (stat == "mini_best_level") return " level";
+bool hardcore_only = stat.find("mini_hardcore_win_") == 0;
+int g = mini_game_ids.find(stat.substr(hardcore_only ? 18 : 9));
+if (g < 0) return "";
+return " " + mini_game_names[g].lower() + (one ? " win" : " wins") + (hardcore_only ? " in hardcore" : "");
 }
 /* The six totals, as "label, value" lines. in_copy: the lifetime copy and export's wording, which needs to say they're
 the minigames', where the minigame statistics' general tab already does. */

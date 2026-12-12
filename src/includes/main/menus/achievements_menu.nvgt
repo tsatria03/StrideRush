@@ -20,6 +20,7 @@ setupmenu();
 m.intro_text = "Achievements menu. " + earned_count("") + " of " + achievements.length() + " unlocked in total.";
 m.add_item("session achievements", "session");
 m.add_item("lifetime achievements", "lifetime");
+m.add_item("minigame achievements", "mini");
 m.add_item("back", "back");
 int mres = m.run(focus, false, focus >= 0);
 if (mres < 0 or m.selected_item_id == "back") return;
@@ -27,7 +28,9 @@ focus = mres;
 if (count_in_group(m.selected_item_id) == 0)
 {
 m.fade_music(); // only for the dialog
-dlgmessage_return(m.selected_item_id == "session" ? "There are no session achievements yet." : "There are no lifetime achievements yet.");
+if (m.selected_item_id == "session") dlgmessage_return("There are no session achievements yet.");
+else if (m.selected_item_id == "lifetime") dlgmessage_return("There are no lifetime achievements yet.");
+else dlgmessage_return("There are no minigame achievements yet.");
 m.play_music();
 continue;
 }
@@ -50,7 +53,7 @@ shown.insert_last(achievements[i]);
 m.add_item(achievement_earned(achievements[i]) ? achievements[i].name : achievements[i].name + ", locked", "" + (shown.length() - 1));
 }
 m.add_item("back", "back");
-m.intro_text = (scope == "session" ? "Session" : "Lifetime") + " achievements. " + earned_count(scope) + " of " + count_in_group(scope) + " unlocked."; // hidden ones still count
+m.intro_text = (scope == "session" ? "Session" : (scope == "mini" ? "Minigame" : "Lifetime")) + " achievements. " + earned_count(scope) + " of " + count_in_group(scope) + " unlocked."; // hidden ones still count
 int mres = m.run(focus, false, focus >= 0);
 if (mres < 0 or m.selected_item_id == "back") return;
 focus = mres;
@@ -101,7 +104,7 @@ string[] achievement_stat_lines()
 {
 string[] lines;
 lines.insert_last(stat_line("achievements unlocked", earned_count("") + " of " + achievements.length()));
-string[] scopes = {"session", "lifetime"}; // session takes the timed run ones too (achievement_in_group())
+string[] scopes = {"session", "lifetime", "mini"}; // session takes the timed run ones too (achievement_in_group())
 for (uint s = 0; s < scopes.length(); s++)
 {
 for (uint i = 0; i < achievements.length(); i++)
@@ -127,8 +130,9 @@ if (a.scope == "session") best_runs.get(a.stat, value);
 else if (a.scope == "timed") value = timed_stat_value(a.stat); // timerun.nvgt
 else if (a.stat == "rhythm_run_steps") value = rhythm_best_run_steps; // your best rhythmic run (steprecords.nvgt)
 else if (rhythm_scope(a)) value = rhythm_stat_value(a.stat);
+else if (a.scope == "mini") value = mini_stat_value(a.stat); // minirun.nvgt
 else value = stat_value(lifetime_stats, a.stat);
-string amount = stat_amount_text(a.stat, value) + " of " + stat_threshold_text(a) + stat_unit(a.stat, a.threshold);
+string amount = stat_amount_text(a.stat, value) + " of " + stat_threshold_text(a) + (a.scope == "mini" ? mini_stat_unit(a.stat, a.threshold) : stat_unit(a.stat, a.threshold));
 if (a.scope == "session" or a.stat == "rhythm_run_steps") amount = "best record, " + amount; // your best single run
 return a.name.lower() + ", incomplete, " + amount;
 }

@@ -122,9 +122,11 @@ m.add_item_to_tab(general, stat_line("incomplete achievements", (total - done) +
 int complete = m.add_tab("complete");
 m.add_item_to_tab(complete, stat_line("session achievements", earned_count("session") + " of " + group_count("session")), "ach_session_complete");
 m.add_item_to_tab(complete, stat_line("lifetime achievements", earned_count("lifetime") + " of " + group_count("lifetime")), "ach_lifetime_complete");
+m.add_item_to_tab(complete, stat_line("minigame achievements", earned_count("mini") + " of " + group_count("mini")), "ach_mini_complete");
 int incomplete = m.add_tab("incomplete");
 m.add_item_to_tab(incomplete, stat_line("session achievements", (group_count("session") - earned_count("session")) + " of " + group_count("session")), "ach_session_incomplete");
 m.add_item_to_tab(incomplete, stat_line("lifetime achievements", (group_count("lifetime") - earned_count("lifetime")) + " of " + group_count("lifetime")), "ach_lifetime_incomplete");
+m.add_item_to_tab(incomplete, stat_line("minigame achievements", (group_count("mini") - earned_count("mini")) + " of " + group_count("mini")), "ach_mini_incomplete");
 }
 // Session statistics: general (the run, its running and its best distance), then items and obstacles.
 void build_session_tabs(bool live)
@@ -173,6 +175,8 @@ string[] lines;
 if (id == "ach_session_complete") lines = achievement_group_lines("session", true);
 else if (id == "ach_lifetime_complete") lines = achievement_group_lines("lifetime", true);
 else if (id == "ach_session_incomplete") lines = achievement_group_lines("session", false);
+else if (id == "ach_mini_complete") lines = achievement_group_lines("mini", true);
+else if (id == "ach_mini_incomplete") lines = achievement_group_lines("mini", false);
 else lines = achievement_group_lines("lifetime", false);
 if (lines.length() == 0)
 {
@@ -182,6 +186,8 @@ return;
 if (id == "ach_session_complete") show_stat_lines("Complete session achievements menu.", lines);
 else if (id == "ach_lifetime_complete") show_stat_lines("Complete lifetime achievements menu.", lines);
 else if (id == "ach_session_incomplete") show_stat_lines("Incomplete session achievements menu. You can see your progress on each.", lines);
+else if (id == "ach_mini_complete") show_stat_lines("Complete minigame achievements menu.", lines);
+else if (id == "ach_mini_incomplete") show_stat_lines("Incomplete minigame achievements menu. You can see your progress on each.", lines);
 else show_stat_lines("Incomplete lifetime achievements menu. You can see your progress on each.", lines);
 }
 /* The stat lines: each is a short label, a comma, then the value, all lowercase like the other menus. Lifetime labels

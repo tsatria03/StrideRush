@@ -96,6 +96,7 @@ The [[name]] links across these memories resolve to aidocks/general/<name>.md or
 - [Menus say canceled](general/feedback_menus_say_canceled.md) — every escape, Back or No path speaks "canceled", except nested menus stepping back to their parent (silent, even back to the main menu)
 - [Alphabetical menus](general/feedback_alphabetical_menus.md) — alphabetical only where the dev asked (kept sorted there); new menus use their natural order unless asked; numbered names sort naturally
 - [Yes/No menu labels](general/feedback_yes_no_menu_labels.md) — items exactly Yes then No; context in the prompt
+- [Ask about my choices](general/feedback_ask_about_my_choices.md) — a choice Claude makes on its own gets a closing yes or no question, "Do you want to change it?"; silence or a pass never settles it (dev, 2026-12-11)
 - [Docks last section](general/feedback_docks_last_section.md) — every multi-section plan ends with a docks-only section; the code sections touch no docks (dev, 2026-12-11)
 - [Settings tab order](general/feedback_settings_tab_order.md) — in every settings tab, lists first, then checkboxes, then buttons; a new list goes after the tab's lists (dev, 2026-12-09)
 - [Named menu choices](general/feedback_named_menu_choices.md) — settings menus list named choices (silent hints, unlimited rounds), never bare off and on
