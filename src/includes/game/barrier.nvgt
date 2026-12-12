@@ -74,7 +74,7 @@ b.theme = theme;
 b.env = current_env;
 b.pair = placing_pair;
 b.countdown_start = bx - countdown;
-b.loopslot = barrierpool.play_2d(get_pack_sound(barrier_folder(current_env) + theme + "/*loop*"), 0, me.x, barrier_side(b), b.x, true);
+b.loopslot = barrierpool.play_2d(get_pack_sound(barrier_folder(current_env) + theme + "/*loop*"), 0, me.x, lane_across(b.lane, b.x), b.x, true); // at its width from the first frame (width.nvgt)
 place_barrier(b);
 for (uint i = 0; i < barriers.length(); i++)
 {
