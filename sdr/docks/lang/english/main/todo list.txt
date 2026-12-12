@@ -4,6 +4,8 @@ Nothing is waiting here right now. New bugs, planned changes and anything still 
 
 ##These are the things that are already finished from earlier versions of the game.
 
+**Finished. Add a positioning tab to the settings menu, with a minimum and maximum channel width for each kind of sound, so players who hear one side less well can narrow how far sounds reach to the left and right.
+**Finished. Make your hand sounds play on the side of the hand you use, instead of in the middle.
 **Finished. Add a setting to turn off the question asking whether you'd like to be shown what to do first, before practice runs and minigames.
 **Finished. Add a minigame statistics menu after lifetime statistics, with a general tab and a tab for each minigame's records.
 **Finished. Add achievements for the minigames, for each game on its own and for how you do across all of them, with some kept hidden until you earn them.
