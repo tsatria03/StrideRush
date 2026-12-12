@@ -1,4 +1,5 @@
 New in 5.0.
+Made it so three hidden achievements have new names, so no two achievements share one and none is named by a number.
 Added a minigame statistics menu after lifetime statistics, with a general tab of totals across every minigame, such as games played and won, gold coins earned and your highest level.
 Made it so each minigame's records now have their own tab in the minigame statistics menu, instead of the minigames tab of lifetime statistics.
 Added 43 achievements for the minigames, some hidden until you earn them, listed under minigame achievements in the achievements menu and your achievement statistics.
