@@ -43,6 +43,7 @@ CALLS = {
     "free_item_menu": 0,  # the free run item tabs' intro (freerun.nvgt)
     "show_stat_lines": 0,  # a list menu's intro, such as session statuses (stats_menu.nvgt)
     "show_stat_tabs": 0, "show_session_tabs": 0,  # a tabbed stat menu's intro (stats_menu.nvgt)
+    "user_data_done": 0,  # a manage user data result, said in its dialog (menu.nvgt)
 }
 # Lines no single call shows, tried by the game only after every closer line: a statistic, "label, value".
 GENERAL_LINES = ["*, *"]
