@@ -466,13 +466,16 @@ shop_menu();
 return;
 }
 if (controls.action_triggered("info_health")) speak_health(); // H: your health
-if (controls.action_triggered("info_lives")) speak_lives(); // L: your lives
+if (controls.action_triggered("info_lives"))
+{
+if (mini_run) speak_mini_level(); // L: a mini run's level and obstacles instead, since it has only one life (minirun.nvgt)
+else speak_lives(); // L: your lives
+}
 if (controls.action_triggered("info_shield")) speak_shield_strength(); // key_config keeps a plain M quiet during Shift+M (buffer mute)
 if (controls.action_triggered("info_time")) speak_buffer(timed_run ? timed_status_line() : "You have been running for " + time_phrase(runtimer.elapsed) + ".", "status"); // a timed run's two clocks (timerun.nvgt)
 if (controls.action_triggered("info_heart")) speak_heart_rate(); // B: your heart rate (heartbeat.nvgt)
 if (controls.action_triggered("info_environment")) speak_buffer(current_env.replace("_", " ", true) + " environment.", "status"); // V: the environment you're in, as L says your lane
 if (controls.action_triggered("info_coins")) speak_coins(); // Y: your coins (goldpack.nvgt)
-if (controls.action_triggered("info_level")) speak_mini_level(); // Shift+L: a mini run's level, gold and obstacles (minirun.nvgt)
 weapon_input();
 inventory_input();
 lane_input();
