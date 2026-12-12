@@ -3,10 +3,16 @@ freerun.nvgt): the steps, survival and difficulty, the speed, spacing, environme
 heartbeat, the autopilot's mode and difficulty, your set health, lives and shield strength, each gun's reserve or
 unlimited rounds, and the belt (every batch at its full count, and the continuous rules). Written as you leave a free
 run for the game menu (play_game(), menu.nvgt), read as the next one's setup opens (choose_free_setup()); a value
-missing or out of range keeps the free run's default. The inventory, gold and player stats aren't kept, as a replay
-doesn't keep them. */
+missing or out of range keeps the free run's default.
+Beyond what a replay keeps, and only for the first run after the setup opens, never a replay or restart: the speed you
+were at, for normal and rising (free_saved_reached), and the player data as you left them, put back after reset_run()
+(free_memory_restore(), from start_run()): the inventory with each helper on or off and a small paper's code, gold, the
+player stats, each gun's rounds in reserve, and a shield in use, worn or not, at its strength left. Health and lives
+stay at the set amounts; running powerups and a slide aren't kept. */
 savedata free_saved(APPDATA_DIR + "saves/freerun.srf", "AVH2kTkTjHhzGyAK3lE8LyzSYpRhucuo4dYOupm6zPlLVxXapgG7UxIzsE3hp8iVegNceuiNMr8pSY8jSy7T314S72rHUCRSFkQWVEvdn2PKX9lbQKx2kWDFMep1Rdgr1jwm0C7kLRKng1zNoM95rhRDgYwEvwGv");
 bool free_footsteps_saved = true; // the remembered footsteps, for play_game() to start the run with (footsteps_on)
+int free_saved_reached = 0; // the step time you were at on normal or rising, for play_game()'s first run, or 0
+bool free_restore_pending = false; // the player data wait for the first run after the setup opens
 
 // A belt entry as one line: type, group, count (a batch's full count, a rule's share), health, lane and pair.
 string free_entry_text(free_entry@ e, int count)
@@ -99,6 +105,22 @@ free_saved.add("batches", int(free_batches.length()));
 for (uint i = 0; i < free_batches.length(); i++) free_saved.add("batch_" + i, free_entry_text(free_batches[i], free_batches[i].full));
 free_saved.add("rules", int(free_rules.length()));
 for (uint i = 0; i < free_rules.length(); i++) free_saved.add("rule_" + i, free_entry_text(free_rules[i], free_rules[i].count));
+free_saved.add("reached", belt_step_time()); // the speed you were at, a bonus round's own aside (bonus.nvgt)
+// The player data, as you left them.
+string[] items = inventory_keys();
+free_saved.add("items", int(items.length()));
+for (uint i = 0; i < items.length(); i++) free_saved.add("item_" + i, items[i] + "|" + item_count(items[i]));
+for (uint i = 0; i < helper_items.length(); i++) free_saved.add("helper_" + helper_items[i], helpers_on[i]);
+free_saved.add("code", carried_code);
+free_saved.add("gold", run_coins);
+for (uint i = 0; i < shop_character_ids.length(); i++) free_saved.add("stat_" + shop_character_ids[i], player_stat(shop_character_ids[i]));
+for (uint i = 0; i < weapon_names.length() and i < weapon_reserve.length(); i++)
+{
+if (is_gun(int(i))) free_saved.add("rounds_" + weapon_names[i], weapon_reserve[i]);
+}
+free_saved.add("shield_in_use", shield_in_use);
+free_saved.add("shield_worn", shield_worn);
+free_saved.add("shield_left", shield_hp_left);
 if (!directory_exists(APPDATA_DIR + "saves")) directory_create(APPDATA_DIR + "saves");
 free_saved.save();
 }
@@ -107,6 +129,8 @@ belt comes back as a replay brings it, every batch at its full count, standing s
 void free_memory_load()
 {
 free_footsteps_saved = true;
+free_saved_reached = 0;
+free_restore_pending = false;
 free_saved.load();
 if (free_saved.d.get_keys().length() == 0) return; // no setup kept: the defaults
 if (free_saved.d.exists("steps")) rhythmic_steps = free_saved.read_string("steps") == "rhythmic";
@@ -151,4 +175,57 @@ free_entry@ e = free_entry_from(free_saved.read_string("rule_" + i), true);
 if (@e != null) free_rules.insert_last(e);
 }
 free_refill_queue(); // the batches onto the queue at their full counts, as a replay does (freebelt.nvgt)
+if (free_speed_mode != "fixed") free_saved_reached = free_saved_int("reached", 0, min_step_time, max_step_time);
+free_restore_pending = free_saved.d.exists("items"); // a setup saved with its player data
+}
+/* From start_run(), right after reset_run(): on the first run after the setup opens, the player data put back as you
+left them, in place of what a run starts with. Read from free_saved, still holding what free_memory_load() read. */
+void free_memory_restore()
+{
+if (!free_run or !free_restore_pending) return;
+free_restore_pending = false; // a replay or restart starts fresh, as it always has
+clear_inventory(); // the start items, helpers and shield make way for yours
+int items = free_saved_int("items", 0, 0, 100000);
+for (int i = 0; i < items; i++)
+{
+if (!free_saved.d.exists("item_" + i)) continue;
+string[]@ part = free_saved.read_string("item_" + i).split("|");
+if (part.length() != 2 or part[0] == "") continue;
+int count = int(parse_int(part[1]));
+if (count >= 1 and count <= free_max_amount) give_item(part[0], count);
+}
+for (uint i = 0; i < helper_items.length(); i++)
+{
+if (item_count(helper_items[i]) > 0) set_helper(helper_items[i], free_saved_bool("helper_" + helper_items[i], false));
+}
+if (item_count("small_paper") > 0 and free_saved.d.exists("code")) carried_code = free_saved.read_string("code");
+if (free_saved.d.exists("gold"))
+{
+int64 gold = free_saved.read_int64("gold");
+if (gold >= 0) run_coins = gold;
+}
+for (uint i = 0; i < shop_character_ids.length(); i++)
+{
+string stat_id = shop_character_ids[i];
+int now = player_stat(stat_id);
+int saved = free_saved_int("stat_" + stat_id, now, 0, free_max_amount);
+if (stat_id == "attack") player_attack = saved;
+else if (stat_id == "defence") player_defence = saved;
+else if (stat_id == "shield_defence") player_shield_defence = saved;
+else if (stat_id == "max_health") player_max_health = saved;
+else if (stat_id == "max_shield_strength") player_max_shield = saved;
+}
+player_health = max_health(); // full, with the max health points you had
+for (uint i = 0; i < weapon_names.length() and i < weapon_reserve.length(); i++)
+{
+if (is_gun(int(i)) and !free_reserve_unlimited[i]) weapon_reserve[i] = free_saved_int("rounds_" + weapon_names[i], weapon_reserve[i], 0, free_max_amount);
+}
+free_shield_full = free_saved_int("shield", free_shield_full, 1, free_max_hp); // again, since a start shield put on resets it (toggle_shield(), shield.nvgt)
+if (item_count("steel_shield") > 0 and free_saved_bool("shield_in_use", false))
+{
+shield_in_use = true;
+shield_worn = free_saved_bool("shield_worn", false);
+shield_hp_left = free_saved_int("shield_left", shield_full(), 1, shield_full()); // never past its full strength
+}
+invpos = 0;
 }

@@ -58,6 +58,7 @@ run_start_step_time = starting_step_time; // for the debug speed keys' reset
 pick_start_env(); // after practice_run and the difficulty are set, and before anything spawns or plays (environments.nvgt)
 lives_can_end = can_run_out;
 reset_run(starting_step_time, starting_life_count);
+free_memory_restore(); // a remembered free run's player data, on its first run only (freememory.nvgt)
 reset_timed(); // a timed run's clocks, once runtimer has restarted (timerun.nvgt)
 start_run_stats(); // an endless run starts a fresh session (stats.nvgt)
 start_rhythm_records(); // a rhythmic run's own counts (steprecords.nvgt)

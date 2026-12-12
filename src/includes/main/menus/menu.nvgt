@@ -545,7 +545,7 @@ else if (mode == "free")
 if (!choose_free_setup()) continue;
 free_run = true;
 practice_choice = ""; // so no practice choice's closing line runs in it (practice_hints.nvgt)
-speed = free_start_step_time();
+speed = free_saved_reached > 0 ? free_saved_reached : free_start_step_time(); // the speed you'd reached on normal or rising, first run only (freememory.nvgt)
 only_type = "free"; // only what you add from the console (freebelt.nvgt)
 can_run_out = 1;
 steps = free_footsteps_saved ? 1 : 0; // your last free run's footsteps, heard to start (freememory.nvgt)
