@@ -6,7 +6,7 @@ open something of their own (reset, the sound device, the voice, the key screens
 rebuilds the window afterwards, so the unsaved ticks are carried in locals across the rebuild. */
 void settingsmenu(bool ingame = false)
 {
-bool new_ask = ask_quit_on_escape, new_wrap = menuwrap, new_letter = first_letter, new_home_end = home_and_end, new_position = speak_menu_position, new_scroll = side_scrolling, new_fade = fademode == 1, new_behind = behind_pitch, new_hrtf = hrtf, new_loop = loop_previews, new_variants = variant_descriptions, new_clear = show_clear_options, new_copy = show_copy_options, new_export = show_export_options, new_locked = show_locked_items, new_learn = show_learn_sounds, new_data = show_data_menu, new_docs = show_docs_menu, new_restart = show_restart, new_speakers = show_test_speakers, new_updates = auto_check_updates, new_death_results = show_death_results, new_practice_retry = show_practice_retry, new_vibration = joystick_vibration, new_mute_audio = mute_audio_unfocused, new_mute_speech = mute_speech_unfocused, new_gives = item_give_sounds, new_pass_sounds = obstacle_pass_sounds, new_collect = item_collect_speech, new_pause_unfocused = pause_unfocused, new_demo_options = show_demo_options, new_demo_question = ask_demo_question;
+bool new_ask = ask_quit_on_escape, new_wrap = menuwrap, new_letter = first_letter, new_home_end = home_and_end, new_position = speak_menu_position, new_scroll = side_scrolling, new_fade = fademode == 1, new_behind = behind_pitch, new_hrtf = hrtf, new_loop = loop_previews, new_variants = variant_descriptions, new_clear = show_clear_options, new_copy = show_copy_options, new_export = show_export_options, new_locked = show_locked_items, new_learn = show_learn_sounds, new_data = show_data_menu, new_docs = show_docs_menu, new_restart = show_restart, new_speakers = show_test_speakers, new_updates = auto_check_updates, new_death_results = show_death_results, new_practice_retry = show_practice_retry, new_vibration = joystick_vibration, new_mute_audio = mute_audio_unfocused, new_mute_speech = mute_speech_unfocused, new_gives = item_give_sounds, new_pass_sounds = obstacle_pass_sounds, new_collect = item_collect_speech, new_pause_unfocused = pause_unfocused, new_demo_options = show_demo_options, new_demo_question = ask_demo_question, new_inv_scroll = inventory_side_scrolling;
 // The volume sliders, in dB from min_volume to 0, shown as 0 to 100 percent.
 int new_amb_vol = ambience_volume, new_char_vol = character_volume, new_step_vol = footstep_volume, new_mus_vol = music_volume, new_heart_vol = heartbeat_volume, new_menu_vol = menumusvolume, new_master_vol = master_volume;
 int new_nav_keys = menu_nav_keys_position(), new_gender = character_gender, new_code_fmt = code_format, new_health_fmt = health_format, new_shield_fmt = shield_format; // the door code format (paper.nvgt), then the readout formats (lives.nvgt's format_readout())
@@ -43,6 +43,8 @@ int tab_buffer = -1;
 if (!ingame) { setform.add_list_item(tabs, "Buffer"); tab_buffer = tab_count++; } // after General, from the main menu only: in a run, the buffer keys mute a buffer
 setform.add_list_item(tabs, "Game");
 int tab_game = tab_count++;
+setform.add_list_item(tabs, "Inventory"); // from F2 too
+int tab_inventory = tab_count++;
 if (!ingame and file_exists(joystick_ini_path)) { setform.add_list_item(tabs, "Joystick"); tab_joystick = tab_count++; }
 if (!ingame and file_exists(keyboard_ini_path)) { setform.add_list_item(tabs, "Keyboard"); tab_keyboard = tab_count++; }
 setform.add_list_item(tabs, "Menu");
@@ -114,11 +116,14 @@ setform.add_list_item(shield_fmt_list, "Percentage. Example, 80 percent.");
 setform.add_list_item(shield_fmt_list, "Percentage and amount. Example, 80 percent, 320 of 400 endurance.");
 setform.set_list_position(shield_fmt_list, format_list_swap(new_shield_fmt));
 setform.assign_to_tab(shield_fmt_list, tabs, tab_game);
-// After the lists: the "Enable" checkboxes first (item giving announcements and sounds), then the Escape question.
+// The Inventory tab: item giving announcements and sounds, then side scrolling.
 int collect_box = setform.create_checkbox("Enable item giving announcements", new_collect);
-setform.assign_to_tab(collect_box, tabs, tab_game);
+setform.assign_to_tab(collect_box, tabs, tab_inventory);
 int gives_box = setform.create_checkbox("Enable item giving sounds", new_gives);
-setform.assign_to_tab(gives_box, tabs, tab_game);
+setform.assign_to_tab(gives_box, tabs, tab_inventory);
+int inv_scroll_box = setform.create_checkbox("Enable side scrolling in the inventory", new_inv_scroll);
+setform.assign_to_tab(inv_scroll_box, tabs, tab_inventory);
+// After the lists, the Game tab's "Enable" checkbox, then the Escape question.
 int pass_sounds_box = setform.create_checkbox("Enable obstacle passing sounds", new_pass_sounds);
 setform.assign_to_tab(pass_sounds_box, tabs, tab_game);
 int ask_box = setform.create_checkbox("Ask to quit the run when pressing escape", new_ask);
@@ -310,6 +315,7 @@ if (mute_speech_box != -1) new_mute_speech = setform.is_checked(mute_speech_box)
 if (behind_box != -1) new_behind = setform.is_checked(behind_box);
 new_collect = setform.is_checked(collect_box);
 new_gives = setform.is_checked(gives_box);
+new_inv_scroll = setform.is_checked(inv_scroll_box);
 new_pass_sounds = setform.is_checked(pass_sounds_box);
 if (hrtf_box != -1) new_hrtf = setform.is_checked(hrtf_box);
 if (loop_box != -1) new_loop = setform.is_checked(loop_box);
@@ -422,6 +428,7 @@ behind_pitch = new_behind;
 apply_behind_pitch();
 item_collect_speech = new_collect;
 item_give_sounds = new_gives;
+inventory_side_scrolling = new_inv_scroll;
 obstacle_pass_sounds = new_pass_sounds;
 hrtf = new_hrtf;
 sound_global_hrtf = hrtf; // at once, playing sounds included (the engine checks it every audio buffer), from F2 too
