@@ -5,7 +5,7 @@ metadata:
   type: project
 ---
 
-Status: SETTLED (2026-12-11), 5 sections (the last docks only, as revised below), waiting for the dev to commit it. Nothing built yet.
+Status: BUILDING (2026-12-11). The plan was committed (55f8795). Section 1 built: mini_gold_total (saved, added in mini_pay() and the win payout, cleared with the records), mini_total_played(), mini_total_wins(hardcore_only), mini_games_won(hardcore_only), mini_highest_level(), mini_total_lines(in_copy) with copy wording (minigames played, minigames won in all, minigames won in hardcore, different minigames won, gold coins earned in minigames, highest minigame level reached), added before the minigame records in lifetime_stat_lines(). Both tests PASSED (2026-12-11: the six totals in the copy; the gold total and games played growing after a game). Next: Section 2.
 
 The dev, 2026-12-11: "I want to do both of the todo entries, but as one plan with sections." The todo items, from Claude's 5.0 suggestions 1 and 5 ([[project_suggestions]]):
 - "Add achievements for the minigames, for each game on its own and for how you do across all of them, with some kept hidden until you earn them."

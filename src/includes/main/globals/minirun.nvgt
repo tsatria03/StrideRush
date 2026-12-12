@@ -255,6 +255,7 @@ amount = int64(amount * survival_multiplier(gold_multipliers));
 if (amount <= 0) return 0;
 player_coins += amount;
 mini_earned += amount;
+mini_gold_total += amount;
 writegame();
 return amount;
 }
@@ -324,6 +325,7 @@ if (extra > 0)
 {
 player_coins += extra;
 mini_earned += extra;
+mini_gold_total += extra;
 writegame();
 }
 silence_run();
@@ -352,6 +354,8 @@ const string[] mini_way_names = {"classic standard", "classic hardcore", "rhythm
 int[] mini_played(4), mini_wins(4), mini_best_level(4), mini_best_cleared(4);
 int64[] mini_best_gold(4);
 bool mini_new_best_level = false, mini_new_best_gold = false; // the last game's, for its results
+// Every gold coin minigames have paid, wins included, kept from the version that added it (saves/game.srf as mini_gold_total).
+int64 mini_gold_total = 0;
 // The way being played, 0 to 3, as mini_way_names lists them.
 int mini_way()
 {
@@ -381,6 +385,7 @@ return "mini_" + record + "_" + mini_game_ids[slot / 4] + "_" + mini_way_names[s
 }
 void clear_mini_records()
 {
+mini_gold_total = 0;
 for (uint i = 0; i < mini_played.length(); i++)
 {
 mini_played[i] = 0;
@@ -407,6 +412,67 @@ mini_new_best_gold = mini_earned > mini_best_gold[s];
 if (mini_new_best_gold) mini_best_gold[s] = mini_earned;
 check_mini_unlocks(); // a level 5 here may open the next game
 writegame();
+}
+/* The totals across every minigame and way of playing, read from the records (the minigame statistics' general tab,
+the copy and export, and the minigame achievements). hardcore_only: the two hardcore ways alone. */
+int mini_total_played()
+{
+int total = 0;
+for (uint s = 0; s < mini_played.length(); s++) total += mini_played[s];
+return total;
+}
+int mini_total_wins(bool hardcore_only = false)
+{
+int total = 0;
+for (uint s = 0; s < mini_wins.length(); s++) if (!hardcore_only or s % 2 == 1) total += mini_wins[s]; // ways 1 and 3 are hardcore (mini_way())
+return total;
+}
+// How many different minigames you've won, each counted once however often and whichever way.
+int mini_games_won(bool hardcore_only = false)
+{
+int count = 0;
+for (uint g = 0; g < mini_game_ids.length(); g++)
+{
+for (uint w = 0; w < 4; w++)
+{
+uint s = g * 4 + w;
+if (s >= mini_wins.length() or (hardcore_only and w % 2 == 0)) continue;
+if (mini_wins[s] > 0)
+{
+count += 1;
+break;
+}
+}
+}
+return count;
+}
+// The best level reached in any minigame, and which (-1 before any game).
+int mini_highest_level(int &out game)
+{
+int best = 0;
+game = -1;
+for (uint s = 0; s < mini_best_level.length(); s++)
+{
+if (mini_best_level[s] <= best) continue;
+best = mini_best_level[s];
+game = s / 4;
+}
+return best;
+}
+/* The six totals, as "label, value" lines. in_copy: the lifetime copy and export's wording, which needs to say they're
+the minigames', where the minigame statistics' general tab already does. */
+string[] mini_total_lines(bool in_copy = false)
+{
+string[] lines;
+lines.insert_last(stat_line(in_copy ? "minigames played" : "games played", thousands_text(mini_total_played())));
+lines.insert_last(stat_line(in_copy ? "minigames won in all" : "games won", thousands_text(mini_total_wins())));
+lines.insert_last(stat_line(in_copy ? "minigames won in hardcore" : "games won in hardcore", thousands_text(mini_total_wins(true))));
+lines.insert_last(stat_line(in_copy ? "different minigames won" : "minigames won", mini_games_won() + " of " + mini_game_ids.length()));
+lines.insert_last(stat_line("gold coins earned in minigames", thousands_text(mini_gold_total)));
+int game;
+int level = mini_highest_level(game);
+lines.insert_last(stat_line(in_copy ? "highest minigame level reached" : "highest level reached", game < 0 ? "none yet" : "level " + level + ", in " + mini_game_names[game].lower()));
+return lines;
 }
 // The statistics menu's mini run records: each game's four ways in turn, five lines each.
 string[] mini_record_lines()

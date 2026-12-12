@@ -175,6 +175,7 @@ if (gs.d.exists(mini_record_key("best_level", s))) mini_best_level[s] = gs.read_
 if (gs.d.exists(mini_record_key("best_cleared", s))) mini_best_cleared[s] = gs.read_int(mini_record_key("best_cleared", s));
 if (gs.d.exists(mini_record_key("best_gold", s))) mini_best_gold[s] = gs.read_int64(mini_record_key("best_gold", s));
 }
+if (gs.d.exists("mini_gold_total")) mini_gold_total = gs.read_int64("mini_gold_total"); // minirun.nvgt
 for (uint i = 0; i < mini_kept_open.length(); i++) if (gs.d.exists("mini_open_" + mini_game_ids[i])) mini_kept_open[i] = gs.read_bool("mini_open_" + mini_game_ids[i]);
 for (uint i = 0; i < difficulty_names.length(); i++)
 {
@@ -303,6 +304,7 @@ gs.add(mini_record_key("best_level", s), mini_best_level[s]);
 gs.add(mini_record_key("best_cleared", s), mini_best_cleared[s]);
 gs.add(mini_record_key("best_gold", s), mini_best_gold[s]);
 }
+gs.add("mini_gold_total", mini_gold_total); // every gold coin minigames have paid (minirun.nvgt)
 for (uint i = 0; i < mini_kept_open.length(); i++) gs.add("mini_open_" + mini_game_ids[i], mini_kept_open[i]); // the games opened for good (minirun.nvgt)
 for (uint i = 0; i < difficulty_names.length(); i++)
 {

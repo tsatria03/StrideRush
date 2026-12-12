@@ -254,7 +254,9 @@ for (uint i = 0; i < rhythm.length(); i++) lines.insert_last(rhythm[i]);
 // Then the hardcore records (hardcore.nvgt).
 string[] hardcore = hardcore_record_lines();
 for (uint i = 0; i < hardcore.length(); i++) lines.insert_last(hardcore[i]);
-// Then the mini run records (minirun.nvgt).
+// Then the mini run totals and records (minirun.nvgt).
+string[] totals = mini_total_lines(true);
+for (uint i = 0; i < totals.length(); i++) lines.insert_last(totals[i]);
 string[] mini = mini_record_lines();
 for (uint i = 0; i < mini.length(); i++) lines.insert_last(mini[i]);
 return lines;
