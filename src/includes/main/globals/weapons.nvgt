@@ -34,11 +34,11 @@ bool is_gun(int w)
 if (w < 0) return false; // no weapon drawn, in a practice run without weapons (practice_weapons_off())
 return weapon_names[w] == "machine_gun" or weapon_names[w] == "pistol";
 }
-// A gun's loaded size: what a run starts it with and what a reload fills it to (modes.ini's machine_gun_loaded and pistol_loaded).
+// A gun's loaded size: what a run starts it with and what a reload fills it to (modes.ini's machine_gun_loaded and pistol_loaded), plus a minigame's growth by level (mini_gun_growth(), minirun.nvgt).
 int gun_loaded_size(int w)
 {
 if (!is_gun(w)) return 0;
-return weapon_names[w] == "pistol" ? pistol_loaded : machine_gun_loaded;
+return (weapon_names[w] == "pistol" ? pistol_loaded : machine_gun_loaded) + mini_gun_growth(w);
 }
 string weapon_folder(int w)
 {

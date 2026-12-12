@@ -674,6 +674,13 @@ int[] mini_speedup_periods = {10000, 5000};
 // How much quicker your swings and gunshots get each level past the first, in percent, compounding: standard, then hardcore.
 int[] mini_swing_speedup_percents = {5, 7};
 int[] mini_fire_speedup_percents = {5, 7};
+/* What each level past the first adds, flat, standard then hardcore, 0 for none (mini_level_gains(), minirun.nvgt): your full
+health and what you have, attack and defence points, and the machine gun's and pistol's loaded size and loaded rounds. */
+int[] mini_hp_per_level = {100, 200};
+int[] mini_attack_per_level = {2, 4};
+int[] mini_defence_per_level = {1, 2};
+int[] mini_machine_gun_per_level = {10, 20};
+int[] mini_pistol_per_level = {5, 10};
 // Every game's doubling: from double_level, double_percent of obstacles come twice, double_step more each level, up to double_max.
 int mini_double_level = 4;
 int mini_double_percent = 10;

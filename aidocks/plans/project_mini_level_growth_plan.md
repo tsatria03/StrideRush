@@ -27,7 +27,15 @@ Q5 (the hardcore numbers): double the standard ones, matching hardcore's doubled
 
 The other stats, checked when the dev asked: max shield strength and shield defence do nothing in a mini run, which never has a shield (give_debug_shield() and the spawner leave them out); lives stay at 1; the guns' reserve is already unlimited; swings and gunfire already quicken each level ([[project_mini_weapon_speed_plan]]). So the five are all. Building note: the health gain can go through player_max_health (add_player_stat("max_health", n) already adds to both your full health and what you have), and attack and defence through player_attack and player_defence, all reset by reset_player_stats() each run.
 
-Status: SETTLED (2026-12-12), 2 sections (the last docks only), for 5.1's 5th entry, waiting for the dev to commit it.
+Status: SETTLED (2026-12-12), 2 sections (the last docks only), for 5.1's 5th entry, committed by the dev (888d608).
+
+Section 1 built (2026-12-12): tuning.nvgt's five int pairs (mini_hp_per_level, mini_attack_per_level, mini_defence_per_level, mini_machine_gun_per_level, mini_pistol_per_level); modes.nvgt reading them with mode_ints in [mini_runs]'s alphabetical order, and modes.ini's five lines; minirun.nvgt's mini_level_gains(), called in mini_pass() after mini_apply_spacing() on a level that doesn't win (add_player_stat("max_health"), player_attack, player_defence, and each gun's rounds added up to its grown size, int(min()) since min() is the game's own in doubles), and mini_gun_growth(w), (mini_level - 1) times the gun's gain in a mini run, 0 at level 1 and in a demo's level 0; weapons.nvgt's gun_loaded_size() adding mini_gun_growth(), so reloads fill to it. mini_start() sets level 1 before reset_run(), so a run and a replay start with the base size.
+
+Claude's own finding, asked with a recommendation: nothing let you hear attack or defence in a minigame, since session_status_lines() (stats_menu.nvgt) lists the stats only where shop_available(). Recommended listing them in a minigame. Dev: "yes." Done: an else if (mini_run) branch adds attack and defence after the shield line.
+
+Section 1 tested (2026-12-12), 4 of 4 passed, by the dev ("I tested these individually. passed"): the start at 1,000 with no attack or defence; level 2 on standard adding 100 health with no refill, 2 attack and 1 defence; the guns' loaded rounds and reload size; hardcore's doubled gains.
+
+Status: Section 1 built and passed; Section 2 (docks) next.
 
 ## The plan (Claude's names, asked)
 

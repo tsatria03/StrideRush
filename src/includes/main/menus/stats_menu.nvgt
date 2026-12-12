@@ -48,6 +48,12 @@ lines.insert_last(stat_line("max health", points_text(player_max_health)));
 lines.insert_last(stat_line("max shield strength", points_text(player_max_shield)));
 lines.insert_last(stat_line("shield defence", points_text(player_shield_defence)));
 }
+// A minigame has no shop, but its levels add attack and defence (mini_level_gains(), minirun.nvgt), so they're listed there too.
+else if (mini_run)
+{
+lines.insert_last(stat_line("attack", points_text(player_attack)));
+lines.insert_last(stat_line("defence", points_text(player_defence)));
+}
 lines.insert_last(stat_line("lane", lane_names[current_lane].lower()));
 lines.insert_last(stat_line("environment", current_env.replace("_", " ", true)));
 if ((run_difficulty >= 0 and !timed_run) or free_run) lines.insert_last(stat_line("survival", survival_name())); // an endless or free run's, standard or hardcore (hardcore.nvgt)
