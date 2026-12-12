@@ -174,7 +174,7 @@ invpos += dir;
 if (invpos >= int(keys.length())) invpos = 0;
 else if (invpos < 0) invpos = int(keys.length()) - 1;
 double pan = keys.length() > 1 ? convert_to_pan(keys.length(), invpos, -inventory_pan_width, inventory_pan_width) : 0;
-p.play_stationary_extended(get_pack_sound("main/misc/player/global/*inv*"), false, 0, pan, 0, 100, false);
+p.play_stationary_extended(get_pack_sound("main/misc/player/global/*inv*"), false, 0, width_pan(width_inventory, pan), 0, 100, false); // Character inventory's width (width.nvgt)
 string item = keys[invpos];
 int count = item_count(item);
 string name = item_display_name(item);

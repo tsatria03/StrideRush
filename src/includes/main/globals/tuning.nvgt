@@ -727,7 +727,7 @@ down to leave_fade_volume_min), and a looping countdown's pause in learn sounds.
 const float pool_volume_step = 2.5;
 const int behind_pitch_drop = 5;
 const double belt_fade_share = 0.8;
-const int inventory_pan_width = 25;
+const int inventory_pan_width = 100; // the full width; Character inventory's sliders narrow it (width.nvgt)
 const int death_voice_fade = 30;
 const double leave_fade_pitch_time = 20;
 const double leave_fade_pitch_min = 20;

@@ -452,8 +452,8 @@ wait (delay);
 		int count = form.get_list_count(control);
 		int pos = form.get_list_position(control);
 		if (count <= 1) return play(soundpath);
-		double pan = convert_to_pan(double(count), double(pos), -25, 25);
-		menupool.play_stationary_extended(soundpath, false, 0, float(pan), 0, 100, false);
+		double pan = convert_to_pan(double(count), double(pos), -100, 100); // the full width; Menu scrolling's sliders narrow it (width.nvgt)
+		menupool.play_stationary_extended(soundpath, false, 0, width_pan(width_menus, pan), 0, 100, false); // Menu scrolling's width (width.nvgt)
 		return true;
 	}
 

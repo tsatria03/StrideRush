@@ -2,21 +2,25 @@
 for players who hear one side less well. Each kind has a minimum (the left end) and a maximum (the right end), 0 to 100
 percent of the full pan, 50 by default, halfway to each side; a sound is scaled into that field rather than cut off, so the centre never moves
 and the sides keep their order. Saved in preffs/settings.srf as width_min_<id> and width_max_<id>. */
-const int width_give = 0; // the give sound as an item goes into your inventory
-const int width_lanes = 1; // turn and bump as you change lanes
-const int width_wooshes = 2; // an empty hand's woosh
-const int width_doors = 3; // a door's open, deny and jam
-const int width_floors = 4; // a floor breaker's opening and every piece laid
-const int width_ladders = 5; // a ladder's grab and every rung climbed
-const int width_wrenches = 6; // a pipe wrench's grab
-const int width_switches = 7; // a force field switch's press
-const int width_helper = 8; // the master helper deluxe's pickups from other lanes
-const int width_pickups = 9; // an item's pickup from your own lane
-const int width_items = 10; // items waiting in another lane, such as ammo packs and potions
-const int width_obstacles = 11; // obstacles in another lane
-const string[] width_ids = {"give", "lanes", "wooshes", "doors", "floors", "ladders", "wrenches", "switches", "helper", "pickups", "items", "obstacles"}; // the Positioning list's order
-int[] width_min_percents = {50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50};
-int[] width_max_percents = {50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50};
+const int width_buffer_messages = 0; // a speech buffer's choose sound as you move through its messages, by their place
+const int width_buffer_switches = 1; // a speech buffer's switch sound as you move between buffers, by its place
+const int width_menus = 2; // menu sounds by the item's place, with the Menu tab's scroll sideways on
+const int width_give = 3; // the give sound as an item goes into your inventory
+const int width_inventory = 4; // your inventory's sound as you move through it, by the item's place
+const int width_lanes = 5; // turn and bump as you change lanes
+const int width_wooshes = 6; // an empty hand's woosh
+const int width_doors = 7; // a door's open, deny and jam
+const int width_floors = 8; // a floor breaker's opening and every piece laid
+const int width_ladders = 9; // a ladder's grab and every rung climbed
+const int width_wrenches = 10; // a pipe wrench's grab
+const int width_switches = 11; // a force field switch's press
+const int width_helper = 12; // the master helper deluxe's pickups from other lanes
+const int width_pickups = 13; // an item's pickup from your own lane
+const int width_items = 14; // items waiting in another lane, such as ammo packs and potions
+const int width_obstacles = 15; // obstacles in another lane
+const string[] width_ids = {"buffer_messages", "buffer_switches", "menus", "give", "inventory", "lanes", "wooshes", "doors", "floors", "ladders", "wrenches", "switches", "helper", "pickups", "items", "obstacles"}; // the Positioning list's order
+int[] width_min_percents = {50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50};
+int[] width_max_percents = {50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50};
 // How much of a side's full width a kind keeps: its minimum's share on the left (side below 0), its maximum's on the right.
 float width_factor(int kind, double side)
 {

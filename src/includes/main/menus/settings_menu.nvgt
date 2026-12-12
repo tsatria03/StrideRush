@@ -264,7 +264,11 @@ setform.assign_to_tab(master_vol_slider, tabs, tab_volumes);
 }
 // The Positioning tab: the kind of sound, then its two widths.
 int width_list = setform.create_list("Sound type");
+setform.add_list_item(width_list, "Buffer messages");
+setform.add_list_item(width_list, "Buffer switches");
+setform.add_list_item(width_list, "Menu scrolling");
 setform.add_list_item(width_list, "Character give");
+setform.add_list_item(width_list, "Character inventory");
 setform.add_list_item(width_list, "Character lanes");
 setform.add_list_item(width_list, "Character wooshes");
 setform.add_list_item(width_list, "Door interactions");
