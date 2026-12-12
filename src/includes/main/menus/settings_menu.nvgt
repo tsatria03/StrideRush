@@ -65,7 +65,7 @@ int mute_audio_box = -1, vibration_box = -1, joy_rebind_btn = -1, joy_view_btn =
 if (!ingame)
 {
 /* The General tab: the language first (fallback, then every language found), then the startup update check and
-joystick vibration; checkboxes always come before buttons in a tab. Every setting back to its default is the data menu's delete settings (menu.nvgt). */
+joystick vibration; checkboxes always come before buttons in a tab. Every setting back to its default is the data menu's delete game settings (menu.nvgt). */
 string[] found_languages = language_names();
 for (uint i = 0; i < found_languages.length(); i++) language_choices.insert_last(found_languages[i]);
 language_list = setform.create_list("Language");

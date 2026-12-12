@@ -5,7 +5,7 @@ metadata:
   type: project
 ---
 
-Status: SETTLED (2026-12-11), 5 sections (1, 1b, 2, 3, 4, the last docks only), committed by the dev in 8e79715. Sections 1, 1b and 2 built and passed; Section 3 (user data) next.
+Status: SETTLED (2026-12-11), 5 sections (1, 1b, 2, 3, 4, the last docks only), committed by the dev in 8e79715. Sections 1, 1b, 2 and 3 built and passed; Section 4 (docks) next.
 
 From Claude's 5.0 game suggestions ([[project_suggestions]], 4): named free run setups were put on the maybe list ("managing several free run srf files is going to make this a bit complex"); the simpler shape was taken up. The dev: "I was hoping it would be simpler, like freerun.srf. Do you think that could be possible to do? in the saves folder." Claude: one encrypted saves/freerun.srf holding a single setup (the console's settings, what's queued on the belt, what you carry), saved automatically on leaving a free run, restored at the next, like debug.srf for the debug setup, with a reset setup item in the console back to the defaults. The dev: "Yes. I'd turn this into an actual thing we could do. Add it to my todo list, and then we can plan it. I have some questions of my own."
 Todo line: "Make free runs remember your last setup, so the next free run starts with the same console settings, belt and items, with a way to reset it back to the defaults."
@@ -68,4 +68,8 @@ Section 2 built (2026-12-11, after the dev's a3a5dda): choose_free_setup() (free
 
 Section 2 tested (2026-12-11), 4 of 4 passed, by the dev from the previews ("I tested the previews myself, and each one passed."): the music fades and the window opens on the last choices; changed choices used, the rest kept; the next setup opens on them; Escape and Cancel step back silently with the music back.
 
-Status: SETTLED again (2026-12-11), 5 sections (1, 1b, 2, 3, 4), committed by the dev in 8e79715; Sections 1, 1b and 2 built and passed, Section 3 next.
+Section 3 built (2026-12-11, after the dev's 601ac59): datafuncts.nvgt's user_data_files() takes a kind (user_kind_free saves/freerun.srf, user_kind_save saves/game.srf, user_kind_settings preffs/settings.srf plus debug.srf on source); menu.nvgt's user_data_menu() lists delete, export and import free run setup, game save and game settings in that order, then open user data folder and back, the intro naming all three; export_user_data(), import_user_data() and delete_user_data() take the kind, every line a whole sentence per kind in nested ternaries so lang_template.py's variants() finds each; the save's and settings' messages renamed game save and game settings; settings_menu.nvgt's comment too. Claude's own choices, asked with recommendations: importing or deleting the free run setup doesn't restart the game (it's read each time the setup opens; the game save and settings still restart); the menu intro now names all three kinds. Dev: "both are good." Settled.
+
+Section 3 tested (2026-12-11), 4 of 4 passed, by the dev from the previews ("I tested all the abuv. passed."): the new intro and 11 items in order; export then import of the free run setup, no restart; delete free run setup to the defaults, no restart, the game save untouched; export and import of game settings with the new names and the restart.
+
+Status: SETTLED again (2026-12-11), 5 sections (1, 1b, 2, 3, 4), committed by the dev in 8e79715; Sections 1, 1b, 2 and 3 built and passed, Section 4 (docks) next.

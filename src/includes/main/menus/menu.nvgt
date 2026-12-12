@@ -40,35 +40,41 @@ if (m.selected_item_id == "compile") compile_data_config();
 else decompile_data_config();
 }
 }
-/* Manage user data: delete, export and import the save and the settings, each on its own, then open the user data folder
-(datafuncts.nvgt's user data files). An export stays here; an import or a delete restarts the game, so it starts from the
-new files as a launch does. */
+/* Manage user data: delete, export and import, each for the free run setup, the game save and the game settings on their
+own (datafuncts.nvgt's user data kinds), the free run setup first in each group, then open the user data folder. An
+export stays here; an import or a delete of the game save or settings restarts the game, so it starts from the new
+files as a launch does, while the free run setup's don't need to, since it's read each time a free run's setup opens. */
 void user_data_menu()
 {
 int focus = -1;
 while (true)
 {
 setupmenu();
-m.intro_text = "Manage user data. Your save, kept apart from the game so updates never touch it, which you can export, import or delete.";
-m.add_item("delete save", "delete_save");
-m.add_item("delete settings", "delete_settings");
-m.add_item("export save", "export_save");
-m.add_item("export settings", "export_settings");
-m.add_item("import save", "import_save");
-m.add_item("import settings", "import_settings");
+m.intro_text = "Manage user data. Your free run setup, game save and game settings, kept apart from the game so updates never touch them, which you can export, import or delete.";
+m.add_item("delete free run setup", "delete_free");
+m.add_item("delete game save", "delete_save");
+m.add_item("delete game settings", "delete_settings");
+m.add_item("export free run setup", "export_free");
+m.add_item("export game save", "export_save");
+m.add_item("export game settings", "export_settings");
+m.add_item("import free run setup", "import_free");
+m.add_item("import game save", "import_save");
+m.add_item("import game settings", "import_settings");
 m.add_item("open user data folder", "open");
 m.add_item("back", "back");
 int mres = m.run(focus, false, focus >= 0);
 if (mres < 0 or m.selected_item_id == "back") return;
 focus = mres;
 string choice = m.selected_item_id;
-if (choice == "delete_save") delete_user_data(false);
-else if (choice == "delete_settings") delete_user_data(true);
-else if (choice == "export_save") export_user_data(false);
-else if (choice == "export_settings") export_user_data(true);
-else if (choice == "import_save") import_user_data(false);
-else if (choice == "import_settings") import_user_data(true);
-else open_user_data_folder();
+if (choice == "open")
+{
+open_user_data_folder();
+continue;
+}
+int kind = choice.find("_free") >= 0 ? user_kind_free : (choice.find("_save") >= 0 ? user_kind_save : user_kind_settings);
+if (choice.find("delete_") == 0) delete_user_data(kind);
+else if (choice.find("export_") == 0) export_user_data(kind);
+else import_user_data(kind);
 }
 }
 // The result of a user data action that worked: the complete sound, then its line in a dialog.
@@ -77,55 +83,76 @@ void user_data_done(const string&in message)
 temp.play_stationary(get_pack_sound("main/ui/other/*complete*"), false);
 dlgmessage_return(message);
 }
-// Export: the save or the settings copied into backups, asking first only when it would replace an earlier export.
-void export_user_data(bool settings)
+/* Export: a kind's files copied into backups, asking first only when it would replace an earlier export. Each line is a
+whole sentence per kind, so the translations get each one. */
+void export_user_data(int kind)
 {
-string[] files = user_data_files(settings);
+bool is_free = kind == user_kind_free;
+bool is_save = kind == user_kind_save;
+string[] files = user_data_files(kind);
 if (!user_files_exist(files, false))
 {
-dlgmessage_return(settings ? "You don't have any settings to export yet." : "You don't have a save to export yet.");
+dlgmessage_return(is_free ? "You don't have a free run setup to export yet." : (is_save ? "You don't have a game save to export yet." : "You don't have any game settings to export yet."));
 return;
 }
-if (user_files_exist(files, true) and !misc_confirm(settings ? "Are you sure you want to export your settings? This will replace the settings you exported before." : "Are you sure you want to export your save? This will replace the save you exported before.")) return;
+if (user_files_exist(files, true) and !misc_confirm(is_free ? "Are you sure you want to export your free run setup? This will replace the free run setup you exported before." : (is_save ? "Are you sure you want to export your game save? This will replace the game save you exported before." : "Are you sure you want to export your game settings? This will replace the game settings you exported before."))) return;
 m.fade_music(); // through its result
-if (copy_user_files(files, true) == 0) dlgmessage_return(settings ? "Could not export your settings." : "Could not export your save.");
-else user_data_done(settings ? "Your settings have been exported." : "Your save has been exported.");
+if (copy_user_files(files, true) == 0) dlgmessage_return(is_free ? "Could not export your free run setup." : (is_save ? "Could not export your game save." : "Could not export your game settings."));
+else user_data_done(is_free ? "Your free run setup has been exported." : (is_save ? "Your game save has been exported." : "Your game settings have been exported."));
 m.play_music();
 }
-// Import: the exported save or settings copied back over the current ones, then a restart.
-void import_user_data(bool settings)
+/* Import: a kind's export copied back over the current files. The game save and settings restart the game; the free run
+setup needs no restart, since it's read each time a free run's setup opens. */
+void import_user_data(int kind)
 {
-string[] files = user_data_files(settings);
+bool is_free = kind == user_kind_free;
+bool is_save = kind == user_kind_save;
+string[] files = user_data_files(kind);
 if (!user_files_exist(files, true))
 {
-dlgmessage_return(settings ? "You haven't exported your settings yet." : "You haven't exported a save yet.");
+dlgmessage_return(is_free ? "You haven't exported a free run setup yet." : (is_save ? "You haven't exported a game save yet." : "You haven't exported your game settings yet."));
 return;
 }
-if (!misc_confirm(settings ? "Are you sure you want to import your settings? This will replace your current settings with the settings you exported." : "Are you sure you want to import your save? This will replace your current progress with the save you exported.")) return;
+if (!misc_confirm(is_free ? "Are you sure you want to import your free run setup? This will replace your current free run setup with the free run setup you exported." : (is_save ? "Are you sure you want to import your game save? This will replace your current progress with the game save you exported." : "Are you sure you want to import your game settings? This will replace your current game settings with the game settings you exported."))) return;
 m.fade_music();
 if (copy_user_files(files, false) == 0)
 {
-dlgmessage_return(settings ? "Could not import your settings." : "Could not import your save.");
+dlgmessage_return(is_free ? "Could not import your free run setup." : (is_save ? "Could not import your game save." : "Could not import your game settings."));
 m.play_music();
 return;
 }
-user_data_done(settings ? "Your settings have been imported, and the game will now restart." : "Your save has been imported, and the game will now restart.");
+if (is_free)
+{
+user_data_done("Your free run setup has been imported.");
+m.play_music();
+return;
+}
+user_data_done(is_save ? "Your game save has been imported, and the game will now restart." : "Your game settings have been imported, and the game will now restart.");
 restart_game(); // the files are already written, so the new copy starts from them
 m.play_music(); // only reached if the restart failed
 }
-// Delete: the save (everything back to a new game) or the settings (every setting back to its default), then a restart.
-void delete_user_data(bool settings)
+/* Delete: the free run setup (your next free run from the defaults, no restart needed), the game save (everything back
+to a new game) or the game settings (every setting back to its default), the last two then restarting. */
+void delete_user_data(int kind)
 {
-string[] files = user_data_files(settings);
+bool is_free = kind == user_kind_free;
+bool is_save = kind == user_kind_save;
+string[] files = user_data_files(kind);
 if (!user_files_exist(files, false))
 {
-dlgmessage_return(settings ? "You don't have any settings to delete." : "You don't have a save to delete.");
+dlgmessage_return(is_free ? "You don't have a free run setup to delete." : (is_save ? "You don't have a game save to delete." : "You don't have any game settings to delete."));
 return;
 }
-if (!misc_confirm(settings ? "Are you sure you want to delete your settings? Every setting goes back to its default, while your key and joystick bindings stay." : "Are you sure you want to delete your save? Everything goes back to a new game, and this can't be undone.")) return;
+if (!misc_confirm(is_free ? "Are you sure you want to delete your free run setup? Your next free run starts from the defaults, and this can't be undone." : (is_save ? "Are you sure you want to delete your game save? Everything goes back to a new game, and this can't be undone." : "Are you sure you want to delete your game settings? Every setting goes back to its default, while your key and joystick bindings stay."))) return;
 m.fade_music();
 delete_user_files(files);
-user_data_done(settings ? "Your settings have been deleted, and the game will now restart." : "Your save has been deleted, and the game will now restart.");
+if (is_free)
+{
+user_data_done("Your free run setup has been deleted.");
+m.play_music();
+return;
+}
+user_data_done(is_save ? "Your game save has been deleted, and the game will now restart." : "Your game settings have been deleted, and the game will now restart.");
 restart_game();
 m.play_music(); // only reached if the restart failed
 }
