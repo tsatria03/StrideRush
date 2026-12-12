@@ -523,7 +523,7 @@ double_percent: the percent that come two at once on that level, from 0 to 100.
 double_step: the percent more that come two at once with each level after it, from 0 to 100.
 fire_speedup_percents: two numbers, the percent less time between gunshots each level brings in a standard mini run, then in a hardcore one, each from 0 to 20.
 gold_per_level: gold coins each new level pays, times the level, from 0 to 1,000,000.
-gold_per_obstacle: gold coins each obstacle cleared pays, times the level, from 0 to 1,000,000.
+gold_per_obstacle: gold coins each obstacle cleared pays on top of each level's, times the level, from 0 to 1,000,000, with 0 paying nothing.
 hp: your full health, from 1 to 100,000.
 hp_multiplier: how many times over every minigame's breakable obstacles take to break, 2 to start, before hardcore doubles it, from 0.1 to 10.
 level_obstacles: obstacles cleared for each new level, from 1 to 100.

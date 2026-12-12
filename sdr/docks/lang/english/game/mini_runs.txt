@@ -9,7 +9,7 @@ The first minigame is open from the start, and each one after it opens as you pl
 
 Being shown what to do.
 
-If you choose to be shown first, the minigame starts at level 0 with "Watch how it's done.", and its first 5 obstacles are played out for you, exactly as level 1 will bring them, while your own movement and action keys do nothing. Pause and quit still work, but shift plus L and Y say nothing, since level 0 earns no gold, counts nothing toward your records and opens nothing.
+If you choose to be shown first, the minigame starts at level 0 with "Watch how it's done.", and its first 5 obstacles are played out for you, exactly as level 1 will bring them, while your own movement and action keys do nothing. Pause and quit still work, but L and Y say nothing, since level 0 earns no gold, counts nothing toward your records and opens nothing.
 Once it's safely past the 5th, you're asked "Would you like it shown again?": yes plays level 0 again, no starts level 1 with "Your turn.", and cancel or escape takes you back to the game menu. Turn off show retry options after a practice or minigame demo in the game tab of the settings menu to go straight to your turn. To skip the rest of it, choose skip minigame demo in the pause menu, and it hands over as soon as you're safely past, without asking.
 Your turn starts fresh, just like a minigame without a demo: full health, your weapon drawn and your guns full where the minigame has weapons, the belt back at its starting speed, and nothing earned yet. Restarting from the pause menu shows the demo again, while replaying once the minigame ends goes straight to level 1.
 
@@ -39,20 +39,20 @@ You have 1,000 health, no shield and one life, and your inventory starts empty. 
 
 Levels.
 
-Every 5 obstacles you get past, you reach a new level, with a sound, a coin sound and a message such as "Level 2 reached, gained 100 gold coins." With each level, obstacles hit 10 percent harder and are 10 percent tougher than on the level before, and come a little closer together, never less than half a second apart. For the first 3 levels, obstacles come one at a time; from level 4, in most minigames, some come two at once, the second right after the first, 10 percent of them at first and 5 percent more each level, up to 60 percent.
-Press shift plus L to hear your level out of the level that wins the minigame, and how many obstacles you've cleared, such as "Level 5 of 25, 22 obstacles cleared."
+Every 5 obstacles you get past, you reach a new level, with a sound, a coin sound and a message such as "Level 2 reached, gained 200 gold coins." With each level, obstacles hit 10 percent harder and are 10 percent tougher than on the level before, and come a little closer together, never less than half a second apart. For the first 3 levels, obstacles come one at a time; from level 4, in most minigames, some come two at once, the second right after the first, 10 percent of them at first and 5 percent more each level, up to 60 percent.
+Since a minigame gives you only one life, L tells you your level instead of your lives: your level out of the level that wins the minigame, and how many obstacles you've cleared, such as "Level 5 of 25, 22 obstacles cleared."
 
 Gold coins.
 
-Every obstacle you get past pays the level you're on times 10 gold coins, and every new level pays the level times 50. They go straight into your gold coins as you earn them, so you keep them however the minigame ends. Press Y to hear how much the minigame has earned you so far, and how many gold coins you have saved in total, such as "You've earned 20 gold coins in this minigame, and you have 262,370 saved in total."
+Every new level you reach pays the level times 100 gold coins, while getting past an obstacle pays nothing on its own. They go straight into your gold coins as you earn them, so you keep them however the minigame ends. Press Y to hear how much the minigame has earned you so far, and how many gold coins you have saved in total, such as "You've earned 200 gold coins in this minigame, and you have 262,370 saved in total."
 
 Winning.
 
-Reach a minigame's last level and you win: everything the minigame has earned you is paid again, doubling it, with a coin sound, and you hear how much you won in all, such as "You've shattered them all, winning 10,200 gold coins in all." Each minigame's last level is picked at random every time you start or replay it, within 5 levels either way of its usual one, never below 10 or above 30, and each minigame's document gives its range. Press shift plus L to hear which level wins this time.
+Reach a minigame's last level and you win: everything the minigame has earned you is paid again, doubling it, with a coin sound, and you hear how much you won in all, such as "You've shattered them all, winning 10,200 gold coins in all." Each minigame's last level is picked at random every time you start or replay it, within 5 levels either way of its usual one, never below 10 or above 30, and each minigame's document gives its range. Press L to hear which level wins this time.
 
 Hardcore.
 
-Hardcore mini runs work as hardcore endless runs do: every obstacle hits twice as hard and is twice as tough, the plain belt between obstacles is a quarter shorter, and no obstacle plays its warning notes. The belt also speeds up twice as often, every 5 seconds, so you reach 20 steps a second in under 4 minutes. In return, hardcore pays twice the gold coins, for every obstacle and every level.
+Hardcore mini runs work as hardcore endless runs do: every obstacle hits twice as hard and is twice as tough, the plain belt between obstacles is a quarter shorter, and no obstacle plays its warning notes. The belt also speeds up twice as often, every 5 seconds, so you reach 20 steps a second in under 4 minutes. In return, hardcore pays twice the gold coins for every level.
 
 When a minigame ends.
 
