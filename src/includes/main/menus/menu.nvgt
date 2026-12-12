@@ -846,10 +846,12 @@ return -1;
 schedule brings them in, not alphabetical; the speed is a fixed one or rising. Escape or back on the speed menu steps
 back to the obstacles, and on the obstacles back to the mode menu, all silently. Fills practice_type and practice_speed
 and returns true, or returns false when backed out. */
-/* After the practice speed: "Would you like to be shown what to do first?", Yes then No, the cursor on No. Returns 1 for
-yes, 0 for no, or -1 for escape, which steps back to the practice menus silently. */
+/* After the practice speed, or a minigame's standard or hardcore: "Would you like to be shown what to do first?", Yes then
+No, the cursor on No. Returns 1 for yes, 0 for no, or -1 for escape, which steps back silently; with the Game tab's
+question turned off (ask_demo_question), no at once. */
 int choose_practice_demo()
 {
+if (!ask_demo_question) return 0;
 setupmenu();
 m.intro_text = "Would you like to be shown what to do first?";
 m.add_item("Yes", "yes");

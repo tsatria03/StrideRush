@@ -56,7 +56,7 @@ if (practice_demo_ready) return;
 practice_demo_done += 1;
 if (practice_demo_done >= practice_demo_steps) practice_demo_ready = true;
 }
-/* The demo is over. With the Game tab's "Show retry options after a minigame or practice demo" on, the run pauses and asks "Would you like it
+/* The demo is over. With the Game tab's "Show retry options after a practice or minigame demo" on, the run pauses and asks "Would you like it
 shown again?": Yes shows it again from the start of its count, No hands it over, and Cancel or escape says "canceled"
 and leaves for the game menu, as quit run does. Then "Your turn." with what to do, and your own weapon drawn where the
 choice has weapons, since the demo used the sword. */
