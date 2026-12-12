@@ -1,9 +1,10 @@
 ####These are the things that need to be finished for future versions of the game.
 
-****Unfinished. Make free runs remember your last setup, so the next free run starts with the same console settings, belt and items, with a way to reset it back to the defaults.
+Nothing is waiting here right now. New bugs, planned changes and anything still to be decided will be listed here as they come up.
 
 ##These are the things that are already finished from earlier versions of the game.
 
+**Finished. Make free runs remember your last setup, so the next free run starts with the same console settings, belt and items, with a way to reset it back to the defaults.
 **Finished. Add a positioning tab to the settings menu, with a minimum and maximum channel width for each kind of sound, so players who hear one side less well can narrow how far sounds reach to the left and right.
 **Finished. Make your hand sounds play on the side of the hand you use, instead of in the middle.
 **Finished. Add a setting to turn off the question asking whether you'd like to be shown what to do first, before practice runs and minigames.
