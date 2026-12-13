@@ -42,3 +42,5 @@ Readied for the first release (2026-11-04, after 1.3 closed; dev: "look at how t
 The release tag format is V<version>0 (for example V1.00), and the in-game updater depends on it.
 
 **How to apply:** never run tools.py ([[feedback_dont_run_or_build_the_game]]). Keep the tag format in sync with the future updater ([[project_tech_decisions]]).
+
+LANGUAGE TEMPLATE SYNC (dev, 2026-12-12: "I completely agree with that."): build/lang_template.py now also syncs english.lng after writing template.lng (sync_english(): english.lng rebuilt in the template's order and groups, its own header and every line's text kept, new lines added, lines no longer in the game dropped, each listed as "added:" or "dropped:"), replacing a helper Claude had kept in its scratch folder (lng_sync.py). One command does both. A long dropped list means the template missed something, as when SOUNDS_DIR still read sdr/sounds/game after the sounds moved into sdr/sounds/decompiled. Other languages' files are only reported, never synced.

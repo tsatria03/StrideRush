@@ -442,6 +442,59 @@ def read_lng(path):
     return keys
 
 
+ENGLISH_NAME = "english.lng"
+
+
+def lng_key(row):
+    """A line's text before its =, or None for a comment, a heading or a blank line."""
+    if row.startswith("//") or "=" not in row:
+        return None
+    return row.split("=", 1)[0]
+
+
+def sync_english():
+    """Rebuilds english.lng in template.lng's order and groups, keeping english.lng's own header and its text for every
+    line it already had: lines new to the template come in as they are, and lines no longer in it go. Both are listed,
+    since a long list of dropped lines usually means the template missed something rather than the game losing it."""
+    path = os.path.join(LANG_DIR, ENGLISH_NAME)
+    if not os.path.isfile(path):
+        return
+    template = open(TEMPLATE, "rb").read().decode("utf-8").split("\r\n")
+    english = open(path, "rb").read().decode("utf-8").split("\r\n")
+    have = {}
+    for row in english:
+        key = lng_key(row)
+        if key is not None:
+            have.setdefault(key, row)
+    header = []
+    for row in english:
+        if not row.startswith("//"):
+            break
+        header.append(row)
+    first = next(i for i, row in enumerate(template) if row == "") + 1  # past the template's own header
+    out = header + [""]
+    added, kept = [], set()
+    for row in template[first:]:
+        key = lng_key(row)
+        if key is None:
+            out.append(row)
+            continue
+        kept.add(key)
+        if key in have:
+            out.append(have[key])
+        else:
+            out.append(row)
+            added.append(key)
+    dropped = [k for k in have if k not in kept]
+    with open(path, "wb") as f:
+        f.write("\r\n".join(out).encode("utf-8"))
+    print("%s: synced, %d added, %d dropped." % (ENGLISH_NAME, len(added), len(dropped)))
+    for k in added:
+        print("  added: " + k)
+    for k in dropped:
+        print("  dropped: " + k)
+
+
 def main():
     details = "--details" in sys.argv
     groups, flagged, seen = scan_code()
@@ -468,9 +521,10 @@ def main():
     with open(TEMPLATE, "w", encoding="utf-8", newline="\r\n") as f:
         f.write("\n".join(out))
     print("template.lng: %d lines in %d groups." % (total, len(sections)))
+    sync_english()
     template_keys = set(t for _, found in sections for t in found)
     for name in sorted(os.listdir(LANG_DIR)):
-        if not name.endswith(".lng") or name == "template.lng":
+        if not name.endswith(".lng") or name in ("template.lng", ENGLISH_NAME):
             continue
         keys = read_lng(os.path.join(LANG_DIR, name))
         missing = [k for _, found in sections for k in found if k not in set(keys)]
