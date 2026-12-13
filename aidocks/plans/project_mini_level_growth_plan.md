@@ -39,6 +39,8 @@ Section 2 built (2026-12-12, after the dev's "Major mini run enhancements." a90f
 
 After the plan, the dev: "please get rid of this in mini runs. shield, none". Done: session_status_lines() lists the shield only outside a mini run; the readme's session statuses line now says a mini run leaves out your lives and shield; mini_runs.txt's growth line adds the same; and 5.1's 4th entry (the L change, unreleased) reworded to "no longer lists your lives or shield in a mini run" (asked). Dev: "yes. passed." Settled, and tested.
 
+Then (dev, 2026-12-12: "Please make the following only appear on weapon based minigames. attack, 8 points"): session_status_lines() lists attack in a mini run only when mini_game_armed(); defence stays in every minigame; mini_runs.txt's statuses sentence to match. Attack is still gained in every minigame, unheard where there are no weapons. The dev: "It works. add a change log entry for it". Added as 5.1's 6th: "Added your attack and defence to view session statuses in the pause menu during a minigame, with your attack listed only in minigames where you have weapons." (asked).
+
 Status: COMPLETE (2026-12-12), 2 sections, 5.1's 5th entry.
 
 ## The plan (Claude's names, asked)
