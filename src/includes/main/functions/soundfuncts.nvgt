@@ -1,11 +1,11 @@
-/* The sounds live in two places, like the config (datafuncts.nvgt): loose under sounds/decompiled, and packed in
-sounds/compiled/sounds.srf, which a release ships instead of the loose files. A loose file wins over the packed one of the
+/* The sounds live in two places, like the config (datafuncts.nvgt): loose under data/assets/decompiled/audio, and packed in
+data/assets/compiled/audio.srf, which a release ships instead of the loose files. A loose file wins over the packed one of the
 same name, and both are offered together, so a loose click8.ogg joins a packed click1 to click7. Paths are given below
 the two, such as "game/environments/*" or "main/ui/menu/default/*click*": "*" matches anything, case aside, and a random
 match plays. A packed sound is returned by its name in the pack, which sound.load() finds through
 add_sound_default_pack(); a loose one by its path on disk. There's still only one set of sounds: no packs to choose. */
-const string sound_loose_dir = "sounds/decompiled/";
-const string sound_pack_path = "sounds/compiled/sounds.srf";
+const string sound_loose_dir = "data/assets/decompiled/audio/";
+const string sound_pack_path = "data/assets/compiled/audio.srf";
 pack sound_pack;
 bool sound_pack_open = false;
 dictionary sound_pack_folders; // "game/.../tracks/" to its files' full names in the pack
@@ -131,7 +131,7 @@ bool sound_folder_exists(const string&in path)
 {
 return directory_exists(sound_loose_dir + path) or (sound_pack_open and sound_pack_dirs.exists(path + "/"));
 }
-/* Dialog and menu themes: folders in sounds/main/ui/dialog and sounds/main/ui/menu, default among them. A theme sound comes
+/* Dialog and menu themes: folders in main/ui/dialog and main/ui/menu of the sounds, default among them. A theme sound comes
 from the chosen theme's folder, or, if it has none of that name, the default theme's, so a theme can hold only some sounds. */
 string[] theme_names(const string&in kind) // "dialog" or "menu": default first, then the rest in natural order
 {
