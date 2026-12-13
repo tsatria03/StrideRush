@@ -1,4 +1,5 @@
 New in 5.2.
+Added open game data folder to manage game data in the data menu, opening the game's assets folder in File Explorer, and exporting the data config or the sound pack now warns you when your decompiled files have changed since the pack was made, since the export won't include them.
 Added export and import options for the data config and the sound pack to manage game data in the data menu, copying the game's packs into the backups folder of your user data and back, and the game restarting after an import.
 Made it so compile sound pack and compile data config, in manage game data in the data menu, now tell you when the pack is already up to date, with nothing added, removed or changed since it was made, instead of compiling it again.
 Made it so the game's config and sounds now live together in the assets folder inside the data folder, loose in data/assets/decompiled and packed in data/assets/compiled, so if you decompiled your config before, move your files from data/config/decompiled into data/assets/decompiled/config to keep your changes.

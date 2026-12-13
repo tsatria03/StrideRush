@@ -1,11 +1,11 @@
 ---
 name: project_game_data_extras_plan
-description: SETTLED (2026-12-13, 5.2's 10th and last entry, 2 sections): open game data folder in manage game data, and the pack exports warning when loose files changed since the pack, suggestions 1 and 2 as one plan; Q&A log
+description: COMPLETE (2026-12-13, 5.2's 10th and last entry, 2 sections): open game data folder in manage game data, and the pack exports warning when loose files changed since the pack, suggestions 1 and 2 as one plan; Q&A log
 metadata:
   type: project
 ---
 
-Status: SETTLED (2026-12-13), 2 sections (the last docks only), for 5.2's 10th and last entry; waiting for the dev to commit it. 5.2 is the last version ([[project_final_version]]), at 9 of 10.
+Status: COMPLETE (2026-12-13), 2 sections (the last docks only), 5.2's 10th and last entry, so 5.2, the last version ([[project_final_version]]), is full at 10 of 10.
 
 The dev (2026-12-13), offered three small suggestions for the final entry ([[project_suggestions]]): "I feel like 1 and 2 would be good, but as one plan."
 1. Open game data folder: an item last in manage game data opening the game's data/assets folder in File Explorer, as open user data folder does for user data.
@@ -40,6 +40,8 @@ Section 1 tests (2026-12-13): Test 1 (open game data folder opening data/assets)
 Test 2 (a changed modes.ini, export data config asking the changed question with the replace, No saying canceled) passed.
 Test 3 (after compiling, export data config asking only the replace question, then exported) passed.
 Test 4 (export sound pack with unchanged loose sounds asking only the replace question, exported, menu sounds kept) passed. Section 1 passed (2026-12-13).
+
+Section 2 built (2026-12-13, the dev: "ready for the final docks.", after f586559): the entry on top of 5.2, its 10th; readme.txt's export line (export warns when decompiled files changed since the pack, so compile first) and open game data folder (last in manage game data, data/assets, its compiled and decompiled folders); the language template. The first sync added only the item and its failure message: the four warning questions were built into a variable, which build/lang_template.py can't read, so export_game_data() now passes them straight to misc_confirm() as one nested choice, as export_user_data() does, and the second sync added all four.
 
 Changelog entry, 5.2's 10th and last (the dev's own wording; settled):
 - Added open game data folder to manage game data in the data menu, opening the game's assets folder in File Explorer, and exporting the data config or the sound pack now warns you when your decompiled files have changed since the pack was made, since the export won't include them.
