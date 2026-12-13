@@ -18,6 +18,11 @@ user/
 
 /sdr/data/config/compiled/
 
+# The packed sounds, sounds.srf, made in the game by compile sound pack from the loose files in sdr/sounds/decompiled,
+# which are the ones tracked. A release ships the pack instead of them.
+
+/sdr/sounds/compiled/
+
 # Launcher compile-error report: sdr.py writes it only on a failed launch.
 
 /sdr/errors.txt
