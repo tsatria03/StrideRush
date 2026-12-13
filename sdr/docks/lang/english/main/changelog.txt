@@ -1,3 +1,6 @@
+New in 5.2.
+Added options in the general tab of the settings menu to select your dialog theme and your menu theme, where you can hear each theme's sounds before choosing it.
+Added your own menu and dialog themes, made by putting a folder of sounds beside the default theme's in the sounds folder, with any sound a theme leaves out coming from the default theme.
 New in 5.1.
 Added your gold coins to view session statuses in the pause menu, the same amount Y tells you, in every run but a minigame, which already shows the gold it has earned.
 Added whether you start running automatically to view current setup in the free run console.
