@@ -1148,6 +1148,7 @@ Character wooshes=Character wooshes
 Door interactions=Door interactions
 Floor repairs=Floor repairs
 Ladder climbs=Ladder climbs
+Ladder grabs=Ladder grabs
 Wrench grabs=Wrench grabs
 Switch presses=Switch presses
 Helper pickups=Helper pickups
