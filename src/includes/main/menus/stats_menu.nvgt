@@ -50,6 +50,8 @@ if (!mini_run)
 if (!shield_in_use) lines.insert_last(stat_line("shield", "none"));
 else lines.insert_last(stat_line("shield", (shield_worn ? "" : "off, ") + format_readout(shield_format, shield_hp_left, shield_full()) + (shield_format == 0 ? "" : " endurance")));
 }
+// Your gold coins, as Y says them (shown_coins(), goldpack.nvgt), but not in a mini run, whose gold earned leads the list.
+if (!mini_run) lines.insert_last(stat_line("gold coins", thousands_text(shown_coins())));
 // Your character upgrades, in the runs that can have them.
 if (shop_available())
 {

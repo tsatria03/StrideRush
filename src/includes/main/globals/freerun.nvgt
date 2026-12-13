@@ -345,6 +345,7 @@ string[] free_setup_lines()
 {
 string[] lines;
 lines.insert_last(stat_line("belt", free_moving ? "running" : "standing still"));
+lines.insert_last(stat_line("auto start", free_auto_start ? "on" : "off")); // the setup window's start running automatically (freememory.nvgt)
 lines.insert_last(stat_line("running speed", free_speed_text()));
 lines.insert_last(stat_line("running difficulty", free_level_name()));
 lines.insert_last(stat_line("spacing", free_spacing_names[free_spacing]));

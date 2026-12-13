@@ -1,4 +1,6 @@
 New in 5.1.
+Added your gold coins to view session statuses in the pause menu, the same amount Y tells you, in every run but a minigame, which already shows the gold it has earned.
+Added whether you start running automatically to view current setup in the free run console.
 Added your level, obstacles cleared and gold earned to the top of view session statuses in the pause menu during a minigame.
 Made it so the mode and minigame menus now say how many you've unlocked, as the difficulty and practice menus already do.
 Added your attack and defence to view session statuses in the pause menu during a minigame, with your attack listed only in minigames where you have weapons.

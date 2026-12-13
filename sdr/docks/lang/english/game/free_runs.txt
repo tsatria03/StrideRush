@@ -26,7 +26,7 @@ Settings, always there: modify death mode, modify environment when there's more 
 
 Once you choose start running, your footsteps and heartbeat begin, and the belt and player tabs appear. The choices in each tab are in alphabetical order, and there's no back choice: escape closes the console.
 The console opens on the tab and choice you last used, even after a change closed it, or on the general tab if that tab isn't there right now, such as the belt tab once you're standing still again. A new free run or a replay starts on the general tab.
-Every change closes the console and tells you what it did in the misc buffer, while view current setup lists your speed, running difficulty, autopilot mode and, under auto control, its difficulty, spacing, death mode, footsteps, heartbeat, step mode, survival, hints, environment, a slide you're riding and any powerups running, with how long they have left, and everything coming, one line for each kind.
+Every change closes the console and tells you what it did in the misc buffer, while view current setup lists whether you start running automatically, your speed, running difficulty, autopilot mode and, under auto control, its difficulty, spacing, death mode, footsteps, heartbeat, step mode, survival, hints, environment, a slide you're riding and any powerups running, with how long they have left, and everything coming, one line for each kind.
 
 Adding to the belt.
 
