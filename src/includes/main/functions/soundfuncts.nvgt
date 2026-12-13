@@ -48,27 +48,44 @@ sound_pack_open = false;
 sound_pack_folders.delete_all();
 sound_pack_dirs.delete_all();
 }
-// Whether text matches a pattern whose "*" stands for anything, case aside.
+/* Whether text matches a pattern whose "*" stands for anything, case aside. The pattern's own ends are read directly, since
+split() leaves out an empty piece at the end, so "*click*" splits as "" and "click". */
 bool sound_wildcard(const string&in pattern, const string&in text)
 {
-string[]@ parts = pattern.lower().split("*");
+string pat = pattern.lower();
 string low = text.lower();
+if (pat.find_first("*") < 0) return pat == low;
+bool open_start = pat.substr(0, 1) == "*";
+bool open_end = pat.substr(pat.length() - 1) == "*";
+string[]@ split_parts = pat.split("*");
+string[] parts;
+for (uint i = 0; i < split_parts.length(); i++)
+{
+if (split_parts[i] != "") parts.insert_last(split_parts[i]);
+}
 int at = 0;
 for (uint i = 0; i < parts.length(); i++)
 {
-if (parts[i] == "") continue;
-if (i == 0)
+bool first = i == 0, last = i + 1 == parts.length();
+if (first and !open_start)
 {
 if (low.substr(0, parts[i].length()) != parts[i]) return false;
 at = parts[i].length();
-continue;
 }
+else if (last and !open_end)
+{
+int from = int(low.length()) - int(parts[i].length());
+if (from < at or low.substr(from) != parts[i]) return false;
+at = low.length();
+}
+else
+{
 int found = low.find_first(parts[i], at);
 if (found < 0) return false;
 at = found + parts[i].length();
 }
-string last = parts[parts.length() - 1];
-return last == "" or (low.length() >= last.length() and low.substr(low.length() - last.length()) == last);
+}
+return true;
 }
 // A path's last part, after its last slash.
 string sound_base_name(const string&in path)

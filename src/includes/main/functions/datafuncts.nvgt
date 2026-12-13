@@ -110,6 +110,84 @@ controls.load_joystick_file(joystick_ini_path);
 }
 }
 
+/* The sound pack, as the config pack above: the loose sounds in sounds/decompiled packed into sounds/compiled/sounds.srf,
+and back (the reading side is soundfuncts.nvgt's). A whole sound set is about 1,200 files, so each beeps its progress in
+percent (beep_percentage(), downloaderfuncts.nvgt) as it goes. */
+// Every loose sound by its name in the pack, such as game/environments/default/audio/tracks/music1.ogg, folder by folder.
+string[] list_loose_sound_files()
+{
+string[] names;
+list_loose_sound_folder("", names);
+return names;
+}
+void list_loose_sound_folder(const string&in folder, string[]@ names)
+{
+string[]@ files = find_files(sound_loose_dir + folder + "*");
+for (uint i = 0; i < files.length(); i++) names.insert_last(folder + files[i]);
+string[]@ folders = find_directories(sound_loose_dir + folder + "*");
+for (uint i = 0; i < folders.length(); i++) list_loose_sound_folder(folder + folders[i] + "/", names);
+}
+// One beep each time the percent reaches a new whole number.
+void sound_pack_progress(uint done, uint total, int &inout last)
+{
+int percent = total == 0 ? 100 : int(double(done) * 100.0 / double(total));
+if (percent == last) return;
+last = percent;
+beep_percentage(percent);
+}
+/* Rebuilds sounds.srf from scratch out of the given loose sounds and returns how many went in, or -1 if the pack couldn't
+be made. The read pack is closed first, so its file can be written, and opened again after. */
+int compile_sound_pack(string[]@ names)
+{
+close_sound_pack(); // soundfuncts.nvgt
+directory_create("sounds/compiled");
+pack p;
+if (!p.open(sound_pack_path, PACK_OPEN_MODE_CREATE))
+{
+open_sound_pack();
+return -1;
+}
+int added = 0;
+int last = -1;
+for (uint i = 0; i < names.length(); i++)
+{
+if (p.add_file(sound_loose_dir + names[i], names[i], true)) added++;
+sound_pack_progress(i + 1, names.length(), last);
+}
+p.close();
+open_sound_pack();
+clear_menu_sounds(); // the menu sounds are looked for again, the pack's included (setupmenu.nvgt)
+return added;
+}
+// Makes each missing folder on the way to a file, one level at a time.
+void make_sound_folders(const string&in file_path)
+{
+int at = file_path.find_first("/");
+while (at >= 0)
+{
+string dir = file_path.substr(0, at);
+if (!directory_exists(dir)) directory_create(dir);
+at = file_path.find_first("/", at + 1);
+}
+}
+// Writes every sound in sounds.srf out to sounds/decompiled and returns how many, or -1 with no pack.
+int decompile_sound_pack()
+{
+if (!sound_pack_open and !open_sound_pack()) return -1;
+string[]@ names = sound_pack.list_files();
+int written = 0;
+int last = -1;
+for (uint i = 0; i < names.length(); i++)
+{
+string out_path = sound_loose_dir + names[i];
+make_sound_folders(out_path);
+if (sound_pack.extract_file(names[i], out_path)) written++;
+sound_pack_progress(i + 1, names.length(), last);
+}
+clear_menu_sounds();
+return written;
+}
+
 /* User data: the player's own files in APPDATA_DIR, kept apart from the game folder so updates never touch them, in three
 kinds, each handled on its own: the free run setup, saves/freerun.srf (freememory.nvgt); the game save, saves/game.srf;
 and the game settings, preffs/settings.srf, with preffs/debug.srf too in a source build (the debug options). A backup

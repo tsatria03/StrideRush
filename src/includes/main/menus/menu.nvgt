@@ -20,24 +20,29 @@ if (m.selected_item_id == "game") game_data_menu();
 else user_data_menu();
 }
 }
-/* Manage game data: compile data config, decompile data config, back. Each asks first (Yes then No, anything but Yes says
-"canceled"), fades the menu music while it works and through its result, reloads the config (reload_config(),
-datafuncts.nvgt) and says how many files it handled; the music comes back after. */
+/* Manage game data: compile data config, compile sound pack, decompile data config, decompile sound pack, back. Each asks
+first (Yes then No, anything but Yes says "canceled"), fades the menu music while it works and through its result, and
+says how many files it handled; the config ones reload the config (reload_config(), datafuncts.nvgt), and the sound ones
+beep their progress and read the pack again; the music comes back after. */
 void game_data_menu()
 {
 int focus = -1;
 while (true)
 {
 setupmenu();
-m.intro_text = "Manage game data. The config files the game comes with, which you can decompile to edit and compile back.";
+m.intro_text = "Manage game data. The config files and sounds the game comes with, which you can decompile to edit and compile back.";
 m.add_item("compile data config", "compile");
+m.add_item("compile sound pack", "compile_sounds");
 m.add_item("decompile data config", "decompile");
+m.add_item("decompile sound pack", "decompile_sounds");
 m.add_item("back", "back");
 int mres = m.run(focus, false, focus >= 0);
 if (mres < 0 or m.selected_item_id == "back") return;
 focus = mres;
 if (m.selected_item_id == "compile") compile_data_config();
-else decompile_data_config();
+else if (m.selected_item_id == "compile_sounds") compile_sounds();
+else if (m.selected_item_id == "decompile") decompile_data_config();
+else decompile_sounds();
 }
 }
 /* Manage user data: delete, export and import, each for the free run setup, the game save and the game settings on their
@@ -217,6 +222,38 @@ else
 reload_config();
 dlgmessage_return("Decompiled " + written + " config files into the decompiled config folder and reloaded them.");
 }
+m.play_music();
+}
+// Compile sound pack: every loose sound into sounds.srf (datafuncts.nvgt), replacing the old pack.
+void compile_sounds()
+{
+string[] names = list_loose_sound_files();
+if (names.length() == 0)
+{
+dlgmessage_return("There are no sounds in the decompiled sounds folder to compile.");
+return;
+}
+if (!misc_confirm("Are you sure you want to compile your sound pack? This will replace the sound pack with the " + names.length() + " sounds in the decompiled sounds folder.")) return;
+m.fade_music(); // while it works and through its result
+int added = compile_sound_pack(names);
+if (added < 0) dlgmessage_return("Could not create the sound pack.");
+else dlgmessage_return("Compiled " + added + " sounds into the sound pack.");
+m.play_music();
+}
+// Decompile sound pack: every packed sound out to sounds/decompiled, where loose sounds win over the pack.
+void decompile_sounds()
+{
+if (!file_exists(sound_pack_path))
+{
+dlgmessage_return("There is no sound pack to decompile.");
+return;
+}
+bool loose = list_loose_sound_files().length() > 0;
+if (!misc_confirm(loose ? "Are you sure you want to decompile your sound pack? This will write the sounds in the sound pack to the decompiled sounds folder, where sounds already exist, and any that are also in the pack will be overwritten." : "Are you sure you want to decompile your sound pack? This will write the sounds in the sound pack to the decompiled sounds folder.")) return;
+m.fade_music(); // while it works and through its result
+int written = decompile_sound_pack();
+if (written < 0) dlgmessage_return("Could not open the sound pack.");
+else dlgmessage_return("Decompiled " + written + " sounds into the decompiled sounds folder.");
 m.play_music();
 }
 void mainmenu()
