@@ -34,6 +34,13 @@ Section 1, code: menu.nvgt's game_data_menu() gains the item and open_game_data_
 
 Section 2, docks only ([[feedback_docks_last_section]]): the entry on top of 5.2; the readme's manage game data line and its export line; the language template.
 
+Section 1 built (2026-12-13, the dev: "ready for section 1.", after 21af19f): menu.nvgt's "open game data folder" before back and open_game_data_folder(): the engine's cwdir() (the game folder), forward slashes to backslashes, any trailing backslash cut, then \data\assets, opened through explorer.exe as open_user_data_folder(); export_game_data() lists the loose files and, with any, asks pack_up_to_date() with the pack's list (the open sound pack, or the config pack opened), a false meaning the changed question, with or without the replace; else the replace question as before. pack_up_to_date()'s comment names the export too.
+
+Section 1 tests (2026-12-13): Test 1 (open game data folder opening data/assets) passed, the dev testing it on their own. The dev asked how export knows to warn with no loose folder in the backups; answered: it compares the game's own decompiled folder with its own pack, never the backups.
+Test 2 (a changed modes.ini, export data config asking the changed question with the replace, No saying canceled) passed.
+Test 3 (after compiling, export data config asking only the replace question, then exported) passed.
+Test 4 (export sound pack with unchanged loose sounds asking only the replace question, exported, menu sounds kept) passed. Section 1 passed (2026-12-13).
+
 Changelog entry, 5.2's 10th and last (the dev's own wording; settled):
 - Added open game data folder to manage game data in the data menu, opening the game's assets folder in File Explorer, and exporting the data config or the sound pack now warns you when your decompiled files have changed since the pack was made, since the export won't include them.
 

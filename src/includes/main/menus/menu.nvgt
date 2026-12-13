@@ -39,6 +39,7 @@ m.add_item("export data config", "export");
 m.add_item("export sound pack", "export_sounds");
 m.add_item("import data config", "import");
 m.add_item("import sound pack", "import_sounds");
+m.add_item("open game data folder", "open");
 m.add_item("back", "back");
 int mres = m.run(focus, false, focus >= 0);
 if (mres < 0 or m.selected_item_id == "back") return;
@@ -50,8 +51,19 @@ else if (m.selected_item_id == "decompile_sounds") decompile_sounds();
 else if (m.selected_item_id == "export") export_game_data(false);
 else if (m.selected_item_id == "export_sounds") export_game_data(true);
 else if (m.selected_item_id == "import") import_game_data(false);
-else import_game_data(true);
+else if (m.selected_item_id == "import_sounds") import_game_data(true);
+else open_game_data_folder();
 }
+}
+/* Opens the game's data/assets folder, the packs and the decompiled files, in File Explorer, staying in the menu. The game
+folder is the current one (the launcher's and the exe's), so the relative path is joined to it for Explorer. */
+void open_game_data_folder()
+{
+string folder = cwdir().replace("/", "\\", true);
+while (folder.length() > 0 and folder.substr(folder.length() - 1) == "\\") folder = folder.substr(0, folder.length() - 1); // no trailing backslash, which would escape the closing quote
+folder += "\\data\\assets";
+string explorer = read_environment_variable("WINDIR", "C:\\Windows") + "\\explorer.exe"; // as open_user_data_folder()
+if (!run(explorer, "\"" + folder + "\"", false, false)) dlgmessage_return("Unable to open your game data folder.");
 }
 /* Export and import for the packs (datafuncts.nvgt's game data backups), as manage user data's own: export asks first only
 when it would replace an earlier export, import always asks, then restarts the game so it starts from the imported pack.
@@ -65,7 +77,26 @@ dlgmessage_return(sounds ? "There is no sound pack to export." : "There is no co
 m.play_music();
 return;
 }
-if (file_exists(game_backup_path(sounds)) and !misc_confirm(sounds ? "Are you sure you want to export your sound pack? This will replace the sound pack you exported before." : "Are you sure you want to export your data config? This will replace the data config you exported before.")) return;
+/* Loose files that differ from the pack (the up-to-date check, datafuncts.nvgt) aren't in it, so the question says the export
+won't include them; with no loose files at all, as in a fresh release, there's nothing to warn about. One question either way. */
+string[] loose = sounds ? list_loose_sound_files() : list_loose_config_files();
+bool changed = false;
+if (loose.length() > 0)
+{
+string[]@ packed = null;
+if (sounds and sound_pack_open) @packed = sound_pack.list_files();
+else if (!sounds and open_config_pack()) @packed = config_pack.list_files();
+changed = !pack_up_to_date(loose, packed, sounds ? sound_loose_dir : config_loose_dir, sounds ? sound_pack_path : config_pack_path);
+}
+bool earlier = file_exists(game_backup_path(sounds));
+if (changed)
+{
+string question;
+if (sounds) question = earlier ? "Are you sure you want to export your sound pack? Your decompiled sounds have changed since the pack was made, so the export won't include them, and it will replace the sound pack you exported before." : "Are you sure you want to export your sound pack? Your decompiled sounds have changed since the pack was made, so the export won't include them.";
+else question = earlier ? "Are you sure you want to export your data config? Your decompiled config files have changed since the pack was made, so the export won't include them, and it will replace the data config you exported before." : "Are you sure you want to export your data config? Your decompiled config files have changed since the pack was made, so the export won't include them.";
+if (!misc_confirm(question)) return;
+}
+else if (earlier and !misc_confirm(sounds ? "Are you sure you want to export your sound pack? This will replace the sound pack you exported before." : "Are you sure you want to export your data config? This will replace the data config you exported before.")) return;
 m.fade_music(); // through its result, and while the pack is closed to copy it
 if (!copy_game_pack(sounds, true)) dlgmessage_return(sounds ? "Could not export your sound pack." : "Could not export your data config.");
 else user_data_done(sounds ? "Your sound pack has been exported." : "Your data config has been exported.");

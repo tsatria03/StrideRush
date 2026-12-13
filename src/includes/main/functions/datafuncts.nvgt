@@ -112,7 +112,7 @@ controls.load_joystick_file(joystick_ini_path);
 /* Whether a pack already holds exactly these loose files, none changed since it was made: the pack is there, its names
 and the loose ones are the same (none added or removed), and no loose file was modified after the pack. pack_names is
 the pack's own list, or null when it isn't open. compile_sounds() and compile_data_config() (menu.nvgt) say so instead
-of compiling again. */
+of compiling again, and export_game_data() warns when loose files there differ. */
 bool pack_up_to_date(string[]@ loose_names, string[]@ pack_names, const string&in loose_dir, const string&in pack_path)
 {
 if (@pack_names == null or !file_exists(pack_path)) return false;
