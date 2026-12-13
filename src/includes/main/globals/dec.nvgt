@@ -42,6 +42,10 @@ int shield_format = 0; // and the shield, the same way
 int master_volume = 0; // the master game volume in dB, -100 to 0, through sound_master_volume
 bool mute_audio_unfocused = false; // the Sound tab, off by default: silent while another window has the focus (focus_mute_check())
 bool mute_speech_unfocused = false; // the Window tab, off by default: speak() says nothing while another window has the focus (speech_away())
+/* The General tab's dialog and menu themes, folders in sounds/main/ui/dialog and sounds/main/ui/menu, "default" to start
+(soundfuncts.nvgt's theme_sound()); saved in settings.srf, a saved one whose folder is gone back to default. */
+string dialog_theme = "default";
+string menu_theme = "default";
 string soundcard = "Default"; // the chosen sound device by name, matched to sound_output_device when the settings load
 form_menu m;
 virtual_dialogs vd; // the speech buffer's review boxes use vd.info_box

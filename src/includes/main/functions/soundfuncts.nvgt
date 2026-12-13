@@ -16,6 +16,34 @@ string get_pack_sound(const string&in path)
 {
 return find_sound_in_disk("sounds/" + path);
 }
+/* Dialog and menu themes: folders in sounds/main/ui/dialog and sounds/main/ui/menu, default among them. A theme sound comes
+from the chosen theme's folder, or, if it has none of that name, the default theme's, so a theme can hold only some sounds. */
+string[] theme_names(const string&in kind) // "dialog" or "menu": default first, then the rest in natural order
+{
+string[] names = get_pack_sound_folders("main/ui/" + kind + "/*");
+int at = names.find("default");
+if (at > 0)
+{
+names.remove_at(at);
+names.insert_at(0, "default");
+}
+return names;
+}
+bool theme_exists(const string&in kind, const string&in name)
+{
+return name != "" and directory_exists("sounds/main/ui/" + kind + "/" + name);
+}
+string theme_sound(const string&in kind, const string&in theme, const string&in name)
+{
+string found = get_pack_sound("main/ui/" + kind + "/" + theme + "/*" + name + "*");
+if (found == "" and theme != "default") found = get_pack_sound("main/ui/" + kind + "/default/*" + name + "*");
+return found;
+}
+// A dialog sound in the chosen dialog theme (dlg.nvgt).
+string dialog_sound(const string&in name)
+{
+return theme_sound("dialog", dialog_theme, name);
+}
 // Lists the type folders under a category, e.g. get_pack_sound_folders("game/equipments/weapons/melee/*"), naturally sorted.
 string[] get_pack_sound_folders(const string&in path)
 {

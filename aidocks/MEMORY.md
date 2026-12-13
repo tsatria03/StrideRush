@@ -110,7 +110,7 @@ The [[name]] links across these memories resolve to aidocks/general/<name>.md or
 - [Don't flag indentation](general/feedback_dont_flag_indentation.md) — AngelScript ignores whitespace; don't reformat
 - [No CRLF normalization](general/feedback_no_crlf_normalization.md) — new files CRLF, preserve endings on edit, never a tree-wide normalizer
 - [Don't name others' games](general/feedback_dont_name_others_games.md) — in committed files, name only the dev's own games
-- [No key names in hints](general/feedback_no_key_names_in_hints.md) — practice lines and achievement hints name actions, never keys, since keys can be rebound (2026-11-12)
+- [No key names in hints](general/feedback_no_key_names_in_hints.md) — practice lines and achievement hints name actions, never keys, since keys can be rebound (2026-11-12); menu intros never explain keys either, that's for the docks (2026-12-12)
 - [Call them debug options](general/feedback_call_them_debug_options.md) — the source-only debug run questions and the debug speed keys are the "debug options", not "testing menus"; their text never goes in the language files: each function holding it sits right after a "DEBUG OPTION" comment
 - [Presets need a driving need](general/feedback_presets_need_driving_need.md) — no presets or type abstractions without a real pain point
 

@@ -17,6 +17,7 @@ int[] new_width_min = width_min_percents; // in width_ids' order, the list's too
 int[] new_width_max = width_max_percents;
 int width_at = 0;
 int tab_shown = -1; // opens on General from the main menu, Game from F2, set once the tabs are counted
+string theme_refocus = ""; // "dialog" or "menu": after a theme list, the rebuilt window opens on that button
 /* The Buffer tab's two lists, the speech buffers but "all" (which only collects copies of the others), in their
 order: buffer_at holds each one's place in buffers, and its unsaved checks are carried across a rebuild. */
 int[] buffer_at;
@@ -61,6 +62,7 @@ if (!ingame) { setform.add_list_item(tabs, "Window"); tab_window = tab_count++; 
 if (tab_shown < 0) tab_shown = ingame ? tab_game : tab_general;
 int language_list = -1;
 string[] language_choices = {"fallback"};
+int dialog_theme_btn = -1, menu_theme_btn = -1;
 int mute_audio_box = -1, vibration_box = -1, joy_rebind_btn = -1, joy_view_btn = -1, view_btn = -1, rebind_btn = -1, fade_box = -1, hrtf_box = -1, device_btn = -1, loop_box = -1, menu_vol_slider = -1, master_vol_slider = -1, updates_box = -1, behind_box = -1;
 if (!ingame)
 {
@@ -78,6 +80,11 @@ setform.assign_to_tab(updates_box, tabs, tab_general);
 // Joystick vibration, after the update check: kept apart from the Joystick tab's bindings.
 vibration_box = setform.create_checkbox("Enable joystick vibration", new_vibration);
 setform.assign_to_tab(vibration_box, tabs, tab_general);
+// Then the buttons: the dialog theme, then the menu theme (choose_ui_theme()), each acting and saving at once.
+dialog_theme_btn = setform.create_button("Select dialo&g theme. Currently set to " + dialog_theme);
+setform.assign_to_tab(dialog_theme_btn, tabs, tab_general);
+menu_theme_btn = setform.create_button("Select men&u theme. Currently set to " + menu_theme);
+setform.assign_to_tab(menu_theme_btn, tabs, tab_general);
 }
 /* The Buffer tab, from the main menu only: buffer interrupts, then buffer mutes, checkable lists (space checks or unchecks).
 A checked interrupt cuts off current speech with that buffer's messages (speak_buffer(), speech.nvgt); a checked mute
@@ -294,7 +301,11 @@ setform.assign_to_tab(width_max_slider, tabs, tab_positioning);
 int save_btn = setform.create_button("&Save settings", true);
 int cancel_btn = setform.create_button("&Cancel", false, true);
 setform.set_list_position(tabs, tab_shown);
-setform.focus(tabs);
+// Back from a theme list, on the button that opened it; otherwise on the tabs.
+if (theme_refocus == "dialog" and dialog_theme_btn != -1) setform.focus(dialog_theme_btn);
+else if (theme_refocus == "menu" and menu_theme_btn != -1) setform.focus(menu_theme_btn);
+else setform.focus(tabs);
+theme_refocus = "";
 while (true)
 {
 wait(5);
@@ -464,6 +475,18 @@ if (rebind_btn != -1 && setform.is_pressed(rebind_btn))
 rebind_keyboard_action();
 break;
 }
+if (dialog_theme_btn != -1 && setform.is_pressed(dialog_theme_btn))
+{
+choose_ui_theme("dialog");
+theme_refocus = "dialog";
+break;
+}
+if (menu_theme_btn != -1 && setform.is_pressed(menu_theme_btn))
+{
+choose_ui_theme("menu");
+theme_refocus = "menu";
+break;
+}
 if (device_btn != -1 && setform.is_pressed(device_btn))
 {
 choose_sound_device();
@@ -489,6 +512,69 @@ two either way. */
 int format_list_swap(int value)
 {
 return value < 2 ? 1 - value : value;
+}
+/* A theme list, from the General tab's buttons: "dialog" or "menu", each theme folder by name (theme_names(),
+soundfuncts.nvgt), opening on the current one. While one is focused, Control with a letter plays its sound
+(theme_preview()). Enter takes effect and saves at once, with one spoken line; escape steps back to the settings
+silently, as a nested menu does. */
+void choose_ui_theme(const string&in kind)
+{
+string[] names = theme_names(kind);
+string current = kind == "dialog" ? dialog_theme : menu_theme;
+setupmenu();
+m.intro_text = kind == "dialog" ? "Choose the dialog theme you'd like to use." : "Choose the menu theme you'd like to use."; // the preview keys are in the docks
+for (uint i = 0; i < names.length(); i++) m.add_item(names[i], names[i]);
+@m.background_callback = @theme_preview;
+m.background_callback_data = kind;
+int focus = names.find(current);
+int mres = m.run(focus, false, focus >= 0);
+stop_theme_preview();
+if (mres < 0 or mres >= int(names.length())) return;
+string chosen = names[mres];
+if (kind == "dialog") dialog_theme = chosen;
+else
+{
+menu_theme = chosen;
+clear_menu_sounds(); // the next menu sound is the new theme's (setupmenu.nvgt)
+}
+writepreffs();
+speak((kind == "dialog" ? "Dialog theme set to " : "Menu theme set to ") + chosen + ".");
+}
+// The theme list's previews: the focused theme's sound for Control and a letter, one at a time.
+int theme_preview_slot = -1;
+void theme_preview(form_menu@ fm, string kind)
+{
+if (!key_down(KEY_LCONTROL) and !key_down(KEY_RCONTROL)) return;
+int at = fm.focused_item;
+if (at < 0) return;
+string name = "";
+if (kind == "dialog")
+{
+if (key_pressed(KEY_O)) name = "open";
+else if (key_pressed(KEY_L)) name = "close";
+else if (key_pressed(KEY_C)) name = "copy";
+else if (key_pressed(KEY_E)) name = "error";
+else if (key_pressed(KEY_S)) name = "scroll";
+}
+else
+{
+if (key_pressed(KEY_C)) name = "click";
+else if (key_pressed(KEY_L)) name = "close";
+else if (key_pressed(KEY_E)) name = "edge";
+else if (key_pressed(KEY_N)) name = "enter";
+else if (key_pressed(KEY_O)) name = "open";
+else if (key_pressed(KEY_W)) name = "wrap";
+}
+if (name == "") return;
+string path = theme_sound(kind, fm.get_item_id(at), name);
+if (path == "") return;
+stop_theme_preview();
+theme_preview_slot = temp.play_stationary(path, false);
+}
+void stop_theme_preview()
+{
+if (theme_preview_slot >= 0) temp.destroy_sound(theme_preview_slot);
+theme_preview_slot = -1;
 }
 /* The device chooser: every output device but the first entry, which isn't a real device. The choice takes
 effect and is saved at once; escape steps back to the settings silently (a nested menu). */
