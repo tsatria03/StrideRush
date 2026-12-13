@@ -6,7 +6,6 @@ New File*.txt
 *.reapeaks
 
 # Python bytecode cache
-
 __pycache__/
 
 lib/
