@@ -117,11 +117,16 @@ The dev asked: "suggest something small up to 3 things." 5.0 at 19 of 20. None n
 3. Add again: a free run console belt item repeating your last add (same kind, count, health, lane, pair and continuous choice) in one step, saying what it added.
 
 ## For 5.1's last 4 entries, small ones (offered 2026-12-12)
-The dev: "5.1 is almost full. Please think of 4 more suggestions. small." 5.1 at 6 of 10. None need sounds, none on the declined list. 1 and 3 LIKED as one plan (dev, 2026-12-12: "I like 1 and 3, as one plan."): [[project_menu_counts_statuses_plan]]; 2 and 4 not taken up.
+The dev: "5.1 is almost full. Please think of 4 more suggestions. small." 5.1 at 6 of 10. None need sounds, none on the declined list. 1 and 3 LIKED as one plan (dev, 2026-12-12: "I like 1 and 3, as one plan."): [[project_menu_counts_statuses_plan]]; 2 and 4 CLOSED (dev, 2026-12-12: "Please close those 2. think of 2 more suggestions."), listed under declined below.
 1. Unlock counts in the mode and minigame menus' intros, as the difficulty and practice menus already have ("Choose the game you'd like to play. 4 of 5 unlocked.", "Choose the minigame you'd like to play. 9 of 15 unlocked.").
 2. The minigame menu showing each open game's best result from its records, such as "won" or "best level 14", after its name.
 3. A minigame's session statuses listing your level out of the win level and the obstacles cleared, and the gold earned so far, as L and Y say them.
 4. Y in a minigame also saying what the next level pays, still one sentence.
+
+## For 5.1's last 2 entries (offered 2026-12-12)
+The dev: "think of 2 more suggestions." 5.1 at 8 of 10. None need sounds, none on the declined list. Dev: "I like 1, but for 2, the display line is too long. Think of a shorter line for the view setup screen." 1 LIKED; 2 LIKED with the line "auto start, on" (dev: "I like the first one."): [[project_gold_status_auto_line_plan]].
+1. Gold in session statuses: a "gold coins" line in every run, the balance Y says (shown_coins(), goldpack.nvgt), apart from a minigame, which already has gold earned.
+2. Start running automatically in the free run console's view current setup (free_setup_lines(), freerun.nvgt), the one setup choice it doesn't list.
 
 ## Lane-changing barriers in detail (as explained to the dev, 2026-11-10)
 - In play: a barrier (a car, say) is heard coming in one lane, then plays a swerve cue (tyre squeal, horn) and its sound slides into a neighbouring lane; you track where it ends up and dodge that. The skill is listening for where it lands, not where it started.
@@ -132,6 +137,7 @@ The dev: "5.1 is almost full. Please think of 4 more suggestions. small." 5.1 at
 - Uses place_lane_sound() and the existing barrier lane rules; the sounds (a swerve cue per barrier kind) would have to exist first ([[feedback_sounds_before_features]]).
 
 ## Declined: never suggest these again
+- The 5.1 small ideas 2 and 4 (2026-12-12): each minigame's best result in the minigame menu, and Y saying what the next level pays; the dev: "Please close those 2."
 - The 5.0 game ideas 1, 2, 3 and 5 (2026-12-11): practice your toughest obstacle, streak rewards, keep going after a minigame win, and run twists; the dev: "You can close those other suggestions, as I no longer want them."
 - Progress backup and restore (2026-12-02, suggestion 21): the dev: "for 2, no."
 - A pursuer or chase run (2026-12-02, suggestion 4): the dev: "I do not want suggestion 3 because I'd have to find chasing sounds."
