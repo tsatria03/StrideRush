@@ -1,11 +1,11 @@
 ---
 name: project_width_defaults_plan
-description: SETTLED (2026-12-12, for 5.2's 5th and 6th entries, 2 sections): eight Positioning tab kinds defaulting to 0 percent minimum and maximum (centred), and a Ladder grabs kind of its own, after the dev's long play; Q&A log
+description: COMPLETE (2026-12-12, 5.2's 5th and 6th entries, 2 sections): eight Positioning tab kinds defaulting to 0 percent minimum and maximum (centred), and a Ladder grabs kind of its own, after the dev's long play; Q&A log
 metadata:
   type: project
 ---
 
-Status: SETTLED (2026-12-12), 2 sections (the last docks only), for 5.2's 5th and 6th entries, waiting for the dev to commit it. Nothing built yet. 5.2 is the last version ([[project_final_version]]), at 4 of 10.
+Status: SETTLED (2026-12-12), 2 sections (the last docks only), for 5.2's 5th and 6th entries, committed (2c2149f). Both sections built and passed (2026-12-12, the dev tested without the steps: "Everything checks out."). 5.2 is the last version ([[project_final_version]]), at 6 of 10 with these two.
 
 The dev (2026-12-12): "After playing the game for quite a while, I decided to change some of the values for the positioning tab in the settings menu. Here are the ones I want changed, put them to 0 percent for min/max. Character give, Character wooshes, Door interactions, Floor repairs, Ladder climbs, Wrench grabs, Switch presses, Item pickups. I also noticed that ladder grabs are missing from the list."
 
@@ -27,3 +27,5 @@ Section 2, docks only ([[feedback_docks_last_section]]): the changelog entries; 
 Changelog entries, 5.2's 5th and 6th, newest on top (dev: "good as written"; settled):
 - Added ladder grabs to the positioning tab of the settings menu, just after ladder climbs, so grabbing a ladder has a channel width of its own, in the middle by default.
 - Made it so character give, character wooshes, door interactions, floor repairs, ladder climbs, wrench grabs, switch presses and item pickups, in the positioning tab of the settings menu, now play in the middle by default, at 0 percent, changed once for everyone, after which your own settings stay.
+
+Sections 1 and 2 built together (2026-12-12, the dev: "Commited. do sections 1 and 2."): width.nvgt's width_ladder_grabs (10) after width_ladders, the later kinds moved up one, 17 ids, the defaults 0 for give, wooshes, doors, floors, ladders, ladder_grabs, wrenches, switches and pickups, and width_centred_ids; ladder.nvgt's grab at side_pan(width_ladder_grabs); settings_menu.nvgt's "Ladder grabs" after "Ladder climbs"; savefuncts.nvgt puts the eight to 0 when settings.srf lacks width_centred_hands, and writepreffs() saves it true. Docks: the two entries on top of 5.2; the readme's Positioning line (the hands' sounds start at 0, ladder climbs and ladder grabs listed); movement.txt's hand sounds sentence ("can play on the side ... though they start in the middle"); the language template ("Ladder grabs" added).
