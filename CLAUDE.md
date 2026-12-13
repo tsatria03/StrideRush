@@ -17,12 +17,12 @@ The **debug options** ([[feedback_call_them_debug_options]]; never "testing menu
 ## Layout: code and assets are split
 
 - **`src/`**: code only. Entry `src/sdr.nvgt`; `src/includes/includes.nvgt` glob-includes `game/` and main's `deps`, `functions`, `globals`, `menus` (a glob only reaches files directly in its folder).
-- **`sdr/`**: runtime assets plus the launcher: `sdr.py`, `data/`, `docks/`, `sounds/`, `lib/`.
+- **`sdr/`**: runtime assets plus the launcher: `sdr.py`, `data/` (sounds and config in `data/assets/`, languages in `data/lang/`), `docks/`, `lib/`.
 - **`build/`**: release pipeline (`tools.py`, `tools.bat`, `tools.ini`, `site_updater.ps1`, `version.txt`). **`releases/`**: compiled output (gitignored).
 - **`aidocks/`**: this project's memory folder (committed).
 - **`user/`**: gitignored. Only read inside it where the dev points.
 
-**The cwd trick:** `sdr/sdr.py` runs `../src/sdr.nvgt` with **cwd = `sdr/`**, so cwd-relative paths in code (`sounds/...`, `data/...`, `docks/...`) resolve under `sdr/`, while `#include` paths resolve relative to `src/`.
+**The cwd trick:** `sdr/sdr.py` runs `../src/sdr.nvgt` with **cwd = `sdr/`**, so cwd-relative paths in code (`data/...`, `docks/...`) resolve under `sdr/`, while `#include` paths resolve relative to `src/`.
 
 **Engine is pinned to the legacy fork at `C:\nvgt`** (BASS audio). `C:\nvgt2` is only for testing other people's games; never target it or treat upstream NVGT as authoritative ([[project_engine_pinned_nvgt]]).
 
@@ -49,8 +49,8 @@ No test suite or linter. **The dev runs and builds the game, never Claude**: don
 
 - **Reference repos are read only.** Read them, then write the adapted code here. Never name the dev's other games in code, data or build files ([[feedback_no_game_names_in_code]]).
 - **CRLF line endings** on `*.nvgt/.py/.txt/.bat/.ps1/.md/.ini`. Create new files with CRLF, preserve endings on edit, never run a tree-wide normalizer ([[feedback_no_crlf_normalization]]) or `sed -i` ([[feedback_no_sed_i]]).
-- **One sound set, loose and packed** (5.2): sounds live loose in `sdr/sounds/decompiled/` and packed in `sdr/sounds/compiled/sounds.srf`; `get_pack_sound(path)` finds a loose file first, then the pack. No choosable sound packs; menu and dialog themes are folders in `main/ui/menu/` and `main/ui/dialog/` ([[project_sound_pack_plan]], [[project_ui_themes_plan]], [[project_sound_layout]]).
-- **Nothing gets built until its sounds exist.** Rescan `sdr/sounds/` before a build section ([[feedback_sounds_before_features]]).
+- **One sound set, loose and packed** (5.2): sounds live loose in `sdr/data/assets/decompiled/audio/` and packed in `sdr/data/assets/compiled/audio.srf`, the config beside them (`decompiled/config/`, `config.srf`); `get_pack_sound(path)` finds a loose file first, then the pack. No choosable sound packs; menu and dialog themes are folders in `main/ui/menu/` and `main/ui/dialog/` ([[project_sound_pack_plan]], [[project_ui_themes_plan]], [[project_sound_layout]]).
+- **Nothing gets built until its sounds exist.** Rescan `sdr/data/assets/decompiled/audio/` before a build section ([[feedback_sounds_before_features]]).
 - **`dummy.load("dummy")` must run before `sound_global_hrtf` is set.** It isn't dead code ([[project_nvgt_hrtf_dummy_sound]]).
 - **Offline only**, except the updater's download ([[project_tech_decisions]]); the GitHub repo must stay public.
 - **Keys are never rebindable during a run.** Mid-run, F1 views bindings and F2 opens settings with only the Game, Menu, Sound (behind pitch and HRTF only), Speech and Volume tabs ([[project_controls_plan]]).

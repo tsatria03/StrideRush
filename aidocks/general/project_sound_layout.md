@@ -5,6 +5,8 @@ metadata:
   type: project
 ---
 
+MOVED (dev, 2026-12-13, [[project_assets_folder_plan]]): the sounds root is now sdr/data/assets/decompiled/audio (loose) and sdr/data/assets/compiled/audio.srf (packed); "sdr/sounds" and "sounds/" below mean that root. The layout inside is unchanged.
+
 SUPERSEDED IN PART (dev, 2026-12-12, [[project_ui_themes_plan]]): the no-themes rule below is overturned; the no-top-level-packs rule STANDS (a brief move of everything into sounds/default/ was reverted the same day: "this game never needed a top level sound pack"). Menu sounds now live in sounds/main/ui/menu/default/ and dialog sounds in sounds/main/ui/dialog/default/, and players may add their own theme folders beside default. Then (dev, 2026-12-12, [[project_sound_pack_plan]]) every sound moved down a level into sdr/sounds/decompiled/ (game/ and main/ there), packed by compile sound pack into sdr/sounds/compiled/sounds.srf; paths in code stay "game/..." and "main/...", found loose first, then in the pack (soundfuncts.nvgt's sound_matches()).
 REORGANIZED AGAIN (dev, 2026-11-19): sounds split into sounds/game/ (environments, equipments) and sounds/main/ (misc, ui; the store sounds moved to main/ui/store, minus 6 removed coin sounds). All 1,888 files moved unchanged. Code repointed by prefix: "environments/ to "game/environments/, "equipments/ to "game/equipments/, "misc/ to "main/misc/, "ui/ to "main/ui/, "sounds/ui/ to "sounds/main/ui/ (89 literals in 41 files, plus 18 comment paths). Read every older path below with that prefix added. The same split went to the code (obstacle and item files in src/includes/game/), data (data/main: keyboard.ini, joystick.ini; data/game: achievements.ini) and docks (docks/main; docks/game for the readme split).
 

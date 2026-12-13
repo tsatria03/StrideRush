@@ -23,7 +23,7 @@ One file per obstacle or item type lives in src/includes/game/.
 
 ## The main and game splits
 
-Code and sdr/sounds are each split into main/ (core) and game/ (gameplay content), as are sdr/data/config/ and sdr/docks/lang/<language>/. sdr/data/lang/ holds the .lng files.
+Code and the sounds (sdr/data/assets/decompiled/audio) are each split into main/ (core) and game/ (gameplay content), as are the config (sdr/data/assets/decompiled/config) and sdr/docks/lang/<language>/. sdr/data/lang/ holds the .lng files, and sdr/data/assets/compiled the packs, audio.srf and config.srf (since 2026-12-13, [[project_assets_folder_plan]]).
 
 ## A new obstacle type
 

@@ -1,6 +1,6 @@
 ---
 name: feedback_check_git_log_for_commits
-description: The dev commits their own work between turns; in the mini runs build (2026-12-09) Claude holds commits until the last code section is tested, then splits and commits them; ALWAYS check the latest commit before starting each section; check git log/status before assuming commit state; don't commit unless asked, except more than 10 changed files, which Claude splits and commits itself (2026-12-06)
+description: The dev commits their own work between turns; in the mini runs build (2026-12-09) Claude holds commits until the last code section is tested, then splits and commits them; ALWAYS check the latest commit before starting each section; check git log/status before assuming commit state; don't commit unless asked; ALWAYS ask whether to split when git shows more than 10 changes at a commit point (2026-12-13)
 metadata:
   type: feedback
 ---
@@ -29,3 +29,5 @@ TITLES FOR MINIGAMES (dev, 2026-12-09): "These are minigames, so say Major minig
 DOCKS OVER 10 (dev, 2026-12-09): "if the stuff in the docks folder ever reaches more than 10, then split that too." The sdr/docks folder stays the dev's to commit, unless it alone has more than 10 changed files; then Claude splits it too, by kind (game documents, then main documents, the changelog with its entry text as the message), after the usual warning.
 
 Docks split (dev, 2026-12-10): "commit the docks/game folder first, then your aidocks. Always save the docks/main folder." When Claude commits docks (over 10 changed there), it commits sdr/docks/lang/english/game first, as "Major dock enhancements.", then aidocks, and always leaves sdr/docks/lang/english/main (the changelog, readme, todo list and the like) for the dev to commit.
+
+ALWAYS ASK AT MORE THAN 10 (dev, 2026-12-13, after Claude told the dev to commit Section 2 of the assets folder plan, 13 changes, as one commit: "Remember to always ask for commit splits if it reaches grather than 10 changes."): whenever git shows more than 10 changes at a commit point, never just hand the dev one commit message; ask whether to split them, proposing the commits by kind (each message and its files), and commit only on the dev's yes. At 10 or fewer, tell the dev to commit as before.
