@@ -25,6 +25,8 @@ VERSION_NVGT = os.path.join(SRC_DIR, "includes", "version.nvgt")  # generated mi
 ASSET_FOLDERS = ["data", "docks", "lib", "sounds"]  # sounds are bundled: there is no first-run sound downloader
 CONFIG_LOOSE = os.path.join(ASSETS_DIR, "data", "config", "decompiled")              # editable config files, kept out of releases
 CONFIG_PACK  = os.path.join(ASSETS_DIR, "data", "config", "compiled", "config.srf")  # the packed config a release ships instead
+SOUNDS_LOOSE = os.path.join(ASSETS_DIR, "sounds", "decompiled")              # the loose sounds, kept out of releases
+SOUNDS_PACK  = os.path.join(ASSETS_DIR, "sounds", "compiled", "sounds.srf")  # the packed sounds a release ships instead
 
 # The Windows installer (build/installer.iss, compiled with iscc in the package stage).
 INSTALLER_ISS = _cfg["installer"]["iss"]
@@ -53,19 +55,53 @@ SKIP = 0
 DO = 1
 SILENT_SKIP = 2
 
-def stale_config_files():
-    """The loose config files changed after config.srf was made, newest first, as paths inside data/config/decompiled."""
-    if not os.path.isdir(CONFIG_LOOSE) or not os.path.isfile(CONFIG_PACK):
+def stale_loose_files(loose_dir, pack_path):
+    """The loose files changed after a pack was made, newest first, as paths inside its loose folder."""
+    if not os.path.isdir(loose_dir) or not os.path.isfile(pack_path):
         return []
-    pack_time = os.path.getmtime(CONFIG_PACK)
+    pack_time = os.path.getmtime(pack_path)
     newer = []
-    for root, _dirs, files in os.walk(CONFIG_LOOSE):
+    for root, _dirs, files in os.walk(loose_dir):
         for name in files:
             path = os.path.join(root, name)
             when = os.path.getmtime(path)
             if when > pack_time:
-                newer.append((when, os.path.relpath(path, CONFIG_LOOSE).replace(os.sep, "/")))
+                newer.append((when, os.path.relpath(path, loose_dir).replace(os.sep, "/")))
     return [name for _when, name in sorted(newer, reverse=True)]
+
+# The two packs a release ships in place of their loose files: what each is called, where it lives, and how to make it.
+PACKS = [
+    ("config", CONFIG_LOOSE, CONFIG_PACK, "data/config/compiled/config.srf", "compile data config"),
+    ("sound", SOUNDS_LOOSE, SOUNDS_PACK, "sounds/compiled/sounds.srf", "compile sound pack"),
+]
+
+def packs_ready(interactive):
+    """Whether every pack is there and up to date, or the user chose to go on with an older one; says why not."""
+    for kind, loose_dir, pack_path, shown, menu_item in PACKS:
+        # A release ships only the packs, so each must exist before compiling.
+        if os.path.isdir(loose_dir) and not os.path.isfile(pack_path):
+            print(f"WARNING: {shown} was not found.")
+            print(f"Make the pack first: in the game, choose manage game data in the data menu, then {menu_item}.")
+            print("Then compile again. Compilation cancelled.")
+            return False
+        # A pack older than a loose file would ship the old file, so name the newer files and let the user decide.
+        stale = stale_loose_files(loose_dir, pack_path)
+        if stale:
+            print(f"WARNING: these {kind} files changed after {os.path.basename(pack_path)} was last made, so the release would not include")
+            print("those changes:")
+            for name in stale[:10]:
+                print(f"  {name}")
+            if len(stale) > 10:
+                print(f"  and {len(stale) - 10} more")
+            print(f"To include them, {menu_item} again in the game first.")
+            print()
+            if not interactive:
+                print(f"ERROR: Refusing to compile with an out of date {os.path.basename(pack_path)} in non-interactive mode.")
+                return False
+            if not ask("Compile anyway with the older pack?"):
+                print("Compilation cancelled.")
+                return False
+    return True
 
 def ask(prompt, enter_yes=False):
     # With enter_yes, a bare Enter counts as Y, and the prompt says so in words, since a screen reader doesn't voice capitals.
@@ -441,29 +477,9 @@ def run_release(skip_compile, skip_package, skip_release, skip_website, skip_emp
         do_compile = ask("Do you want to compile this project?")
 
     if do_compile:
-        # A release ships only the packed config, so the pack must exist before compiling.
-        if os.path.isdir(CONFIG_LOOSE) and not os.path.isfile(CONFIG_PACK):
-            print("WARNING: data/config/compiled/config.srf was not found.")
-            print("Make the pack first: in the game, choose manage game data in the data menu, then compile data config.")
-            print("Then compile again. Compilation cancelled.")
+        # The config and sound packs must be there and current before compiling (packs_ready()).
+        if not packs_ready(interactive):
             return
-        # A pack older than a loose file would ship old config, so name the newer files and let the user decide.
-        stale = stale_config_files()
-        if stale:
-            print("WARNING: these config files changed after config.srf was last made, so the release would not include")
-            print("those changes:")
-            for name in stale[:10]:
-                print(f"  {name}")
-            if len(stale) > 10:
-                print(f"  and {len(stale) - 10} more")
-            print("To include them, compile data config again in the game first.")
-            print()
-            if not interactive:
-                print("ERROR: Refusing to compile with an out of date config.srf in non-interactive mode.")
-                return
-            if not ask("Compile anyway with the older pack?"):
-                print("Compilation cancelled.")
-                return
         print("Compiling NVGT source...")
         sync_version_file(version)
         # The source lives in src/; run nvgt -c from there so the bundle lands in src/<name>.
@@ -479,7 +495,10 @@ def run_release(skip_compile, skip_package, skip_release, skip_website, skip_emp
             if not os.path.isdir(asset_src):
                 print(f"ERROR: missing asset folder: {asset_src}")
                 return
-            shutil.copytree(asset_src, os.path.join(BUNDLE, folder), dirs_exist_ok=True)
+            # The loose sounds are never copied at all, about 150 MB the release doesn't use: it plays sounds.srf.
+            skip = shutil.ignore_patterns("decompiled") if folder == "sounds" else None
+            shutil.copytree(asset_src, os.path.join(BUNDLE, folder), dirs_exist_ok=True, ignore=skip)
+        print("Left the decompiled sounds folder out of the bundle; the release uses sounds.srf.")
         # Drop the loose config from the bundle only, so the release reads config.srf and players cannot edit the files
         # without decompiling it. The loose files in the repo are left alone.
         bundle_loose = os.path.join(BUNDLE, "data", "config", "decompiled")
