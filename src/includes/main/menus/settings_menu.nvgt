@@ -515,7 +515,7 @@ return value < 2 ? 1 - value : value;
 }
 /* A theme list, from the General tab's buttons: "dialog" or "menu", each theme folder by name (theme_names(),
 soundfuncts.nvgt), opening on the current one. While one is focused, Control with a letter plays its sound
-(theme_preview()). Enter takes effect and saves at once, with one spoken line; escape steps back to the settings
+(theme_preview()). Enter takes effect and saves at once, saying so in a dialog; escape steps back to the settings
 silently, as a nested menu does. */
 void choose_ui_theme(const string&in kind)
 {
@@ -538,7 +538,7 @@ menu_theme = chosen;
 clear_menu_sounds(); // the next menu sound is the new theme's (setupmenu.nvgt)
 }
 writepreffs();
-speak((kind == "dialog" ? "Dialog theme set to " : "Menu theme set to ") + chosen + ".");
+dlgmessage_return((kind == "dialog" ? "Dialog theme set to " : "Menu theme set to ") + chosen + "."); // a dialog you dismiss, as "Settings saved." is, in the new theme
 }
 // The theme list's previews: the focused theme's sound for Control and a letter, one at a time.
 int theme_preview_slot = -1;
