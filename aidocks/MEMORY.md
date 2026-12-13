@@ -115,7 +115,7 @@ The [[name]] links across these memories resolve to aidocks/general/<name>.md or
 - [Presets need a driving need](general/feedback_presets_need_driving_need.md) — no presets or type abstractions without a real pain point
 
 ## Plans
-- [UI themes plan](plans/project_ui_themes_plan.md) — SETTLED (2026-12-12, for 5.2's 1st and 2nd entries, 3 sections): menu and dialog themes as folders beside default, players adding their own, two General tab buttons, after SimpleFighter; no sound packs (a pack idea was dropped); Q&A log
+- [UI themes plan](plans/project_ui_themes_plan.md) — COMPLETE (2026-12-12, 5.2's 1st and 2nd entries, 3 sections): menu and dialog themes as folders beside default, players adding their own, two General tab buttons, after SimpleFighter; no sound packs (a pack idea was dropped); Q&A log
 - [Gold status and auto line plan](plans/project_gold_status_auto_line_plan.md) — COMPLETE (2026-12-12, 5.1's 9th and 10th entries, 2 sections): a gold coins line in session statuses, and "auto start, on" in view current setup; Q&A log
 - [Menu counts and statuses plan](plans/project_menu_counts_statuses_plan.md) — COMPLETE (2026-12-12, 5.1's 7th and 8th entries, 2 sections): unlock counts in the mode and minigame menus, and a minigame's level, obstacles cleared and gold in session statuses; Q&A log
 - [Minigame level growth plan](plans/project_mini_level_growth_plan.md) — COMPLETE (2026-12-12, 5.1's 5th entry, 2 sections): each minigame level adding flat health 100,200, attack 2,4, defence 1,2, machine gun 10,20 and pistol 5,10 loaded rounds, standard,hardcore modes.ini pairs, the dev's idea; Q&A log

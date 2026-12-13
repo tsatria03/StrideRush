@@ -1,6 +1,6 @@
 ---
 name: project_ui_themes_plan
-description: SETTLED (2026-12-12, for 5.2's 1st and 2nd entries, 3 sections; 5.2 the last version): menu and dialog themes, players adding their own folders, two buttons in the settings General tab, modeled on SimpleFighter's theme buttons; no sound packs; Q&A log
+description: COMPLETE (2026-12-12, 5.2's 1st and 2nd entries, 3 sections; 5.2 the last version): menu and dialog themes, players adding their own folders, two buttons in the settings General tab, modeled on SimpleFighter's theme buttons; no sound packs; Q&A log
 metadata:
   type: project
 ---
@@ -47,3 +47,8 @@ Sections 1 and 2 built together (2026-12-12, the dev: "You were right. Do sectio
 Claude's two choices, dev: "Keep both." Settled. Then: "please get rid of the preview key messages from the menu intros. That's supposed to belong in the docks." Done: the intros are "Choose the dialog theme you'd like to use." and "Choose the menu theme you'd like to use."; the preview keys go in the docks (Section 3), not in what the game says.
 Tests 1 to 3 were shown together and answered "passed.", then the dev asked for them one at a time ("I meant show tests 1 2 and 3, but sepratly"); run again one by one, 3 of 3 passed: menu and dialog sounds back from default; the two General tab buttons in order; the menu theme list's previews and Enter's line, back on the button. Test 4, a copied "test" theme with only a new click, the dev will report later.
 Test 4 (2026-12-12), passed: the dev's own theme listed after default, previewed, chosen with its line and button, used with default filling the gaps, kept after a relaunch ("All passed. I deleted the test themes.").
+
+Section 3 built (2026-12-12, after the dev's "Major settings menu enhancements." c3b9e5a): "New in 5.2." on top of the changelog with the two entries; build/version.txt to 5.2; the readme's General tab line (select dialog theme and select menu theme, default to start, see customizing sounds); customizing_sounds.txt (its intro, the fixed ui folders now buffer and other only, and a new "Menu and dialog themes." section: the folders, the file names, music and speaker, the fallback, the buttons, the preview keys, a removed theme back to default); the language template (6 lines added). Status: COMPLETE (2026-12-12), 5.2 at 2 of 10.
+After Section 3, the dev: "Please make the following use the dlgmessage function. Dialog theme set to default. Menu theme set to default." Done: choose_ui_theme() says its line through dlgmessage_return(), a dialog you close with Enter, as "Settings saved." does, its sounds the new dialog theme's; the language template unchanged, the sentences the same.
+The dev then swapped the two entries in the changelog, the settings entry on top: "I also re-ordered the entries because the settings came after." (the buttons, Section 2, were built after the themes themselves, Section 1).
+The top entry reworded at the dev's word ("Please reword this entry. SOmething like Added options in the general tab of the settings menu, x y z."): "Added options in the general tab of the settings menu to select your dialog theme and your menu theme, where you can hear each theme's sounds before choosing it." Dev: "perfect". Settled.
