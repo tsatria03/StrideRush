@@ -49,7 +49,7 @@ No test suite or linter. **The dev runs and builds the game, never Claude**: don
 
 - **Reference repos are read only.** Read them, then write the adapted code here. Never name the dev's other games in code, data or build files ([[feedback_no_game_names_in_code]]).
 - **CRLF line endings** on `*.nvgt/.py/.txt/.bat/.ps1/.md/.ini`. Create new files with CRLF, preserve endings on edit, never run a tree-wide normalizer ([[feedback_no_crlf_normalization]]) or `sed -i` ([[feedback_no_sed_i]]).
-- **No sound packs or themes.** `get_pack_sound(path)` looks in `sounds/` + path ([[project_sound_layout]]).
+- **No sound packs; menu and dialog themes are being added in 5.2** (dev, 2026-12-12; `sounds/main/ui/menu/<theme>/` and `.../dialog/<theme>/`, default first). `get_pack_sound(path)` looks in `sounds/` + path ([[project_ui_themes_plan]], [[project_sound_layout]]).
 - **Nothing gets built until its sounds exist.** Rescan `sdr/sounds/` before a build section ([[feedback_sounds_before_features]]).
 - **`dummy.load("dummy")` must run before `sound_global_hrtf` is set.** It isn't dead code ([[project_nvgt_hrtf_dummy_sound]]).
 - **Offline only**, except the updater's download ([[project_tech_decisions]]); the GitHub repo must stay public.
