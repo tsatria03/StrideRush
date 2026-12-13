@@ -41,6 +41,8 @@ After the plan, the dev: "please get rid of this in mini runs. shield, none". Do
 
 Then (dev, 2026-12-12: "Please make the following only appear on weapon based minigames. attack, 8 points"): session_status_lines() lists attack in a mini run only when mini_game_armed(); defence stays in every minigame; mini_runs.txt's statuses sentence to match. Attack is still gained in every minigame, unheard where there are no weapons. The dev: "It works. add a change log entry for it". Added as 5.1's 6th: "Added your attack and defence to view session statuses in the pause menu during a minigame, with your attack listed only in minigames where you have weapons." (asked).
 
+Tried and reset (2026-12-12): after f27e3d4 (5.1's 6th entry, the attack and defence status lines, committed as its own summary), the dev raised defence_per_level to 2,4 and then attack_per_level to 3,6, with the docks and the 5th entry to match. At 2,4 defence, winds and vehicle and aircraft shots (5 base) hit the 1-damage floor from about level 5 to 21, which the dev accepted. Then: "I decided to reset my commits because after playing for a while, the stats felt too high." The repo went back to f27e3d4, so the values are again attack 2,4 and defence 1,2, the 5th entry as committed in d89a18c. Don't suggest raising them again without the dev asking.
+
 Status: COMPLETE (2026-12-12), 2 sections, 5.1's 5th entry.
 
 ## The plan (Claude's names, asked)
