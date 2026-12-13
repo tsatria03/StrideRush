@@ -19,6 +19,7 @@ return false;
 
 void main()
 {
+open_sound_pack(); // first, so the settings' themes and every sound after are found in it (soundfuncts.nvgt)
 // The settings load first, so the chosen sound device is set before any sound plays.
 if (!directory_exists(APPDATA_DIR + "preffs")) directory_create(APPDATA_DIR + "preffs");
 readpreffs();

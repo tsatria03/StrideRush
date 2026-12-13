@@ -152,8 +152,8 @@ void shuffle_tracks()
 track_order.resize(0);
 track_pos = 0;
 track_env = current_env;
-string[] names = find_files("sounds/" + tracks_folder() + "*");
-for (uint i = 0; i < names.length(); i++) track_order.insert_last("sounds/" + tracks_folder() + names[i]);
+string[] names = sound_matches(tracks_folder() + "*"); // loose or packed (soundfuncts.nvgt)
+for (uint i = 0; i < names.length(); i++) track_order.insert_last(names[i]);
 for (int i = int(track_order.length()) - 1; i > 0; i--)
 {
 int j = random(0, i);
@@ -181,10 +181,10 @@ ambience_fade_start = runtimer.elapsed;
 // A random ambience, never the one playing now when there's another to choose.
 string pick_ambience()
 {
-string[] names = find_files("sounds/" + ambiences_folder() + "*");
+string[] names = sound_matches(ambiences_folder() + "*"); // loose or packed (soundfuncts.nvgt)
 if (names.length() == 0) return "";
-string choice = "sounds/" + ambiences_folder() + names[random(0, names.length() - 1)];
-while (names.length() > 1 and choice == current_ambience) choice = "sounds/" + ambiences_folder() + names[random(0, names.length() - 1)];
+string choice = names[random(0, names.length() - 1)];
+while (names.length() > 1 and choice == current_ambience) choice = names[random(0, names.length() - 1)];
 return choice;
 }
 /* The ambience's timer, then its crossfade: the old one falls ambience_fade_floor decibels while the new one rises to your

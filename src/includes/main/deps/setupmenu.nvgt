@@ -35,14 +35,8 @@ string menu_sound(const string&in name)
 int i = menu_sound_names.find(name);
 if (i < 0)
 {
-string folder = "sounds/main/ui/menu/" + menu_theme + "/";
-string[] found = find_files(folder + "*" + name + "*");
-if (found.length() == 0 and menu_theme != "default")
-{
-folder = "sounds/main/ui/menu/default/";
-found = find_files(folder + "*" + name + "*");
-}
-for (uint f = 0; f < found.length(); f++) found[f] = folder + found[f];
+string[] found = sound_matches("main/ui/menu/" + menu_theme + "/*" + name + "*"); // loose or packed (soundfuncts.nvgt)
+if (found.length() == 0 and menu_theme != "default") found = sound_matches("main/ui/menu/default/*" + name + "*");
 menu_sound_names.insert_last(name);
 menu_sound_files.insert_last(found);
 i = int(menu_sound_names.length()) - 1;

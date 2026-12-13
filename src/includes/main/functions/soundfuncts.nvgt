@@ -1,20 +1,118 @@
-/* Wildcard sound lookup. There are no sound packs, so sounds/ is the root and every path goes straight to its category.
-A path like "main/ui/menu/*click*" matches click.ogg, click1.ogg, click2.ogg and so on, and a random match is played, so adding variations is just adding numbered files. */
-string find_sound_in_disk(string soundname)
+/* The sounds live in two places, like the config (datafuncts.nvgt): loose under sounds/decompiled, and packed in
+sounds/compiled/sounds.srf, which a release ships instead of the loose files. A loose file wins over the packed one of the
+same name, and both are offered together, so a loose click8.ogg joins a packed click1 to click7. Paths are given below
+the two, such as "game/environments/*" or "main/ui/menu/default/*click*": "*" matches anything, case aside, and a random
+match plays. A packed sound is returned by its name in the pack, which sound.load() finds through
+add_sound_default_pack(); a loose one by its path on disk. There's still only one set of sounds: no packs to choose. */
+const string sound_loose_dir = "sounds/decompiled/";
+const string sound_pack_path = "sounds/compiled/sounds.srf";
+pack sound_pack;
+bool sound_pack_open = false;
+dictionary sound_pack_folders; // "game/.../tracks/" to its files' full names in the pack
+dictionary sound_pack_dirs; // every folder in the pack, "game/", "game/environments/" and so on
+// From main(), before anything looks for a sound, and after the sound pack is compiled (datafuncts.nvgt).
+bool open_sound_pack()
 {
-string[] snd=find_files(soundname);
-if (snd.length()>0)
+close_sound_pack();
+if (!file_exists(sound_pack_path)) return false;
+if (!sound_pack.open(sound_pack_path, PACK_OPEN_MODE_READ)) return false;
+sound_pack_open = true;
+string[]@ files = sound_pack.list_files();
+for (uint i = 0; i < files.length(); i++)
 {
-string[] a_path=string_split(soundname,"/",true);
-string path=string_replace(soundname,a_path[a_path.length()-1],"",true);
-return path+snd[random(0,snd.length()-1)];
+string name = files[i].replace("\\", "/", true);
+int slash = name.rfind("/");
+if (slash < 0) continue;
+string folder = name.substr(0, slash + 1);
+string[]@ list = null;
+if (sound_pack_folders.exists(folder)) sound_pack_folders.get(folder, @list);
+if (@list == null)
+{
+string[] fresh;
+fresh.insert_last(files[i]);
+sound_pack_folders.set(folder, @fresh);
 }
-else
-return "";
+else list.insert_last(files[i]);
+for (int at = name.find_first("/"); at >= 0 and at <= slash; at = name.find_first("/", at + 1)) sound_pack_dirs.set(name.substr(0, at + 1), true);
+}
+add_sound_default_pack(@sound_pack);
+return true;
+}
+// Before the pack is written over (compile sound pack), so its file is free; open_sound_pack() reads it again after.
+void close_sound_pack()
+{
+if (!sound_pack_open) return;
+remove_sound_default_pack(@sound_pack);
+sound_pack.close();
+sound_pack_open = false;
+sound_pack_folders.delete_all();
+sound_pack_dirs.delete_all();
+}
+// Whether text matches a pattern whose "*" stands for anything, case aside.
+bool sound_wildcard(const string&in pattern, const string&in text)
+{
+string[]@ parts = pattern.lower().split("*");
+string low = text.lower();
+int at = 0;
+for (uint i = 0; i < parts.length(); i++)
+{
+if (parts[i] == "") continue;
+if (i == 0)
+{
+if (low.substr(0, parts[i].length()) != parts[i]) return false;
+at = parts[i].length();
+continue;
+}
+int found = low.find_first(parts[i], at);
+if (found < 0) return false;
+at = found + parts[i].length();
+}
+string last = parts[parts.length() - 1];
+return last == "" or (low.length() >= last.length() and low.substr(low.length() - last.length()) == last);
+}
+// A path's last part, after its last slash.
+string sound_base_name(const string&in path)
+{
+int slash = path.rfind("/");
+return slash < 0 ? path : path.substr(slash + 1);
+}
+// Every file a path matches, loose ones first (by their path on disk), then the packed ones no loose file replaces.
+string[] sound_matches(const string&in path)
+{
+string[] result;
+int wild = path.find_first("*");
+string before = wild < 0 ? path : path.substr(0, wild); // the folder ends at the last slash before any wildcard
+int slash = before.rfind("/");
+string folder = slash < 0 ? "" : path.substr(0, slash + 1);
+string pattern = path.substr(slash + 1);
+string[] loose_names;
+string[] found = find_files(sound_loose_dir + path);
+for (uint i = 0; i < found.length(); i++)
+{
+result.insert_last(sound_loose_dir + folder + found[i]);
+loose_names.insert_last(found[i].lower());
+}
+if (!sound_pack_open or !sound_pack_folders.exists(folder)) return result;
+string[]@ packed = null;
+sound_pack_folders.get(folder, @packed);
+for (uint i = 0; i < packed.length(); i++)
+{
+string base = sound_base_name(packed[i]);
+if (!sound_wildcard(pattern, base) or loose_names.find(base.lower()) >= 0) continue;
+result.insert_last(packed[i]);
+}
+return result;
 }
 string get_pack_sound(const string&in path)
 {
-return find_sound_in_disk("sounds/" + path);
+string[] found = sound_matches(path);
+if (found.length() == 0) return "";
+return found[random(0, found.length() - 1)];
+}
+// Whether a folder, such as "main/ui/menu/default", is there, loose or in the pack.
+bool sound_folder_exists(const string&in path)
+{
+return directory_exists(sound_loose_dir + path) or (sound_pack_open and sound_pack_dirs.exists(path + "/"));
 }
 /* Dialog and menu themes: folders in sounds/main/ui/dialog and sounds/main/ui/menu, default among them. A theme sound comes
 from the chosen theme's folder, or, if it has none of that name, the default theme's, so a theme can hold only some sounds. */
@@ -31,7 +129,7 @@ return names;
 }
 bool theme_exists(const string&in kind, const string&in name)
 {
-return name != "" and directory_exists("sounds/main/ui/" + kind + "/" + name);
+return name != "" and sound_folder_exists("main/ui/" + kind + "/" + name);
 }
 string theme_sound(const string&in kind, const string&in theme, const string&in name)
 {
@@ -44,10 +142,26 @@ string dialog_sound(const string&in name)
 {
 return theme_sound("dialog", dialog_theme, name);
 }
-// Lists the type folders under a category, e.g. get_pack_sound_folders("game/equipments/weapons/melee/*"), naturally sorted.
+// Lists the type folders under a category, e.g. get_pack_sound_folders("game/equipments/weapons/melee/*"), loose and packed together, each once, naturally sorted.
 string[] get_pack_sound_folders(const string&in path)
 {
-string[] result = find_directories("sounds/" + path);
+string[] result = find_directories(sound_loose_dir + path);
+if (sound_pack_open)
+{
+string prefix = path;
+if (prefix.length() > 0 and prefix.substr(prefix.length() - 1) == "*") prefix = prefix.substr(0, prefix.length() - 1);
+if (prefix != "" and prefix.substr(prefix.length() - 1) != "/") prefix += "/";
+string[]@ dirs = sound_pack_dirs.get_keys();
+for (uint i = 0; i < dirs.length(); i++)
+{
+if (dirs[i].length() <= prefix.length() or dirs[i].substr(0, prefix.length()) != prefix) continue;
+string rest = dirs[i].substr(prefix.length());
+int slash = rest.find_first("/");
+if (slash != int(rest.length()) - 1) continue; // only the folders right below
+string name = rest.substr(0, slash);
+if (result.find(name) < 0) result.insert_last(name);
+}
+}
 if (result.length() > 0) sort_naturally(result);
 return result;
 }

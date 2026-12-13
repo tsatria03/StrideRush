@@ -374,5 +374,5 @@ string coin_sound_file(int64 amount)
 {
 uint band = 0;
 while (band < shop_coin_steps.length() and amount >= shop_coin_steps[band]) band += 1;
-return "sounds/" + shop_sounds + shop_coin_sounds[band] + ".ogg";
+return get_pack_sound(shop_sounds + shop_coin_sounds[band] + ".ogg"); // the exact file, loose or packed
 }

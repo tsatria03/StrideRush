@@ -391,7 +391,7 @@ string[] folders = get_pack_sound_folders(path + "/*");
 for (uint i = 0; i < folders.length(); i++)
 {
 string folder = path + "/" + folders[i];
-bool has_files = find_files("sounds/" + folder + "/*").length() > 0;
+bool has_files = sound_matches(folder + "/*").length() > 0; // loose or packed (soundfuncts.nvgt)
 if (!has_files and get_pack_sound_folders(folder + "/*").length() > 0)
 {
 cat.subs.insert_last(learn_folder_category(folders[i].replace("_", " ", true), folder, kind));
@@ -417,10 +417,10 @@ learn_collect(folder, kind, list);
 // One folder's files, grouped by name with their numbers dropped (hit1, hit2 and hit3 are one "hit" entry).
 void learn_add_files(const string&in folder, const string&in theme, const string&in kind, learn_sound@[]@ list)
 {
-string[] names = find_files("sounds/" + folder + "/*");
-for (uint i = 0; i < names.length(); i++)
+string[] paths = sound_matches(folder + "/*"); // loose or packed (soundfuncts.nvgt)
+for (uint i = 0; i < paths.length(); i++)
 {
-string name = learn_sound_name(learn_base_name(names[i]), kind);
+string name = learn_sound_name(learn_base_name(sound_base_name(paths[i])), kind);
 string label = learn_upper_first(theme.replace("_", " ", true) + " " + name);
 learn_sound@ entry = null;
 for (uint j = 0; j < list.length(); j++)
@@ -439,7 +439,7 @@ entry.theme = theme;
 entry.sound_name = name;
 list.insert_last(entry);
 }
-entry.files.insert_last("sounds/" + folder + "/" + names[i]);
+entry.files.insert_last(paths[i]);
 }
 }
 // A file name without its extension and trailing numbers: "hit2.ogg" is "hit".
