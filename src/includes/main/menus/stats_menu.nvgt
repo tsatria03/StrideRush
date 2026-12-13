@@ -34,6 +34,13 @@ session results, in every kind of run. Session results are the run's statistics;
 string[] session_status_lines()
 {
 string[] lines;
+// A minigame's own standing first, as L and Y say it (minirun.nvgt, goldpack.nvgt), but not during its demo, which has none.
+if (mini_run and !practice_demo_active)
+{
+lines.insert_last(stat_line("level", mini_level + " of " + mini_win_level()));
+lines.insert_last(stat_line("obstacles cleared", thousands_text(mini_cleared)));
+lines.insert_last(stat_line("gold earned", thousands_text(mini_earned))); // the number alone, since the label says gold
+}
 // In the Game tab's health and shield formats, as H and M say them (format_readout() in lives.nvgt), with your lives (L) after your health, but not in a mini run, which has only one life.
 lines.insert_last(stat_line("health", format_readout(health_format, player_health, max_health())));
 if (!mini_run) lines.insert_last(stat_line("lives", "" + lives));

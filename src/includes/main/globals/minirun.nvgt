@@ -97,7 +97,13 @@ string want = last_minigame;
 while (true)
 {
 setupmenu();
-m.intro_text = "Choose the minigame you'd like to play.";
+// With how many are open, hidden locked ones counted too: "Choose the minigame you'd like to play. 9 of 15 unlocked."
+int open_games = 0;
+for (uint i = 0; i < mini_game_ids.length(); i++)
+{
+if (mini_game_open(i)) open_games++;
+}
+m.intro_text = "Choose the minigame you'd like to play. " + open_games + " of " + mini_game_ids.length() + " unlocked.";
 int focus = -1, shown = 0;
 for (uint i = 0; i < mini_game_ids.length(); i++)
 {

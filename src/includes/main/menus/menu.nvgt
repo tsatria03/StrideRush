@@ -702,7 +702,9 @@ string want = last_mode;
 while (true)
 {
 setupmenu();
-m.intro_text = "Choose the game you'd like to play.";
+// With how many of the five player modes are open, as the difficulty menu counts: "Choose the game you'd like to play. 4 of 5 unlocked." Debug run isn't counted; practice is always open.
+int open_modes = 1 + (endless_unlocked() ? 1 : 0) + (timed_mode_unlocked() ? 1 : 0) + (mini_mode_unlocked() ? 1 : 0) + (free_mode_unlocked() ? 1 : 0);
+m.intro_text = "Choose the game you'd like to play. " + open_modes + " of 5 unlocked.";
 if (!SCRIPT_COMPILED) m.add_item("Debug run. This mode lets you choose the speed, obstacles, footsteps, heartbeat and whether lives run out, for testing.", "debug");
 // Locked, a mode reads only its requirement; open, just its description, with no "Available.".
 // With show_locked_items off, a locked mode isn't listed at all.
