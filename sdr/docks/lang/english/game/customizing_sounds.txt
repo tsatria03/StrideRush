@@ -1,10 +1,12 @@
 Customizing sounds.
 
-Every sound in Stride Rush is a file in the sounds folder, and you can change any of them. There are no sound packs to choose between: what's in that folder is what you hear, apart from the menu and dialog themes you can choose, as described below.
+Every sound in Stride Rush is in the sounds folder, and you can change any of them. There are no sound packs to choose between: the sounds the game comes with are what you hear, apart from the menu and dialog themes you can choose, as described below.
 
 The sounds folder.
 
-The sounds folder has two parts: sounds/game holds the environments, weapons and items, and sounds/main holds the game's own events, your own sounds and the menus.
+The game comes with its sounds packed into one file, sounds/compiled/sounds.srf, and reads loose sounds from sounds/decompiled too. A loose sound wins over the packed one of the same name, and plays beside the packed ones otherwise.
+To get every sound as a loose file, show the data menu as the readme explains, then choose manage game data, then decompile sound pack, which asks you first and beeps its progress as it goes. Compile sound pack packs sounds/decompiled back into sounds.srf. You don't need to decompile to add or change a few sounds: make the folders they belong in under sounds/decompiled yourself. Decompiling needs a folder you can write to, so use the portable copy, or install the game somewhere outside Program Files.
+sounds/decompiled has two parts: sounds/decompiled/game holds the environments, weapons and items, and sounds/decompiled/main holds the game's own events, your own sounds and the menus. Every folder named below is inside it.
 
 Changing and adding sounds.
 
@@ -12,24 +14,24 @@ Any sound can be replaced, and any sound can be given more versions. The game lo
 
 Folders the game finds on its own.
 
-Some folders are found on their own, so a new folder there is all it takes. Every folder in sounds/game/environments is an environment. Inside one, each folder in platforms is a surface you can run on, traps/hazards/ledge and traps/floor_breakers/ledge hold the ledges around hazards and floor breakers, with the fall you hear if you slip off one, and audio/tracks and audio/ambiences hold its music and ambiences.
+Some folders are found on their own, so a new folder there is all it takes. Every folder in sounds/decompiled/game/environments is an environment. Inside one, each folder in platforms is a surface you can run on, traps/hazards/ledge and traps/floor_breakers/ledge hold the ledges around hazards and floor breakers, with the fall you hear if you slip off one, and audio/tracks and audio/ambiences hold its music and ambiences.
 Its traps and transitions folders hold a folder for each kind of obstacle, such as traps/hazards or transitions/doors, each with a countdown folder for its warning sounds and a general folder of themes, where every new folder is another version of that obstacle. A door theme is the one with folders of its own: the door's sounds are in its main folder, and the keypad of a code locked door is in its pad folder beside it. Creatures, such as animals, live one level down, in traps/npc/animals, and work the same way. Its transports folder does too, with vehicles in transports/vehicles and aircrafts in transports/aircrafts, each with a folder in its general folder for each kind, such as cars or helicopters.
-New key colours can be added as folders in sounds/game/equipments/items/other.
+New key colours can be added as folders in sounds/decompiled/game/equipments/items/other.
 
 Fixed folders.
 
 Other folders are fixed: you can swap the files in them, but new folders are ignored. These are the following:
 
 The kinds of obstacle themselves, since the game only knows its own, and a traps/lasers or traps/npc/robots folder would do nothing.
-The ten weapons in sounds/game/equipments/weapons.
-The items in sounds/game/equipments/items/common, such as the small paper.
-sounds/main/misc/global, for powerups and the game's own events.
-sounds/main/misc/player, for your own sounds.
-The sounds/main/ui/buffer and sounds/main/ui/other folders, for the speech buffers and the rest of the menu sounds.
+The ten weapons in sounds/decompiled/game/equipments/weapons.
+The items in sounds/decompiled/game/equipments/items/common, such as the small paper.
+sounds/decompiled/main/misc/global, for powerups and the game's own events.
+sounds/decompiled/main/misc/player, for your own sounds.
+The sounds/decompiled/main/ui/buffer and sounds/decompiled/main/ui/other folders, for the speech buffers and the rest of the menu sounds.
 
 Menu and dialog themes.
 
-Your menus and dialogs take their sounds from a theme: a folder in sounds/main/ui/menu for menus, and in sounds/main/ui/dialog for dialogs, with default in each to start. To make your own, add a folder beside default, named as you like, holding the sounds you want to change, named as default's are: a menu theme's click, close, edge, enter, open and wrap, and its music, the menu music, and speaker, the sound test speakers plays; a dialog theme's open, close, copy, error and scroll. Numbered versions work as anywhere else. Any sound a theme leaves out comes from the default theme, so a theme can be as small as one sound.
+Your menus and dialogs take their sounds from a theme: a folder in sounds/decompiled/main/ui/menu for menus, and in sounds/decompiled/main/ui/dialog for dialogs, with default in each to start. To make your own, add a folder beside default, named as you like, making the folders on the way if you haven't decompiled the sounds, holding the sounds you want to change, named as default's are: a menu theme's click, close, edge, enter, open and wrap, and its music, the menu music, and speaker, the sound test speakers plays; a dialog theme's open, close, copy, error and scroll. Numbered versions work as anywhere else. Any sound a theme leaves out comes from the default theme, so a theme can be as small as one sound.
 Choose them with select dialog theme and select menu theme in the general tab of the settings menu. Each lists the themes by folder name, starting on the one you use, and while a theme is focused, holding control and pressing a letter plays its sound: for a dialog theme O its open, L its close, C its copy, E its error and S its scroll; for a menu theme C its click, L its close, E its edge, N its enter, O its open and W its wrap. Enter chooses it at once, and escape keeps the one you had. A theme you remove goes back to default the next time the game starts.
 
 Making an environment.

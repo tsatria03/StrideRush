@@ -30,7 +30,7 @@ LANG_DIR = os.path.join(SDR_DIR, "data", "lang")
 TEMPLATE = os.path.join(LANG_DIR, "template.lng")
 ACHIEVEMENTS_INI = os.path.join(SDR_DIR, "data", "config", "decompiled", "game", "achievements.ini")  # the loose copy; config.srf is never read here
 DOCKS_DIR = os.path.join(SDR_DIR, "docks", "lang", "english")
-SOUNDS_DIR = os.path.join(SDR_DIR, "sounds", "game")
+SOUNDS_DIR = os.path.join(SDR_DIR, "sounds", "decompiled", "game")  # the loose sounds, which the repo tracks (the pack, sounds.srf, isn't read here)
 
 # Each speaking call, and which argument holds its text (0 is the first).
 CALLS = {

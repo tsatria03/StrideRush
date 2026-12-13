@@ -1,4 +1,6 @@
 New in 5.2.
+Added compile sound pack and decompile sound pack to manage game data in the data menu, where you can decompile the game's sounds to change them, or compile them back into one file, since the game now ships its sounds packed into one file.
+Made it so the game's sounds now come packed into one file, while any loose sounds you add, such as your own menu and dialog themes, still play over it.
 Added options in the general tab of the settings menu to select your dialog theme and your menu theme, where you can hear each theme's sounds before choosing it.
 Added your own menu and dialog themes, made by putting a folder of sounds beside the default theme's in the sounds folder, with any sound a theme leaves out coming from the default theme.
 New in 5.1.
