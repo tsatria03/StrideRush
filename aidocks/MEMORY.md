@@ -115,6 +115,7 @@ The [[name]] links across these memories resolve to aidocks/general/<name>.md or
 - [Presets need a driving need](general/feedback_presets_need_driving_need.md) — no presets or type abstractions without a real pain point
 
 ## Plans
+- [Width defaults plan](plans/project_width_defaults_plan.md) — SETTLED (2026-12-12, for 5.2's 5th and 6th entries, 2 sections): eight Positioning kinds defaulting to 0 percent (centred), and a Ladder grabs kind of its own; Q&A log
 - [Sound pack plan](plans/project_sound_pack_plan.md) — COMPLETE (2026-12-12, 5.2's 3rd and 4th entries, 4 sections): the sounds (about 147 MB) packed into one compiled file beside a loose decompiled folder, compile and decompile in manage game data, like the config pack; Q&A log
 - [UI themes plan](plans/project_ui_themes_plan.md) — COMPLETE (2026-12-12, 5.2's 1st and 2nd entries, 3 sections): menu and dialog themes as folders beside default, players adding their own, two General tab buttons, after SimpleFighter; no sound packs (a pack idea was dropped); Q&A log
 - [Gold status and auto line plan](plans/project_gold_status_auto_line_plan.md) — COMPLETE (2026-12-12, 5.1's 9th and 10th entries, 2 sections): a gold coins line in session statuses, and "auto start, on" in view current setup; Q&A log
