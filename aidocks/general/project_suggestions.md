@@ -128,6 +128,12 @@ The dev: "think of 2 more suggestions." 5.1 at 8 of 10. None need sounds, none o
 1. Gold in session statuses: a "gold coins" line in every run, the balance Y says (shown_coins(), goldpack.nvgt), apart from a minigame, which already has gold earned.
 2. Start running automatically in the free run console's view current setup (free_setup_lines(), freerun.nvgt), the one setup choice it doesn't list.
 
+## For 5.2's last entry, small ones (offered 2026-12-13)
+The dev: "for the final entry, think of 3 small suggestions, and I'll pick one." 5.2 at 9 of 10, the last version. None need sounds, none on the declined list. 1 and 2 LIKED as one plan (dev, 2026-12-13: "I feel like 1 and 2 would be good, but as one plan."): [[project_game_data_extras_plan]]; 3 not taken up.
+1. Open game data folder: an item last in manage game data opening the game's data/assets folder in File Explorer, as open user data folder does for user data, so the packs and decompiled folders are one step away.
+2. Export warns about unpacked changes: exporting the data config or the sound pack while loose files have changed since the pack was made (the up-to-date check, pack_up_to_date()) says the export won't include them and asks whether to export anyway, so nobody backs up an old pack by mistake.
+3. Export dates in import questions: each import question, the five in manage user data and game data, says when its export was made, such as "This will replace your current progress with the game save you exported on December 13, 2026.", so you know how old a backup is before restoring it.
+
 ## Lane-changing barriers in detail (as explained to the dev, 2026-11-10)
 - In play: a barrier (a car, say) is heard coming in one lane, then plays a swerve cue (tyre squeal, horn) and its sound slides into a neighbouring lane; you track where it ends up and dodge that. The skill is listening for where it lands, not where it started.
 - Fairness: the drift is always announced by its own cue; it moves once, one lane, never at the last moment, finishing while there's still time to react; at least one lane always stays open, as with pairs today. Its countdown (which plays only in its own lane) picks up as it drifts into yours.

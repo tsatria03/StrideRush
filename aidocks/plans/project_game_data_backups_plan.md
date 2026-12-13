@@ -67,7 +67,8 @@ Section 1 passed (2026-12-13): the dev tested all four (both exports, both impor
 Section 2 built (2026-12-13, the dev: "ready for docks.", after 46bc9dc): the entry on top of 5.2; readme.txt's data menu line (manage game data compiles, decompiles, exports and imports) and a new line after the sounds one on export and import (backups/assets, asking only to replace, an import restarting, packs only so compile first, a writable folder needed); the language template, english.lng synced: 21 added (the four items, the 16 messages, the new intro) and the old intro dropped.
 
 Changelog entry, 5.2's 9th (dev: "yes."; settled):
-- Added export and import options for the data config and the sound pack to manage game data in the data menu, copying the game's packs into the backups folder of your user data and back, the game restarting after an import.
+- Added export and import options for the data config and the sound pack to manage game data in the data menu, copying the game's packs into the backups folder of your user data and back, and the game restarting after an import.
+(The dev added "and" before "the game restarting" when committing it, 3b65d31.)
 
 Q8 (the menu order and messages above), asked as a closing question, recommending them as written.
 Dev: "keep them." Settled.
