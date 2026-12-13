@@ -205,6 +205,39 @@ clear_menu_sounds();
 return written;
 }
 
+/* Game data backups: the two packs, the data config (config.srf) and the sound pack (audio.srf), copied between the game
+folder's data/assets/compiled and backups/assets in the user data folder, beside the user data's own backups. Only the
+packs: never the loose decompiled files, nor the languages, which a player keeps in their own lang folder. */
+const string game_backup_dir = "backups/assets/";
+// A pack's backup in the user data folder: backups/assets/audio.srf for the sound pack, backups/assets/config.srf for the config.
+string game_backup_path(bool sounds)
+{
+string pack_path = sounds ? sound_pack_path : config_pack_path;
+return APPDATA_DIR + game_backup_dir + pack_path.substr(pack_path.rfind("/") + 1);
+}
+/* Copies a pack into its backup, or its backup back over the game's own; true if it copied. The pack is closed first, as
+Windows won't replace an open file, and the sound pack is opened again after, the imported one if it was imported, so
+the menus keep their sounds until the restart. */
+bool copy_game_pack(bool sounds, bool to_backup)
+{
+string pack_path = sounds ? sound_pack_path : config_pack_path;
+string backup_path = game_backup_path(sounds);
+string from_path = to_backup ? pack_path : backup_path;
+string to_path = to_backup ? backup_path : pack_path;
+if (!file_exists(from_path)) return false;
+if (to_backup) make_user_folders(game_backup_dir + "pack"); // backups, then backups/assets (the last part is the file)
+else make_sound_folders(to_path); // data/assets/compiled
+if (sounds) close_sound_pack(); // soundfuncts.nvgt
+else close_config_pack();
+bool copied = file_copy(from_path, to_path, true);
+if (sounds)
+{
+open_sound_pack();
+clear_menu_sounds(); // the menu sounds are looked for again in the pack (setupmenu.nvgt)
+}
+return copied;
+}
+
 /* User data: the player's own files in APPDATA_DIR, kept apart from the game folder so updates never touch them, in three
 kinds, each handled on its own: the free run setup, saves/freerun.srf (freememory.nvgt); the game save, saves/game.srf;
 and the game settings, preffs/settings.srf, with preffs/debug.srf too in a source build (the debug options). A backup

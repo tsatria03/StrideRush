@@ -30,11 +30,15 @@ int focus = -1;
 while (true)
 {
 setupmenu();
-m.intro_text = "Manage game data. The config files and sounds the game comes with, which you can decompile to edit and compile back.";
+m.intro_text = "Manage game data. The config files and sounds the game comes with, which you can decompile to edit and compile back, or export and import as packs.";
 m.add_item("compile data config", "compile");
 m.add_item("compile sound pack", "compile_sounds");
 m.add_item("decompile data config", "decompile");
 m.add_item("decompile sound pack", "decompile_sounds");
+m.add_item("export data config", "export");
+m.add_item("export sound pack", "export_sounds");
+m.add_item("import data config", "import");
+m.add_item("import sound pack", "import_sounds");
 m.add_item("back", "back");
 int mres = m.run(focus, false, focus >= 0);
 if (mres < 0 or m.selected_item_id == "back") return;
@@ -42,8 +46,51 @@ focus = mres;
 if (m.selected_item_id == "compile") compile_data_config();
 else if (m.selected_item_id == "compile_sounds") compile_sounds();
 else if (m.selected_item_id == "decompile") decompile_data_config();
-else decompile_sounds();
+else if (m.selected_item_id == "decompile_sounds") decompile_sounds();
+else if (m.selected_item_id == "export") export_game_data(false);
+else if (m.selected_item_id == "export_sounds") export_game_data(true);
+else if (m.selected_item_id == "import") import_game_data(false);
+else import_game_data(true);
 }
+}
+/* Export and import for the packs (datafuncts.nvgt's game data backups), as manage user data's own: export asks first only
+when it would replace an earlier export, import always asks, then restarts the game so it starts from the imported pack.
+Each line is a whole sentence per kind, so the translations get each one. */
+void export_game_data(bool sounds)
+{
+if (!file_exists(sounds ? sound_pack_path : config_pack_path))
+{
+m.fade_music(); // through its message, as a compile's
+dlgmessage_return(sounds ? "There is no sound pack to export." : "There is no config pack to export.");
+m.play_music();
+return;
+}
+if (file_exists(game_backup_path(sounds)) and !misc_confirm(sounds ? "Are you sure you want to export your sound pack? This will replace the sound pack you exported before." : "Are you sure you want to export your data config? This will replace the data config you exported before.")) return;
+m.fade_music(); // through its result, and while the pack is closed to copy it
+if (!copy_game_pack(sounds, true)) dlgmessage_return(sounds ? "Could not export your sound pack." : "Could not export your data config.");
+else user_data_done(sounds ? "Your sound pack has been exported." : "Your data config has been exported.");
+m.play_music();
+}
+void import_game_data(bool sounds)
+{
+if (!file_exists(game_backup_path(sounds)))
+{
+m.fade_music(); // through its message, as a compile's
+dlgmessage_return(sounds ? "You haven't exported a sound pack yet." : "You haven't exported a data config yet.");
+m.play_music();
+return;
+}
+if (!misc_confirm(sounds ? "Are you sure you want to import your sound pack? This will replace the game's sound pack with the one you exported." : "Are you sure you want to import your data config? This will replace the game's config pack with the one you exported.")) return;
+m.fade_music();
+if (!copy_game_pack(sounds, false)) // such as a game installed in Program Files, which can't be written to
+{
+dlgmessage_return(sounds ? "Could not import your sound pack." : "Could not import your data config.");
+m.play_music();
+return;
+}
+user_data_done(sounds ? "Your sound pack has been imported, and the game will now restart." : "Your data config has been imported, and the game will now restart.");
+restart_game(); // the pack is already in place, so the new copy starts from it
+m.play_music(); // only reached if the restart failed
 }
 /* Manage user data: delete, export and import, each for the free run setup, the game save and the game settings on their
 own (datafuncts.nvgt's user data kinds), the free run setup first in each group, then open the user data folder. An

@@ -60,6 +60,10 @@ Section 1, code: datafuncts.nvgt gains game_backup_dir, APPDATA_DIR + "backups/a
 
 Section 2, docks only ([[feedback_docks_last_section]]): the changelog entry on top of 5.2; the readme's manage game data lines; the language template refreshed for the new items and messages.
 
+Section 1 built (2026-12-13, the dev: "ready for section 1.", after 2e05433): datafuncts.nvgt's game_backup_dir ("backups/assets/"), game_backup_path(sounds) (APPDATA_DIR + backups/assets/ + the pack's file name) and copy_game_pack(sounds, to_backup), which makes the folders on the way (make_user_folders() for the backup, make_sound_folders() for data/assets/compiled), closes the pack, copies with overwrite, then opens the sound pack again and clears the menu sounds; the export closes it too, so the copy never reads a file the game holds open. menu.nvgt: the four items after decompile sound pack, export_game_data(sounds) and import_game_data(sounds) as export_user_data() and import_user_data(), every message with the music faded, an import restarting the game. The menu's intro, first left unchanged, gained ", or export and import as packs" when the dev noticed manage user data's names its export and import ("I noticed the menu intros for the user data say stuff about export/importing, but that's missing from the game data menu"); asked whether to keep that wording, recommending it; dev: "keep it".
+
+Section 1 passed (2026-12-13): the dev tested all four (both exports, both imports with their restarts) without the steps, "all passed".
+
 Changelog entry, 5.2's 9th (dev: "yes."; settled):
 - Added export and import options for the data config and the sound pack to manage game data in the data menu, copying the game's packs into the backups folder of your user data and back, the game restarting after an import.
 
