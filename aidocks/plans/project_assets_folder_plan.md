@@ -1,11 +1,11 @@
 ---
 name: project_assets_folder_plan
-description: SETTLED (2026-12-13, 5.2's 7th entry, 3 sections): the dev's reorg moving the loose sounds and config into sdr/data/assets/decompiled (audio and config) with one sdr/data/assets/compiled folder, and the code, build, docks and memory repointed to it; Q&A log
+description: COMPLETE (2026-12-13, 5.2's 7th entry, 3 sections): the dev's reorg moving the loose sounds and config into sdr/data/assets/decompiled (audio and config) with one sdr/data/assets/compiled folder, and the code, build, docks and memory repointed to it; Q&A log
 metadata:
   type: project
 ---
 
-Status: SETTLED (2026-12-13), 3 sections (the last docks only), for 5.2's 7th entry; waiting for the dev to commit it. 5.2 is the last version ([[project_final_version]]), at 6 of 10.
+Status: COMPLETE (2026-12-13), 3 sections (the last docks only), 5.2's 7th entry. 5.2 is the last version ([[project_final_version]]), at 7 of 10.
 
 The dev (2026-12-13): "Please rescan my data folder. I did a huge reorg that will need path repointing in the code."
 
@@ -57,6 +57,8 @@ Test 4 (compile data config making config.srf beside it, bindings still working)
 
 Section 2 built (2026-12-13, the dev: "ready for section 2o f the first plan.", after the plans' commit 5fe0b63): tools.py's ASSET_FOLDERS is data, docks and lib; PACKS_LOOSE (data/assets/decompiled) with CONFIG_LOOSE and SOUNDS_LOOSE inside it; CONFIG_PACK and SOUNDS_PACK (audio.srf) in data/assets/compiled; PACKS shows the new names; skip_loose_assets() leaves only data/assets/decompiled out of the data copy, replacing the sounds skip and the bundle's removal of the loose config. lang_template.py's SOUNDS_DIR and, found while building, its ACHIEVEMENTS_INI, which the scan had missed; a run of it changed nothing (0 added, 0 dropped), so both paths read. sdr.py's comment; CLAUDE.md (9,277 characters); notes in the sound layout, build pipeline, code map, sounds before features and config pack reminders memories, a paths-moved line at the end of the sound pack and config pack plans, and three index lines. Older plans keep their old paths as history.
 Section 2 passed (2026-12-13): the dev built a release with it (11:14, after the 11:10 tools.py edit) and pointed at the portable copy's sdr folder: data/assets/compiled holds audio.srf (150,564,198 bytes) and config.srf, data/lang its two files, no data/assets/decompiled, no sounds folder, beside docks, lib and sdr.exe.
+
+Section 3 built (2026-12-13, the dev: "ready.", after 2efbc71 and 66ff198): the entry on top of 5.2; readme.txt (the data folder line now saying the config files and sounds are in its assets folder, config.srf's and audio.srf's paths, the loose config path, the sounds line's folders as "its main folder" and "its game folder"); customizing_sounds.txt (the opening line, the heading "The sounds folder." now "The sound folders.", every path, the two parts line shortened the same way); the paths in environments.txt, achievements.txt, game_values.txt and keyboard_and_joystick.txt. No language file changes.
 
 Changelog entry, 5.2's 7th (dev: "yes"; settled):
 - Made it so the game's config and sounds now live together in the assets folder inside the data folder, loose in data/assets/decompiled and packed in data/assets/compiled, so if you decompiled your config before, move your files from data/config/decompiled into data/assets/decompiled/config to keep your changes.
