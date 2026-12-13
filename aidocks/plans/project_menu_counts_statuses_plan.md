@@ -1,11 +1,11 @@
 ---
 name: project_menu_counts_statuses_plan
-description: SETTLED (2026-12-12, for 5.1's 7th and 8th entries, 2 sections): unlock counts in the mode and minigame menus' intros, and a minigame's level, obstacles cleared and gold in view session statuses, one plan from Claude's small 5.1 suggestions 1 and 3; Q&A log
+description: COMPLETE (2026-12-12, 5.1's 7th and 8th entries, 2 sections): unlock counts in the mode and minigame menus' intros, and a minigame's level, obstacles cleared and gold in view session statuses, one plan from Claude's small 5.1 suggestions 1 and 3; Q&A log
 metadata:
   type: project
 ---
 
-Status: SETTLED (2026-12-12), 2 sections, for 5.1's 7th and 8th entries, committed (2516e0f, force pushed at the dev's word after a split with GitHub). Section 1 built and passed; Section 2 (docks) next.
+Status: SETTLED (2026-12-12), 2 sections, for 5.1's 7th and 8th entries, committed (2516e0f, force pushed at the dev's word after a split with GitHub). COMPLETE (2026-12-12): both sections built, 5.1's 7th and 8th entries.
 
 From Claude's small suggestions for 5.1's last entries ([[project_suggestions]], "For 5.1's last 4 entries"): 1, unlock counts in the mode and minigame menus; 3, a minigame's level, obstacles cleared and gold in session statuses. The dev: "I like 1 and 3, as one plan." 5.1 is at 6 of 10.
 
@@ -29,3 +29,4 @@ Changelog entries, 5.1's 7th and 8th, newest on top (dev: "that's good."; settle
 
 Section 1 built (2026-12-12): session_status_lines() (stats_menu.nvgt) starts, in a mini run outside a demo, with "level, X of Y" (mini_level, mini_win_level()), "obstacles cleared, N" (thousands_text(mini_cleared)) and "gold earned, N" (thousands_text(mini_earned); first coins_text(), changed at the dev's word: "please change this to say, gold earned, x. it was repeating the gold coin phrase."); choose_game_mode() (menu.nvgt) counts 1 for practice plus endless_unlocked(), timed_mode_unlocked(), mini_mode_unlocked() and free_mode_unlocked() into "Choose the game you'd like to play. N of 5 unlocked."; choose_minigame() (minirun.nvgt) counts mini_game_open() over mini_game_ids into "... N of 15 unlocked.".
 Section 1 tested (2026-12-12), 4 of 4 passed, by the dev ("I tested all the abuv. passed."): the mode menu's count of 5, the minigame menu's of 15, the three lines first in a minigame's statuses (gold as the number alone), none during a demo.
+Section 2 built (2026-12-12, after the dev's "Major mini run enhancements." 6413210): the two entries on top of 5.1; the readme's play game sentence, now on its own line to stay under 1024, adding "and says how many of its five games you've unlocked, such as \"4 of 5 unlocked.\"", and its session statuses line (a mini run starts with your level, obstacles cleared and gold earned); mini_runs.txt (the minigame menu's count after the unlock line, and the statuses sentence); the language template (4 lines added for the counted intros, the 2 plain intros gone).

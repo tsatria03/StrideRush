@@ -1,4 +1,6 @@
 New in 5.1.
+Added your level, obstacles cleared and gold earned to the top of view session statuses in the pause menu during a minigame.
+Made it so the mode and minigame menus now say how many you've unlocked, as the difficulty and practice menus already do.
 Added your attack and defence to view session statuses in the pause menu during a minigame, with your attack listed only in minigames where you have weapons.
 Made it so each level you reach in a minigame now raises your health by 100, your attack by 2, your defence by 1 and how many rounds your guns hold loaded, 10 for the machine gun and 5 for the pistol, adding them to what you have, with twice as much in hardcore.
 Made it so L now tells you your level in a mini run, since you only have one life there, in place of shift plus L, which is gone, and view session statuses in the pause menu no longer lists your lives or shield in a mini run.
