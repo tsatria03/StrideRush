@@ -113,3 +113,10 @@ Moved here from the comments of nineteen files in src/includes/main/globals/ on 
 - form_menu.nvgt: menu music starts at 80 percent (2026-11-09).
 - key_config.nvgt: the rebinding plan (2026-11-09, [[project_rebinding_plan]]): the replace question; the compact binding strings (Section 2); capturing combos, a modifier held on both sides captured side-agnostic ("only if they pressed both ... together").
 - setupmenu.nvgt: menu music carries on through menus without their own (2026-11-07, [[project_menu_music_rule]]); the menu sound cache (2026-11-08: "You'll never know when I'll need it").
+
+## Comments moved out (2026-12-13)
+The dev (2026-12-13, after 5.2 filled): "are there any memmory stile comments in the code? If so, I highly recommend you moving those to memmory files." A scan of src, build and sdr.py found four; the rest were plain what-and-why notes or third-party headers (form.nvgt, speech.nvgt, token_gen.nvgt, sound_pool.nvgt's BGT origin), left as they are.
+- bonus.nvgt, the bonus round's start line: "two sentences, by the dev's choice" became "two sentences on purpose, unlike most game messages". The dev chose two sentences there over the one-sentence rule ([[feedback_one_sentence_game_messages]], [[project_bonus_rounds_plan]]).
+- practice_demo.nvgt, practice_demo_turn_line(): "as two sentences at the dev's wish" became "as two sentences on purpose" ("Your turn. Jump over the spikes."), the dev's wish in [[project_practice_demo_plan]].
+- savefuncts.nvgt, the timed run records: "(Section 2)", the plan section that added them ([[project_timed_run_plan]]), dropped.
+- tuning.nvgt, rhythm_top_step_times: "the same as classic for now" lost "for now"; the rhythmic top speeds were kept apart from classic's to tune in testing and never changed, and 5.2 is the last version ([[project_final_version]]).

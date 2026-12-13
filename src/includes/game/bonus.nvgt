@@ -196,7 +196,7 @@ bonus_end_at = runtimer.elapsed + bonus_round_time;
 bonus_next_item_at = runtimer.elapsed;
 p.play_stationary(get_pack_sound("main/misc/global/*bonusget*"), false);
 int seconds = int(round(bonus_round_time / 1000.0, 0));
-speak_buffer(bonus_start_line(seconds), "misc"); // two sentences, by the dev's choice
+speak_buffer(bonus_start_line(seconds), "misc"); // two sentences on purpose, unlike most game messages
 }
 void end_bonus_round()
 {

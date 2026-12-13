@@ -202,7 +202,7 @@ int trampoline_air_time = 2500;
 second. Every obstacle and item has joined by easy's 200. Debug runs keep min_step_time, and Rush Hour can still go
 speedup_amount past the cap, never past min_step_time. */
 int[] difficulty_top_step_times = {200, 150, 100, 75, 50};
-/* Rhythmic steps (steps.nvgt): the top speeds, the same as classic for now, 5, 6.7, 10, 13.3 and 20 steps a second from easy
+/* Rhythmic steps (steps.nvgt): the top speeds, the same as classic, 5, 6.7, 10, 13.3 and 20 steps a second from easy
 to chaos, kept apart to tune in testing; a debug or free run with no level tops out at the last. Anything in schedule_types joining after a
 level's rhythmic top joins at the top instead (has_joined(), difficulty.nvgt). Your pace is the average of your last
 rhythm_pace_steps gaps between steps, in step within rhythm_pace_window percent of a beat either side. No step for

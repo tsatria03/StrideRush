@@ -98,7 +98,7 @@ return;
 speak_buffer(practice_demo_turn_line(), "practice");
 if (!practice_weapons_off()) draw_weapon(start_weapon - 1);
 }
-// The handover, saying what to do, as two sentences at the dev's wish: "Your turn. Jump over the spikes.", from the choice's goal verb and name (practice.nvgt).
+// The handover, saying what to do, as two sentences on purpose: "Your turn. Jump over the spikes.", from the choice's goal verb and name (practice.nvgt).
 string practice_demo_turn_line()
 {
 if (practice_choice == "rhythmic_steps_empty") return "Your turn. Step in time with the belt.";
