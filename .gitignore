@@ -13,15 +13,10 @@ lib/
 releases/
 user/
 
-# The packed config, made in the game by compile data config from the loose files in sdr/data/config/decompiled,
-# which are the ones tracked. A release ships the pack instead of them.
+# The packs, audio.srf and config.srf, made in the game by compile sound pack and compile data config from the loose
+# files in sdr/data/assets/decompiled (audio and config), which are the ones tracked. A release ships the packs instead.
 
-/sdr/data/config/compiled/
-
-# The packed sounds, sounds.srf, made in the game by compile sound pack from the loose files in sdr/sounds/decompiled,
-# which are the ones tracked. A release ships the pack instead of them.
-
-/sdr/sounds/compiled/
+/sdr/data/assets/compiled/
 
 # Launcher compile-error report: sdr.py writes it only on a failed launch.
 
