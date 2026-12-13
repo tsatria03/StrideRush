@@ -1,6 +1,6 @@
 Customizing sounds.
 
-Every sound in Stride Rush is a file in the sounds folder, and you can change any of them. There are no sound packs to choose between: what's in that folder is what you hear.
+Every sound in Stride Rush is a file in the sounds folder, and you can change any of them. There are no sound packs to choose between: what's in that folder is what you hear, apart from the menu and dialog themes you can choose, as described below.
 
 The sounds folder.
 
@@ -25,7 +25,12 @@ The ten weapons in sounds/game/equipments/weapons.
 The items in sounds/game/equipments/items/common, such as the small paper.
 sounds/main/misc/global, for powerups and the game's own events.
 sounds/main/misc/player, for your own sounds.
-The sounds/main/ui folders, for menus, dialogs and the speech buffers.
+The sounds/main/ui/buffer and sounds/main/ui/other folders, for the speech buffers and the rest of the menu sounds.
+
+Menu and dialog themes.
+
+Your menus and dialogs take their sounds from a theme: a folder in sounds/main/ui/menu for menus, and in sounds/main/ui/dialog for dialogs, with default in each to start. To make your own, add a folder beside default, named as you like, holding the sounds you want to change, named as default's are: a menu theme's click, close, edge, enter, open and wrap, and its music, the menu music, and speaker, the sound test speakers plays; a dialog theme's open, close, copy, error and scroll. Numbered versions work as anywhere else. Any sound a theme leaves out comes from the default theme, so a theme can be as small as one sound.
+Choose them with select dialog theme and select menu theme in the general tab of the settings menu. Each lists the themes by folder name, starting on the one you use, and while a theme is focused, holding control and pressing a letter plays its sound: for a dialog theme O its open, L its close, C its copy, E its error and S its scroll; for a menu theme C its click, L its close, E its edge, N its enter, O its open and W its wrap. Enter chooses it at once, and escape keeps the one you had. A theme you remove goes back to default the next time the game starts.
 
 Making an environment.
 
