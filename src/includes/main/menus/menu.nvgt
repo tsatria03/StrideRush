@@ -190,7 +190,18 @@ void compile_data_config()
 string[] names = list_loose_config_files();
 if (names.length() == 0)
 {
+m.fade_music(); // through its message, as a compile's result
 dlgmessage_return("There are no config files in the decompiled config folder to compile.");
+m.play_music();
+return;
+}
+string[]@ packed = null;
+if (open_config_pack()) @packed = config_pack.list_files();
+if (pack_up_to_date(names, packed, config_loose_dir, config_pack_path)) // nothing added, removed or changed since (datafuncts.nvgt)
+{
+m.fade_music(); // through its message, as a compile's result
+dlgmessage_return("The config pack is already up to date.");
+m.play_music();
 return;
 }
 if (!misc_confirm("Are you sure you want to compile your data config? This will replace the config pack with the " + names.length() + " files in the decompiled config folder.")) return;
@@ -208,7 +219,9 @@ void decompile_data_config()
 {
 if (!file_exists(config_pack_path))
 {
+m.fade_music(); // through its message, as a compile's result
 dlgmessage_return("There is no config pack to decompile.");
+m.play_music();
 return;
 }
 // Loose files win over the pack, so overwriting them can change the game; the question says so when any exist.
@@ -230,7 +243,18 @@ void compile_sounds()
 string[] names = list_loose_sound_files();
 if (names.length() == 0)
 {
+m.fade_music(); // through its message, as a compile's result
 dlgmessage_return("There are no sounds in the decompiled sounds folder to compile.");
+m.play_music();
+return;
+}
+string[]@ packed = null;
+if (sound_pack_open) @packed = sound_pack.list_files();
+if (pack_up_to_date(names, packed, sound_loose_dir, sound_pack_path)) // nothing added, removed or changed since (datafuncts.nvgt)
+{
+m.fade_music(); // through its message, as a compile's result
+dlgmessage_return("The sound pack is already up to date.");
+m.play_music();
 return;
 }
 if (!misc_confirm("Are you sure you want to compile your sound pack? This will replace the sound pack with the " + names.length() + " sounds in the decompiled sounds folder.")) return;
@@ -245,7 +269,9 @@ void decompile_sounds()
 {
 if (!file_exists(sound_pack_path))
 {
+m.fade_music(); // through its message, as a compile's result
 dlgmessage_return("There is no sound pack to decompile.");
+m.play_music();
 return;
 }
 bool loose = list_loose_sound_files().length() > 0;

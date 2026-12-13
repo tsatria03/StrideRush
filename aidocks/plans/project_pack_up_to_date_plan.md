@@ -37,8 +37,14 @@ Section 1, code: datafuncts.nvgt gains a check taking the loose names, the pack'
 
 Section 2, docks only ([[feedback_docks_last_section]]): the changelog entry on top of 5.2; the readme's manage game data lines on compiling; the language template refreshed for the two messages.
 
+Section 1 built (2026-12-13, the dev: "ready.", after 300b6cb): datafuncts.nvgt's pack_up_to_date(loose names, pack names, loose folder, pack path): false with no pack list or no pack file, or a different count; then every loose name must be in the pack (a dictionary of its names) and none modified after it (file_get_date_modified() gives a timestamp, compared with its opCmp; it throws on a missing file, and every name checked was just listed from disk). compile_data_config() takes the names from config_pack.list_files() after open_config_pack(), compile_sounds() from sound_pack.list_files() while it is open; each says its message and returns before the question.
+
 Changelog entry, 5.2's 8th (dev: "that works."; settled):
 - Made it so compile sound pack and compile data config, in manage game data in the data menu, now tell you when the pack is already up to date, with nothing added, removed or changed since it was made, instead of compiling it again.
 
 Q5 (the messages), asked as a closing question, recommending "The sound pack is already up to date." and "The config pack is already up to date."
 Dev: "keep them." Settled.
+
+Music (dev, 2026-12-13, before Section 1's tests: "Please make the menu music fade durring the compile/decompile steps. For example, after the user answers yes on the questions, and when it says it's already up to date."): all four items already faded the music after Yes, through their work and result (m.fade_music() after misc_confirm(), m.play_music() after the message), so that stays; the two up-to-date messages now fade it too and start it again after. Asked whether the "no files to compile" and "no pack to decompile" messages should fade as well, recommending yes.
+Dev: "Yes." Built: the four nothing-to-do messages (no config files or sounds to compile, no config or sound pack to decompile) fade the music and start it again after, like the rest.
+Section 1 passed (2026-12-13): the dev tested all four steps without them, "all passed" (both up-to-date messages with the music faded, a changed modes.ini compiling, then up to date again).

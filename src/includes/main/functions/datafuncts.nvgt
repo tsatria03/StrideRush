@@ -109,6 +109,24 @@ controls.load_joystick_file(joystick_ini_path);
 }
 }
 
+/* Whether a pack already holds exactly these loose files, none changed since it was made: the pack is there, its names
+and the loose ones are the same (none added or removed), and no loose file was modified after the pack. pack_names is
+the pack's own list, or null when it isn't open. compile_sounds() and compile_data_config() (menu.nvgt) say so instead
+of compiling again. */
+bool pack_up_to_date(string[]@ loose_names, string[]@ pack_names, const string&in loose_dir, const string&in pack_path)
+{
+if (@pack_names == null or !file_exists(pack_path)) return false;
+if (loose_names.length() != pack_names.length()) return false;
+dictionary packed;
+for (uint i = 0; i < pack_names.length(); i++) packed.set(pack_names[i], true);
+timestamp made = file_get_date_modified(pack_path);
+for (uint i = 0; i < loose_names.length(); i++)
+{
+if (!packed.exists(loose_names[i])) return false; // added since, so one in the pack is missing too
+if (file_get_date_modified(loose_dir + loose_names[i]) > made) return false; // changed since
+}
+return true;
+}
 /* The sound pack, as the config pack above: the loose sounds in data/assets/decompiled/audio packed into data/assets/compiled/audio.srf,
 and back (the reading side is soundfuncts.nvgt's). A whole sound set is about 1,200 files, so each beeps its progress in
 percent (beep_percentage(), downloaderfuncts.nvgt) as it goes. */
