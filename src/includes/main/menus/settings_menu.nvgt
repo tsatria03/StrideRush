@@ -286,6 +286,7 @@ setform.add_list_item(width_list, "Character wooshes");
 setform.add_list_item(width_list, "Door interactions");
 setform.add_list_item(width_list, "Floor repairs");
 setform.add_list_item(width_list, "Ladder climbs");
+setform.add_list_item(width_list, "Ladder grabs");
 setform.add_list_item(width_list, "Wrench grabs");
 setform.add_list_item(width_list, "Switch presses");
 setform.add_list_item(width_list, "Helper pickups");

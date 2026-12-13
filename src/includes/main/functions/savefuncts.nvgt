@@ -117,6 +117,17 @@ for (uint w = 0; w < width_ids.length(); w++) // the Positioning tab's channel w
 if (st.d.exists("width_min_" + width_ids[w])) width_min_percents[w] = st.read_int("width_min_" + width_ids[w]);
 if (st.d.exists("width_max_" + width_ids[w])) width_max_percents[w] = st.read_int("width_max_" + width_ids[w]);
 }
+// Once, for settings saved before the hands' sounds moved to the middle: those eight to 0 (width.nvgt), then the marker keeps it once.
+if (!st.d.exists("width_centred_hands"))
+{
+for (uint c = 0; c < width_centred_ids.length(); c++)
+{
+int w = width_ids.find(width_centred_ids[c]);
+if (w < 0) continue;
+width_min_percents[w] = 0;
+width_max_percents[w] = 0;
+}
+}
 if(st.d.exists("show_practice_retry"))
 {
 show_practice_retry=st.read_bool("show_practice_retry");
@@ -442,6 +453,7 @@ for (uint w = 0; w < width_ids.length(); w++)
 st.add("width_min_" + width_ids[w], width_min_percents[w]);
 st.add("width_max_" + width_ids[w], width_max_percents[w]);
 }
+st.add("width_centred_hands", true); // the one-time move of the hands' sounds to the middle is done
 st.add("joystick_vibration",joystick_vibration);
 st.add("character_gender",character_gender);
 st.add("code_format",code_format);
