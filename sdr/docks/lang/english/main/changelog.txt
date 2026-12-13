@@ -1,4 +1,5 @@
 New in 5.2.
+Made it so compile sound pack and compile data config, in manage game data in the data menu, now tell you when the pack is already up to date, with nothing added, removed or changed since it was made, instead of compiling it again.
 Made it so the game's config and sounds now live together in the assets folder inside the data folder, loose in data/assets/decompiled and packed in data/assets/compiled, so if you decompiled your config before, move your files from data/config/decompiled into data/assets/decompiled/config to keep your changes.
 Added ladder grabs to the positioning tab of the settings menu, just after ladder climbs, so grabbing a ladder has a channel width of its own, in the middle by default.
 Made it so character give, character wooshes, door interactions, floor repairs, ladder climbs, wrench grabs, switch presses and item pickups, in the positioning tab of the settings menu, now play in the middle by default, at 0 percent, changed once for everyone, after which your own settings stay.

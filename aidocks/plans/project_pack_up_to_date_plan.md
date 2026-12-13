@@ -1,11 +1,11 @@
 ---
 name: project_pack_up_to_date_plan
-description: SETTLED (2026-12-13, 5.2's 8th entry, 2 sections): compile sound pack and compile data config telling you when a pack is already up to date instead of compiling again, the dev's suggestion during the assets folder plan's tests; Q&A log
+description: COMPLETE (2026-12-13, 5.2's 8th entry, 2 sections): compile sound pack and compile data config telling you when a pack is already up to date instead of compiling again, the dev's suggestion during the assets folder plan's tests; Q&A log
 metadata:
   type: project
 ---
 
-Status: SETTLED (2026-12-13), 2 sections (the last docks only), for 5.2's 8th entry; waiting for the dev to commit it. Built after the assets folder plan's Sections 2 and 3, so its entry lands above that plan's 7th. Separate from [[project_assets_folder_plan]] at the dev's word: "For the extra pack checks, that should be a seprat plan." 5.2 is the last version ([[project_final_version]]), at 7 of 10 once the assets folder entry is in.
+Status: COMPLETE (2026-12-13), 2 sections (the last docks only), 5.2's 8th entry. 5.2 is the last version ([[project_final_version]]), at 8 of 10.
 
 Suggestion, to plan after Section 1's tests (dev, 2026-12-13): "If a compiled pack already exists for audio and config, then it should tell you instead of trying to re-compile again. I don't remember if simple fighter had something like this somewhere." SimpleFighter (packfuncts.nvgt) only asks "This sound pack already exists. Do you want to overwrite it?" with yes and no, which this game's compile question already covers ("This will replace the sound pack..."). The likely shape: tools.py's stale_loose_files() idea in the game, so a compile with a pack there and no loose file newer than it says the pack is already up to date and stops.
 The dev also pointed at their Rhythm Rage port ([[reference_rhythmrage_port_readonly]]): its compile lists only source folders with no pack yet and says "There are no more packs to compile!" when none are left, an existence check with no dates, which here would stop a recompile after editing decompiled files.
@@ -48,3 +48,4 @@ Dev: "keep them." Settled.
 Music (dev, 2026-12-13, before Section 1's tests: "Please make the menu music fade durring the compile/decompile steps. For example, after the user answers yes on the questions, and when it says it's already up to date."): all four items already faded the music after Yes, through their work and result (m.fade_music() after misc_confirm(), m.play_music() after the message), so that stays; the two up-to-date messages now fade it too and start it again after. Asked whether the "no files to compile" and "no pack to decompile" messages should fade as well, recommending yes.
 Dev: "Yes." Built: the four nothing-to-do messages (no config files or sounds to compile, no config or sound pack to decompile) fade the music and start it again after, like the rest.
 Section 1 passed (2026-12-13): the dev tested all four steps without them, "all passed" (both up-to-date messages with the music faded, a changed modes.ini compiling, then up to date again).
+Section 2 built (2026-12-13, the dev: "Commited. ready for docks.", after 23147df): the entry on top of 5.2; readme.txt's compile data config line (an up-to-date pack is said so instead) and its sound line (compile sound pack packs them back, or says the pack is already up to date); the language template, english.lng synced with the two messages added.

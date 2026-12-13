@@ -934,6 +934,7 @@ Your game save has been deleted, and the game will now restart.=Your game save h
 Your game settings have been deleted, and the game will now restart.=Your game settings have been deleted, and the game will now restart.
 Unable to open your user data folder.=Unable to open your user data folder.
 There are no config files in the decompiled config folder to compile.=There are no config files in the decompiled config folder to compile.
+The config pack is already up to date.=The config pack is already up to date.
 Are you sure you want to compile your data config? This will replace the config pack with the * files in the decompiled config folder.=Are you sure you want to compile your data config? This will replace the config pack with the $1 files in the decompiled config folder.
 Could not create the config pack.=Could not create the config pack.
 Compiled * config files into the config pack and reloaded them.=Compiled $1 config files into the config pack and reloaded them.
@@ -943,6 +944,7 @@ Are you sure you want to decompile your data config? This will write the files i
 Could not open the config pack.=Could not open the config pack.
 Decompiled * config files into the decompiled config folder and reloaded them.=Decompiled $1 config files into the decompiled config folder and reloaded them.
 There are no sounds in the decompiled sounds folder to compile.=There are no sounds in the decompiled sounds folder to compile.
+The sound pack is already up to date.=The sound pack is already up to date.
 Are you sure you want to compile your sound pack? This will replace the sound pack with the * sounds in the decompiled sounds folder.=Are you sure you want to compile your sound pack? This will replace the sound pack with the $1 sounds in the decompiled sounds folder.
 Could not create the sound pack.=Could not create the sound pack.
 Compiled * sounds into the sound pack.=Compiled $1 sounds into the sound pack.
