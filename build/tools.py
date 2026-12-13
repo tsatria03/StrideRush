@@ -19,14 +19,15 @@ PASSWORD     = _cfg["game"]["password"]
 NVGT_FILE    = _cfg["game"]["nvgt_file"]
 NVGT_OUT     = os.path.splitext(NVGT_FILE)[0]
 SRC_DIR      = os.path.join(REPO_DIR, "src")    # the .nvgt source now lives here (post-reorg)
-ASSETS_DIR   = os.path.join(REPO_DIR, "sdr")    # assets (data, docks, lib, sounds) live here
+ASSETS_DIR   = os.path.join(REPO_DIR, "sdr")    # assets (data, docks, lib) live here, the sounds and config in data/assets
 BUNDLE       = os.path.join(SRC_DIR, NVGT_OUT)  # nvgt -c (run from src) produces this bundle folder
 VERSION_NVGT = os.path.join(SRC_DIR, "includes", "version.nvgt")  # generated mirror of version.txt (the source of truth)
-ASSET_FOLDERS = ["data", "docks", "lib", "sounds"]  # sounds are bundled: there is no first-run sound downloader
-CONFIG_LOOSE = os.path.join(ASSETS_DIR, "data", "config", "decompiled")              # editable config files, kept out of releases
-CONFIG_PACK  = os.path.join(ASSETS_DIR, "data", "config", "compiled", "config.srf")  # the packed config a release ships instead
-SOUNDS_LOOSE = os.path.join(ASSETS_DIR, "sounds", "decompiled")              # the loose sounds, kept out of releases
-SOUNDS_PACK  = os.path.join(ASSETS_DIR, "sounds", "compiled", "sounds.srf")  # the packed sounds a release ships instead
+ASSET_FOLDERS = ["data", "docks", "lib"]  # the sounds are bundled, packed inside data: there is no first-run sound downloader
+PACKS_LOOSE  = os.path.join(ASSETS_DIR, "data", "assets", "decompiled")  # both loose folders, audio and config, kept out of releases
+CONFIG_LOOSE = os.path.join(PACKS_LOOSE, "config")                                    # editable config files
+CONFIG_PACK  = os.path.join(ASSETS_DIR, "data", "assets", "compiled", "config.srf")  # the packed config a release ships instead
+SOUNDS_LOOSE = os.path.join(PACKS_LOOSE, "audio")                                     # the loose sounds
+SOUNDS_PACK  = os.path.join(ASSETS_DIR, "data", "assets", "compiled", "audio.srf")   # the packed sounds a release ships instead
 
 # The Windows installer (build/installer.iss, compiled with iscc in the package stage).
 INSTALLER_ISS = _cfg["installer"]["iss"]
@@ -71,9 +72,15 @@ def stale_loose_files(loose_dir, pack_path):
 
 # The two packs a release ships in place of their loose files: what each is called, where it lives, and how to make it.
 PACKS = [
-    ("config", CONFIG_LOOSE, CONFIG_PACK, "data/config/compiled/config.srf", "compile data config"),
-    ("sound", SOUNDS_LOOSE, SOUNDS_PACK, "sounds/compiled/sounds.srf", "compile sound pack"),
+    ("config", CONFIG_LOOSE, CONFIG_PACK, "data/assets/compiled/config.srf", "compile data config"),
+    ("sound", SOUNDS_LOOSE, SOUNDS_PACK, "data/assets/compiled/audio.srf", "compile sound pack"),
 ]
+
+def skip_loose_assets(folder, names):
+    """For copytree: leaves out data/assets/decompiled, and only that folder named decompiled."""
+    if os.path.normcase(os.path.abspath(folder)) == os.path.normcase(os.path.dirname(PACKS_LOOSE)) and "decompiled" in names:
+        return ["decompiled"]
+    return []
 
 def packs_ready(interactive):
     """Whether every pack is there and up to date, or the user chose to go on with an older one; says why not."""
@@ -495,16 +502,11 @@ def run_release(skip_compile, skip_package, skip_release, skip_website, skip_emp
             if not os.path.isdir(asset_src):
                 print(f"ERROR: missing asset folder: {asset_src}")
                 return
-            # The loose sounds are never copied at all, about 150 MB the release doesn't use: it plays sounds.srf.
-            skip = shutil.ignore_patterns("decompiled") if folder == "sounds" else None
+            # The loose sounds and config, data/assets/decompiled, are never copied: about 150 MB the release doesn't
+            # use, since it reads audio.srf and config.srf, and players can't edit the config without decompiling it.
+            skip = skip_loose_assets if folder == "data" else None
             shutil.copytree(asset_src, os.path.join(BUNDLE, folder), dirs_exist_ok=True, ignore=skip)
-        print("Left the decompiled sounds folder out of the bundle; the release uses sounds.srf.")
-        # Drop the loose config from the bundle only, so the release reads config.srf and players cannot edit the files
-        # without decompiling it. The loose files in the repo are left alone.
-        bundle_loose = os.path.join(BUNDLE, "data", "config", "decompiled")
-        if os.path.isdir(bundle_loose):
-            shutil.rmtree(bundle_loose)
-            print("Removed the decompiled config folder from the bundle; the release uses config.srf.")
+        print("Left the decompiled sounds and config out of the bundle; the release uses audio.srf and config.srf.")
         print("Replacing compiled output in release folder...")
         cst_dest = os.path.join(RELEASE_DIR, NVGT_OUT)
         if os.path.exists(cst_dest):

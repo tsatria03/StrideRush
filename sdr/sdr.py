@@ -5,9 +5,9 @@ import subprocess
 import tempfile
 import ctypes
 
-# Launch Stride Rush. The .nvgt source lives in src/, but the assets (lib, sounds,
-# data, docks) live here in sdr/, so we run with cwd set to this folder: every
-# cwd-relative path in the game (lib/..., sounds/..., data/..., docks/...) then
+# Launch Stride Rush. The .nvgt source lives in src/, but the assets (lib, data,
+# docks, with the sounds and config in data/assets) live here in sdr/, so we run with cwd set to this folder: every
+# cwd-relative path in the game (lib/..., data/..., docks/...) then
 # resolves against sdr/. We run the console build nvgt.exe (not the windowless nvgtw.exe)
 # with CREATE_NO_WINDOW so no console window appears, yet NVGT's compile output still
 # reaches a log we can capture -- letting us surface compile errors to errors.txt
