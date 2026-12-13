@@ -117,7 +117,7 @@ The [[name]] links across these memories resolve to aidocks/general/<name>.md or
 - [Presets need a driving need](general/feedback_presets_need_driving_need.md) — no presets or type abstractions without a real pain point
 
 ## Plans
-- [Game data backups plan](plans/project_game_data_backups_plan.md) — SETTLED (2026-12-13, 5.2's 9th entry, 2 sections): export and import for the data config and the sound pack in manage game data, to and from backups/assets in the user data folder, a restart after an import; languages dropped; Q&A log
+- [Game data backups plan](plans/project_game_data_backups_plan.md) — COMPLETE (2026-12-13, 5.2's 9th entry, 2 sections): export and import for the data config and the sound pack in manage game data, to and from backups/assets in the user data folder, a restart after an import; languages dropped; Q&A log
 - [Pack up to date plan](plans/project_pack_up_to_date_plan.md) — COMPLETE (2026-12-13, 5.2's 8th entry, 2 sections): compiling a sound pack or data config says it is already up to date instead of compiling again, the dev's suggestion; SimpleFighter and the Rhythm Rage port as references; Q&A log
 - [Assets folder plan](plans/project_assets_folder_plan.md) — COMPLETE (2026-12-13, 5.2's 7th entry, 3 sections): the dev's reorg moving loose sounds and config into sdr/data/assets/decompiled (audio, config) with one sdr/data/assets/compiled folder; code, build, docks and memory to repoint; Q&A log
 - [Width defaults plan](plans/project_width_defaults_plan.md) — COMPLETE (2026-12-12, 5.2's 5th and 6th entries, 2 sections): eight Positioning kinds defaulting to 0 percent (centred), and a Ladder grabs kind of its own; Q&A log
