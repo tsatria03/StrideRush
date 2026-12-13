@@ -47,5 +47,13 @@ Section 2, build and memory: tools.py's ASSET_FOLDERS drops sounds; CONFIG_LOOSE
 
 Section 3, docks only ([[feedback_docks_last_section]]): the changelog entry on top of 5.2; the paths in readme.txt, customizing_sounds.txt, environments.txt, achievements.txt, game_values.txt and keyboard_and_joystick.txt.
 
+Section 1 built (2026-12-13, the dev: "Commited. ready for section 1.", after the sound move 333fbd3 and the config move and plan f705e87): the six path constants and the comments in 12 files; both compile paths make data/assets/compiled; decompile_config_pack() now makes every missing folder through make_sound_folders(), since a release has no data/assets/decompiled and the old one-level directory_create() could need three levels. Asked whether to keep that addition, recommending it; dev: "Keep it."
+Section 1 tests (2026-12-13): Test 1 (menu music and sounds from the loose audio folder) passed.
+The dev's suggestion during the tests, a compile saying a pack is already up to date, is its own plan at the dev's word ("that should be a seprat plan"): [[project_pack_up_to_date_plan]].
+Test 2 (a debug run's sounds and bound keys, the config from the new folder) passed.
+Test 3 (compile sound pack making data/assets/compiled/audio.srf) passed.
+Test 4 (compile data config making config.srf beside it, bindings still working) passed. Section 1 passed (2026-12-13).
+.gitignore moved into Section 1 (2026-12-13, dev: "modify the git ignore file"), since the new packs showed untracked: its two old pack lines and their comments became one, /sdr/data/assets/compiled/. Section 2 no longer touches it.
+
 Changelog entry, 5.2's 7th (dev: "yes"; settled):
 - Made it so the game's config and sounds now live together in the assets folder inside the data folder, loose in data/assets/decompiled and packed in data/assets/compiled, so if you decompiled your config before, move your files from data/config/decompiled into data/assets/decompiled/config to keep your changes.
