@@ -444,7 +444,7 @@ def run_release(skip_compile, skip_package, skip_release, skip_website, skip_emp
         # A release ships only the packed config, so the pack must exist before compiling.
         if os.path.isdir(CONFIG_LOOSE) and not os.path.isfile(CONFIG_PACK):
             print("WARNING: data/config/compiled/config.srf was not found.")
-            print("Make the pack first: in the game, choose miscellaneous menu from the main menu, then compile data config.")
+            print("Make the pack first: in the game, choose manage game data in the data menu, then compile data config.")
             print("Then compile again. Compilation cancelled.")
             return
         # A pack older than a loose file would ship old config, so name the newer files and let the user decide.
