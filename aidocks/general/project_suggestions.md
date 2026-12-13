@@ -116,6 +116,13 @@ The dev asked: "suggest something small up to 3 things." 5.0 at 19 of 20. None n
 2. Start running right away: a checkbox in the free run setup window, off by default and remembered in freerun.srf, so Okay starts the belt moving at once instead of standing still until the console's start running.
 3. Add again: a free run console belt item repeating your last add (same kind, count, health, lane, pair and continuous choice) in one step, saying what it added.
 
+## For 5.1's last 4 entries, small ones (offered 2026-12-12)
+The dev: "5.1 is almost full. Please think of 4 more suggestions. small." 5.1 at 6 of 10. None need sounds, none on the declined list. 1 and 3 LIKED as one plan (dev, 2026-12-12: "I like 1 and 3, as one plan."): [[project_menu_counts_statuses_plan]]; 2 and 4 not taken up.
+1. Unlock counts in the mode and minigame menus' intros, as the difficulty and practice menus already have ("Choose the game you'd like to play. 4 of 5 unlocked.", "Choose the minigame you'd like to play. 9 of 15 unlocked.").
+2. The minigame menu showing each open game's best result from its records, such as "won" or "best level 14", after its name.
+3. A minigame's session statuses listing your level out of the win level and the obstacles cleared, and the gold earned so far, as L and Y say them.
+4. Y in a minigame also saying what the next level pays, still one sentence.
+
 ## Lane-changing barriers in detail (as explained to the dev, 2026-11-10)
 - In play: a barrier (a car, say) is heard coming in one lane, then plays a swerve cue (tyre squeal, horn) and its sound slides into a neighbouring lane; you track where it ends up and dodge that. The skill is listening for where it lands, not where it started.
 - Fairness: the drift is always announced by its own cue; it moves once, one lane, never at the last moment, finishing while there's still time to react; at least one lane always stays open, as with pairs today. Its countdown (which plays only in its own lane) picks up as it drifts into yours.
